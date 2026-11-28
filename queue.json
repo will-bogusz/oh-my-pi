@@ -95075,7 +95075,7 @@
    "area": "computer",
    "priority": "P1",
    "needs": [],
-   "base": "fc15479b7b3418b6e18321a25dc53bba4cc8a5e1",
+   "base": "49df2186bdccbf45403119db06891d16338406a8",
    "body": "bodies/macos-drag-confirm.md",
    "state": "open",
    "pr": 19195,
@@ -95083,7 +95083,7 @@
    "worktree": null,
    "host": "MacBook-Pro",
    "added": "2026-11-13T10:32:49Z",
-   "updated": "2026-11-28T23:21:28Z",
+   "updated": "2026-11-28T23:44:34Z",
    "note": "Rule-4 probe (DragConfirm r2, 2026-11-14): Chromium/Electron range input vs ARIA slider indistinguishable via AX (all attributes + parameterised names dumped); WebKit range input exposes AXValueIndicator (thumb branch). Raw dumps: Mac ~/tmp/oh-my-pi/DragConfirm/r2/axdump-ssh.json, axdump-omp.json, probe2.json. VM tables: bench-mac ~/tmp/oh-my-pi/FalseSuccess/runs/r3-*, r4-H4-e.",
    "built": [
     {
@@ -95372,7 +95372,7 @@
    "pair_reasons": {
     "19048": "QueueNineteen, 2026-11-13: only conflict is adjacent #[test] fns appended at the same spot at the end of mod tests in crates/pi-natives/src/desktop/macos/input.rs (this entry's drag tests, #19048's row-action tests); nothing removed or reshaped; combined form is both sets of tests. Built as one tree with key-menu and macos-scroll-direction: macOS cargo test desktop 641 pass (bench-mac), Linux 345 pass, check:ts clean"
    },
-   "advanced": "2026-11-28T23:21:28Z",
+   "advanced": "2026-11-28T23:44:34Z",
    "opened": "2026-11-13T20:29:00Z",
    "readied": "2026-11-13T20:29:30Z",
    "line_loss_overrides": [
