@@ -108399,7 +108399,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-11-28T19:54:58Z",
+  "checked": "2026-11-28T20:25:29Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -108547,20 +108547,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-11-21T20:07:55Z",
-    "kind": "unopenable",
-    "id": "cursor-long-context-output",
-    "title": "fix(catalog): price Cursor's GPT-5.6 long-context output at 1.5x",
-    "why": "opened as #20093"
-   },
-   {
-    "at": "2026-11-21T20:07:55Z",
-    "kind": "unopenable",
-    "id": "devin-fast-long-context",
-    "title": "fix(catalog): price Devin's GPT-5.6 long-context tiers as published, Fast lanes included",
-    "why": "opened as #20094"
-   },
    {
     "at": "2026-11-21T23:11:07Z",
     "kind": "openable",
@@ -118825,7 +118811,7 @@
   }
  },
  "plan": {
-  "at": "2026-11-28T19:24:37.346225Z",
+  "at": "2026-11-28T20:25:30.027679Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
