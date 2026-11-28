@@ -108399,7 +108399,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-11-28T21:26:36Z",
+  "checked": "2026-11-28T22:27:58Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118811,7 +118811,7 @@
   }
  },
  "plan": {
-  "at": "2026-11-28T21:26:37.458977Z",
+  "at": "2026-11-28T22:27:59.230102Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -120164,7 +120164,7 @@
      "needs win-takeover-settle (queued)",
      "conflicts with #20019 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs",
      "conflicts with #19870 in crates/natives/src/desktop/win32/mod.rs",
-     "its need win-takeover-settle conflicts with main in crates/natives/src/desktop/win32/input.rs, docs/tools/computer.md, packages/natives/native/index.d.ts"
+     "its need win-takeover-settle conflicts with main in crates/natives/src/desktop/win32/input.rs, docs/tools/computer.md"
     ],
     "note": "",
     "over": [],
@@ -120368,7 +120368,7 @@
     "reasons": [
      "needs token-count-policy (queued)",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
-     "conflicts with main in crates/natives/data/LICENSE.gemma4, crates/natives/data/gemma4.bin.zst, crates/natives/fixtures/gemma4.json, crates/natives/src/utok/gemma.rs, crates/natives/src/utok/mod.rs, crates/natives/src/utok/tests/gemma.rs, crates/natives/tools/gen-gemma-fixtures.py, crates/natives/tools/pack-gemma.ts, docs/models.md, packages/natives/THIRD-PARTY-NOTICES.txt, packages/natives/native/index.d.ts"
+     "conflicts with main in crates/natives/data/LICENSE.gemma4, crates/natives/data/gemma4.bin.zst, crates/natives/fixtures/gemma4.json, crates/natives/src/utok/gemma.rs, crates/natives/src/utok/mod.rs, crates/natives/src/utok/tests/gemma.rs, crates/natives/tools/gen-gemma-fixtures.py, crates/natives/tools/pack-gemma.ts, docs/models.md, packages/natives/THIRD-PARTY-NOTICES.txt"
     ],
     "note": "",
     "over": [],
