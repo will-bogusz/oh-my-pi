@@ -109046,35 +109046,6 @@
   ]
  },
  "rust_checks": {
-  "48dbe719c452d9950f3f6104c3e27d58e9b5b84f": {
-   "linux": {
-    "sha": "b1a7e5073140de839f8f1351006f410701dfbfe8",
-    "at": "2026-10-29T15:34:10Z",
-    "host": "goliath"
-   },
-   "windows": {
-    "sha": "e3a693eb887774b77ab920ec068c9c7e5ef6e47e",
-    "at": "2026-10-22T08:24:16Z",
-    "host": "goliath"
-   },
-   "macos": {
-    "sha": "2ee774385e7f564a2760bc91ed88aa39e6318060",
-    "at": "2026-10-29T15:22:41Z",
-    "host": "Wills-MacBook-Pro"
-   }
-  },
-  "56b622f900604139ccdaca640ba04f34e2730406": {
-   "linux": {
-    "sha": "2c6b37782359346927086c494d4f954305d5b807",
-    "at": "2026-10-29T15:36:43Z",
-    "host": "goliath"
-   },
-   "macos": {
-    "sha": "bfe1ffe560d4a146ddfca8a89953df78cf39a728",
-    "at": "2026-10-29T15:25:29Z",
-    "host": "Wills-MacBook-Pro"
-   }
-  },
   "80f7d590d40ec6f1d38ddd5767daaf498b3441e8": {
    "linux": {
     "sha": "1512b98bd4e9263faa4b65c5748b563a8de5b698",
@@ -109090,155 +109061,6 @@
     "sha": "1512b98bd4e9263faa4b65c5748b563a8de5b698",
     "at": "2026-11-02T02:37:50Z",
     "host": "Wills-MacBook-Pro"
-   }
-  },
-  "f22ba801f66557dfa04f3dd10b687fd22fb1ab41": {
-   "linux": {
-    "sha": "d337daa51b0f1da818e8a55ea6c6b23f0dbaa329",
-    "at": "2026-10-27T17:37:53Z",
-    "host": "goliath"
-   },
-   "windows": {
-    "sha": "d337daa51b0f1da818e8a55ea6c6b23f0dbaa329",
-    "at": "2026-10-27T17:38:22Z",
-    "host": "goliath"
-   },
-   "macos": {
-    "sha": "d337daa51b0f1da818e8a55ea6c6b23f0dbaa329",
-    "at": "2026-10-27T17:39:15Z",
-    "host": "Wills-MacBook-Pro"
-   }
-  },
-  "f35a685232b956df301246495219445de389d9d7": {
-   "linux": {
-    "sha": "8cb2b8b542ed6a7220451aa96f293f2282771946",
-    "at": "2026-10-29T04:57:02Z",
-    "host": "goliath"
-   },
-   "macos": {
-    "sha": "8cb2b8b542ed6a7220451aa96f293f2282771946",
-    "at": "2026-10-29T04:56:49Z",
-    "host": "Wills-MacBook-Pro"
-   }
-  },
-  "a13308e32f4a7ac92e806d10dbc90c9c39177459": {
-   "linux": {
-    "sha": "00e86087ef028962228956ce5105419a8294c49f",
-    "at": "2026-10-29T05:18:15Z",
-    "host": "goliath"
-   },
-   "windows": {
-    "sha": "00e86087ef028962228956ce5105419a8294c49f",
-    "at": "2026-10-29T05:19:51Z",
-    "host": "goliath"
-   },
-   "macos": {
-    "sha": "00e86087ef028962228956ce5105419a8294c49f",
-    "at": "2026-10-29T05:21:09Z",
-    "host": "Wills-MacBook-Pro"
-   }
-  },
-  "9fe0ebce2e67fbecce94d7205a557aee4d78038b": {
-   "linux": {
-    "sha": "f96486b3e04accd60a73469578feddcf93615492",
-    "at": "2026-10-29T05:54:57Z",
-    "host": "goliath"
-   },
-   "windows": {
-    "sha": "f96486b3e04accd60a73469578feddcf93615492",
-    "at": "2026-10-29T05:55:16Z",
-    "host": "goliath"
-   },
-   "macos": {
-    "sha": "f96486b3e04accd60a73469578feddcf93615492",
-    "at": "2026-10-29T05:54:50Z",
-    "host": "Wills-MacBook-Pro"
-   }
-  },
-  "45624c89bf6bc9a25bd36daae2da3eccb8a8afbb": {
-   "linux": {
-    "sha": "fb57f3987b6f4bf5cd080caab3d38e59472a469c",
-    "at": "2026-10-29T05:56:34Z",
-    "host": "goliath"
-   }
-  },
-  "45c0a15a36279fa11f30e11e1110d17c740f2085": {
-   "macos": {
-    "sha": "d71890830bbb25c82f127604a4802f1ad0ef1ebc",
-    "at": "2026-10-29T15:36:04Z",
-    "host": "Wills-MacBook-Pro"
-   },
-   "linux": {
-    "sha": "d71890830bbb25c82f127604a4802f1ad0ef1ebc",
-    "at": "2026-10-29T15:36:27Z",
-    "host": "goliath"
-   },
-   "windows": {
-    "sha": "d71890830bbb25c82f127604a4802f1ad0ef1ebc",
-    "at": "2026-10-29T15:38:41Z",
-    "host": "goliath"
-   }
-  },
-  "44a3f5b7400997fed8b7ce0f852c3004ff1bfc00": {
-   "linux": {
-    "sha": "c99cec900383e41d6d803445192ae0cafcc99774",
-    "at": "2026-10-29T16:05:10Z",
-    "host": "goliath"
-   }
-  },
-  "862c87fbfda724853bcbc095274660745bf05cc3": {
-   "linux": {
-    "sha": "8ff0e6c2c4f9d970c2482d9fae400258d34f65c7",
-    "at": "2026-10-29T16:20:18Z",
-    "host": "goliath"
-   },
-   "macos": {
-    "sha": "8ff0e6c2c4f9d970c2482d9fae400258d34f65c7",
-    "at": "2026-10-29T16:20:34Z",
-    "host": "Wills-MacBook-Pro"
-   }
-  },
-  "d50d7c0f3874e86eabd16fb13cd48fddb08bfba2": {
-   "linux": {
-    "sha": "46a0c7a941b630d38b301802855aca93e1dee827",
-    "at": "2026-10-29T16:30:08Z",
-    "host": "goliath"
-   },
-   "macos": {
-    "sha": "46a0c7a941b630d38b301802855aca93e1dee827",
-    "at": "2026-10-29T16:30:34Z",
-    "host": "Wills-MacBook-Pro"
-   }
-  },
-  "b3740d6285288790f84a5ece69cfa6005fbb217d": {
-   "linux": {
-    "sha": "3e70b2b54453ac34cfe9ed23763359984c256fcb",
-    "at": "2026-10-29T20:07:46Z",
-    "host": "goliath"
-   },
-   "macos": {
-    "sha": "3e70b2b54453ac34cfe9ed23763359984c256fcb",
-    "at": "2026-10-29T20:08:01Z",
-    "host": "Wills-MacBook-Pro"
-   }
-  },
-  "cdf3ab29f2344f0b556a1ddabcb86f02dc1fe9d7": {
-   "linux": {
-    "sha": "599ed8f891a377bfe008e59d7b646219664683d2",
-    "at": "2026-10-29T20:24:31Z",
-    "host": "goliath"
-   },
-   "macos": {
-    "sha": "599ed8f891a377bfe008e59d7b646219664683d2",
-    "at": "2026-10-29T20:24:53Z",
-    "host": "Wills-MacBook-Pro"
-   }
-  },
-  "3e84e2620e00523388937f37337039f62a0064a8": {
-   "linux": {
-    "sha": "aa65ca7b5537f02bcf7a4cd35aa4639e199a405c",
-    "at": "2026-10-29T20:48:05Z",
-    "host": "goliath"
    }
   },
   "ea0c2488bffe77d3b7b9a0b96879565a39bbb5dc": {
@@ -118810,6 +118632,13 @@
     "sha": "d7749726b06147a5896c008083ca4796f08a39ec",
     "at": "2026-11-25T19:15:18Z",
     "host": "goliath"
+   }
+  },
+  "0d3637d375dbbdb02898ba6c054669b2126328a2": {
+   "macos": {
+    "sha": "8195b1e7b3e952a35b0e4502bb7cfdba452fabf0",
+    "at": "2026-11-28T23:30:13Z",
+    "host": "MacBook-Pro"
    }
   }
  },
