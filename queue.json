@@ -106584,7 +106584,7 @@
    "area": "computer",
    "priority": "P1",
    "needs": [],
-   "base": "fc15479b7b3418b6e18321a25dc53bba4cc8a5e1",
+   "base": "49df2186bdccbf45403119db06891d16338406a8",
    "body": "bodies/win-takeover-intervene.md",
    "state": "open",
    "pr": 20019,
@@ -106592,9 +106592,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-takeover-intervene",
    "host": "MacBook-Pro",
    "added": "2026-11-20T12:25:26Z",
-   "updated": "2026-11-28T23:22:51Z",
+   "updated": "2026-11-28T23:43:28Z",
    "note": "Cut to option P by WinTakeoverCut (Main, 2026-11-21 ~00:15Z): admission only; old head kept on backup/win-takeover-intervene-c6df69d2797; earlier C build records void. Prompt hunk decided by Main, 2026-11-21: only names Windows in the existing UserIntervened sentence (Windows causes stay in the error text, docs and body Limits); no instruction changed, no model sample owed. Pair with #19870 (win32/mod.rs tests import union) is stale at f2d071a1915: git merge-tree with 5cf7d246537 is clean. Follow-up entry \"listener + stop-on-press\" not built: spec in WinTakeoverCut PLAN.md (Follow-up entry spec).",
-   "advanced": "2026-11-28T23:22:51Z",
+   "advanced": "2026-11-28T23:43:28Z",
    "rebases_after": [
     19870
    ],
