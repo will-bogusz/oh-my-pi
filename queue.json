@@ -106416,7 +106416,7 @@
    "area": "computer",
    "priority": "P1",
    "needs": [],
-   "base": "fc15479b7b3418b6e18321a25dc53bba4cc8a5e1",
+   "base": "49df2186bdccbf45403119db06891d16338406a8",
    "body": "bodies/win-uia-set-patterns.md",
    "state": "open",
    "pr": 20178,
@@ -106424,9 +106424,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-uia-set-patterns",
    "host": "MacBook-Pro",
    "added": "2026-11-20T06:29:20Z",
-   "updated": "2026-11-28T23:20:13Z",
+   "updated": "2026-11-28T23:43:09Z",
    "note": "",
-   "advanced": "2026-11-28T23:20:13Z",
+   "advanced": "2026-11-28T23:43:09Z",
    "line_loss_overrides": [
     {
      "at": "2026-11-20T16:01:27Z",
