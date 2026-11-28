@@ -108399,7 +108399,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-11-28T22:59:00Z",
+  "checked": "2026-11-28T23:29:58Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -108536,12 +108536,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-11-21T23:11:07Z",
-    "kind": "openable",
-    "id": "linux-ax-value-selected",
-    "title": "fix(natives): read Linux slider and scroll bar values and selected state"
-   },
    {
     "at": "2026-11-21T23:42:11Z",
     "kind": "unopenable",
@@ -118643,8 +118637,8 @@
   }
  },
  "plan": {
-  "at": "2026-11-28T23:13:24.598801Z",
-  "host": "MacBook-Pro",
+  "at": "2026-11-28T23:29:58.852743Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -119951,7 +119945,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
