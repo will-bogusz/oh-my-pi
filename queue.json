@@ -103889,7 +103889,7 @@
    "area": "natives",
    "priority": "P2",
    "needs": [],
-   "base": "fc15479b7b3418b6e18321a25dc53bba4cc8a5e1",
+   "base": "49df2186bdccbf45403119db06891d16338406a8",
    "body": "bodies/wayland-still-capture.md",
    "state": "open",
    "pr": 19615,
@@ -103897,7 +103897,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/wayland-still-capture",
    "host": "MacBook-Pro",
    "added": "2026-11-17T23:02:30Z",
-   "updated": "2026-11-28T23:25:30Z",
+   "updated": "2026-11-28T23:43:57Z",
    "note": "",
    "built": [
     {
@@ -103991,7 +103991,7 @@
      "host": "MacBook-Pro"
     }
    ],
-   "advanced": "2026-11-28T23:25:30Z",
+   "advanced": "2026-11-28T23:43:57Z",
    "opened": "2026-11-18T01:48:59Z",
    "readied": "2026-11-18T01:49:25Z",
    "line_loss_overrides": [
