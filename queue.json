@@ -108490,7 +108490,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-11-29T15:47:03Z",
+  "checked": "2026-11-29T16:18:00Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -108669,21 +108669,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-11-22T16:00:13Z",
-    "kind": "merged",
-    "number": 20163,
-    "title": "fix(snapcompact): state every grid an archive's frames use in its summary",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-11-22T16:00:13Z",
-    "kind": "unopenable",
-    "id": "win-popup-foreground",
-    "title": "fix(natives): press items of the open WPF context menu of the window in front",
-    "why": "opened as #20177"
-   },
    {
     "at": "2026-11-22T17:31:29Z",
     "kind": "merged",
