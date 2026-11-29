@@ -108490,7 +108490,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-11-29T17:50:01Z",
+  "checked": "2026-11-29T18:21:02Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -108670,13 +108670,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-11-22T18:01:39Z",
-    "kind": "unopenable",
-    "id": "iphone-mirror-scroll-distance",
-    "title": "fix(natives): scroll iPhone Mirroring the whole distance asked for in the background",
-    "why": "plan: held (held: needs one live iPhone Mirroring run on the restacked head (scroll both directions, distance vs the table; first scroll after a takeover activation); Main, 2026-11-22)"
-   },
    {
     "at": "2026-11-23T05:17:47Z",
     "kind": "released",
