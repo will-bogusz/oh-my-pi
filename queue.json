@@ -108490,7 +108490,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-11-29T13:14:09Z",
+  "checked": "2026-11-29T13:45:02Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -108505,6 +108505,13 @@
     "title": "fix(ai,agent): say how far a request body uploaded when any provider's connection drops",
     "files": [
      "packages/ai/src/utils/transport-fetch.ts"
+    ]
+   },
+   "#19542": {
+    "since": "2026-11-29T13:45:02Z",
+    "title": "feat(browser): add waitForFunction to tabs and frames",
+    "files": [
+     "packages/coding-agent/src/prompts/tools/browser.md"
     ]
    },
    "#19626": {
@@ -108610,12 +108617,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-11-22T13:28:11Z",
-    "kind": "openable",
-    "id": "win-popup-foreground",
-    "title": "fix(natives): press items of the open WPF context menu of the window in front"
-   },
    {
     "at": "2026-11-22T16:00:13Z",
     "kind": "merged",
@@ -108967,6 +108968,15 @@
     "title": "fix(ai,agent): say how far a request body uploaded when any provider's connection drops",
     "files": [
      "packages/ai/src/utils/transport-fetch.ts"
+    ]
+   },
+   {
+    "at": "2026-11-29T13:45:02Z",
+    "kind": "conflict",
+    "label": "#19542",
+    "title": "feat(browser): add waitForFunction to tabs and frames",
+    "files": [
+     "packages/coding-agent/src/prompts/tools/browser.md"
     ]
    }
   ]
@@ -118591,7 +118601,7 @@
   }
  },
  "plan": {
-  "at": "2026-11-29T13:14:10.723424Z",
+  "at": "2026-11-29T13:45:03.365531Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -118837,8 +118847,10 @@
     "area": "browser",
     "priority": "P2",
     "title": "feat(browser): add waitForFunction to tabs and frames",
-    "action": "keep",
-    "reasons": [],
+    "action": "rebase",
+    "reasons": [
+     "conflicts with main in packages/coding-agent/src/prompts/tools/browser.md"
+    ],
     "note": "",
     "over": [],
     "paired": [],
@@ -119012,6 +119024,7 @@
     "action": "wait",
     "reasons": [
      "needs #19542 (open)",
+     "its need #19542 conflicts with main in packages/coding-agent/src/prompts/tools/browser.md",
      "conflicts with main in packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts"
     ],
     "note": "",
@@ -120138,7 +120151,7 @@
     "reasons": [
      "needs token-count-policy (queued)",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
-     "conflicts with main in crates/natives/data/LICENSE.gemma4, crates/natives/data/gemma4.bin.zst, crates/natives/fixtures/gemma4.json, crates/natives/src/utok/gemma.rs, crates/natives/src/utok/mod.rs, crates/natives/src/utok/tests/gemma.rs, crates/natives/tools/gen-gemma-fixtures.py, crates/natives/tools/pack-gemma.ts, docs/models.md, packages/natives/THIRD-PARTY-NOTICES.txt"
+     "conflicts with main in crates/natives/data/LICENSE.gemma4, crates/natives/data/gemma4.bin.zst, crates/natives/fixtures/gemma4.json, crates/natives/src/utok/gemma.rs, crates/natives/src/utok/tests/gemma.rs, crates/natives/tools/gen-gemma-fixtures.py, crates/natives/tools/pack-gemma.ts, crates/pi-natives/src/utok/mod.rs, docs/models.md, packages/natives/THIRD-PARTY-NOTICES.txt"
     ],
     "note": "",
     "over": [],
