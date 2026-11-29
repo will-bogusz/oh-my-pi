@@ -108490,7 +108490,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-11-29T12:12:35Z",
+  "checked": "2026-11-29T13:14:09Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -108610,150 +108610,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-11-22T12:57:50Z",
-    "kind": "merged",
-    "number": 20110,
-    "title": "fix(natives): read Linux slider and scroll bar values and selected state",
-    "merged_by": "can1357",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-11-22T12:57:50Z",
-    "kind": "merged",
-    "number": 20094,
-    "title": "fix(catalog): price Devin's GPT-5.6 long-context tiers as published, Fast lanes included",
-    "merged_by": "can1357",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-11-22T12:57:50Z",
-    "kind": "merged",
-    "number": 20093,
-    "title": "fix(catalog): price Cursor's GPT-5.6 long-context output at 1.5x",
-    "merged_by": "can1357",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-11-22T12:57:50Z",
-    "kind": "merged",
-    "number": 20038,
-    "title": "fix(catalog): budget Devin's other measured Gemini models at the 1,089 tokens it bills per image",
-    "merged_by": "can1357",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-11-22T12:57:50Z",
-    "kind": "merged",
-    "number": 19889,
-    "title": "fix(natives): click Windows buttons without activating their window",
-    "merged_by": "can1357",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-11-22T12:57:50Z",
-    "kind": "merged",
-    "number": 19878,
-    "title": "fix(coding-agent,tui): refresh discovery from the model picker once the catalog is two hours old",
-    "merged_by": "can1357",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-11-22T12:57:50Z",
-    "kind": "merged",
-    "number": 19871,
-    "title": "fix(natives): report Windows UIA actions unconfirmed when their reply times out after dispatch",
-    "merged_by": "can1357",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-11-22T12:57:50Z",
-    "kind": "merged",
-    "number": 19702,
-    "title": "fix(natives): send macOS background keys to the key window without a press",
-    "merged_by": "can1357",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-11-22T12:57:50Z",
-    "kind": "merged",
-    "number": 19616,
-    "title": "fix(natives): wait for the Wayland screen-share picker until the call's deadline",
-    "merged_by": "can1357",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-11-22T12:57:50Z",
-    "kind": "merged",
-    "number": 19519,
-    "title": "fix(natives): type characters outside the X11 keymap through temporary keycodes",
-    "merged_by": "can1357",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-11-22T12:57:50Z",
-    "kind": "merged",
-    "number": 19504,
-    "title": "fix(natives): give the macOS key window back after a takeover while another program types",
-    "merged_by": "can1357",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-11-22T12:57:50Z",
-    "kind": "conflict",
-    "label": "#17756",
-    "title": "fix(natives): keep background iPhone Mirroring taps reaching the phone after a takeover tap",
-    "files": [
-     "crates/natives/src/desktop/macos/input.rs"
-    ]
-   },
-   {
-    "at": "2026-11-22T12:57:50Z",
-    "kind": "conflict",
-    "label": "#19531",
-    "title": "fix(natives): release X11 XTest keys and buttons a killed omp held",
-    "files": [
-     "crates/natives/src/desktop/linux/x11/input.rs",
-     "crates/natives/src/desktop/linux/x11/mod.rs"
-    ]
-   },
-   {
-    "at": "2026-11-22T12:57:50Z",
-    "kind": "conflict",
-    "label": "#19195",
-    "title": "fix(natives): stop macOS background drags reporting moves that did not happen",
-    "files": [
-     "docs/tools/computer.md"
-    ]
-   },
-   {
-    "at": "2026-11-22T12:57:50Z",
-    "kind": "conflict",
-    "label": "#19592",
-    "title": "feat(ai,coding-agent): exchanged omp versions between auth-broker clients and the broker",
-    "files": [
-     "packages/ai/src/auth-broker/client.ts"
-    ]
-   },
-   {
-    "at": "2026-11-22T12:57:50Z",
-    "kind": "conflict",
-    "label": "#19870",
-    "title": "fix(natives): scroll WPF windows through UI Automation and report a scroll that moved nothing",
-    "files": [
-     "crates/natives/src/desktop/win32/ax.rs",
-     "docs/tools/computer.md"
-    ]
-   },
-   {
-    "at": "2026-11-22T12:57:50Z",
-    "kind": "conflict",
-    "label": "#19849",
-    "title": "fix(natives): count every opaque window as a cover over a Chromium capture",
-    "files": [
-     "crates/natives/src/desktop/win32/window.rs"
-    ]
-   },
    {
     "at": "2026-11-22T13:28:11Z",
     "kind": "openable",
@@ -118735,7 +118591,7 @@
   }
  },
  "plan": {
-  "at": "2026-11-29T12:12:36.340269Z",
+  "at": "2026-11-29T13:14:10.723424Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
