@@ -16,7 +16,7 @@ This changes only when a takeover starts: as on `main`, typing does not stop one
 
 ## Why
 
-- Admission, as on macOS and X11: a window or element takeover waits until the session has had no input for 5 s and no mouse button or modifier reads as held, up to the call's deadline, else `UserIntervened` with nothing sent (`Timeout` when only the deadline stopped it). It rechecks under the input lease and once more as the target comes forward, after an element's window was found. Explicit `takeover: true` and the default fallback rerun both go through it.
+- Admission, as on macOS and X11: a window or element takeover waits until the session has had no input for 5 s and no mouse button or modifier reads as held, up to the call's deadline, else `UserIntervened` with nothing sent (`Timeout` when only the deadline stopped it). It rechecks under the input lease and once more as the target comes forward, after an element's window was found. Explicit `takeover: true`, the default fallback rerun and a takeover the opt-in `computer.takeover` `foreground` or `always` mode decides all go through it.
 - **What watches the person.** `GetLastInputInfo` (the session's newest input time, from any program) and the down state of mouse buttons and modifiers. Nothing is registered and no hook or thread is added; `main`'s `WH_KEYBOARD_LL` Escape monitor is unchanged.
 - **OMP's own input.** Windows dates this process's `SendInput` there too. After a successful read just before the send, a send that inserts input can explain the first new date from that read to the end of the send, if that window is at most 50 ms. An unexplained date older than the previous reading, or ahead of the clock (programs may date their injected input), counts as input at that reading.
 
@@ -28,15 +28,18 @@ This changes only when a takeover starts: as on `main`, typing does not stop one
   - A key pressed in the instant OMP sends its own input can be missed (a send window longer than 50 ms counts as the person's instead).
   - Typing does not stop a running takeover; physical Escape and cancellation still can. On v19.0.1, a person who started typing 50 ms into a long typed line lost 44 characters into the target over 15 calls; this PR does not change that case.
   - Even a call Windows will refuse waits for the pause first.
+  - With `computer.takeover` set to `foreground` or `always`, every action is a takeover, so each one waits for that pause while the person is typing.
+  - A mouse button or modifier released in the last moment before the call's deadline can return `Timeout` rather than `UserIntervened`; nothing is sent either way.
+  - Not measured: desktop-wide input (no window target) sent right before a takeover. Since v19.3.0 it goes through the same wrapped send as takeover input, so it should count as OMP's own, but no unit test reaches those send sites (they call `SendInput` directly) and no Windows run covered it.
 - Maintenance: a new `SendInput` site in `win32` must go through `activity::sending()`, or its input reads as the person's and the next takeover waits 5 s.
 
 </details>
 
 ## Testing
 
-Windows 11 guest, v19.0.1 (release natives) against an addon of this branch at 1abbc33c67d (build hash checked on install; this head differs from it only in one error message's wording and the prompt line), two interleaved rounds per build; WPF target, the person's keys and pointer moves sent as real QEMU input to their own window. Windows refused to activate the target in 11 of 90 v19.0.1 trials and 12 of 90 here (`InputFailed`, nothing sent; a click pair counts its second call); the table counts every trial. The baseline is v19.0.1, not this branch's merge base.
+Windows 11 guest, v19.0.1 (release natives) against an addon of this branch at 1abbc33c67d (build hash checked on install; this head adds a message's wording, the prompt line and the v19.3.0 rebase), two interleaved rounds per build; WPF target, the person's keys and pointer moves sent as real QEMU input to their own window. Windows refused to activate the target in 11 of 90 v19.0.1 trials and 12 of 90 here (`InputFailed`, nothing sent; a click pair counts its second call); the table counts every trial. v19.3.0 moved only desktop-wide input to `SendInput`; the takeovers measured here are unchanged, so v19.0.1, not this branch's merge base, stays the baseline (from the diff; not re-run).
 
-`rust-check` passed on Linux, Windows MSVC and macOS at this head. This branch merged into pinned `main` shares its 20 TS formatting failures and, with `check:rs` forced on `main`, its `sloppy_parse.rs` rustfmt failure; coding-agent and natives `check:types` pass. The prompt's `UserIntervened` sentence now names Windows; no instruction changed, no model sample run.
+`rust-check` passed on Linux, Windows MSVC and macOS at this head. The prompt's `UserIntervened` sentence now names Windows; no instruction changed, no model sample run.
 
 Units (`cargo test -p omp-natives --lib desktop::win32::activity`, run on macOS) with injected clock and tick values; each row added for a review finding fails with that fix reverted. The functions they test have no Windows-only path (each Win32 read is a `cfg(windows)` wrapper passed in as a closure), and the Windows `rust-check` (clippy on all targets) checks these tests against MSVC.
 
@@ -51,3 +54,6 @@ Own-send attribution (inside, both ends, one tick either side, over 50 ms, acros
 - [ ] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
+
+
+
