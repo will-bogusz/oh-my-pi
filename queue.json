@@ -108490,7 +108490,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-11-29T17:19:34Z",
+  "checked": "2026-11-29T17:50:01Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -108558,6 +108558,7 @@
     "since": "2026-11-29T14:16:03Z",
     "title": "feat(ai,coding-agent): exchanged omp versions between auth-broker clients and the broker",
     "files": [
+     "packages/ai/src/auth-broker/client.ts",
      "packages/ai/test/auth-broker-wire.test.ts"
     ]
    },
@@ -108669,20 +108670,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-11-22T17:31:29Z",
-    "kind": "merged",
-    "number": 17756,
-    "title": "fix(natives): keep background iPhone Mirroring taps reaching the phone after a takeover tap",
-    "merged_by": "H4vC",
-    "maintainer_commits": 1
-   },
-   {
-    "at": "2026-11-22T17:31:29Z",
-    "kind": "openable",
-    "id": "iphone-mirror-scroll-distance",
-    "title": "fix(natives): scroll iPhone Mirroring the whole distance asked for in the background"
-   },
    {
     "at": "2026-11-22T18:01:39Z",
     "kind": "unopenable",
@@ -118676,7 +118663,7 @@
   }
  },
  "plan": {
-  "at": "2026-11-29T16:49:02.924915Z",
+  "at": "2026-11-29T17:50:02.309005Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -118947,7 +118934,7 @@
     "title": "feat(ai,coding-agent): exchanged omp versions between auth-broker clients and the broker",
     "action": "rebase",
     "reasons": [
-     "conflicts with main in packages/ai/test/auth-broker-wire.test.ts"
+     "conflicts with main in packages/ai/src/auth-broker/client.ts, packages/ai/test/auth-broker-wire.test.ts"
     ],
     "note": "",
     "over": [],
