@@ -22,8 +22,13 @@ On Omarchy 4.5 (Hyprland), 20 back-to-back screenshots of a still screen failed 
 A new ScreenCast stream from xdph or xdpw often gets no frame within 5 s on a still screen; a kept stream already holds the last one. On GNOME a new share got its first frame 10/10 times in 117–152 ms, while a kept one left the indicator on for 120 s and raised gnome-shell from 72% to 103% of a core under `glxgears`, so GNOME keeps `main`'s behaviour.
 
 - `capture/share.rs`: `Shares::for_compositor` picks the path (Nix's `.<name>-wrapped` and the `hyprland` link count). `KeptShare` holds one stream and its reading thread and answers with a newer frame or, after 100 ms, the newest one. The stream closes after 120 s without a capture, when the share ends or a capture fails; the next capture asks the portal as `main` does. A layout check keeps the stream unless the layout moved.
+
+<details><summary>Other files</summary>
+
 - `capture.rs`: the per-screenshot path is `main`'s code; both paths open PipeWire through `Connection::open`, with `main`'s flags and callbacks on that path.
 - `mod.rs`: the name is `/proc/<pid>/comm` of the Wayland socket's peer. `pipewire.rs`: `state_changed`, `remove_buffer`, `DONT_RECONNECT`.
+
+</details>
 
 120 s: of 450 gaps between screenshots in local agent sessions, two thirds were 120 s or less.
 
@@ -32,6 +37,7 @@ A new ScreenCast stream from xdph or xdpw often gets no frame within 5 s on a st
 ## Testing
 
 - Real `computer` path on fresh Omarchy 4.5 (Hyprland 0.56.2, xdph 1.4.1), Fedora 44 sway 1.11 and GNOME 50.6 VMs: the table; Omarchy and GNOME rows on the previous head, which differs only in name matching and setup sharing. Final head: sway 20/20 in 115–136 ms, `zoom` 10/10; GNOME 20/20, indicator off at 3 s and 60 s. The stream closed 121 s after a screenshot.
+- All VM rows predate the v19.3.0 rebase, after which the held frame is read as v19.3.0 reads frames (readable mapping, else fd map); not re-run.
 - `share.rs` tests (scripted stream, injected clock): the compositor table, held frame on a still screen, idle close, lost frame, ended share, failed capture, layout check keeps or replaces.
 - `cargo test -p omp-natives --lib -- wayland` and `rust-check` on Linux.
 
@@ -42,3 +48,4 @@ Not run: KDE, river, labwc, wayfire.
 - [ ] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
+
