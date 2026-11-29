@@ -108490,7 +108490,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-11-29T15:16:42Z",
+  "checked": "2026-11-29T15:47:03Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -108579,7 +108579,8 @@
      "packages/ai/src/auth/select.ts",
      "packages/coding-agent/src/modes/controllers/event-controller.ts",
      "packages/coding-agent/src/modes/rpc/rpc-client.ts",
-     "packages/coding-agent/src/session/reset-expiry.ts"
+     "packages/coding-agent/src/session/reset-expiry.ts",
+     "packages/coding-agent/src/slash-commands/helpers/active-oauth-account.ts"
     ]
    },
    "#19701": {
@@ -118690,7 +118691,7 @@
   }
  },
  "plan": {
-  "at": "2026-11-29T15:16:43.327980Z",
+  "at": "2026-11-29T15:47:04.465276Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -118980,7 +118981,7 @@
     "title": "feat(ai,coding-agent): record why a session's OAuth account switched",
     "action": "rebase",
     "reasons": [
-     "conflicts with main in packages/ai/src/auth/affinity.ts, packages/ai/src/auth/select.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/modes/rpc/rpc-client.ts, packages/coding-agent/src/session/reset-expiry.ts"
+     "conflicts with main in packages/ai/src/auth/affinity.ts, packages/ai/src/auth/select.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/modes/rpc/rpc-client.ts, packages/coding-agent/src/session/reset-expiry.ts, packages/coding-agent/src/slash-commands/helpers/active-oauth-account.ts"
     ],
     "note": "",
     "over": [],
