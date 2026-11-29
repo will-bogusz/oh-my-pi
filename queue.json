@@ -106824,6 +106824,23 @@
        "On Windows, `UserIntervened` means a window or element takeover, explicit or the fallback rerun alike, could not observe 5 s without session input before its admission deadline, or a mouse button or modifier read as held down; or input came after its admission and before its target came forward. When only the call's deadline stopped it, it is `Timeout`. Nothing was sent either way. Windows dates only the session's newest input, of any kind and from any program, so pointer moves and other programs' injected input count too: moving the mouse postpones a takeover, at most until its deadline. The process's own input does not count (another OMP process's does): the first new input date inside one of its sends, from just before the reading that precedes it to the end of the send, is taken as its own, so a key pressed in that instant can be missed, and a send window over 50 ms counts as the user's. A takeover that has started is not stopped by ordinary input; physical Escape and cancellation still stop it."
       ]
      }
+    },
+    {
+     "at": "2026-11-29T00:27:53Z",
+     "reason": "Main, 2026-11-29: v19.3.0 (a66886d2cb1) removed enigo; our activity::sending() wrappers around the enigo button/scroll calls go, those inputs now pass through foreground::send, which this PR already wraps",
+     "old": "d18f4e9af070d42c7d96c31fe5226b0afb7396e0",
+     "new": "e17f4f7ce110847ecbe58fc26ba67326a4a23acf",
+     "dropped": {
+      "crates/natives/src/desktop/win32/input.rs": [
+       "\tlet sending = super::activity::sending();",
+       "\tlet result = input",
+       "\t\t.map_err(enigo_error);",
+       "\tsending.sent(result.is_ok());",
+       "\tresult",
+       "\t\t\t\tresult?;",
+       "\t\t\t\tlet result = input.scroll(vertical, Axis::Vertical).map_err(enigo_error);"
+      ]
+     }
     }
    ]
   },
