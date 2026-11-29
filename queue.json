@@ -103959,7 +103959,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/wayland-still-capture",
    "host": "MacBook-Pro",
    "added": "2026-11-17T23:02:30Z",
-   "updated": "2026-11-29T00:32:04Z",
+   "updated": "2026-11-29T00:32:36Z",
    "note": "",
    "built": [
     {
@@ -104053,7 +104053,7 @@
      "host": "MacBook-Pro"
     }
    ],
-   "advanced": "2026-11-29T00:14:14Z",
+   "advanced": "2026-11-29T00:32:36Z",
    "opened": "2026-11-18T01:48:59Z",
    "readied": "2026-11-18T01:49:25Z",
    "line_loss_overrides": [
