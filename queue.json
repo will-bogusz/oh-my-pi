@@ -72565,6 +72565,68 @@
        "\t\t\t/Refused to evaluate/,"
       ]
      }
+    },
+    {
+     "at": "2026-11-29T00:30:01Z",
+     "reason": "Main, 2026-11-29: shrink onto main's f1f67f82b39 selector-misuse text; our call-specific template and assertWaitSelector go, the function hint names tab.waitForFunction(fn)",
+     "old": "9faeb0cba2d420f7078ed9ea9b0cf8d0195dc26c",
+     "new": "34671bd01a047442b527a9f6d832ed40c709d1c9",
+     "dropped": {
+      "packages/coding-agent/src/prompts/tools/browser-wait-selector.md": [
+       "{{#if function}}{{call}}(fn) waits for a selector string, not a function. To wait until a condition holds, use {{owner}}.waitForFunction(fn, { timeout }).{{else}}{{call}}({{selector}}) waits for a selector string, not a number of milliseconds. Wait for what should change instead: {{owner}}.waitForSelector(selector) or {{owner}}.waitForFunction(fn), with { timeout } in ms.{{/if}}"
+      ],
+      "packages/coding-agent/src/tools/browser/aria/aria-snapshot.ts": [
+       "import { prompt } from \"@oh-my-pi/pi-utils\";",
+       "import browserWaitSelectorTemplate from \"../../../prompts/tools/browser-wait-selector.md\" with { type: \"text\" };",
+       " * Guard a selector wait (`waitFor`, `waitForSelector`) by the call's name (`tab.waitFor`). A function or a",
+       " * number there is a condition or a sleep the agent meant: name the helper that waits for that instead.",
+       "export function assertWaitSelector(call: string, selector: unknown): asserts selector is string {",
+       "\tconst owner = call.slice(0, call.lastIndexOf(\".\"));",
+       "\t\tthrow new ToolError(prompt.render(browserWaitSelectorTemplate, { call, owner, function: true }).trim());",
+       "\t\tthrow new ToolError(prompt.render(browserWaitSelectorTemplate, { call, owner, selector }).trim());"
+      ],
+      "packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts": [
+       "\tassertWaitSelector,",
+       "\t\tassertWaitSelector(\"tab.waitFor\", selector);",
+       "\t\tassertWaitSelector(\"tab.waitForSelector\", selector);"
+      ],
+      "packages/coding-agent/src/tools/browser/frames.ts": [
+       "\tassertWaitSelector,",
+       "\t\t\tassertWaitSelector(\"frame.waitForSelector\", selector);",
+       "\t\twaitFor: (selector, options) => {",
+       "\t\t\t\tassertWaitSelector(\"frame.waitFor\", selector);",
+       "\t\t\treturn waitForSelector(selector, options);"
+      ],
+      "packages/coding-agent/src/tools/browser/tab-worker.ts": [
+       "\tassertWaitSelector,",
+       "\t\t\t\tassertWaitSelector(\"tab.waitFor\", selector);",
+       "\t\t\t\tassertWaitSelector(\"tab.waitForSelector\", selector);"
+      ],
+      "packages/coding-agent/src/tools/browser/tern/tern-tab.ts": [
+       "import { type AriaSnapshotOptions, assertWaitSelector, parseAriaRefSelector } from \"../aria/aria-snapshot\";",
+       "\t\tassertWaitSelector(\"tab.waitFor\", selector);",
+       "\t\tassertWaitSelector(\"tab.waitForSelector\", selector);",
+       "\t\tassertWaitSelector(\"frame.waitFor\", selector);",
+       "\t\tassertWaitSelector(\"frame.waitForSelector\", selector);"
+      ],
+      "packages/coding-agent/test/tools/browser-queries.test.ts": [
+       "\t\t// A condition or a sleep handed to `waitFor` names the call and the helper that waits for it.",
+       "\t\tconst predicateError = String(await rejectionOf(call(\"waitFor\", [{ __omp_fn: \"() => true\" }])));",
+       "\t\texpect(predicateError).toContain(\"tab.waitFor(fn) waits for a selector string\");",
+       "\t\texpect(predicateError).toContain(\"tab.waitForFunction(fn\");",
+       "\t\tconst sleepError = String(await rejectionOf(call(\"waitFor\", [1000])));",
+       "\t\texpect(sleepError).toContain(\"tab.waitFor(1000) waits for a selector string, not a number of milliseconds\");",
+       "\t\texpect(sleepError).toContain(\"tab.waitForSelector(selector)\");"
+      ],
+      "packages/coding-agent/test/tools/browser-tab-timeouts.test.ts": [
+       "import { createFrameApi, type FrameApiHooks } from \"@oh-my-pi/pi-coding-agent/tools/browser/frames\";",
+       "import { Connection, type ConnectionTransport, type Frame } from \"puppeteer-core\";",
+       "\tit(\"rejects frame.waitFor given a function, as frame.waitForSelector does, instead of throwing\", async () => {",
+       "\t\tconst frame = createFrameApi({} as Frame, {} as FrameApiHooks);",
+       "\t\tconst pending = frame.waitFor((() => true) as never);",
+       "\t\texpect(String(await rejectionOf(pending))).toContain(\"frame.waitFor(fn) waits for a selector string\");"
+      ]
+     }
     }
    ],
    "built": [
