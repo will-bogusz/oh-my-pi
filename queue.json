@@ -104479,6 +104479,18 @@
        "\t\t\tremove_buffer: Some(remove_buffer),"
       ]
      }
+    },
+    {
+     "at": "2026-11-29T00:32:31Z",
+     "reason": "Main, 2026-11-29: v19.3.0 API adaptation (8d50d0dc1b6 Plane::with_memory, d8d6f620c20 ashpd 0.13 Session<Screencast>); reviewer gpt-6.2-sol delta pass: ship",
+     "old": "360e3e46bd8bfb0cf7451b02d99c5e432706f3a6",
+     "new": "3068b2955fa749bd889879fd17652614725fbe86",
+     "dropped": {
+      "crates/natives/src/desktop/linux/wayland/capture/share.rs": [
+       "\t\t\t(Some(format), Some(plane)) => rgba_from_buffer(format, &plane)",
+       "\t\tlet close = move |session: &Session<'static, Screencast<'static>>| {"
+      ]
+     }
     }
    ]
   },
