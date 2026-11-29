@@ -6,7 +6,7 @@ A connection that drops before any response on a request sent through Bun's `fet
 
 | Provider path | `main` | This PR (32 MB body, local server) |
 |---|---|---|
-| OpenAI Responses and Completions, Codex (HTTP and its websocket's SSE fallback), xAI, Gemini, Antigravity, Factory Droid | ``ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()`` | `Connection error: connection lost after 2ms while uploading the 32.0MB request body; no response received (ECONNRESET).` |
+| OpenAI Responses and Completions, Codex (HTTP and its websocket's SSE fallback), xAI, Gemini, Factory Droid | ``ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()`` | `Connection error: connection lost after 2ms while uploading the 32.0MB request body; no response received (ECONNRESET).` |
 | Anthropic-compatible endpoints (Z.ai, gateways), and Anthropic through a proxy or an `http://` base URL | `Connection error.` | same as above |
 | Any of these, server reads the whole body first | as above | `Connection error: connection lost after 21ms, after the 32.0MB request body was written to the socket, before any response (ECONNRESET).` |
 
@@ -35,13 +35,14 @@ Limits: redirects stop at 20, per the Fetch standard; Bun's `fetch` allows more,
 
 - `packages/ai/test/transport-fetch-upload-error.test.ts`: a server that never responds drops after 256 KiB of a 32 MB body, or after all of it; the messages differ by upload state and stay retriable, via `transportFetch` and `AnthropicMessagesClient`. A 64 KB body keeps Bun's error; a 307 uploads once to the new location, marked redirected; a cross-origin 303 becomes a GET without credentials; a 300 is returned. Each fails with its source change reverted.
 - `packages/agent/test/remote-compaction.test.ts`: the new error is retried; fails without that change.
-- `stream()` per provider in the table against a local TLS server, retries included: the messages above, with `main`'s `errorId` and attempt counts (OpenAI Responses 6, Completions 12, Codex 6, Codex websocket then SSE 7, xAI 6, Gemini 1, Antigravity 4, Factory Droid 6, Anthropic-compatible 11, Anthropic over `http://` 11).
+- `stream()` per provider in the table against a local TLS server, retries included: the messages above, with `main`'s `errorId` and attempt counts (OpenAI Responses 6, Completions 12, Codex 6, Codex websocket then SSE 7, xAI 6, Gemini 1, Factory Droid 6, Anthropic-compatible 11, Anthropic over `http://` 11).
 
 ---
 
 - [x] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
+
 
 
 
