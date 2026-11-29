@@ -7,7 +7,7 @@ await tab.click("#generate");
 const result = await tab.waitForFunction(() => window.__job?.status === "done" && window.__job.result, { timeout: 15_000 });
 ```
 
-It polls a function (called with any extra arguments) or a string holding an expression or a function (Python passes strings) every `polling` ms (default 100; 200 on cmux) until it is truthy, and resolves with that value. It takes its timeout in ms within the call's budget and fails with `tab.waitForFunction() timed out after 15000ms`. `waitFor` and `waitForSelector` given a function or a number now name the call and the helper to use (`tab.waitFor(1000) waits for a selector string, not a number of milliseconds. …`); on `main` both gave a hint about clicks.
+It polls a function (called with any extra arguments) or a string holding an expression or a function (Python passes strings) every `polling` ms (default 100; 200 on cmux) until it is truthy, and resolves with that value. It takes its timeout in ms within the call's budget and fails with `tab.waitForFunction() timed out after 15000ms`. `main`'s selector-misuse errors stay; the function one now names `tab.waitForFunction(fn)` instead of `page.waitForFunction(fn)` in `tab.run`.
 
 ## Why
 
@@ -19,8 +19,9 @@ Shape:
 
 ## Testing
 
-- `bun test test/tools/browser-queries.test.ts test/tools/browser-nav-frames-dialogs.test.ts test/tools/browser-tern-tab.test.ts` (the first two on real headless Chromium): a value from a page timer, function strings with arguments, a cyclic value, a named timeout and exception, the `waitFor` messages, a frame wait, a wait across a navigation, and a Tern frame's predicate, whose sent wrapper the test runs on a cyclic value. All four new tests fail with the change reverted. cmux's wrapper was run in Bun (values, statements, cyclic, function, Promise, throw); no cmux daemon ran.
-- Headless sessions at low thinking, `main` vs this branch's first commit (before review added extra arguments and function strings to the prompt line), 4 per arm, scored from transcripts. Task: click Generate, wait until `window.__job.status` is "done", report the result.
+- On v19.3.0, six browser test files (queries and nav-frames-dialogs on real headless Chromium, tern-tab, tab-timeouts, cmux-wait-function, in-process-run): 122 pass, 0 fail; `main` 116/0. The four predicate tests (page value, function string, navigation, Tern frame) fail against `main`'s code. The cmux test runs its sent script in Chromium; no cmux daemon ran.
+- Of `main`'s two misuse assertions from f1f67f82b39, the number one is unchanged; the function one now names `tab.waitForFunction(fn)`.
+- Headless sessions at low thinking, `main` vs this branch's first commit, 4 per arm, scored from transcripts; task: click Generate, wait until `window.__job.status` is "done", report the result. Measured before f1f67f82b39 added `main`'s misuse hint.
 
   | model | answered | waited on the condition | failed cells | median time |
   |---|---|---|---|---|
@@ -32,7 +33,7 @@ Shape:
 
 ---
 
-- [x] `bun check` passes
+- [ ] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
 
