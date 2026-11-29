@@ -37,7 +37,7 @@ A new ScreenCast stream from xdph or xdpw often gets no frame within 5 s on a st
 ## Testing
 
 - Real `computer` path on fresh Omarchy 4.5 (Hyprland 0.56.2, xdph 1.4.1), Fedora 44 sway 1.11 and GNOME 50.6 VMs: the table; Omarchy and GNOME rows on the previous head, which differs only in name matching and setup sharing. Final head: sway 20/20 in 115–136 ms, `zoom` 10/10; GNOME 20/20, indicator off at 3 s and 60 s. The stream closed 121 s after a screenshot.
-- All VM rows predate the v19.3.0 rebase, after which the held frame is read as v19.3.0 reads frames (readable mapping, else fd map); not re-run.
+- Re-run on sway after the v19.3.0 rebase, which reads the held frame through v19.3.0's readable-mapping-or-fd read (PipeWire 1.6.11, xdpw 0.8.4, producer offers MemFd only): `main` 0/20, each timing out after 5.1 s; this head 20/20 in 118–140 ms, `zoom` 10/10. Omarchy and GNOME rows predate the rebase.
 - `share.rs` tests (scripted stream, injected clock): the compositor table, held frame on a still screen, idle close, lost frame, ended share, failed capture, layout check keeps or replaces.
 - `cargo test -p omp-natives --lib -- wayland` and `rust-check` on Linux.
 
