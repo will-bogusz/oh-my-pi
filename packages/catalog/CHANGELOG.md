@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Devin SWE-2 Flash's fallback price no longer carries the schedule of the enterprise promo that ended November 18, 2026, so `omp models --json` drops its `timeBased` field. Its list price is unchanged.
+
 ### Fixed
 
 - Fixed Devin SWE-2.1 session cost estimates reading $0. They now use Devin's published $0.50 input / $2.50 output per million tokens through January 30, 2027, then its list price ([#21190](https://github.com/can1357/oh-my-pi/pull/21190) by [@will-bogusz](https://github.com/will-bogusz))
