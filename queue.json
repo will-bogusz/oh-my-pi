@@ -118494,7 +118494,7 @@
   }
  },
  "plan": {
-  "at": "2026-11-30T12:41:38.385866Z",
+  "at": "2026-11-30T13:12:14.644902Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -119669,7 +119669,7 @@
      "conflicts with #19542 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-observe.test.ts",
      "its need act-look-prompt conflicts with main in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
-     "conflicts with main in packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-observe.test.ts"
+     "conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-observe.test.ts"
     ],
     "note": "",
     "over": [],
@@ -120057,7 +120057,7 @@
     "reasons": [
      "needs token-count-policy (queued)",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts, packages/coding-agent/test/model-registry.test.ts",
-     "conflicts with main in crates/natives/data/LICENSE.gemma4, crates/natives/data/gemma4.bin.zst, crates/natives/fixtures/gemma4.json, crates/natives/src/tokens.rs, crates/natives/src/utok/gemma.rs, crates/natives/src/utok/tables.rs, crates/natives/src/utok/tests/gemma.rs, crates/natives/tools/bench-natives.ts, crates/natives/tools/gen-gemma-fixtures.py, crates/natives/tools/pack-gemma.ts, crates/pi-natives/data/README.md, crates/pi-natives/src/utok/mod.rs, docs/models.md, packages/agent/src/tokenizer.ts, packages/agent/test/tokenizer.test.ts, packages/coding-agent/src/config/models-config-schema-bundle.ts, packages/coding-agent/test/config/models-config-validation.test.ts, packages/natives/THIRD-PARTY-NOTICES.txt, packages/natives/native/index.d.ts"
+     "conflicts with main in crates/natives/data/LICENSE.gemma4, crates/natives/data/gemma4.bin.zst, crates/natives/fixtures/gemma4.json, crates/natives/src/tokens.rs, crates/natives/src/utok/bpe.rs, crates/natives/src/utok/gemma.rs, crates/natives/src/utok/tables.rs, crates/natives/src/utok/tests/gemma.rs, crates/natives/tools/bench-natives.ts, crates/natives/tools/gen-gemma-fixtures.py, crates/natives/tools/pack-gemma.ts, crates/pi-natives/data/README.md, crates/pi-natives/src/utok/mod.rs, docs/models.md, packages/agent/src/tokenizer.ts, packages/agent/test/tokenizer.test.ts, packages/coding-agent/src/config/models-config-schema-bundle.ts, packages/coding-agent/test/config/models-config-validation.test.ts, packages/natives/THIRD-PARTY-NOTICES.txt, packages/natives/native/index.d.ts"
     ],
     "note": "",
     "over": [],
