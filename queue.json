@@ -108487,6 +108487,24 @@
     "at": "2026-11-25T17:22:51Z"
    },
    "merged_by": "pr"
+  },
+  {
+   "id": "devin-swe-2-1-price",
+   "branch": "will/devin-swe-2-1-price",
+   "title": "fix(catalog): price Devin SWE-2.1 at its published token rate",
+   "area": "catalog",
+   "priority": null,
+   "needs": [],
+   "base": "e69e49b8ef78e8f1d00256c78196fdff76c123b1",
+   "body": "bodies/devin-swe-2-1-price.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/devin-swe-2-1-price",
+   "host": "MacBook-Pro",
+   "added": "2026-11-30T20:49:18Z",
+   "updated": "2026-11-30T20:49:18Z",
+   "note": ""
   }
  ],
  "watch": {
