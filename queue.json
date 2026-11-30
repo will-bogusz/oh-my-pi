@@ -108507,6 +108507,26 @@
    "note": "",
    "opened": "2026-11-30T20:53:39Z",
    "readied": "2026-11-30T20:54:01Z"
+  },
+  {
+   "id": "devin-flash-promo-card-drop",
+   "branch": "will/devin-flash-promo-card-drop",
+   "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card",
+   "area": "catalog",
+   "priority": null,
+   "needs": [
+    "devin-swe-2-1-price"
+   ],
+   "base": "683033072ec3bf66e2aded0f26cc8d5b9a456948",
+   "body": "bodies/devin-flash-promo-card-drop.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/devin-flash-promo-card-drop",
+   "host": "MacBook-Pro",
+   "added": "2026-11-30T21:19:07Z",
+   "updated": "2026-11-30T21:19:07Z",
+   "note": ""
   }
  ],
  "watch": {
