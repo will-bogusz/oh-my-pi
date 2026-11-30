@@ -118512,8 +118512,8 @@
   }
  },
  "plan": {
-  "at": "2026-11-30T20:21:53.568846Z",
-  "host": "goliath",
+  "at": "2026-11-30T20:49:29.867256Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -119765,6 +119765,23 @@
     "created": "2026-11-12T04:40:13Z"
    },
    {
+    "id": "devin-swe-2-1-price",
+    "label": "devin-swe-2-1-price",
+    "number": null,
+    "state": "queued",
+    "area": "catalog",
+    "priority": null,
+    "title": "fix(catalog): price Devin SWE-2.1 at its published token rate",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-11-30T20:49:18Z"
+   },
+   {
     "id": "encoded-prefix-count",
     "label": "encoded-prefix-count",
     "number": null,
@@ -119827,7 +119844,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
