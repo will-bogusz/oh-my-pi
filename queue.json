@@ -104998,8 +104998,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-carbon-1568",
    "host": "MacBook-Pro",
    "added": "2026-11-18T04:51:10Z",
-   "updated": "2026-11-22T13:08:53Z",
-   "note": "LaneSnapcompactStack, 2026-11-22: evidence refreshed from the finished study (levers/REPORT.md blocks 1-2): Carbon complete (2048 .892 -> 1568 .987, +.095 [+.051,+.142]; dense 1568 middle .959), Neon/Hydrogen dense middle .965/.883, real-size Carbon 1.37M history 1568+80 images .929 vs stock .812 (+.117). Body rewritten (material change: final-head review applies). CHANGELOG restated at the catalog layer per Brit's dc9a2443adf (frame size only, no read-back effect); head 795280e2b63 (CHANGELOG-only amend of 4de9bdeaaab, reviewed ready there). Large-request per-token cost left out pending the input-token check. Still needs #19880; not opened.",
+   "updated": "2026-12-01T00:31:43Z",
+   "note": "StackRework, 2026-11-30: assessed on main 08534a0094, not rebased. Still needed: devin/gemini-4-carbon, -neon, -hydrogen resolve 8on22-bw at 2048 on main. Changed: Devin dropped its effort uids (Devin now lists only gemini-4-argon/carbon/hydrogen/neon; -1m ids are Cursor's), so the 14-id list shrinks to 3; Factory still declares gemini-4-carbon. On re-fitted #19880 it is a size-only rule: class gemini { on devin { models 3 ids { snapcompact-frame-size 1568 } } } (+ Factory Carbon), grid inherited; needs #19880's frame-size axis. Evidence (.80-.90 -> .97-.99) is old-renderer; FontRecheck is re-measuring.",
    "kind": "fix"
   },
   {
