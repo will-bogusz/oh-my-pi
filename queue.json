@@ -102724,7 +102724,7 @@
    "area": "auth-broker",
    "priority": "P2",
    "needs": [],
-   "base": "ad9206d87c1685d539312e9a0f750dc6c526dd6f",
+   "base": "aa144e7187bab4a84050dd257e2864914e011d56",
    "body": "bodies/broker-version-skew.md",
    "state": "open",
    "pr": 19592,
@@ -102732,7 +102732,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/broker-version-skew",
    "host": "MacBook-Pro",
    "added": "2026-11-17T21:04:06Z",
-   "updated": "2026-11-22T18:44:46Z",
+   "updated": "2026-12-01T04:13:23Z",
    "note": "Will, 2026-11-17: go-ahead to open",
    "kind": "proposal",
    "built": [
@@ -102960,7 +102960,7 @@
      }
     }
    ],
-   "advanced": "2026-11-22T18:44:46Z"
+   "advanced": "2026-12-01T04:13:23Z"
   },
   {
    "id": "broker-refresh-failure-loud",
