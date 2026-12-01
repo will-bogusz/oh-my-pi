@@ -70843,6 +70843,25 @@
        "import { afterEach, describe, expect, it } from \"bun:test\";"
       ]
      }
+    },
+    {
+     "at": "2026-12-01T01:02:00Z",
+     "reason": "QF58, 2026-12-01: the standalone upload-error retry test became one row of main's condensed transient-V2-failure table (f2b6f7d8bb9); the row fails with the fix reverted",
+     "old": "b2c76aaf6c0b106c24a041fec550c009951b87a4",
+     "new": "fa30d96d3f3d3a82c4f2525af8eb1609304a2a05",
+     "dropped": {
+      "packages/agent/test/remote-compaction.test.ts": [
+       "\ttest(\"retries a socket closure transportFetch reports as lost before any response\", async () => {",
+       "\t\tconst request = buildCompactionV2Request(model, [], \"instructions\");",
+       "\t\tconst socketClose = Object.assign(new Error(\"The socket connection was closed unexpectedly\"), {",
+       "\t\t\tcode: \"ECONNRESET\",",
+       "\t\t\tif (++attempts === 1) {",
+       "\t\t\t\tthrow new AIError.ConnectionLostBeforeResponseError(socketClose, {",
+       "\t\t\t\t\tbodyBytes: 6_500_000,",
+       "\t\t\t\t\tbodySent: false,",
+       "\t\t\t\t\telapsedMs: 15_300,"
+      ]
+     }
     }
    ],
    "opened": "2026-11-17T02:58:48Z",
