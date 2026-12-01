@@ -103697,7 +103697,34 @@
    ],
    "advanced": "2026-11-21T18:40:33Z",
    "opened": "2026-11-18T02:27:29Z",
-   "readied": "2026-11-18T02:28:21Z"
+   "readied": "2026-11-18T02:28:21Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-01T04:28:02Z",
+     "reason": "Main, 2026-12-01: equivalent rewrites onto main: the eviction check keeps the PR's evictionRules inside main's service-tier logic (401b81cdc53), rpc-client's event list is main's exhaustive Record so account_switched is a key there, truncateToWidth comes from main's ../../utils/text-width",
+     "old": "711aeb54aae9a03832a528cc72f2164c487f6b78",
+     "new": "f38e19bf873976213986895b3708a19c29e82c81",
+     "dropped": {
+      "packages/ai/src/auth/select.ts": [
+       "\t\t// measured at or above its `reclaimAbovePct`). Routing and the switch reason",
+       "\t\t// both read these rules, so a reported reason is the rule that fired.",
+       "\t\t\tif (rankedWinner !== undefined && evictionRules.reclaim(preferredCandidate, rankedWinner)) return true;",
+       "\t\t\treturn candidates.some(",
+       "\t\t\t\t\t(evictionRules.reserve(preferredCandidate, candidate) ||",
+       "\t\t\t\t\t\tevictionRules[\"allowance-spent\"](preferredCandidate, candidate)),",
+       "\t\t\t\tthis.#deps.blocks.isScopeBlocked(provider, providerKey, pinnedIndex, AUTH_BLOCK_SCOPE)",
+       "\t\t\t\tif (resolved) {",
+       "\t\t\t\t\treturn resolved;"
+      ],
+      "packages/coding-agent/src/modes/rpc/rpc-client.ts": [
+       "\t\"account_switched\","
+      ],
+      "packages/coding-agent/src/slash-commands/helpers/active-oauth-account.ts": [
+       "import { truncateToWidth } from \"@oh-my-pi/pi-tui\";"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "reset-consent-per-account",
