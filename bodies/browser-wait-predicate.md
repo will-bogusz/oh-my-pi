@@ -7,7 +7,7 @@ await tab.click("#generate");
 const result = await tab.waitForFunction(() => window.__job?.status === "done" && window.__job.result, { timeout: 15_000 });
 ```
 
-It polls a function (called with any extra arguments) or a string holding an expression or a function (Python passes strings) every `polling` ms (default 100; 200 on cmux) until it is truthy, and resolves with that value. It takes its timeout in ms within the call's budget and fails with `tab.waitForFunction() timed out after 15000ms`. `main`'s selector-misuse errors stay; the function one now names `tab.waitForFunction(fn)` instead of `page.waitForFunction(fn)` in `tab.run`.
+It polls a function (called with any extra arguments) or a string holding an expression or a function (Python passes strings) every `polling` ms (default 100; 200 on cmux) until it is truthy, and resolves with that value. It takes its timeout in ms within the call's budget and fails with `tab.waitForFunction() timed out after 15000ms`. Only a function passed to a tab or frame selector wait points at `tab.waitForFunction(fn)`; other selector-misuse errors stay as on `main`.
 
 ## Why
 
@@ -19,9 +19,9 @@ Shape:
 
 ## Testing
 
-- On v19.3.0, six browser test files (queries and nav-frames-dialogs on real headless Chromium, tern-tab, tab-timeouts, cmux-wait-function, in-process-run): 122 pass, 0 fail; `main` 116/0. The four predicate tests (page value, function string, navigation, Tern frame) fail against `main`'s code. The cmux test runs its sent script in Chromium; no cmux daemon ran.
-- Of `main`'s two misuse assertions from f1f67f82b39, the number one is unchanged; the function one now names `tab.waitForFunction(fn)`.
-- Headless sessions at low thinking, `main` vs this branch's first commit, 4 per arm, scored from transcripts; task: click Generate, wait until `window.__job.status` is "done", report the result. Measured before f1f67f82b39 added `main`'s misuse hint.
+- `bun test test/tools/browser-{queries,nav-frames-dialogs,tab-timeouts,tern-tab,observe,cmux-wait-function,in-process-run}.test.ts` in `packages/coding-agent`: 160 pass, 0 fail on 701110780d9. Chromium runs queries, frame navigation and cmux's sent script; no cmux daemon ran. Four predicate cases fail against ed5c9c16b8d.
+- Four compatibility rows fail on 7e5a64d5450 and pass here: Tern selector objects, option precedence/async rejection, text comparison/lazy serialization, and non-wait guidance. A fifth preserves hint-like string timeout text and fails on cc0192395e0.
+- Model trial on earlier error text (`main` vs this branch's first commit, before f1f67f82b39's misuse hint): headless, low thinking, 4 per arm, scored from transcripts. Task: click Generate, wait for `window.__job.status === "done"`, report the result. Not measured on the revised wait-only guidance.
 
   | model | answered | waited on the condition | failed cells | median time |
   |---|---|---|---|---|
@@ -29,11 +29,12 @@ Shape:
   | Haiku 5.5, `main` / branch | 4 / 4 | 0 / 3 | 1 / 4 | 19 s / 17 s |
 
   On `main`, Sol tried `tab.waitFor("window.__job.status === …")` and `page.waitForFunction` in `tab.run`, which timed out; with the branch each called `tab.waitForFunction` once.
-- `bun run check:ts` passes.
+- `oxfmt` and `oxlint` pass. `bun run check:types` fails on missing generated `src/export/html/viewer.generated.json`.
 
 ---
 
 - [ ] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
+
 
