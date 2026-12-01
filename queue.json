@@ -108961,13 +108961,15 @@
    "needs": [],
    "base": "aa144e7187bab4a84050dd257e2864914e011d56",
    "body": "bodies/gateway-client-budgets.md",
-   "state": "open",
-   "pr": 21211,
-   "closed_prs": [],
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [
+    21211
+   ],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-client-budgets",
    "host": "MacBook-Pro",
    "added": "2026-12-01T00:41:52Z",
-   "updated": "2026-12-01T03:09:29Z",
+   "updated": "2026-12-01T03:09:34Z",
    "note": "Main, 2026-11-30: no reservation (concurrent overshoot accepted). Final-head review at c22d0a8 needs-changes: fixed shutdown spend, scope compat, docs exceptions in 7083b3f; declined duration-priced transcription and xAI image-cost gaps (pre-existing cost computation, stated in docs) and window-scan cost (indexed SUM, sub-ms at realistic sizes).",
    "kind": "proposal",
    "built": [
@@ -109036,8 +109038,7 @@
     }
    ],
    "opened": "2026-12-01T01:34:49Z",
-   "readied": "2026-12-01T01:35:16Z",
-   "requeue": 21211
+   "readied": "2026-12-01T01:35:16Z"
   },
   {
    "id": "gateway-client-reserve",
