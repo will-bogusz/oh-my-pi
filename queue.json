@@ -106520,7 +106520,7 @@
    "needs": [
     "win-button-click"
    ],
-   "base": "ed5c9c16b8d81fe99878f239a98e174a8fc2613b",
+   "base": "08534a00948e2c2101869a6be2d6ab5619e6c60c",
    "body": "bodies/win-popup-foreground.md",
    "state": "open",
    "pr": 20177,
@@ -106528,7 +106528,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-popup-foreground",
    "host": "MacBook-Pro",
    "added": "2026-11-20T04:47:55Z",
-   "updated": "2026-11-30T23:49:39Z",
+   "updated": "2026-12-01T00:52:26Z",
    "note": "",
    "rebases_after": [
     19814,
@@ -106632,7 +106632,7 @@
      "host": "MacBook-Pro"
     }
    ],
-   "advanced": "2026-11-30T23:49:39Z",
+   "advanced": "2026-12-01T00:52:26Z",
    "line_loss_overrides": [
     {
      "at": "2026-11-22T13:22:48Z",
