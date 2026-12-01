@@ -119023,7 +119023,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-01T03:09:45.252698Z",
+  "at": "2026-12-01T03:11:28.444712Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -120232,18 +120232,15 @@
     "area": "auth-gateway",
     "priority": "P2",
     "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
-    "action": "wait",
-    "reasons": [
-     "conflicts with #19623 in packages/ai/src/auth/affinity.ts, packages/ai/src/auth/select.ts",
-     "conflicts with #19700 in packages/ai/src/auth/select.ts, packages/ai/src/auth/usage-report.ts"
-    ],
-    "note": "",
+    "action": "open",
+    "reasons": [],
+    "note": "accepted pair with #19700: Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it; accepted pair with #19623: Main, 2026-11-30: #19623 only records why a session's account switched, beside the restriction this PR extends; combined form keeps both; whichever merges second rebases",
     "over": [],
-    "paired": [],
-    "blocked_by": [
-     "#19623",
-     "#19700"
+    "paired": [
+     "#19700",
+     "#19623"
     ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-12-01T03:07:48Z"
    },
