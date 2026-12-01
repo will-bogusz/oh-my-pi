@@ -102930,6 +102930,34 @@
        "import { logger, readSseEvents, VERSION } from \"@oh-my-pi/pi-utils\";"
       ]
      }
+    },
+    {
+     "at": "2026-12-01T04:13:16Z",
+     "reason": "Main, 2026-12-01: version test rewritten onto main's condensed broker fixture (3f871222a51): startBrokerFixture/fx.restart replace the two hand-started brokers, waitUntil replaces the hand-rolled poll; same assertions",
+     "old": "9cd28583c0cf33507a02462d14c52f380ac88613",
+     "new": "af1231de056f07b56987bcef4d9ce784b8bcb707",
+     "dropped": {
+      "packages/ai/test/auth-broker-wire.test.ts": [
+       "\t\tawait startFixture(new SqliteAuthCredentialStore(db));",
+       "\t\tconst sameVersionBroker = startAuthBroker({",
+       "\t\t\tversion: VERSION,",
+       "\t\tconst olderBroker = startAuthBroker({",
+       "\t\t\tversion: \"0.0.1\",",
+       "\t\t\tconst current = new AuthBrokerClient({ url: sameVersionBroker.url, token });",
+       "\t\t\tconst skewed = new AuthBrokerClient({ url: olderBroker.url, token });",
+       "\t\t\t\t[expect.any(String), { url: olderBroker.url, brokerVersion: \"0.0.1\", clientVersion: VERSION }],",
+       "\t\t\tconst reported = async (requests: number) => {",
+       "\t\t\t\tconst deadline = Date.now() + 2_000;",
+       "\t\t\t\twhile (row().requests !== requests && Date.now() < deadline) await Bun.sleep(10);",
+       "\t\t\t\treturn row();",
+       "\t\t\t\texpect(await reported(1)).toEqual({ version: null, requests: 1 });",
+       "\t\t\t\texpect(await reported(2)).toEqual({ version: VERSION, requests: 2 });",
+       "\t\t\t\texpect(await reported(3)).toEqual({ version: VERSION, requests: 3 });",
+       "\t\t\tawait sameVersionBroker.close();",
+       "\t\t\tawait olderBroker.close();",
+       "\ttest(\"pre-app broker DBs gain the app and version columns; legacy rows stay queryable\", async () => {"
+      ]
+     }
     }
    ],
    "advanced": "2026-11-22T18:44:46Z"
