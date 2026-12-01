@@ -104521,9 +104521,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-rerender-on-switch",
    "host": "MacBook-Pro",
    "added": "2026-11-18T00:36:24Z",
-   "updated": "2026-12-01T00:59:02Z",
+   "updated": "2026-12-01T00:59:32Z",
    "note": "LaneSnapcompactStack, 2026-11-22: GitHub CONFLICTING again, CHANGELOG-only (coding-agent and snapcompact); not pushed per the standing rule. Prepared rebase onto b505770284d (local d5c795ebfd5): reader tests 12/12, snapcompact 124, typecheck clean. Pair with #19880's new head 96595056de2 rebuilt and recorded; compaction suites fail only the 6 that fail on main.",
-   "advanced": "2026-12-01T00:59:02Z",
+   "advanced": "2026-12-01T00:59:32Z",
    "built": [
     {
      "with": "#19516",
