@@ -104673,8 +104673,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-shape-kdl",
    "host": "MacBook-Pro",
    "added": "2026-11-18T00:47:39Z",
-   "updated": "2026-12-01T00:30:39Z",
-   "note": "LaneSnapcompactStack, 2026-11-22: real conflict in generated rules.json after the 12:54Z batch (#20038 and other catalog merges) plus CHANGELOGs; advanced onto b505770284d with rules.json regenerated at every commit, head 96595056de2, MERGEABLE. Census vs today's main: 7,760 built models 0 diffs, 0 with configured snapcompactShape. snapcompact 125 (includes #20163's grid tests, now on main), catalog 1,416, tui preview 3, catalog/snapcompact/coding-agent typechecks clean. Pair with #19620 rebuilt and recorded on this head.",
+   "updated": "2026-12-01T00:52:07Z",
+   "note": "StackRework, 2026-11-30: re-fit onto main 08534a0094 (head d9f27205698, pushed via advance --allow-line-loss): builds on can1357's snapcompact-variant axis (796d069236b), adds snapcompact-frame-size, moves the rest of MODEL_VARIANTS into KDL with residue. Census 0 diffs for bundled models (128 stale Fusion cache rows differ). Reviewer 2 passes (needs-changes; fixes pushed, rest declined with reasons). Codex out of usage on both pushes; old Codex P2 fixed and answered. MERGEABLE.",
    "kind": "proposal",
    "line_loss_overrides": [
     {
