@@ -109089,16 +109089,17 @@
    "needs": [],
    "base": "e69e49b8ef78e8f1d00256c78196fdff76c123b1",
    "body": "bodies/devin-swe-2-1-price.md",
-   "state": "open",
+   "state": "merged",
    "pr": 21190,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/devin-swe-2-1-price",
    "host": "MacBook-Pro",
    "added": "2026-11-30T20:49:18Z",
-   "updated": "2026-11-30T21:23:24Z",
+   "updated": "2026-12-01T11:09:39Z",
    "note": "",
    "opened": "2026-11-30T20:53:39Z",
-   "readied": "2026-11-30T20:54:01Z"
+   "readied": "2026-11-30T20:54:01Z",
+   "merged_by": "pr"
   },
   {
    "id": "devin-flash-promo-card-drop",
