@@ -48,3 +48,4 @@ Live on macOS at this head (7083b3f), gateway on a loopback port, one client wit
 - [ ] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
+
