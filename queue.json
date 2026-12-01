@@ -103741,6 +103741,54 @@
        "\t\t\t// No unique owner: the planners spend nothing for this report, so no account policy decides it."
       ]
      }
+    },
+    {
+     "at": "2026-12-01T04:23:51Z",
+     "reason": "Main, 2026-12-01: rewritten onto main's versions: reset-expiry combines the PR's account-policy consent with main's codexResets.expirySalvage opt-out (8f68960bcd9); tests ported onto main's condensed suites (reset-test helpers settings({...}), buildSession without streamErrorFirst, single-account codex builder extended with an accounts option, resetExpiryOptions folded into breakdown, non-null store); same cases and assertions",
+     "old": "1b2a3d9de31ba77e5aaa7d8df5412cd34ec1cb77",
+     "new": "b4a4021898d5a94fdb49bd422d41491b0714d427",
+     "dropped": {
+      "packages/ai/test/auth-broker-config-discovery.test.ts": [
+       "\t\t\t\t\t\"      autoRedeemWeekly: true\",",
+       "\t\t\t\terror: 'auth.accountPolicies[0].autoRedeemWeekly must be \"yes\" or \"no\"',"
+      ],
+      "packages/ai/test/auth-storage-account-reclaim.test.ts": [
+       "\ttest(\"accepts autoRedeem keys only on providers with that saved-reset window\", async () => {",
+       "\t\tconst build = (policy: AuthAccountPolicies[number]) =>",
+       "\t\t\tnew AuthStorage(activeStore, { accountPolicies: [policy] });"
+      ],
+      "packages/coding-agent/src/session/reset-expiry.ts": [
+       "\tconst mode = resetWindowMode(accountResetWindowModes(providerModes, policy) ?? providerModes, warning.window);",
+       "\tconst setting = windows",
+       "\t\t\tsettings: resetPlanSettings({ modes: { \"5h\": \"yes\", weekly: \"yes\" } }, cfgCodexResets.get(settings)),"
+      ],
+      "packages/coding-agent/test/claude-auto-reset-integration.test.ts": [
+       "\t\t\tautoRedeem: \"no\","
+      ],
+      "packages/coding-agent/test/claude-auto-reset.test.ts": [
+       "\t\t\t\tsettings: { ...settings(modes), accountModes },"
+      ],
+      "packages/coding-agent/test/codex-auto-reset-integration.test.ts": [
+       "\t\tsettings?: Record<string, unknown>;",
+       "\t\t\toptions.accounts.map((account, position) => ({",
+       "\t\t\t...options.settings,",
+       "\t\t\tconst pro = {",
+       "\t\t\t\taccountId: \"acct-pro\",",
+       "\t\t\t\tcreditExpiresInMs: DAY,",
+       "\t\t\tconst team = {",
+       "\t\t\t\taccountId: \"acct-team\",",
+       "\t\t\t\tcredentialId: 2,",
+       "\t\t\t\taccounts: [pro, team],",
+       "\t\t\texpect(targets.map(target => target.credentialId)).toEqual([team.credentialId]);"
+      ],
+      "packages/coding-agent/test/usage-cli.test.ts": [
+       "\treturn { settings: Settings.isolated(overrides), accounts: () => [], getAccountPolicy: () => undefined };",
+       "\t\t\tconst report = claudeResetReport(now, { \"anthropic:5h\": 0.1, \"anthropic:7d\": 0.6 }, [",
+       "\t\t\t\tcedarGrant(now, \"cedar\", 3 * HOUR),",
+       "\t\t\tformatUsageBreakdown(reports, accounts, now, undefined, [], policyOptions, {",
+       "\t\t\t\t...resetExpiryOptions({ \"claudeResets.autoRedeemWeekly\": \"yes\" }),"
+      ]
+     }
     }
    ],
    "advanced": "2026-11-21T18:43:53Z",
