@@ -75712,6 +75712,18 @@
        "\t\t\thooks.read(\"frame.ariaSnapshot()\", hooks.quickOpMs, async signal => {"
       ]
      }
+    },
+    {
+     "at": "2026-12-01T01:01:09Z",
+     "reason": "QF58, 2026-12-01: frame count/isVisible keep hooks.read, now with main's call() label builder from 4b684c8caca; same guard, label text built by main's helper",
+     "old": "31dc326a921c234ee64f73d8245171b6c786db86",
+     "new": "4d3390f46a4e1ac9a7fe276d82435c9dd67a7cc8",
+     "dropped": {
+      "packages/coding-agent/src/tools/browser/frames.ts": [
+       "\t\t\thooks.read(`frame.count(${JSON.stringify(selector)})`, hooks.quickOpMs, signal =>",
+       "\t\t\thooks.read(`frame.isVisible(${JSON.stringify(selector)})`, hooks.quickOpMs, async signal => {"
+      ]
+     }
     }
    ],
    "tests_over_override": {
