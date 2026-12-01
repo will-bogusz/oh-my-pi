@@ -108967,9 +108967,56 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-client-budgets",
    "host": "MacBook-Pro",
    "added": "2026-12-01T00:41:52Z",
-   "updated": "2026-12-01T01:25:21Z",
+   "updated": "2026-12-01T01:28:40Z",
    "note": "Will, 2026-11-30: go-ahead to open after Main's simplification pass",
-   "kind": "proposal"
+   "kind": "proposal",
+   "built": [
+    {
+     "with": "#19195",
+     "code": "3c79748dea0417101e5e26c9bbd2b395cad113a8",
+     "with_code": "3c1aa7b89c79ca949659bae34337d656248059fa",
+     "tip": "d6dce46bd7c929d5972f40ed525d58493cfffe0e",
+     "with_tip": "4f04e2db25d62536fa6801addc0e68687fb9f038",
+     "at": "2026-12-01T01:28:32Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19513",
+     "code": "3c79748dea0417101e5e26c9bbd2b395cad113a8",
+     "with_code": "8a05cba45e98a0dd0d0737eb6ee6b88d9f62328c",
+     "tip": "d6dce46bd7c929d5972f40ed525d58493cfffe0e",
+     "with_tip": "fa30d96d3f3d3a82c4f2525af8eb1609304a2a05",
+     "at": "2026-12-01T01:28:35Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#20019",
+     "code": "3c79748dea0417101e5e26c9bbd2b395cad113a8",
+     "with_code": "878279819d1cce7c3195bafb591b562a67ab2e9f",
+     "tip": "d6dce46bd7c929d5972f40ed525d58493cfffe0e",
+     "with_tip": "7e5e5c2dc102ba873a35cdbc5f1c5fecd2329a0c",
+     "at": "2026-12-01T01:28:35Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19620",
+     "code": "3c79748dea0417101e5e26c9bbd2b395cad113a8",
+     "with_code": "9deaacd0d0f8cd41ad0861bb7f5fcac70e37588f",
+     "tip": "d6dce46bd7c929d5972f40ed525d58493cfffe0e",
+     "with_tip": "e89a3679bebb38eda46e40797bbf821245d7cdf1",
+     "at": "2026-12-01T01:28:35Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19870",
+     "code": "3c79748dea0417101e5e26c9bbd2b395cad113a8",
+     "with_code": "2c9adaa2a5eda30b8190494f56102758fd99f562",
+     "tip": "d6dce46bd7c929d5972f40ed525d58493cfffe0e",
+     "with_tip": "dd1273ae747e263162128d97b13056aafb30511e",
+     "at": "2026-12-01T01:28:35Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   }
  ],
  "watch": {
