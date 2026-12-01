@@ -109322,18 +109322,28 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-01T10:38:38Z",
+  "checked": "2026-12-01T11:09:42Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
+   "devin-flash-promo-card-drop": {
+    "since": "2026-12-01T11:09:42Z",
+    "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
+   },
    "factory-droid-1100-pin": {
     "since": "2026-11-17T00:39:57Z",
     "title": "feat(catalog): identify Factory Droid requests as droid 1.10.0"
    }
   },
   "conflicts": {},
-  "merged_through": "2026-11-25T20:42:45Z",
-  "unreleased": {},
+  "merged_through": "2026-12-01T10:49:53Z",
+  "unreleased": {
+   "21190": {
+    "title": "fix(catalog): price Devin SWE-2.1 at its published token rate",
+    "merge_commit": "359535332bdabedae4b04c812231cf9830d33d46",
+    "merged_at": "2026-12-01T10:49:53Z"
+   }
+  },
   "ready": [
    19195,
    19513,
@@ -109354,7 +109364,6 @@
    20177,
    20178,
    20179,
-   21190,
    21223
   ],
   "post_merge": {
@@ -109380,6 +109389,12 @@
       "addressed_by": 18658
      }
     ]
+   },
+   "21190": {
+    "title": "fix(catalog): price Devin SWE-2.1 at its published token rate",
+    "merge_commit": "359535332bdabedae4b04c812231cf9830d33d46",
+    "merged_at": "2026-12-01T10:49:53Z",
+    "findings": []
    }
   },
   "events": [
@@ -109559,6 +109574,20 @@
     "id": "devin-swe-2-1-price",
     "title": "fix(catalog): price Devin SWE-2.1 at its published token rate",
     "why": "opened as #21190"
+   },
+   {
+    "at": "2026-12-01T11:09:42Z",
+    "kind": "merged",
+    "number": 21190,
+    "title": "fix(catalog): price Devin SWE-2.1 at its published token rate",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-01T11:09:42Z",
+    "kind": "openable",
+    "id": "devin-flash-promo-card-drop",
+    "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
    }
   ]
  },
@@ -119182,7 +119211,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-01T10:07:47.685303Z",
+  "at": "2026-12-01T11:09:43.250357Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -119209,23 +119238,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-11-22T15:32:07Z"
-   },
-   {
-    "id": "devin-swe-2-1-price",
-    "label": "#21190",
-    "number": 21190,
-    "state": "open",
-    "area": "catalog",
-    "priority": "P0",
-    "title": "fix(catalog): price Devin SWE-2.1 at its published token rate",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-11-30T20:53:37Z"
    },
    {
     "id": "macos-drag-confirm",
@@ -120692,17 +120704,13 @@
     "area": "catalog",
     "priority": null,
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card",
-    "action": "wait",
-    "reasons": [
-     "needs #21190 (open)"
-    ],
+    "action": "open",
+    "reasons": [],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [],
-    "needs": [
-     "devin-swe-2-1-price"
-    ],
+    "needs": [],
     "created": "2026-11-30T21:19:07Z"
    },
    {
