@@ -120663,5 +120663,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "gateway-client-budgets",
+  "token": "0b16226678914a0380ec20405875791f",
+  "host": "MacBook-Pro",
+  "at": "2026-12-01T01:32:32Z"
  }
 }
