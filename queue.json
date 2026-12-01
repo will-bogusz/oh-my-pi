@@ -109037,6 +109037,24 @@
    ],
    "opened": "2026-12-01T01:34:49Z",
    "readied": "2026-12-01T01:35:16Z"
+  },
+  {
+   "id": "gateway-client-reserve",
+   "branch": "will/gateway-client-reserve",
+   "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
+   "area": "auth-gateway",
+   "priority": "P2",
+   "needs": [],
+   "base": "aa144e7187bab4a84050dd257e2864914e011d56",
+   "body": "bodies/gateway-client-reserve.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-client-reserve",
+   "host": "MacBook-Pro",
+   "added": "2026-12-01T03:07:48Z",
+   "updated": "2026-12-01T03:07:48Z",
+   "note": ""
   }
  ],
  "watch": {
