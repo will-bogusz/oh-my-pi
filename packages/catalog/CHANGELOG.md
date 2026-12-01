@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Added the `snapcompact-frame-size` catalog rule and moved snapcompact's remaining per-model frame shapes into `snapcompact-variant` and `snapcompact-frame-size` rules, so a model line or host sets its frames in KDL ([#19880](https://github.com/can1357/oh-my-pi/pull/19880) by [@will-bogusz](https://github.com/will-bogusz))
+
 ## [19.4.4] - 2026-12-04
 
 ### Added
