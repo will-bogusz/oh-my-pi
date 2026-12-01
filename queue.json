@@ -107329,6 +107329,10 @@
     {
      "at": "2026-12-01T00:54:04Z",
      "reason": "Main, 2026-12-01: v19.4.0 release round go; CHANGELOG-only conflict with main; body edits for stale main wording go with it"
+    },
+    {
+     "at": "2026-12-01T01:28:33Z",
+     "reason": "Main, 2026-12-01: release round go; GitHub CONFLICTING again on CHANGELOG only after Brit's aa144e7187 filed merged entries under Unreleased"
     }
    ]
   },
