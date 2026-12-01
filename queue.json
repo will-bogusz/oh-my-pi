@@ -106840,7 +106840,13 @@
     }
    ],
    "opened": "2026-11-22T15:35:03Z",
-   "readied": "2026-11-22T15:35:25Z"
+   "readied": "2026-11-22T15:35:25Z",
+   "push_anyway_overrides": [
+    {
+     "at": "2026-12-01T00:57:28Z",
+     "reason": "Main, 2026-12-01: v19.4.0 release round go; CHANGELOG-only conflict with main; body edits for stale main wording go with it"
+    }
+   ]
   },
   {
    "id": "win-takeover-intervene",
