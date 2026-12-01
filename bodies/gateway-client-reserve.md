@@ -39,11 +39,11 @@ Retry-After: 125718
 ```
 
 <picture>
-  <source media="(min-width: 1244px) and (prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/63413285-1d53-40a4-8454-9e163a196399">
-  <source media="(min-width: 1244px) and (prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/121e61ba-a672-4fd0-89d2-63c04556333d">
-  <source media="(prefers-color-scheme: dark)" width="440" srcset="https://github.com/user-attachments/assets/b35ec1fd-1b57-46de-8da6-714e892f47a8">
-  <source media="(prefers-color-scheme: light)" width="440" srcset="https://github.com/user-attachments/assets/00ae3882-efba-40e7-869c-c58dc6afed67">
-  <img width="780" alt="One Claude account's 7-day window from Nov 25: near empty until the Nov 25 reset, refilled to 100%, then drawn down by its owner to 63% by Dec 1. Replayed over the snapshots, a guest with reservePct 65 is refused before that reset and served after it. Live at Dec 1 03:05 UTC it got 429 with Retry-After 125718 s, which is the Dec 2 14:00 UTC reset, after which the replay serves it again." src="https://github.com/user-attachments/assets/121e61ba-a672-4fd0-89d2-63c04556333d" />
+  <source media="(min-width: 1244px) and (prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/6e41fe3c-bfe9-47e7-aa8e-751e70a9d746">
+  <source media="(min-width: 1244px) and (prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/5cdbd538-03f3-4bad-8255-0c6d38ed2759">
+  <source media="(prefers-color-scheme: dark)" width="440" srcset="https://github.com/user-attachments/assets/a3e95693-d248-45ce-a200-db39f736650d">
+  <source media="(prefers-color-scheme: light)" width="440" srcset="https://github.com/user-attachments/assets/473e7e2f-1704-4af2-a1ac-716f147613fb">
+  <img width="780" alt="One Claude account's 7-day window from Nov 25: near empty until the Nov 25 reset, refilled to 100%, then drawn down by its owner to 63% by Dec 1. Replayed over the snapshots, a guest with reservePct 65 is refused before that reset and served after it. Live at Dec 1 03:05 UTC it got 429 with Retry-After 125718 s, which is the Dec 2 14:00 UTC reset, after which the replay serves it again." src="https://github.com/user-attachments/assets/5cdbd538-03f3-4bad-8255-0c6d38ed2759" />
 </picture>
 
 ## Why
