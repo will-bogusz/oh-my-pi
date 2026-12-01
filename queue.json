@@ -109322,7 +109322,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-01T17:17:17Z",
+  "checked": "2026-12-01T18:18:41Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -109337,13 +109337,7 @@
   },
   "conflicts": {},
   "merged_through": "2026-12-01T10:49:53Z",
-  "unreleased": {
-   "21190": {
-    "title": "fix(catalog): price Devin SWE-2.1 at its published token rate",
-    "merge_commit": "359535332bdabedae4b04c812231cf9830d33d46",
-    "merged_at": "2026-12-01T10:49:53Z"
-   }
-  },
+  "unreleased": {},
   "ready": [
    19195,
    19513,
@@ -109588,6 +109582,13 @@
     "kind": "openable",
     "id": "devin-flash-promo-card-drop",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
+   },
+   {
+    "at": "2026-12-01T18:18:41Z",
+    "kind": "released",
+    "number": 21190,
+    "title": "fix(catalog): price Devin SWE-2.1 at its published token rate",
+    "tag": "v19.4.1"
    }
   ]
  },
@@ -119211,8 +119212,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-01T18:13:49.970739Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-01T18:18:42.269522Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -120569,7 +120570,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
