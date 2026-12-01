@@ -120817,5 +120817,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "gateway-client-reserve",
+  "token": "a6cccc3172be452c8cd45a5ddc9a43a2",
+  "host": "MacBook-Pro",
+  "at": "2026-12-01T03:23:16Z"
  }
 }
