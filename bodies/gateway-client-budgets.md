@@ -14,7 +14,7 @@ A client entry in `omp auth-gateway serve --clients` (the client tokens from #15
 
 | | Behavior |
 |---|---|
-| Spend | The cost the gateway already computes for each settled request: catalog price for tokens, the upstream's reported cost for images and Spotlight. A request with no cost is not metered; `models` keeps a client off expensive models. A video job's cost settles after its submit, outside any request, so a budgeted client gets `403` from `POST /v1/videos`. |
+| Spend | The cost the gateway already computes for each settled request: catalog price for tokens, the upstream's reported cost for images and Spotlight. A request with no cost is not metered; `models` keeps a client off expensive models. Speech wires report no cost and a video job's cost settles after its submit, outside any request, so a budgeted client gets `403` from `POST /v1/audio/speech` and `POST /v1/videos`. |
 | Used up | Every `POST` from the client gets `429 rate_limit_error`, in the route's error format, before any credential lookup, with `Retry-After` set to when enough spend ages out of the window. Reads stay open. |
 | Overshoot | Nothing is reserved before a request runs: requests admitted while the budget had room finish and count, so concurrent requests can take it past the limit by what they cost together. A spend the ledger fails to write is logged and not counted. |
 | Kept | Spend is stored per client name in `<clients file>.spend.db` (SQLite, created once a client has a budget). A new token, an edited limit or a restart does not refill it. |
@@ -42,7 +42,7 @@ Live on macOS, gateway from this branch on a loopback port, one client with `{ "
 - omp pointed at the gateway with that token printed the `429` with `retry-after-ms` and exited.
 - `main` refuses the same file: `unknown field "budgets"`.
 
-`bun test packages/ai/test/auth-gateway-clients.test.ts packages/ai/test/auth-gateway-spotlight.test.ts packages/ai/test/auth-gateway-video.test.ts` passes. New cases: refusal on four chat routes with no credential lookup, ten $0.01 requests filling $0.10 exactly, the window ageing out, spend kept across rotation, restart and a raised limit, Spotlight's reported cost, a budgeted client's video submit refused before any upstream call, five malformed budgets. With the router check removed, the three budget-refusal cases fail.
+`bun test packages/ai/test/auth-gateway-clients.test.ts packages/ai/test/auth-gateway-spotlight.test.ts packages/ai/test/auth-gateway-video.test.ts packages/ai/test/auth-gateway-speech.test.ts` passes. New cases: refusal on four chat routes with no credential lookup, ten $0.01 requests filling $0.10 exactly, the window ageing out, spend kept across rotation, restart and a raised limit, Spotlight's reported cost, a budgeted client's speech and video submits refused before any upstream call, five malformed budgets. With the router check removed, the three budget-refusal cases fail.
 
 ---
 
