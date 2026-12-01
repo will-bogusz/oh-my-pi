@@ -103333,6 +103333,38 @@
        "\t\t\t\"policy: priority 0 \u00b7 reserve 2% (override) \u00b7 anthropic:7d:fable reserve 30% \u00b7 inside reserve \u00b7 25.0% left\","
       ]
      }
+    },
+    {
+     "at": "2026-12-01T04:18:49Z",
+     "reason": "Main, 2026-12-01: tests rewritten onto main's condensed suites (3f871222a51, 4f552c2a23d, 05231937e89): the YAML validation case and the usage-policy case are rows of main's it.each tables, makeStore became main's seededAuthStore; same inputs and assertions",
+     "old": "22a8c1bcb2fdb91dbf68b913d0623080d12f8725",
+     "new": "3dcc025bf46e00dbd39b020d44cc54a48d0982fd",
+     "dropped": {
+      "packages/ai/test/auth-broker-config-discovery.test.ts": [
+       "\t\t\t\t\t\"    - provider: anthropic\",",
+       "\t\t\t\t\t\"      reservePctByLimit:\",",
+       "\t\t\t\t\t\"        anthropic:7d:fable: high\",",
+       "\t\t\t\terror: 'auth.accountPolicies[0].reservePctByLimit[\"anthropic:7d:fable\"] must be between 0 and 100',"
+      ],
+      "packages/ai/test/auth-storage-claude-fable-fallback.test.ts": [
+       "\t\tstore = makeStore([oauthRow(1, \"a@example.com\"), oauthRow(2, \"b@example.com\")]);"
+      ],
+      "packages/coding-agent/test/usage-cli.test.ts": [
+       "\tit(\"judges the account by its shared windows and lists a model row inside its own reserve\", () => {",
+       "\t\tconst report = makeReport(\"anthropic\", \"fable@example.test\", [",
+       "\t\t\tmakeLimit({ id: \"anthropic:7d\", usedFraction: 0.6, windowId: \"7d\", shared: true }),",
+       "\t\t\tmakeLimit({ id: \"anthropic:7d:fable\", label: \"Claude 7 Day (Fable)\", usedFraction: 0.75, tier: \"fable\" }),",
+       "\t\tconst policyWith = (reservePctByLimit: Record<string, number>): UsagePolicyDiagnosticsOptions => ({",
+       "\t\t\t\treservePctByLimit,",
+       "\t\tconst options = policyWith({ \"anthropic:7d:fable\": 30 });",
+       "\t\t\tformatUsageBreakdown([report], [], report.fetchedAt, undefined, [], options),",
+       "\t\t// A per-limit reserve on a shared window still decides the account's state.",
+       "\t\tconst [shared] = annotateUsagePolicy([report], [], [], policyWith({ \"anthropic:7d\": 50 })).reports.map(",
+       "\t\t\tentry => entry.policy,",
+       "\t\texpect(shared).toMatchObject({ state: \"inside-reserve\", remainingPct: 40 });",
+       "\t\texpect(shared?.scopedInsideReserve).toBeUndefined();"
+      ]
+     }
     }
    ],
    "built": [
