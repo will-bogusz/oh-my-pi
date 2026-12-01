@@ -109321,7 +109321,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-01T03:31:59Z",
+  "checked": "2026-12-01T04:32:48Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -109330,64 +109330,7 @@
     "title": "feat(catalog): identify Factory Droid requests as droid 1.10.0"
    }
   },
-  "conflicts": {
-   "#19626": {
-    "since": "2026-11-24T06:19:13Z",
-    "title": "feat(coding-agent): log every saved-reset spend attempt at info",
-    "files": [
-     "packages/coding-agent/src/cli/usage-cli.ts",
-     "packages/coding-agent/test/claude-auto-reset-integration.test.ts",
-     "packages/coding-agent/test/usage-cli.test.ts"
-    ]
-   },
-   "#19592": {
-    "since": "2026-11-29T14:16:03Z",
-    "title": "feat(ai,coding-agent): exchanged omp versions between auth-broker clients and the broker",
-    "files": [
-     "packages/ai/src/auth-broker/client.ts",
-     "packages/ai/test/auth-broker-wire.test.ts"
-    ]
-   },
-   "#19700": {
-    "since": "2026-11-25T10:52:11Z",
-    "title": "feat(ai): reserve per usage limit in account policies",
-    "files": [
-     "packages/ai/src/auth/select.ts",
-     "packages/ai/test/auth-broker-config-discovery.test.ts",
-     "packages/ai/test/auth-storage-model-usage-health.test.ts",
-     "packages/coding-agent/test/usage-cli.test.ts"
-    ]
-   },
-   "#19623": {
-    "since": "2026-11-23T11:25:37Z",
-    "title": "feat(ai,coding-agent): record why a session's OAuth account switched",
-    "files": [
-     "packages/ai/src/auth/affinity.ts",
-     "packages/ai/src/auth/select.ts",
-     "packages/coding-agent/src/modes/controllers/event-controller.ts",
-     "packages/coding-agent/src/modes/rpc/rpc-client.ts",
-     "packages/coding-agent/src/session/reset-expiry.ts",
-     "packages/coding-agent/src/slash-commands/helpers/active-oauth-account.ts"
-    ]
-   },
-   "#19701": {
-    "since": "2026-11-24T06:19:13Z",
-    "title": "feat(ai,coding-agent): let an account policy decide its own saved-reset spending",
-    "files": [
-     "packages/ai/src/auth-broker/discover.ts",
-     "packages/ai/test/auth-broker-config-discovery.test.ts",
-     "packages/ai/test/auth-storage-account-reclaim.test.ts",
-     "packages/ai/test/auth-storage-claude-reset.test.ts",
-     "packages/coding-agent/src/cli/usage-cli.ts",
-     "packages/coding-agent/src/session/codex-auto-reset.ts",
-     "packages/coding-agent/src/session/reset-expiry.ts",
-     "packages/coding-agent/test/claude-auto-reset-integration.test.ts",
-     "packages/coding-agent/test/claude-auto-reset.test.ts",
-     "packages/coding-agent/test/codex-auto-reset-integration.test.ts",
-     "packages/coding-agent/test/usage-cli.test.ts"
-    ]
-   }
-  },
+  "conflicts": {},
   "merged_through": "2026-11-25T20:42:45Z",
   "unreleased": {},
   "ready": [
@@ -119275,12 +119218,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-01T03:31:59.939345Z",
+  "at": "2026-12-01T04:32:49.146236Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 1,
-   "left": 7
+   "used": 0,
+   "left": 8
   },
   "rows": [
    {
@@ -119549,10 +119492,8 @@
     "area": "auth-broker",
     "priority": "P2",
     "title": "feat(ai,coding-agent): exchanged omp versions between auth-broker clients and the broker",
-    "action": "rebase",
-    "reasons": [
-     "conflicts with main in packages/ai/src/auth-broker/client.ts, packages/ai/test/auth-broker-wire.test.ts"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "",
     "over": [],
     "paired": [],
@@ -119568,10 +119509,8 @@
     "area": "auth",
     "priority": "P2",
     "title": "feat(ai,coding-agent): record why a session's OAuth account switched",
-    "action": "rebase",
-    "reasons": [
-     "conflicts with main in packages/ai/src/auth/affinity.ts, packages/ai/src/auth/select.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/modes/rpc/rpc-client.ts, packages/coding-agent/src/session/reset-expiry.ts, packages/coding-agent/src/slash-commands/helpers/active-oauth-account.ts"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "accepted pair with #21223: Main, 2026-11-30: #19623 only records why a session's account switched, beside the restriction this PR extends; combined form keeps both; whichever merges second rebases",
     "over": [],
     "paired": [
@@ -119589,10 +119528,8 @@
     "area": "coding-agent",
     "priority": "P2",
     "title": "feat(coding-agent): log every saved-reset spend attempt at info",
-    "action": "rebase",
-    "reasons": [
-     "conflicts with main in packages/coding-agent/src/cli/usage-cli.ts, packages/coding-agent/test/claude-auto-reset-integration.test.ts, packages/coding-agent/test/usage-cli.test.ts"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "accepted pair with #19701: Main, 2026-11-18: adjacent call-site edits in agent-session.ts #redeemConsentedResets and its three callers; #19626 adds a trigger argument, this adds a consent argument; the combined form passes both (provider, trigger, actions, coordinator, consent) and keeps this PR's per-action credentialResetModes",
     "over": [],
     "paired": [
@@ -119627,10 +119564,8 @@
     "area": "broker",
     "priority": "P2",
     "title": "feat(ai): reserve per usage limit in account policies",
-    "action": "rebase",
-    "reasons": [
-     "conflicts with main in packages/ai/src/auth/select.ts, packages/ai/test/auth-broker-config-discovery.test.ts, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/test/usage-cli.test.ts"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "accepted pair with #19701: Main, 2026-11-18: both add account-policy keys side by side in docs/auth-broker-gateway.md (table row), ai auth-broker/discover.ts (allowed keys) and cli/usage-cli.ts (diagnostics fields, base spread, policy-line prefix); the combined form keeps both: reservePctByLimit/scopedInsideReserve plus autoRedeem*, prefix with limit reserves then reclaim then auto-redeem; accepted pair with #21223: Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it",
     "over": [],
     "paired": [
@@ -119649,10 +119584,8 @@
     "area": "broker",
     "priority": "P2",
     "title": "feat(ai,coding-agent): let an account policy decide its own saved-reset spending",
-    "action": "rebase",
-    "reasons": [
-     "conflicts with main in packages/ai/src/auth-broker/discover.ts, packages/ai/test/auth-broker-config-discovery.test.ts, packages/ai/test/auth-storage-account-reclaim.test.ts, packages/ai/test/auth-storage-claude-reset.test.ts, packages/coding-agent/src/cli/usage-cli.ts, packages/coding-agent/src/session/codex-auto-reset.ts, packages/coding-agent/src/session/reset-expiry.ts, packages/coding-agent/test/claude-auto-reset-integration.test.ts, packages/coding-agent/test/claude-auto-reset.test.ts, packages/coding-agent/test/codex-auto-reset-integration.test.ts, packages/coding-agent/test/usage-cli.test.ts"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "accepted pair with #19626: Main, 2026-11-18: adjacent call-site edits in agent-session.ts #redeemConsentedResets and its three callers; #19626 adds a trigger argument, this adds a consent argument; the combined form passes both (provider, trigger, actions, coordinator, consent) and keeps this PR's per-action credentialResetModes; accepted pair with #19700: Main, 2026-11-18: both add account-policy keys side by side in docs/auth-broker-gateway.md (table row), ai auth-broker/discover.ts (allowed keys) and cli/usage-cli.ts (diagnostics fields, base spread, policy-line prefix); the combined form keeps both: reservePctByLimit/scopedInsideReserve plus autoRedeem*, prefix with limit reserves then reclaim then auto-redeem",
     "over": [],
     "paired": [
@@ -120380,7 +120313,7 @@
     "action": "wait",
     "reasons": [
      "conflicts with #19623 in packages/ai/src/auth/select.ts, packages/ai/test/auth-storage-account-reclaim.test.ts",
-     "conflicts with #19700 in docs/auth-broker-gateway.md, packages/ai/src/auth-broker/discover.ts, packages/ai/src/auth/policy.ts, packages/ai/src/auth/select.ts",
+     "conflicts with #19700 in docs/auth-broker-gateway.md, packages/ai/src/auth-broker/discover.ts, packages/ai/src/auth/policy.ts, packages/ai/src/auth/select.ts, packages/ai/test/auth-broker-config-discovery.test.ts",
      "conflicts with #19701 in docs/auth-broker-gateway.md, packages/ai/src/auth-broker/discover.ts, packages/ai/src/auth/types.ts, packages/ai/test/auth-broker-config-discovery.test.ts",
      "conflicts with #21223 in packages/ai/src/auth/select.ts",
      "conflicts with main in packages/ai/src/auth/rank.ts, packages/ai/src/auth/select.ts, packages/ai/test/auth-broker-config-discovery.test.ts"
@@ -120415,6 +120348,7 @@
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with #19618 in docs/tools/computer.md, packages/natives/native/index.d.ts",
      "conflicts with #19870 in docs/tools/computer.md, packages/coding-agent/test/tools/computer.test.ts",
+     "conflicts with #19701 in docs/settings.md",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/cursor.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/capture.rs, crates/natives/src/desktop/macos/cursor.rs, crates/natives/src/desktop/macos/cursor/helper.m, crates/natives/src/desktop/macos/mod.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, docs/settings.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
     "note": "",
@@ -120427,7 +120361,8 @@
      "#20179",
      "#19531",
      "#19618",
-     "#19870"
+     "#19870",
+     "#19701"
     ],
     "needs": [],
     "created": "2026-11-11T00:21:12Z"
@@ -120465,7 +120400,7 @@
      "conflicts with #19620 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19626 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with #19700 in packages/ai/src/auth/health.ts",
+     "conflicts with #19700 in packages/ai/src/auth/health.ts, packages/ai/test/auth-storage-model-usage-health.test.ts",
      "conflicts with #19701 in docs/settings.md, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
     ],
