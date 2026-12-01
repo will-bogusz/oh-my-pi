@@ -108967,7 +108967,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-client-budgets",
    "host": "MacBook-Pro",
    "added": "2026-12-01T00:41:52Z",
-   "updated": "2026-12-01T01:28:40Z",
+   "updated": "2026-12-01T01:32:28Z",
    "note": "Will, 2026-11-30: go-ahead to open after Main's simplification pass",
    "kind": "proposal",
    "built": [
@@ -109014,6 +109014,24 @@
      "tip": "d6dce46bd7c929d5972f40ed525d58493cfffe0e",
      "with_tip": "dd1273ae747e263162128d97b13056aafb30511e",
      "at": "2026-12-01T01:28:35Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19542",
+     "code": "3c79748dea0417101e5e26c9bbd2b395cad113a8",
+     "with_code": "51fcfd5bde72626d8b2d15162aab0558cb983dd8",
+     "tip": "d6dce46bd7c929d5972f40ed525d58493cfffe0e",
+     "with_tip": "056784f6f170c0e8b0f05ada771b051b71462e2c",
+     "at": "2026-12-01T01:32:24Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19633",
+     "code": "3c79748dea0417101e5e26c9bbd2b395cad113a8",
+     "with_code": "9702d0593f89cffc5106e47d9946021d49e15e17",
+     "tip": "d6dce46bd7c929d5972f40ed525d58493cfffe0e",
+     "with_tip": "4d3390f46a4e1ac9a7fe276d82435c9dd67a7cc8",
+     "at": "2026-12-01T01:32:28Z",
      "host": "MacBook-Pro"
     }
    ]
