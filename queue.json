@@ -103507,7 +103507,7 @@
    "area": "auth",
    "priority": "P2",
    "needs": [],
-   "base": "b3142bf7e7e459560919abec0658b5f3851bcbcc",
+   "base": "aa144e7187bab4a84050dd257e2864914e011d56",
    "body": "bodies/account-switch-reason.md",
    "state": "open",
    "pr": 19623,
@@ -103515,7 +103515,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/account-switch-reason",
    "host": "MacBook-Pro",
    "added": "2026-11-17T21:19:21Z",
-   "updated": "2026-11-21T18:40:33Z",
+   "updated": "2026-12-01T04:28:09Z",
    "note": "Will, 2026-11-17: go-ahead to open",
    "kind": "proposal",
    "built": [
@@ -103695,7 +103695,7 @@
      "host": "MacBook-Pro"
     }
    ],
-   "advanced": "2026-11-21T18:40:33Z",
+   "advanced": "2026-12-01T04:28:09Z",
    "opened": "2026-11-18T02:27:29Z",
    "readied": "2026-11-18T02:28:21Z",
    "line_loss_overrides": [
