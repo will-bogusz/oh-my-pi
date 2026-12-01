@@ -104552,8 +104552,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-rerender-on-switch",
    "host": "MacBook-Pro",
    "added": "2026-11-18T00:36:24Z",
-   "updated": "2026-12-01T00:59:32Z",
-   "note": "LaneSnapcompactStack, 2026-11-22: GitHub CONFLICTING again, CHANGELOG-only (coding-agent and snapcompact); not pushed per the standing rule. Prepared rebase onto b505770284d (local d5c795ebfd5): reader tests 12/12, snapcompact 124, typecheck clean. Pair with #19880's new head 96595056de2 rebuilt and recorded; compaction suites fail only the 6 that fail on main.",
+   "updated": "2026-12-01T01:02:38Z",
+   "note": "StackRework, 2026-11-30: re-ported by hand onto main aa144e7187 (head e89a3679beb, pushed via advance --allow-line-loss; old local rebase = backup/snapcompact-rerender-on-switch-pre-port-1130). Installed fonts: a reader whose re-render cannot be drawn (scan unsafe or frameless render) gets its own budgeted text view; a throwing render keeps its frames. Reviewer (Sol) 3 passes, ready at e78b6d5a1f9 (stamped). Figure redrawn and uploaded (4 assets load signed-out). Live (Carbon configured 8on22-bw@1568 in Will's models.yml): main sends Opus's 10x1932 frames, branch 23x1568, captured not sent. MERGEABLE.",
    "advanced": "2026-12-01T00:59:32Z",
    "built": [
     {
