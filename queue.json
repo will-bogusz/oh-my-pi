@@ -109321,7 +109321,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-01T05:33:25Z",
+  "checked": "2026-12-01T06:34:37Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -109382,43 +109382,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-11-24T06:19:13Z",
-    "kind": "conflict",
-    "label": "#19513",
-    "title": "fix(ai,agent): say how far a request body uploaded when any provider's connection drops",
-    "files": [
-     "packages/ai/src/utils/transport-fetch.ts"
-    ]
-   },
-   {
-    "at": "2026-11-24T06:19:13Z",
-    "kind": "conflict",
-    "label": "#19542",
-    "title": "feat(browser): add waitForFunction to tabs and frames",
-    "files": [
-     "packages/coding-agent/src/tools/browser/aria/aria-snapshot.ts",
-     "packages/coding-agent/src/tools/browser/queries.ts"
-    ]
-   },
-   {
-    "at": "2026-11-24T06:19:13Z",
-    "kind": "conflict",
-    "label": "#19626",
-    "title": "feat(coding-agent): log every saved-reset spend attempt at info",
-    "files": [
-     "packages/coding-agent/src/cli/usage-cli.ts"
-    ]
-   },
-   {
-    "at": "2026-11-24T06:19:13Z",
-    "kind": "conflict",
-    "label": "#19701",
-    "title": "feat(ai,coding-agent): let an account policy decide its own saved-reset spending",
-    "files": [
-     "packages/coding-agent/src/cli/usage-cli.ts"
-    ]
-   },
    {
     "at": "2026-11-25T03:44:11Z",
     "kind": "conflict",
@@ -119218,7 +119181,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-01T05:33:26.132564Z",
+  "at": "2026-12-01T06:34:38.642849Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
