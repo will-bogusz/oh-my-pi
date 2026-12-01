@@ -72466,7 +72466,7 @@
    "area": "browser",
    "priority": "P2",
    "needs": [],
-   "base": "ed5c9c16b8d81fe99878f239a98e174a8fc2613b",
+   "base": "aa144e7187bab4a84050dd257e2864914e011d56",
    "body": "bodies/browser-wait-predicate.md",
    "state": "open",
    "pr": 19542,
@@ -72474,9 +72474,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-predicate",
    "host": "MacBook-Pro",
    "added": "2026-11-10T15:45:44Z",
-   "updated": "2026-11-30T23:59:49Z",
+   "updated": "2026-12-01T01:03:30Z",
    "note": "",
-   "advanced": "2026-11-30T23:59:49Z",
+   "advanced": "2026-12-01T01:03:30Z",
    "line_loss_overrides": [
     {
      "at": "2026-11-17T03:26:36Z",
