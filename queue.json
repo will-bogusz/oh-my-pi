@@ -119015,8 +119015,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-01T03:01:17.887667Z",
-  "host": "goliath",
+  "at": "2026-12-01T03:09:45.252698Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -119399,23 +119399,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-11-18T18:40:21Z"
-   },
-   {
-    "id": "gateway-client-budgets",
-    "label": "#21211",
-    "number": 21211,
-    "state": "open",
-    "area": "auth-gateway",
-    "priority": "P2",
-    "title": "feat(ai,coding-agent): cap auth-gateway client spend with budgets",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-01T01:34:47Z"
    },
    {
     "id": "iphone-mirror-scroll-distance",
@@ -120215,6 +120198,48 @@
     "created": "2026-10-13T21:47:19Z"
    },
    {
+    "id": "gateway-client-budgets",
+    "label": "gateway-client-budgets",
+    "number": null,
+    "state": "queued",
+    "area": "auth-gateway",
+    "priority": "P2",
+    "title": "feat(ai,coding-agent): cap auth-gateway client spend with budgets",
+    "action": "held",
+    "reasons": [
+     "held: Main for Will, 2026-11-30: superseded by the client reserve PR; dollars cannot meter unpriced routes"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-01T00:41:52Z"
+   },
+   {
+    "id": "gateway-client-reserve",
+    "label": "gateway-client-reserve",
+    "number": null,
+    "state": "queued",
+    "area": "auth-gateway",
+    "priority": "P2",
+    "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
+    "action": "wait",
+    "reasons": [
+     "conflicts with #19623 in packages/ai/src/auth/affinity.ts, packages/ai/src/auth/select.ts",
+     "conflicts with #19700 in packages/ai/src/auth/select.ts, packages/ai/src/auth/usage-report.ts"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [
+     "#19623",
+     "#19700"
+    ],
+    "needs": [],
+    "created": "2026-12-01T03:07:48Z"
+   },
+   {
     "id": "observe-stable-ids",
     "label": "observe-stable-ids",
     "number": null,
@@ -120368,7 +120393,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
