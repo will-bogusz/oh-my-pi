@@ -106666,7 +106666,13 @@
     "at": "2026-11-22T14:35:11Z"
    },
    "opened": "2026-11-22T15:32:08Z",
-   "readied": "2026-11-22T15:32:30Z"
+   "readied": "2026-11-22T15:32:30Z",
+   "push_anyway_overrides": [
+    {
+     "at": "2026-12-01T00:52:21Z",
+     "reason": "Main, 2026-12-01: v19.4.0 release round go; CHANGELOG-only conflict with main; body edits for stale main wording go with it"
+    }
+   ]
   },
   {
    "id": "win-uia-set-patterns",
