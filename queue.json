@@ -97100,7 +97100,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/factory-droid-1100-pin",
    "host": "MacBook-Pro",
    "added": "2026-11-13T17:35:36Z",
-   "updated": "2026-12-01T03:23:09Z",
+   "updated": "2026-12-01T03:27:43Z",
    "note": "",
    "built": [
     {
@@ -97286,12 +97286,12 @@
     {
      "with": "gateway-client-reserve",
      "code": "2ce01c8d9d3dfcc120b3ef5dbca0d7384e45e2c5",
-     "with_code": "db8d560d16392096bb7e3d993b5cff19834b5817",
+     "with_code": "ef3331cb0d403f05024fa24d21ed50decfe38199",
      "tip": "3336d0c48fe7e24ff937dcba4743738472ed1c1f",
-     "with_tip": "d1d928be1d0631a7a01342dcba2917d37a48c3f2",
-     "at": "2026-12-01T03:23:09Z",
+     "with_tip": "6feb43e8b319c7cbee3d736ee8f7fc6ca68d15fb",
+     "at": "2026-12-01T03:27:43Z",
      "host": "MacBook-Pro",
-     "tree": "b34eaae130553cffe3be0863156f62a823f7d71f"
+     "tree": "89ee524cd6891cfbe5d20578521c0b9bb2319a06"
     }
    ]
   },
@@ -109076,7 +109076,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-client-reserve",
    "host": "MacBook-Pro",
    "added": "2026-12-01T03:07:48Z",
-   "updated": "2026-12-01T03:23:09Z",
+   "updated": "2026-12-01T03:27:43Z",
    "note": "",
    "rebases_after": [
     19700,
@@ -109089,83 +109089,83 @@
    "built": [
     {
      "with": "#19195",
-     "code": "db8d560d16392096bb7e3d993b5cff19834b5817",
+     "code": "ef3331cb0d403f05024fa24d21ed50decfe38199",
      "with_code": "3c1aa7b89c79ca949659bae34337d656248059fa",
-     "tip": "d1d928be1d0631a7a01342dcba2917d37a48c3f2",
+     "tip": "6feb43e8b319c7cbee3d736ee8f7fc6ca68d15fb",
      "with_tip": "4f04e2db25d62536fa6801addc0e68687fb9f038",
-     "at": "2026-12-01T03:23:09Z",
+     "at": "2026-12-01T03:27:43Z",
      "host": "MacBook-Pro",
-     "tree": "b34eaae130553cffe3be0863156f62a823f7d71f"
+     "tree": "89ee524cd6891cfbe5d20578521c0b9bb2319a06"
     },
     {
      "with": "#19513",
-     "code": "db8d560d16392096bb7e3d993b5cff19834b5817",
+     "code": "ef3331cb0d403f05024fa24d21ed50decfe38199",
      "with_code": "8a05cba45e98a0dd0d0737eb6ee6b88d9f62328c",
-     "tip": "d1d928be1d0631a7a01342dcba2917d37a48c3f2",
+     "tip": "6feb43e8b319c7cbee3d736ee8f7fc6ca68d15fb",
      "with_tip": "fa30d96d3f3d3a82c4f2525af8eb1609304a2a05",
-     "at": "2026-12-01T03:23:09Z",
+     "at": "2026-12-01T03:27:43Z",
      "host": "MacBook-Pro",
-     "tree": "b34eaae130553cffe3be0863156f62a823f7d71f"
+     "tree": "89ee524cd6891cfbe5d20578521c0b9bb2319a06"
     },
     {
      "with": "#20019",
-     "code": "db8d560d16392096bb7e3d993b5cff19834b5817",
+     "code": "ef3331cb0d403f05024fa24d21ed50decfe38199",
      "with_code": "878279819d1cce7c3195bafb591b562a67ab2e9f",
-     "tip": "d1d928be1d0631a7a01342dcba2917d37a48c3f2",
+     "tip": "6feb43e8b319c7cbee3d736ee8f7fc6ca68d15fb",
      "with_tip": "7e5e5c2dc102ba873a35cdbc5f1c5fecd2329a0c",
-     "at": "2026-12-01T03:23:09Z",
+     "at": "2026-12-01T03:27:43Z",
      "host": "MacBook-Pro",
-     "tree": "b34eaae130553cffe3be0863156f62a823f7d71f"
+     "tree": "89ee524cd6891cfbe5d20578521c0b9bb2319a06"
     },
     {
      "with": "#19620",
-     "code": "db8d560d16392096bb7e3d993b5cff19834b5817",
+     "code": "ef3331cb0d403f05024fa24d21ed50decfe38199",
      "with_code": "9deaacd0d0f8cd41ad0861bb7f5fcac70e37588f",
-     "tip": "d1d928be1d0631a7a01342dcba2917d37a48c3f2",
+     "tip": "6feb43e8b319c7cbee3d736ee8f7fc6ca68d15fb",
      "with_tip": "e89a3679bebb38eda46e40797bbf821245d7cdf1",
-     "at": "2026-12-01T03:23:09Z",
+     "at": "2026-12-01T03:27:43Z",
      "host": "MacBook-Pro",
-     "tree": "b34eaae130553cffe3be0863156f62a823f7d71f"
+     "tree": "89ee524cd6891cfbe5d20578521c0b9bb2319a06"
     },
     {
      "with": "#19870",
-     "code": "db8d560d16392096bb7e3d993b5cff19834b5817",
+     "code": "ef3331cb0d403f05024fa24d21ed50decfe38199",
      "with_code": "2c9adaa2a5eda30b8190494f56102758fd99f562",
-     "tip": "d1d928be1d0631a7a01342dcba2917d37a48c3f2",
+     "tip": "6feb43e8b319c7cbee3d736ee8f7fc6ca68d15fb",
      "with_tip": "dd1273ae747e263162128d97b13056aafb30511e",
-     "at": "2026-12-01T03:23:09Z",
+     "at": "2026-12-01T03:27:43Z",
      "host": "MacBook-Pro",
-     "tree": "b34eaae130553cffe3be0863156f62a823f7d71f"
+     "tree": "89ee524cd6891cfbe5d20578521c0b9bb2319a06"
     },
     {
      "with": "#19542",
-     "code": "db8d560d16392096bb7e3d993b5cff19834b5817",
+     "code": "ef3331cb0d403f05024fa24d21ed50decfe38199",
      "with_code": "51fcfd5bde72626d8b2d15162aab0558cb983dd8",
-     "tip": "d1d928be1d0631a7a01342dcba2917d37a48c3f2",
+     "tip": "6feb43e8b319c7cbee3d736ee8f7fc6ca68d15fb",
      "with_tip": "056784f6f170c0e8b0f05ada771b051b71462e2c",
-     "at": "2026-12-01T03:23:09Z",
+     "at": "2026-12-01T03:27:43Z",
      "host": "MacBook-Pro",
-     "tree": "b34eaae130553cffe3be0863156f62a823f7d71f"
+     "tree": "89ee524cd6891cfbe5d20578521c0b9bb2319a06"
     },
     {
      "with": "#19633",
-     "code": "db8d560d16392096bb7e3d993b5cff19834b5817",
+     "code": "ef3331cb0d403f05024fa24d21ed50decfe38199",
      "with_code": "9702d0593f89cffc5106e47d9946021d49e15e17",
-     "tip": "d1d928be1d0631a7a01342dcba2917d37a48c3f2",
+     "tip": "6feb43e8b319c7cbee3d736ee8f7fc6ca68d15fb",
      "with_tip": "4d3390f46a4e1ac9a7fe276d82435c9dd67a7cc8",
-     "at": "2026-12-01T03:23:09Z",
+     "at": "2026-12-01T03:27:43Z",
      "host": "MacBook-Pro",
-     "tree": "b34eaae130553cffe3be0863156f62a823f7d71f"
+     "tree": "89ee524cd6891cfbe5d20578521c0b9bb2319a06"
     },
     {
      "with": "factory-droid-1100-pin",
-     "code": "db8d560d16392096bb7e3d993b5cff19834b5817",
+     "code": "ef3331cb0d403f05024fa24d21ed50decfe38199",
      "with_code": "2ce01c8d9d3dfcc120b3ef5dbca0d7384e45e2c5",
-     "tip": "d1d928be1d0631a7a01342dcba2917d37a48c3f2",
+     "tip": "6feb43e8b319c7cbee3d736ee8f7fc6ca68d15fb",
      "with_tip": "3336d0c48fe7e24ff937dcba4743738472ed1c1f",
-     "at": "2026-12-01T03:23:09Z",
+     "at": "2026-12-01T03:27:43Z",
      "host": "MacBook-Pro",
-     "tree": "b34eaae130553cffe3be0863156f62a823f7d71f"
+     "tree": "89ee524cd6891cfbe5d20578521c0b9bb2319a06"
     }
    ]
   }
