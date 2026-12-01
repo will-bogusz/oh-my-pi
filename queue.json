@@ -104978,8 +104978,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-text",
    "host": "MacBook-Pro",
    "added": "2026-11-18T04:50:59Z",
-   "updated": "2026-11-25T05:38:52Z",
-   "note": "LaneSnapcompactStack, 2026-11-20: rebased onto the restacked kdl (a0078fecb18) merged with #19620 205ab81cc2b (base 03ac8048980, a local merge; rebase on advance). Head e8e4da8d5e7 adds per-line sizing guards: the sizing test requires one render (planner), a render forced past its plan must be cut back by text keeping the planned frames (projection, per-frame price), and a dead-end rebuild test prices frames as text (4 vs 5). Each of the five sizing lines reverted alone fails a test; body's 54.8k / 64.5k (full sizing revert) rechecked. Reader 16, dead-end 13, compaction suites 445 pass + 2 main-failing; rule reverted -> text-archive test fails. Test-only change since the last review.\nQF54, 2026-11-25, restack onto v19.2.0+ (b7fed994075/43215265750): new conflict packages/coding-agent/src/session/session-maintenance.ts."
+   "updated": "2026-12-01T00:31:40Z",
+   "note": "StackRework, 2026-11-30: assessed on main 08534a0094, not rebased. Still needed: every image-capable DeepSeek V4.1 Flash row (class deepseek, family flash, 4.1) still gets 8on22-bw frames at 1568 (~994 tok/frame); main has no text-archive rule. Its .535 vs .919 F1 is old-renderer evidence: re-measure on installed fonts before reopening. Its own axis (snapcompact-text-archive) uses none of #19880's axes, so the kdl need can go; its session-maintenance edits (withoutFrames sizing) overlap #19620's re-port, so rebuild on main after #19620 rather than replaying 43c9ca6736e."
   },
   {
    "id": "snapcompact-carbon-1568",
