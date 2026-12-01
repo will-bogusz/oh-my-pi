@@ -109056,8 +109056,14 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-client-reserve",
    "host": "MacBook-Pro",
    "added": "2026-12-01T03:07:48Z",
-   "updated": "2026-12-01T03:09:15Z",
-   "note": ""
+   "updated": "2026-12-01T03:11:21Z",
+   "note": "",
+   "rebases_after": [
+    19700
+   ],
+   "pair_reasons": {
+    "19700": "Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it"
+   }
   }
  ],
  "watch": {
