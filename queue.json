@@ -72646,6 +72646,52 @@
        "\t\texpect(String(await rejectionOf(pending))).toContain(\"frame.waitFor(fn) waits for a selector string\");"
       ]
      }
+    },
+    {
+     "at": "2026-12-01T01:27:43Z",
+     "reason": "Main, 2026-12-01: wait-path string guards removed so other calls keep main's behaviour (reviewer re-checks clean); predicate tests moved onto main's condensed helpers (same cases, each fails on main); unused rejectionOf import removed",
+     "old": "0fc74089284b073e69f6cecb308871d4ab5dc9f1",
+     "new": "056784f6f170c0e8b0f05ada771b051b71462e2c",
+     "dropped": {
+      "packages/coding-agent/src/tools/browser/aria/aria-snapshot.ts": [
+       "\t\t\t\"a function (to wait for a page condition, call tab.waitForFunction(fn), or use tab.waitForText/tab.waitForUrl)\";"
+      ],
+      "packages/coding-agent/src/tools/browser/frames.ts": [
+       "\t\t\tassertSelectorString(selector);"
+      ],
+      "packages/coding-agent/src/tools/browser/queries.ts": [
+       "\tawait pollPage(",
+       "\t\t\tconst content = opts.selector",
+       "\t\t\t\t: ((await untilAborted(opts.signal, () =>",
+       "\t\t\t\t\t)) as string);",
+       "\t\t\tif (content === null) return undefined;",
+       "\t\t\treturn (opts.exact ? candidate === text : candidate.includes(text)) ? true : undefined;",
+       "\t\t{ timeout: opts.timeout, interval: 100, signal: opts.signal },",
+       "\t\t`tab.waitForText(${JSON.stringify(text)}) timed out after ${opts.timeout}ms`,"
+      ],
+      "packages/coding-agent/src/tools/browser/tab-call.ts": [
+       "\t\"waitForFunction\","
+      ],
+      "packages/coding-agent/src/tools/browser/tern/tern-tab.ts": [
+       "import { type AriaSnapshotOptions, assertSelectorString, parseAriaRefSelector } from \"../aria/aria-snapshot\";",
+       "\t\tassertSelectorString(selector);"
+      ],
+      "packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts": [
+       "\t\t\t\t\t\t\tmethod: \"waitForFunction\",",
+       "\t\t\t\t\t\t\targs: [\"document.querySelector('#out')?.textContent\", { timeout: 5_000 }],",
+       "\t\tawait invoke({ action: \"open\", name: \"predicate-nav\", url: `${baseUrl}/one` });",
+       "\t\t\tname: \"predicate-nav\",",
+       "\t\t\tcode: `await tab.evaluate(\"window.hang = true; setTimeout(() => { location.href = '/b'; }, 200); 0\");",
+       "\t\t\t\treturn await tab.waitForFunction(\"window.hang ? new Promise(() => {}) : document.body?.dataset.path\", { timeout: 10_000 });`,",
+       "\t\texpect(valueOf(result)).toBe(\"/b\");"
+      ],
+      "packages/coding-agent/test/tools/browser-observe.test.ts": [
+       "\t\t\"does not settle after a waitForFunction, which waits rather than acts\","
+      ],
+      "packages/coding-agent/test/tools/browser-tab-timeouts.test.ts": [
+       "import { rejectionOf } from \"../helpers/rejection\";"
+      ]
+     }
     }
    ],
    "built": [
