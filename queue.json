@@ -109056,13 +109056,15 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-client-reserve",
    "host": "MacBook-Pro",
    "added": "2026-12-01T03:07:48Z",
-   "updated": "2026-12-01T03:11:21Z",
+   "updated": "2026-12-01T03:11:24Z",
    "note": "",
    "rebases_after": [
-    19700
+    19700,
+    19623
    ],
    "pair_reasons": {
-    "19700": "Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it"
+    "19700": "Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it",
+    "19623": "Main, 2026-11-30: #19623 only records why a session's account switched, beside the restriction this PR extends; combined form keeps both; whichever merges second rebases"
    }
   }
  ],
