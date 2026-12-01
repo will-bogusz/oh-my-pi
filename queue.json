@@ -102558,7 +102558,20 @@
    ],
    "advanced": "2026-11-21T18:43:26Z",
    "opened": "2026-11-18T02:55:18Z",
-   "readied": "2026-11-18T02:55:45Z"
+   "readied": "2026-11-18T02:55:45Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-01T04:16:22Z",
+     "reason": "Main, 2026-12-01: main's condensed usage-cli suite dropped the codexTeamLockPath helper; the balance_spent test computes the same lock path inline as main's neighbouring lock test does",
+     "old": "edc23d59dc0816557888696f8317a3f6526c935e",
+     "new": "ef971be6a5cda02d771ec68f90b24b5a56e5b55a",
+     "dropped": {
+      "packages/coding-agent/test/usage-cli.test.ts": [
+       "\t\tawait withFileLock(codexTeamLockPath(), async () => {"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "broker-shutdown-refresh-save",
