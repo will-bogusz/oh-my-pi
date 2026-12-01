@@ -104498,6 +104498,12 @@
       ]
      }
     }
+   ],
+   "push_anyway_overrides": [
+    {
+     "at": "2026-12-01T00:59:11Z",
+     "reason": "Main, 2026-12-01: v19.4.0 release round go; CHANGELOG-only conflict with main; body edits for stale main wording go with it"
+    }
    ]
   },
   {
