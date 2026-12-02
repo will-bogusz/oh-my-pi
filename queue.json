@@ -109322,7 +109322,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-02T10:36:21Z",
+  "checked": "2026-12-02T11:06:43Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -109392,15 +109392,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-11-25T10:52:11Z",
-    "kind": "conflict",
-    "label": "#19700",
-    "title": "feat(ai): reserve per usage limit in account policies",
-    "files": [
-     "packages/ai/src/auth/select.ts"
-    ]
-   },
    {
     "at": "2026-11-25T15:56:02Z",
     "kind": "openable",
@@ -119196,7 +119187,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-02T10:06:19.506381Z",
+  "at": "2026-12-02T11:06:43.821664Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
