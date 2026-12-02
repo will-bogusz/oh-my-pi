@@ -109420,7 +109420,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/retry-hint-hours-minutes",
    "host": "MacBook-Pro",
    "added": "2026-12-02T21:50:42Z",
-   "updated": "2026-12-02T22:01:36Z",
+   "updated": "2026-12-02T22:07:03Z",
    "note": "",
    "built": [
     {
@@ -109475,7 +109475,8 @@
     }
    ],
    "opened": "2026-12-02T22:01:07Z",
-   "readied": "2026-12-02T22:01:36Z"
+   "readied": "2026-12-02T22:01:36Z",
+   "advanced": "2026-12-02T22:07:03Z"
   }
  ],
  "watch": {
