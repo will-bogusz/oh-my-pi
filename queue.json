@@ -109414,13 +109414,13 @@
    "needs": [],
    "base": "2c974c4c298004bdfd06ec43e153c5c7afabf1f8",
    "body": "bodies/retry-hint-hours-minutes.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 21471,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/retry-hint-hours-minutes",
    "host": "MacBook-Pro",
    "added": "2026-12-02T21:50:42Z",
-   "updated": "2026-12-02T21:58:49Z",
+   "updated": "2026-12-02T22:01:07Z",
    "note": "",
    "built": [
     {
@@ -109473,7 +109473,8 @@
      "host": "MacBook-Pro",
      "tree": "c2a3127bf88529c6aa47339e20858518c40aa4da"
     }
-   ]
+   ],
+   "opened": "2026-12-02T22:01:07Z"
   }
  ],
  "watch": {
