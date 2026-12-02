@@ -108141,6 +108141,22 @@
      "at": "2026-12-01T00:58:02Z",
      "reason": "Main, 2026-12-01: v19.4.0 release round go; CHANGELOG-only conflict with main; body edits for stale main wording go with it"
     }
+   ],
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-02T20:46:00Z",
+     "reason": "QueueSixty, 2026-12-02: the 4 lines are the old single-closure contained_or form; #20177 merged contained_root(root, lookup, send), so they become the recorded [20177] pair form (contained_or<A>(root, refused, lookup, send)); range-diff checked, Main's go",
+     "old": "b710232dbc197b8d72011dbbf45623e19d982d9f",
+     "new": "c0aef8a6329fde9bbdf18e20857d2964ae4e1740",
+     "dropped": {
+      "crates/natives/src/desktop/win32/ax.rs": [
+       "\t\tSelf::contained_or(root, |_, refusal| Err(refusal), call)",
+       "\tfn contained_or(",
+       "\t\t\tOk(()) => call(),",
+       "\t\tSelf::contained_or(root, refused, || match action.as_str() {"
+      ]
+     }
+    }
    ]
   },
   {
