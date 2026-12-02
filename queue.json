@@ -109480,14 +109480,10 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-02T21:51:17Z",
+  "checked": "2026-12-02T22:22:12Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
-   "retry-hint-hours-minutes": {
-    "since": "2026-12-02T21:51:17Z",
-    "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes"
-   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -109534,7 +109530,8 @@
    20019,
    20178,
    20179,
-   21223
+   21223,
+   21471
   ],
   "post_merge": {
    "18632": {
@@ -109762,6 +109759,13 @@
     "kind": "openable",
     "id": "retry-hint-hours-minutes",
     "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes"
+   },
+   {
+    "at": "2026-12-02T22:22:12Z",
+    "kind": "unopenable",
+    "id": "retry-hint-hours-minutes",
+    "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes",
+    "why": "opened as #21471"
    }
   ]
  },
@@ -119142,12 +119146,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-02T21:51:18.343138Z",
+  "at": "2026-12-02T22:22:13.085633Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 0,
-   "left": 8
+   "used": 1,
+   "left": 7
   },
   "rows": [
    {
@@ -119245,6 +119249,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-11-22T15:37:36Z"
+   },
+   {
+    "id": "retry-hint-hours-minutes",
+    "label": "#21471",
+    "number": 21471,
+    "state": "open",
+    "area": "other",
+    "priority": "P1",
+    "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-02T22:01:04Z"
    },
    {
     "id": "x11-xtest-release",
@@ -120471,23 +120492,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-11-20T18:38:26Z"
-   },
-   {
-    "id": "retry-hint-hours-minutes",
-    "label": "retry-hint-hours-minutes",
-    "number": null,
-    "state": "queued",
-    "area": "other",
-    "priority": null,
-    "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-02T21:50:42Z"
    },
    {
     "id": "stats-live-appends",
