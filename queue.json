@@ -109410,7 +109410,7 @@
    "branch": "will/retry-hint-hours-minutes",
    "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes",
    "area": "other",
-   "priority": null,
+   "priority": "P1",
    "needs": [],
    "base": "2c974c4c298004bdfd06ec43e153c5c7afabf1f8",
    "body": "bodies/retry-hint-hours-minutes.md",
@@ -109420,7 +109420,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/retry-hint-hours-minutes",
    "host": "MacBook-Pro",
    "added": "2026-12-02T21:50:42Z",
-   "updated": "2026-12-02T22:07:03Z",
+   "updated": "2026-12-02T22:22:08Z",
    "note": "",
    "built": [
     {
