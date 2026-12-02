@@ -106901,14 +106901,14 @@
    ],
    "base": "6c731b0f1b948a294faf84e7cc6ba325ffcc2b80",
    "body": "bodies/win-popup-foreground.md",
-   "state": "open",
+   "state": "merged",
    "pr": 20177,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-popup-foreground",
    "host": "MacBook-Pro",
    "added": "2026-11-20T04:47:55Z",
-   "updated": "2026-12-02T19:13:11Z",
-   "note": "",
+   "updated": "2026-12-02T19:13:32Z",
+   "note": "squash-merged with maintainer revisions in 004cc6219d0",
    "rebases_after": [
     19814,
     19849,
@@ -107051,7 +107051,8 @@
      "at": "2026-12-01T00:52:21Z",
      "reason": "Main, 2026-12-01: v19.4.0 release round go; CHANGELOG-only conflict with main; body edits for stale main wording go with it"
     }
-   ]
+   ],
+   "merged_by": "Brit"
   },
   {
    "id": "win-uia-set-patterns",
