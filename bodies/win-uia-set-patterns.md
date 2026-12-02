@@ -20,7 +20,7 @@ Reading order: `Win32Ax::set_number_or_item` and its slider and selection helper
 `ValuePattern` was absent, the only pattern `set_value` asked for; no write ran.
 
 Decisions:
-- Each mutating pattern call checks that the control's window owns the foreground, since it would otherwise bring the window forward. Behind other windows it sends nothing (`BackgroundUnavailable`), including WPF in a WinForms `ElementHost` (details below). A control offering neither `RangeValue` nor `Selection` still fails without writing, with a clearer error.
+- Each mutating pattern call checks that the control's window owns the foreground, since it would otherwise bring the window forward. Behind other windows it sends nothing (`BackgroundUnavailable`), including WPF in a WinForms `ElementHost` (details below). A window switch during the provider's pattern lookup is refused the same way, with nothing sent. A control offering neither `RangeValue` nor `Selection` still fails without writing, with a clearer error.
 - A slider takes a plain decimal number in its range; a combo box or list selects the exposed item named exactly the text. Each is read back: a different reading is `AxFailed`, an unreadable one after the write `AxUnconfirmed`. In a multiple-selection list, a write that would replace other selected items is refused with nothing changed; `main` could not do that write at all. Select the item with a press or click instead.
 - Win32 trackbars and combo boxes, which have their own windows, keep their routes.
 - `docs/tools/computer.md` states the accepted inputs, the in-front requirement and what `AxUnconfirmed` means here; the model prompt is left to one sampled change covering scroll, the dispatch fence and `setValue`.
@@ -48,15 +48,16 @@ In a combined natives tree before v19.4.0, the test (with additional rows for wi
 
 </details>
 
-Three unit tests pin these codes; each fails with its code reverted to `InputFailed`. At `766e314b82c` (the head's code) the live test and the desktop unit tests pass on a GitHub-hosted windows-latest runner.
+Three unit tests pin these codes; each fails with its code reverted to `InputFailed`. At `d2c8d285597`, rebased on #20177, the live test and desktop unit tests pass on windows-latest.
 
-`scripts/rust-check` on Windows (cargo-xwin), Linux and macOS: clippy and rustfmt pass on this branch's lines at `4b781b170a8`, whose Rust diff this head `a4bd17a1fbc` keeps unchanged. `bun check` was not run: the diff is Rust and docs only.
+`scripts/rust-check` on Windows (cargo-xwin), Linux and macOS: clippy and rustfmt pass at `9d664f0f69d`, whose Rust diff this head keeps. `bun check` was not run: the diff is Rust and docs only.
 
 ---
 
 - [ ] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
+
 
 
 
