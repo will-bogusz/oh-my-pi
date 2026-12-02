@@ -120808,5 +120808,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "retry-hint-hours-minutes",
+  "token": "22623296f45144ea8b0a0855632f5c93",
+  "host": "MacBook-Pro",
+  "at": "2026-12-02T22:00:01Z"
  }
 }
