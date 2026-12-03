@@ -1,6 +1,5 @@
 ## What
 
-<!-- Will: confirm own-words -->
 My agents kept writing Playwright chains like `button >> nth=0` in the browser tool and got back a raw "not a valid selector" error, so I made the existing Playwright-only check catch them and say what to write instead.
 
 | Selector | `main` (Chromium / Tern, WebKit) | This PR |
