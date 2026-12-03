@@ -109480,7 +109480,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-03T10:07:11Z",
+  "checked": "2026-12-03T11:09:03Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -109580,12 +109580,6 @@
       "addressed_by": 18658
      }
     ]
-   },
-   "21190": {
-    "title": "fix(catalog): price Devin SWE-2.1 at its published token rate",
-    "merge_commit": "359535332bdabedae4b04c812231cf9830d33d46",
-    "merged_at": "2026-12-01T10:49:53Z",
-    "findings": []
    }
   },
   "events": [
@@ -119200,7 +119194,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-03T10:07:12.374040Z",
+  "at": "2026-12-03T11:09:04.054888Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
