@@ -109480,7 +109480,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-03T01:26:11Z",
+  "checked": "2026-12-03T01:56:44Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -109506,6 +109506,13 @@
     "title": "feat(ai,coding-agent): record why a session's OAuth account switched",
     "files": [
      "packages/ai/test/auth-storage-account-reclaim.test.ts"
+    ]
+   },
+   "#21223": {
+    "since": "2026-12-03T01:56:44Z",
+    "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
+    "files": [
+     "packages/ai/src/auth/usage-report.ts"
     ]
    }
   },
@@ -109766,6 +109773,15 @@
     "id": "retry-hint-hours-minutes",
     "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes",
     "why": "opened as #21471"
+   },
+   {
+    "at": "2026-12-03T01:56:44Z",
+    "kind": "conflict",
+    "label": "#21223",
+    "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
+    "files": [
+     "packages/ai/src/auth/usage-report.ts"
+    ]
    }
   ]
  },
@@ -119146,7 +119162,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-03T01:26:12.548059Z",
+  "at": "2026-12-03T01:56:44.764540Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -119514,8 +119530,10 @@
     "area": "auth-gateway",
     "priority": "P2",
     "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
-    "action": "keep",
-    "reasons": [],
+    "action": "rebase",
+    "reasons": [
+     "conflicts with main in packages/ai/src/auth/usage-report.ts"
+    ],
     "note": "accepted pair with #19700: Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it; accepted pair with #19623: Main, 2026-11-30: #19623 only records why a session's account switched, beside the restriction this PR extends; combined form keeps both; whichever merges second rebases",
     "over": [],
     "paired": [
