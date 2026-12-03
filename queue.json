@@ -109540,9 +109540,15 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-frame-size-devin",
    "host": "MacBook-Pro",
    "added": "2026-12-03T22:41:58Z",
-   "updated": "2026-12-03T22:42:03Z",
+   "updated": "2026-12-03T22:42:06Z",
    "note": "",
-   "kind": "fix"
+   "kind": "fix",
+   "rebases_after": [
+    19880
+   ],
+   "pair_reasons": {
+    "19880": "Main for Will, 2026-12-03: the frame-size axis and resolver are byte-identical to #19880's by design; snapcompact.ts idealShapeVariant and the catalog README conflict textually. Whichever merges first, the other rebases: keep the Devin Carbon/Hydrogen 1568 rule and #19880's table move, regenerate rules.json"
+   }
   }
  ],
  "watch": {
