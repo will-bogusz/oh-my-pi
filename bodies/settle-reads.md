@@ -12,7 +12,7 @@ A click whose fetch answers after 300, 800 or 2000 ms, read at once with `tab.te
 | request never answers | 20/20 "Loading", 1 ms | 20/20 "Loading" at the bound, 3007 ms |
 | read with no action before it | no wait | no wait |
 
-The first page read after an action waits, rather than reading speculatively. Tab content/capture/query reads, frame reads and element reads share that boundary; concurrent reads share one wait. Internal action reads do not consume it. `cookies()`, `storage()` and `waitFor*` keep main's behavior; Chromium `tab.url()` becomes asynchronous inside `tab.run` (below).
+The first page read after an action waits, rather than reading speculatively. Tab content/capture/query reads, frame reads and element reads share that boundary, as do v19.4.2's `tab.form()` and `tab.pageDialogs()` (form controls and dialogs an action can change; `tab.fetchFile()` does not wait); concurrent reads share one wait. Internal action reads do not consume it. `cookies()`, `storage()` and `waitFor*` keep main's behavior; Chromium `tab.url()` becomes asynchronous inside `tab.run` (below).
 
 ## Why
 
@@ -20,7 +20,7 @@ In model runs before v19.4.0, 15 of 27 action-then-read cells on Opus 5.5 used `
 
 ## Breaking change
 
-Inside `tab.run`, Chromium `tab.url()` now returns a promise, since it waits like the other reads: `tab.url().includes(…)` throws there and needs `await`. cmux and Tern keep a string. Direct `tab.url()` calls are unchanged for callers because they were already awaited. The CHANGELOG files it under Breaking Changes.
+Inside `tab.run`, Chromium `tab.url()` now returns a promise: `tab.url().includes(…)` needs `await`. cmux and Tern keep a string; direct calls were already awaited. The CHANGELOG files it under Breaking Changes.
 
 ## Open questions
 
@@ -29,11 +29,12 @@ Inside `tab.run`, Chromium `tab.url()` now returns a promise, since it waits lik
 
 ## Testing
 
-`bun test packages/coding-agent/test/tools/browser-observe.test.ts`, `browser reads after an action`: fetches Chromium delays by 300, 800 and 2000 ms (`page.emulateNetworkConditions`, no server sleeps or test clocks), a never-answering request (a response landing at 1.5 s shows the read waited past it), a read with no action while a request is in flight, a request opened before the action, two reads issued together, and an element id reused across calls after an action. On v19.3.0 (`828ffec8b12`), the delayed fetches, the never-answering request and the reads issued together failed on main; the other three pin what must not change. The table is that zero-model probe through the browser prelude against headless Chrome for Testing, 20 reps per row. On ed5c9c16b8d, combined-tree observe tests: 10→17; nav-frames: 14→15, all passing; `check:ts` 0. The checked `bun check` below records the v19.3.0 result.
+`bun test packages/coding-agent/test/tools/browser-observe.test.ts`, `browser reads after an action`: fetches Chromium delays by 300, 800 and 2000 ms (`page.emulateNetworkConditions`), a never-answering request, a read with no action while a request is in flight, a request opened before the action, two reads issued together, and an element id reused across calls after an action. On v19.3.0 (`828ffec8b12`), the delayed fetches, the never-answering request and the reads issued together failed on main; the other three pin what must not change. The table is that zero-model probe through the browser prelude against headless Chrome for Testing, 20 reps per row. A handle `click({ waitUnobscured })` row fails if the read wrapping drops main's `waitUnobscured` argument. On v19.4.2 (`52b733a8e78`) observe and nav-frames pass (32/0), and `check:ts` passes in the combined tree. The checked `bun check` below records the v19.3.0 result.
 
 ---
 
 - [x] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
+
 
