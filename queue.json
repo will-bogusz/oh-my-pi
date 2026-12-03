@@ -109481,7 +109481,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-03T14:13:46Z",
+  "checked": "2026-12-03T15:15:19Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -109535,13 +109535,7 @@
    }
   },
   "merged_through": "2026-12-03T12:50:32Z",
-  "unreleased": {
-   "21471": {
-    "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes",
-    "merge_commit": "fec8d9c31df50c1427f7c706701c4873c109c308",
-    "merged_at": "2026-12-03T12:50:32Z"
-   }
-  },
+  "unreleased": {},
   "ready": [
    19195,
    19513,
@@ -109834,6 +109828,13 @@
     "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes",
     "merged_by": "H4vC",
     "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-03T15:15:19Z",
+    "kind": "released",
+    "number": 21471,
+    "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes",
+    "tag": "v19.4.2"
    }
   ]
  },
@@ -119214,8 +119215,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-03T15:12:28.921163Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-03T15:15:20.396926Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -120563,7 +120564,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
