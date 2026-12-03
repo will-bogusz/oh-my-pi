@@ -105092,6 +105092,17 @@
        "\t\t\t\t(frame.font ?? \"5x8\") === tier.font &&"
       ]
      }
+    },
+    {
+     "at": "2026-12-03T22:46:21Z",
+     "reason": "StackRework, 2026-12-03: the dropped line is the un-awaited scanRenderability call, replaced by its awaited form after main made it async (19.4.2)",
+     "old": "e89a3679bebb38eda46e40797bbf821245d7cdf1",
+     "new": "9e1298dc59739d4075551698d012b2a2c6479c1d",
+     "dropped": {
+      "packages/coding-agent/src/session/session-maintenance.ts": [
+       "\t\t\tif (!snapcompact.scanRenderability(source).isSafe) return \"undrawable\";"
+      ]
+     }
     }
    ]
   },
