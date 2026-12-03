@@ -15,7 +15,7 @@ One catalog axis beside 796d069236b's `snapcompact-variant`: `snapcompact-frame-
 | Neon, not in the rule | .943 | .975 | +.032 [−.013, +.076] | .86 → .94 |
 
 - Most pages of a long archive use the denser middle grid (`8on16-bw`). Hydrogen read those at .924 at 1568 px and .677 at 2048 px.
-- omp's cost estimate for Carbon's calls: $0.60 on 1568 px pages against $1.28 on 2048 px, with half the output tokens.
+- omp's mean estimated cost per successful Carbon call: $0.60 on 1568 px pages against $1.28 on 2048 px, with half the output tokens.
 - The price is history. A real compaction of a 1.32M-char coding history for either model at default budgets: `main` keeps all of it on 41 pages at 2048 px (11.9 MB, where the 12 MB frame byte budget binds); this PR keeps 1.13M on 60 pages at 1568 px (10.2 MB, where omp's 60-image cap for Devin's own endpoint binds), dropping 192k chars (15%).
 - Glyphs come from the installed font. Hydrogen in DejaVu Sans Mono, as an Ubuntu host picks it: .842 → .949, +.108 [+.044, +.171]. DejaVu and Menlo both derive from Bitstream Vera Sans Mono, so this covers those two defaults, not a different-looking face such as Consolas.
 - Limits: one rep; Carbon on two of three archives and in Menlo only, as Devin rate-limits it; measured through Devin only.
@@ -33,4 +33,4 @@ The axis and resolver are the same code as in #19880, which moves the rest of `M
 
 - [ ] `bun check` passes
 - [x] Tested locally
-- [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
+- [ ] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
