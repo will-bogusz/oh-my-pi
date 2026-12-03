@@ -1,56 +1,36 @@
 ## What
 
-I moved snapcompact's per-model frame shapes out of a regex table in TypeScript and into the catalog's KDL rules, where the rest of the per-model image policy already lives, without changing the shape any built catalog model gets.
+I moved the rest of snapcompact's frame shapes into the catalog, next to the `snapcompact-variant` rule 796d069236b added for Opus 5.5 and Terra, so the regex table is gone and no bundled catalog model changes shape.
 
-Each reading model gets the frame layout it reads best. That was a first-match regex over the model id in `snapcompact.ts`; it now comes from two catalog rules, resolved through the model's catalog identity on its host, like `image-max-edge`:
+796d069236b put the grid in KDL for two models and left the rest on `MODEL_VARIANTS` (a regex over the model id) and a TypeScript check for high-res Claude. Those rows now use the same axis, plus the frame size the axis doc leaves to "the reader's resolution tier":
 
 | Rule | Sets | Unassigned |
 |---|---|---|
-| `snapcompact-variant` | the layout of the archive's frames | `8on22-bw` |
-| `snapcompact-frame-size` | the frame edge, for models that read larger frames at no extra cost (Claude Opus 4.7+/Fable/Mythos: 1932, Gemini: 2048) | the layout's own 1568 |
+| `snapcompact-variant` | the grid | the wire family's grid, as on `main` |
+| `snapcompact-frame-size` (new) | the edge for a tier that reads larger frames at no extra cost: Opus 4.7+/Fable/Mythos 1932, Gemini 2048 | the grid's own |
 
-The catalog is the bottom layer under #19591's per-model field (by ryanskidmore), as with `image-count-budget`, where a configured `Model` field wins over the axis:
+The frame-size axis also ships alone in #21623.
 
-| `resolveShape()` takes, first match | Set by |
-|---|---|
-| an explicit `snapcompact.shape` setting | the user |
-| the model's `snapcompactShape`, with its frame size or the variant's own | models.yml, `modelOverrides`, an extension |
-| these rules (the regex on `main`) | the catalog, per lineage and host |
-| `8on22-bw` | default |
+Precedence is `main`'s: `snapcompact.shape` setting > the model's `snapcompactShape` (#19591) > these rules > the wire family's grid. The Opus 5.5 and Terra pins resolve as before.
 
-`image-max-edge` still caps every frame, and billing still follows the reader's image rule. The denser middle of a long archive stays `8on16-bw` for every reader, as on `main`.
-
-**Beyond the migration:** a custom model now gets the shape of the lineage the catalog classifies it as. On `main` a gateway model `my-opus` with `requestModelId: claude-opus-5-5` got `8on22-bw` at 1568px; here it gets Claude's `11on16-bw` at 1932px.
-
-Reading order: `axes.ts`, `classes/*.kdl`, `providers/snapcompact-shape.kdl` (wire fallback and residue), `resolveSnapcompactShape` in `image-tokenization.ts`, then `resolveShape` in `snapcompact.ts`.
+**Beyond the move:** a model whose id names no lineage gets the frames of the lineage the catalog classifies it as, as Claude already does on `main`. A custom `house-vision-model` classified as Gemini 3.5 gets 2048 px; on `main`, 1568. Keeping `main` here means keeping an id match.
 
 ## Why
 
-`AGENTS.md` keeps model-conditional policy out of TypeScript, and this was snapcompact's last such table. A regex reads only the model id; three measured results need more, and each lands as its own follow-up on these rules:
+`AGENTS.md` keeps model-conditional policy out of TypeScript, and this was snapcompact's last regex table; it also cannot scope anything to a host.
 
-| Measured | The rule needs |
-|---|---|
-| 337 of the 7,757 models below get another lineage's layout: Devin Fusion pairings matched by their sidekick's name, OpenAI o-series behind Anthropic-compatible gateways, GLM rows whose ids omit "glm" | the catalog identity, which already prices their frames |
-| Gemini 4 Carbon on Devin copies 85% of dense archive lines exactly at 1568px, 23% at 2048px; measured only on Devin and Factory Droid | a per-host frame size |
-| DeepSeek V4.1 Flash answers archive questions at .535 F1 from frames, .919 from the archive's text | a "no frames" rule |
-
-`snapcompactShape` is one user's override for one model; the rules are omp's defaults, which nobody should have to configure.
-
-- Two scalar axes, not one object: each cascades on its own, so a host override sets only the frame size.
-- The wire fallback (Anthropic Messages and Bedrock read Claude's layout) is an `on-api` rule at `priority=-1`, as `image-tokenization` does it.
-- Where the regex and the catalog identity disagree, residue in `providers/snapcompact-shape.kdl` keeps the regex's result, so no shape changes here; the first follow-up removes it.
-- Rejected: `*claude*`-style globs on every wire, which would move id matching into KDL.
-
-Removed: `idealShapeVariant()` and `IdealShape`.
+- The size is its own scalar axis so a host rule can set only the size and keep the lineage's grid. On the old bitmap-font renderer, Gemini 4 models on Devin read 1568 px frames more exactly than 2048 px; that predates installed fonts, and any host rule is its own PR.
+- Where the regex and the lineage disagree today (unclassified Kimi/GLM rows, o-series behind Anthropic-compatible gateways, Abliteration's GLM rows, DeepClaude), `// residue:` rules keep the regex's result.
 
 ## Testing
 
-- `resolveShape()` on `main` and here for every bundled model plus every discovered-model cache on this machine (48 providers): 7,757 built models, 0 differ in layout, frame size, token estimate or detail hint, with or without a configured `snapcompactShape`. A target without catalog identity (`{ api, id }`, even with `provider`) can differ: 563 ids, 525 of them Devin Fusion. omp's callers pass the built model.
-- `bun test packages/snapcompact/test` (123 pass), including `my-opus` (fails on `main`: `Expected: 11, Received: 8`) and a configured shape beating Opus 5.5's 1932px rule (fails with the two swapped).
-- `bun test packages/catalog/test` (1,421 pass); `coding-agent` and `tui` snapcompact suites pass but two cases that fail on `main` too.
+- `resolveShape()` on `main` and here for 7,475 distinct models: every bundled catalog model plus the cached rows on this machine that differ from them. All 7,475 match in grid, size, token estimate and detail hint with a configured `snapcompactShape`, and 7,427 without. The 48 others are Devin Fusion pairings in old cache snapshots, written before `main` stopped discovering them (0ba99d7b351).
+- `bun test packages/snapcompact/test` (168 pass); the `house-vision-model` row fails on `main` (1568, expected 2048).
+- `bun test packages/catalog/test` with the `precheck --affected-tests` files (2,017 pass) and the coding-agent snapcompact and compaction suites (419) pass.
 
 ---
 
-- [x] `bun check` passes (catalog and snapcompact typecheck, oxlint, oxfmt)
+- [x] Catalog and snapcompact typecheck, oxlint and oxfmt pass
 - [x] Tested locally
 - [x] CHANGELOG updated
+
