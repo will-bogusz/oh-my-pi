@@ -118566,8 +118566,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-03T16:26:27.226860Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-03T16:47:30.954787Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -119036,7 +119036,7 @@
     "action": "wait",
     "reasons": [
      "conflicts with #19195 in docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
-     "conflicts with #20019 in packages/coding-agent/src/prompts/tools/computer.md",
+     "conflicts with #20019 in docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with #19870 in packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts"
@@ -119107,6 +119107,7 @@
     "reasons": [
      "held: Main, 2026-11-18: rework against #19195's new drag logic after it merges (not a mechanical restack; drag_control.rs moved)",
      "needs #19195 (open)",
+     "conflicts with #20019 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with #19870 in packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax/drag_control.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md"
@@ -119115,6 +119116,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#20019",
      "#19531",
      "#19870"
     ],
@@ -119134,6 +119136,7 @@
     "action": "wait",
     "reasons": [
      "conflicts with #19195 in docs/computer-use.md",
+     "conflicts with #20019 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
@@ -119142,6 +119145,7 @@
     "paired": [],
     "blocked_by": [
      "#19195",
+     "#20019",
      "#19531"
     ],
     "needs": [],
@@ -119415,6 +119419,7 @@
     "reasons": [
      "held: Main, 2026-11-18: needs an independent review and a VM row before it can open; no work on it now",
      "conflicts with #19195 in docs/computer-use.md",
+     "conflicts with #20019 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
@@ -119423,6 +119428,7 @@
     "paired": [],
     "blocked_by": [
      "#19195",
+     "#20019",
      "#19531"
     ],
     "needs": [],
@@ -119521,7 +119527,7 @@
      "held: Main for InputDiffFix, 2026-11-12: held; the fix round failed two Opus acceptance lines fixed beforehand (Finder steps 1.47x, Automator tokens 1.26x vs main); code branch stays local and unpushed; see note",
      "needs computer-ui-quiet (queued)",
      "conflicts with #19195 in docs/computer-use.md, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
-     "conflicts with #20019 in docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md",
+     "conflicts with #20019 in docs/computer-use.md, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with #20178 in docs/tools/computer.md",
      "conflicts with #20179 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
@@ -119627,7 +119633,7 @@
     "reasons": [
      "held: Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check | Main 2026-11-12: before it opens, the waiting-key-chord case with the cursor actually drawn (20 trials at a 20 s deadline; CursorDemo's cursor-on arm never drew one, and an early run on the combined tree returned 'Cancelled, input may be partial' 11/11, unexplained), on the polished branch will/desktop-cursor-polish.",
      "conflicts with #19195 in docs/computer-use.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
-     "conflicts with #20019 in docs/tools/computer.md",
+     "conflicts with #20019 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with #20178 in docs/tools/computer.md",
      "conflicts with #20179 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
@@ -119874,7 +119880,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
