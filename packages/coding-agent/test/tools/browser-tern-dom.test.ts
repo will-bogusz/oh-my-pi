@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, it, spyOn } from "bun:test";
 import * as os from "node:os";
 import { RunOutput } from "@oh-my-pi/pi-coding-agent/tools/browser/run-output";
-import { type DomQuery, domQueryFor } from "@oh-my-pi/pi-coding-agent/tools/browser/tern/dom";
+import { type DomQuery, domQueryFor, HANDLE_ATTRIBUTE } from "@oh-my-pi/pi-coding-agent/tools/browser/tern/dom";
 import { parseTernSelector, type TernSelector } from "@oh-my-pi/pi-coding-agent/tools/browser/tern/selectors";
-import { TernTab } from "@oh-my-pi/pi-coding-agent/tools/browser/tern/tern-tab";
+import { TernElementHandle, TernTab } from "@oh-my-pi/pi-coding-agent/tools/browser/tern/tern-tab";
 import { TernSocketClient } from "@oh-my-pi/pi-coding-agent/tools/browser/tern/wire";
+import { rejectionOf } from "../helpers/rejection";
 import { type FakeAnswer, type FakeDaemon, startFakeDaemon } from "./tern-fake-daemon";
 
 type Fields = Record<string, unknown>;
@@ -198,24 +199,33 @@ describe("TernTab on native DOM reads", () => {
 	});
 
 	it("spends one re-centring wheel on a covered element, then names what covers it", async () => {
-		const { fake, tab } = await actionTab(() => ({
-			state: "covered",
-			node: BUTTON,
-			point: [40, 20],
-			scroll: { at: [400, 300], dx: 0, dy: -80 },
-			coveredBy: { ref: "e1-8", tag: "div", role: "dialog", name: "Cookies", states: [], rect: [0, 0, 800, 60] },
-		}));
+		const cover = { ref: "e1-8", tag: "div", role: "dialog", name: "Cookies", states: [], rect: [0, 0, 800, 60] };
+		const { fake, tab } = await nativeTab(request =>
+			request.read === "query"
+				? request.by === "ref"
+					? {
+							nodes: [{ ...cover, attributes: { class: "banner consent open" }, text: "We use\ncookies." }],
+							total: 1,
+						}
+					: query
+				: {
+						state: "covered",
+						node: BUTTON,
+						point: [40, 20],
+						scroll: { at: [400, 300], dx: 0, dy: -80 },
+						coveredBy: cover,
+					},
+		);
 		actionBudget(tab, 150);
-		await expect(tab.click("#under")).rejects.toThrow(
-			/tab\.click\("#under"\) timed out after \d+ms: the element is covered by div\[role=dialog\] "Cookies" \(1 match\(es\)\)/,
+		const error = await rejectionOf(tab.click("#under"));
+		expect(String(error)).toMatch(
+			/tab\.click\("#under"\) timed out after \d+ms: the element is covered by div\.banner\.consent\[role=dialog\] "Cookies" saying "We use cookies\." \(1 match\(es\)\)/,
 		);
 		expect(inputEvents(fake)).toEqual([[{ type: "wheel", x: 400, y: 300, dx: 0, dy: -80, mods: [] }]]);
 	});
 
 	it.each([
-		["hidden", "the element is not visible (1 match(es))"],
 		["disabled", "the element is disabled (1 match(es))"],
-		["notEditable", "the element is not editable (1 match(es))"],
 		["unstable", "the element keeps moving (1 match(es))"],
 		["offViewport", "the element is outside the viewport (1 match(es))"],
 		["detached", "no element matches (wrong page or selector?) (0 match(es))"],
@@ -223,6 +233,41 @@ describe("TernTab on native DOM reads", () => {
 		const { fake, tab } = await actionTab(() => ({ state, node: BUTTON }));
 		actionBudget(tab, 150);
 		await expect(tab.click("#x")).rejects.toThrow(why);
+		expect(trace(fake)).not.toContain("input");
+	});
+
+	const FIELD = {
+		ref: "e1-6",
+		tag: "input",
+		role: "textbox",
+		name: "Email",
+		states: ["readonly"],
+		rect: [20, 40, 120, 20],
+	};
+	it.each([
+		["hidden", (tab: TernTab) => tab.click("#x"), 'tab.click("#x")', "the element is not visible: display:none"],
+		[
+			"notEditable",
+			(tab: TernTab) => new TernElementHandle(tab, { engine: "ref", ref: FIELD.ref }, null).fill("x"),
+			"handle.fill()",
+			'the element is not editable: input#email[role=textbox] "Email" is read-only',
+		],
+	] as const)("says why an element stays %s, under the call the model made", async (state, act, call, why) => {
+		const { fake, tab } = await nativeTab(
+			request =>
+				request.read === "query"
+					? { nodes: [{ ...FIELD, attributes: { id: "email", [HANDLE_ATTRIBUTE]: "t1" } }], total: 1 }
+					: { state, node: FIELD },
+			{
+				markAll: () => ["t1"],
+				read: args => (args[1] === "hiddenReason" ? "display:none" : null),
+				unmark: () => null,
+			},
+		);
+		actionBudget(tab, 150);
+		const message = String(await rejectionOf(act(tab)));
+		expect(message).toContain(`${call} timed out after`);
+		expect(message).toContain(`: ${why} (1 match(es))`);
 		expect(trace(fake)).not.toContain("input");
 	});
 

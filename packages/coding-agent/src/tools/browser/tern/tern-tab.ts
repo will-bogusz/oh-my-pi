@@ -313,6 +313,8 @@ const KIT_CALL =
 const RESOLVE_STABLE_UPDATES = 2;
 /** How long one native `resolve` waits for a stable rect before omp asks again. */
 const RESOLVE_SETTLE_MS = 1_000;
+/** How long the reads naming why a native target was refused may take once its action gave up. */
+const REFUSAL_DETAIL_MS = 1_000;
 /** Wheels one native target may spend bringing its element into view. */
 const SCROLL_WHEEL_LIMIT = 8;
 /** How long past its own timeout a native `wait` may take to answer. */
@@ -386,6 +388,8 @@ interface TargetFailure {
 	reason: TernTargetFailure;
 	count: number;
 	detail?: string;
+	/** Native reads: the node the refusal is about (the cover, for `covered`), whose detail the reply leaves out. */
+	subject?: DomNode;
 }
 
 /** The error of an action whose element did not become actionable within `elapsedMs`. */
@@ -398,11 +402,11 @@ function targetTimeout(label: string, elapsedMs: number, failure?: TargetFailure
 			: failure.reason === "covered"
 				? `the element is covered by ${failure.detail ?? "another element"}`
 				: failure.reason === "hidden"
-					? "the element is not visible"
+					? `the element is not visible${failure.detail ? `: ${failure.detail}` : ""}`
 					: failure.reason === "disabled"
 						? "the element is disabled"
 						: failure.reason === "notEditable"
-							? "the element is not editable"
+							? `the element is not editable${failure.detail ? `: ${failure.detail}` : ""}`
 							: failure.reason === "offViewport"
 								? "the element is outside the viewport"
 								: "the element keeps moving";
@@ -2076,7 +2080,11 @@ export class TernTab implements InProcessRunTab {
 					// A dead ref never names an element again.
 					if (spec.engine === "ref") break;
 				} else {
-					last = { reason: resolved.state, count: found.count };
+					last = {
+						reason: resolved.state,
+						count: found.count,
+						subject: resolved.state === "covered" ? resolved.coveredBy : resolved.node,
+					};
 					if (resolved.state === "covered" && resolved.coveredBy) {
 						last.detail = describeDomNode(resolved.coveredBy);
 					}
@@ -2106,8 +2114,50 @@ export class TernTab implements InProcessRunTab {
 				await untilAborted(this.#signal, () => Bun.sleep(delay));
 				delay = Math.min(250, Math.round(delay * 1.5));
 			}
-			throw targetTimeout(label, Date.now() - started, last);
+			const elapsedMs = Date.now() - started;
+			if (last?.subject) {
+				last.detail = (await this.#refusalDetail(last.reason, last.subject, frame, outer)) ?? last.detail;
+			}
+			throw targetTimeout(label, elapsedMs, last);
 		});
+	}
+
+	/**
+	 * What a native refusal's reply leaves out, read once its action gave up: why a hidden element is hidden (its
+	 * computed style, through the kit), which element refused typing and whether it is read-only or disabled, and the
+	 * id, classes and text of a cover. The reads run in `outer`, the scope the action was called in, since the
+	 * action's own deadline has passed. Undefined when they fail or add nothing.
+	 */
+	async #refusalDetail(
+		reason: TernTargetFailure,
+		subject: DomNode,
+		frame: FramePath,
+		outer: { deadline: number; signal?: AbortSignal } | undefined,
+	): Promise<string | undefined> {
+		const ref = subject.ref;
+		if (ref === undefined || this.#signal?.aborted) return undefined;
+		if (reason !== "hidden" && reason !== "notEditable" && reason !== "covered") return undefined;
+		const deadline = Math.min(Date.now() + REFUSAL_DETAIL_MS, outer?.deadline ?? Infinity);
+		try {
+			return await this.#readScope.run({ ...outer, deadline }, async () => {
+				if (reason === "hidden") {
+					return (await this.#read<string>({ engine: "ref", ref }, "hiddenReason", undefined, frame)) ?? undefined;
+				}
+				const include: DomInclude[] = reason === "covered" ? ["attributes", "text"] : ["attributes"];
+				const node = (await this.#dom({ read: "query", by: "ref", value: ref, include })).nodes[0] ?? subject;
+				if (reason === "covered") return describeDomNode(node);
+				const states = node.states ?? [];
+				const state = states.includes("readonly")
+					? " is read-only"
+					: states.includes("disabled")
+						? " is disabled"
+						: "";
+				return `${describeDomNode(node)}${state}`;
+			});
+		} catch {
+			// The refusal stands without its detail: a failed description never replaces the action's timeout.
+			return undefined;
+		}
 	}
 
 	/**
@@ -2302,7 +2352,7 @@ export class TernTab implements InProcessRunTab {
 	): Promise<void> {
 		const count = Math.max(1, Math.floor(options?.count ?? 1));
 		await this.#clickSelector(
-			`tab.click(${describe(selector)})`,
+			actionLabel("click", selector),
 			selector,
 			frame,
 			count,
@@ -2318,12 +2368,12 @@ export class TernTab implements InProcessRunTab {
 	): Promise<void> {
 		const frame = typeof frameOrOptions === "string" ? frameOrOptions : null;
 		const waitUnobscured = typeof frameOrOptions === "string" ? undefined : frameOrOptions?.waitUnobscured;
-		await this.#clickSelector(`tab.dblclick(${describe(selector)})`, selector, frame, 2, "left", waitUnobscured);
+		await this.#clickSelector(actionLabel("dblclick", selector), selector, frame, 2, "left", waitUnobscured);
 	}
 
 	/** Move the pointer over the element's centre. */
 	async hover(selector: string | TernSelector, frame: FramePath = null): Promise<void> {
-		const box = await this.#target(`tab.hover(${describe(selector)})`, selector, "hover", frame);
+		const box = await this.#target(actionLabel("hover", selector), selector, "hover", frame);
 		this.#pointer = { x: box.x, y: box.y };
 		await this.#input([this.#mouseStep("move", box, "left", 0)]);
 	}
@@ -2333,7 +2383,7 @@ export class TernTab implements InProcessRunTab {
 	 * trusted click; any other element still takes the kit's `focus()`.
 	 */
 	async focus(selector: string | TernSelector, frame: FramePath = null): Promise<void> {
-		const label = `tab.focus(${describe(selector)})`;
+		const label = actionLabel("focus", selector);
 		const spec = this.#spec(selector);
 		if (this.#native) {
 			const target = await this.#resolveTarget(label, spec, "focus", frame);
@@ -2358,7 +2408,7 @@ export class TernTab implements InProcessRunTab {
 	}
 
 	async #setChecked(selector: string | TernSelector, desired: boolean, frame: FramePath): Promise<void> {
-		const label = `tab.${desired ? "check" : "uncheck"}(${describe(selector)})`;
+		const label = actionLabel(desired ? "check" : "uncheck", selector);
 		const spec = this.#spec(selector);
 		const box = await this.#target(label, spec, "check", frame);
 		const checked = async (): Promise<boolean> =>
@@ -2388,7 +2438,7 @@ export class TernTab implements InProcessRunTab {
 	 */
 	async type(selector: string | TernSelector, text: string, frame: FramePath = null): Promise<void> {
 		const spec = this.#spec(selector);
-		const box = await this.#target(`tab.type(${describe(selector)})`, spec, "type", frame);
+		const box = await this.#target(actionLabel("type", selector), spec, "type", frame);
 		if (this.#native) await this.#clickAt(box, "left", 1);
 		else await this.#kit("caretToEnd", [spec], frame);
 		await this.#input(typeSteps(String(text), this.#mods));
@@ -2403,7 +2453,7 @@ export class TernTab implements InProcessRunTab {
 	async fill(selector: string | TernSelector, value: string, frame: FramePath = null): Promise<void> {
 		const spec = this.#spec(selector);
 		const text = String(value);
-		const label = `tab.fill(${describe(selector)})`;
+		const label = actionLabel("fill", selector);
 		if (this.#native) {
 			const first = await this.#first(spec, frame, ["attributes"]);
 			if (first && isPickedControl(first)) {
@@ -2437,7 +2487,10 @@ export class TernTab implements InProcessRunTab {
 		const { key, opts } = pressArgs(keyArg, optsArg);
 		if (opts?.selector) {
 			if (!this.#native) {
-				const label = `tab.press(${JSON.stringify(key)}, { selector: ${describe(opts.selector)} })`;
+				const label =
+					typeof opts.selector === "string"
+						? `tab.press(${JSON.stringify(key)}, { selector: ${describe(opts.selector)} })`
+						: "handle.press()";
 				await this.#target(label, opts.selector, "press", frame);
 			}
 			await this.focus(opts.selector, frame);
@@ -2588,7 +2641,7 @@ export class TernTab implements InProcessRunTab {
 		if (!Number.isFinite(duration) || duration < 0)
 			throw new ToolError("highlight duration must be a non-negative number");
 		const spec = this.#spec(selector);
-		await this.#target(`tab.highlight(${describe(selector)})`, spec, "point", null);
+		await this.#target(actionLabel("highlight", selector), spec, "point", null);
 		const id = `omp-highlight-${crypto.randomUUID()}`;
 		const overlayFrame = await this.#onKit(spec, null, async (kitSpec, kitFrame) => {
 			await this.#kit("highlight", [kitSpec, id], kitFrame);
@@ -2604,7 +2657,7 @@ export class TernTab implements InProcessRunTab {
 	/** Scroll the element into view (on native reads with trusted wheels, and only when no part of it shows). */
 	async scrollIntoView(selector: string | TernSelector): Promise<void> {
 		const spec = this.#spec(selector);
-		await this.#target(`tab.scrollIntoView(${describe(selector)})`, spec, "point", null);
+		await this.#target(actionLabel("scrollIntoView", selector), spec, "point", null);
 		if (!this.#native) await this.#kit("scrollIntoView", [spec]);
 	}
 
@@ -2612,7 +2665,7 @@ export class TernTab implements InProcessRunTab {
 	async select(selector: string | TernSelector, ...values: SelectOptionInput[]): Promise<SelectResult> {
 		const choices = normalizeSelectOptions(values, { coercePrimitives: true });
 		const spec = this.#spec(selector);
-		await this.#target(`tab.select(${describe(selector)})`, spec, "point", null);
+		await this.#target(actionLabel("select", selector), spec, "point", null);
 		return await this.#onKit(spec, null, (kitSpec, kitFrame) =>
 			this.#kit<SelectResult>("select", [kitSpec, choices], kitFrame),
 		);
@@ -2642,7 +2695,7 @@ export class TernTab implements InProcessRunTab {
 			}
 		}
 		const spec = this.#spec(selector);
-		await this.#target(`tab.uploadFile(${describe(selector)})`, spec, "upload", null);
+		await this.#target(actionLabel("uploadFile", selector), spec, "upload", null);
 		await this.#onKit(spec, null, async (kitSpec, kitFrame) => {
 			if (await this.#kit<boolean>("isFileInput", [kitSpec], kitFrame)) {
 				await this.#pull();
@@ -4096,6 +4149,11 @@ export class TernTab implements InProcessRunTab {
 /** Selector text for helper labels. */
 function describe(selector: string | TernSelector): string {
 	return JSON.stringify(selector);
+}
+
+/** The call an action's errors name: `tab.click("#go")`, or `handle.click()` for an element handle's own call. */
+function actionLabel(helperName: string, selector: string | TernSelector): string {
+	return typeof selector === "string" ? `tab.${helperName}(${describe(selector)})` : `handle.${helperName}()`;
 }
 
 /** A response seen by the Tern tab: fetch/XHR (body from the page), a navigation or a natively observed load (no body). */

@@ -304,11 +304,28 @@ export function observationFrom(snapshot: DomSnapshot, opts: { compact: boolean 
 	};
 }
 
-/** A node for failure messages: `div[role=dialog] "Cookie settings"`. */
+/**
+ * A node for failure messages: `div[role=dialog] "Cookie settings"`. A read that included `attributes` adds its id and
+ * first two classes (`div#consent.banner`), one that included `text` adds what it says.
+ */
 export function describeDomNode(node: DomNode): string {
 	const tag = node.tag ?? node.role;
+	const id = node.attributes?.id ? `#${node.attributes.id}` : "";
+	const classes = (node.attributes?.class ?? "")
+		.split(/\s+/)
+		.filter(Boolean)
+		.slice(0, 2)
+		.map(name => `.${name}`)
+		.join("");
 	const role = node.role !== tag && node.role !== "generic" ? `[role=${node.role}]` : "";
-	return `${tag}${role}${node.name ? ` ${JSON.stringify(node.name)}` : ""}`;
+	const name = node.name ? ` ${JSON.stringify(node.name)}` : "";
+	// The page itself under a point says nothing about what covers the target.
+	const text = tag === "html" || tag === "body" ? "" : (node.text ?? "").replace(/\s+/g, " ").trim();
+	const says =
+		text && text !== node.name
+			? ` saying ${JSON.stringify(text.length > 200 ? `${text.slice(0, 199)}…` : text)}`
+			: "";
+	return `${tag}${id}${classes}${role}${name}${says}`;
 }
 
 /** The inner HTML of a node whose outer HTML is `outer` (reads report outer HTML only); empty for a void element. */

@@ -53,6 +53,8 @@ export interface TernReadValues {
 	styles: Record<string, string>;
 	/** Non-zero box and not `display:none` / `visibility:hidden|collapse`. */
 	visible: boolean;
+	/** Why it is not visible (`display:none`, `visibility:hidden`, `zero-size`), or null when it is. */
+	hiddenReason: string | null;
 	/** Not `:disabled` and not `aria-disabled="true"`. */
 	enabled: boolean;
 	/** Native `checked`, else `aria-checked="true"`. */
@@ -270,6 +272,12 @@ const describeElement = el => {
 	const id = el.id ? "#" + el.id : "";
 	const classes = Array.from(el.classList || []).slice(0, 2).map(name => "." + name).join("");
 	return "<" + el.localName + id + classes + ">";
+};
+// A covering element and what it says, as a refusal names it; the page itself under the point says nothing.
+const describeCover = el => {
+	const text = el.matches("html, body") ? "" : (el.innerText || "").replace(/\s+/g, " ").trim();
+	if (!text) return describeElement(el);
+	return describeElement(el) + " saying " + JSON.stringify(text.length > 200 ? text.slice(0, 199) + "\u2026" : text);
 };
 const fire = (el, type) => el.dispatchEvent(new Event(type, { bubbles: true, composed: true }));
 const fireInputChange = el => {
@@ -779,6 +787,8 @@ const kit = {
 			}
 			case "visible":
 				return hiddenReason(el) === null;
+			case "hiddenReason":
+				return hiddenReason(el);
 			case "enabled":
 				return isEnabled(el);
 			case "checked":
@@ -796,7 +806,7 @@ const kit = {
 		if (!fullyInView(el)) el.scrollIntoView({ behavior: "instant", block: "center", inline: "center" });
 		if (ENABLED_ACTIONS.has(action) && !isEnabled(el)) return { ok: false, reason: "disabled", count };
 		if (EDIT_ACTIONS.has(action) && !isEditable(el, action)) {
-			return { ok: false, reason: "notEditable", count, detail: describeElement(el) };
+			return { ok: false, reason: "notEditable", count, detail: describeElement(el) + (el.readOnly ? " is read-only" : "") };
 		}
 		const pointer = POINTER_ACTIONS.has(action);
 		let rect = el.getBoundingClientRect();
@@ -842,12 +852,12 @@ const kit = {
 			const hit = hitTest(x, y);
 			if (!hit) return { ok: false, reason: "covered", count, detail: "elementFromPoint-null" };
 			if (!composedContains(el, hit) && !composedContains(hit, el)) {
-				return { ok: false, reason: "covered", count, detail: describeElement(hit) };
+				return { ok: false, reason: "covered", count, detail: describeCover(hit) };
 			}
 		} else if (KEY_ACTIONS.has(action) && inViewport) {
 			const hit = hitTest(x, y);
 			if (hit && !composedContains(el, hit) && !composedContains(hit, el) && behindModalDialog(el)) {
-				return { ok: false, reason: "covered", count, detail: describeElement(hit) };
+				return { ok: false, reason: "covered", count, detail: describeCover(hit) };
 			}
 		}
 		return { ok: true, x, y, width: rect.width, height: rect.height, count };

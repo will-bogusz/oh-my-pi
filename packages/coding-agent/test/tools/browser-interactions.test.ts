@@ -551,7 +551,11 @@ return { ...refused, received: await tab.evaluate(() => window.received), name: 
 			drag: 'tab.drag() from "#src" blocked: covered by <dialog#modal> saying "Stay signed in"',
 			received: [],
 			name: "",
-			tern: { fill: "<dialog#modal>", type: "<dialog#modal>", press: "<dialog#modal>" },
+			tern: {
+				fill: '<dialog#modal> saying "Stay signed in"',
+				type: '<dialog#modal> saying "Stay signed in"',
+				press: '<dialog#modal> saying "Stay signed in"',
+			},
 		});
 	});
 
