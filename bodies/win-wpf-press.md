@@ -46,13 +46,14 @@ In a combined natives tree before v19.4.0, the test also passed on a GitHub-host
 
 </details>
 
-`scripts/rust-check` on Windows (cargo-xwin), Linux and macOS: clippy and rustfmt pass at `a4e91e373d9`; this head `c0aef8a6329` has the same Rust diff.
+`scripts/rust-check` on Windows (cargo-xwin), Linux and macOS: clippy and rustfmt pass at `a4e91e373d9`; this head `eec6875ef15` has the same Rust diff.
 
 ---
 
 - [ ] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
+
 
 
 
