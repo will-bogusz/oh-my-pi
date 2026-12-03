@@ -118718,7 +118718,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-03T23:46:27.736075Z",
+  "at": "2026-12-03T23:51:27.573834Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -120084,6 +120084,23 @@
     "created": "2026-12-03T23:44:43Z"
    },
    {
+    "id": "screen-sharing-secret-echo",
+    "label": "screen-sharing-secret-echo",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": null,
+    "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-03T23:46:20Z"
+   },
+   {
     "id": "secure-input-note-once",
     "label": "secure-input-note-once",
     "number": null,
@@ -120359,7 +120376,7 @@
     "area": "factory-droid",
     "priority": null,
     "title": "feat(catalog): identify Factory Droid requests as droid 1.10.0",
-    "action": "open",
+    "action": "next-hour",
     "reasons": [],
     "note": "",
     "over": [],
