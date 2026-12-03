@@ -109661,6 +109661,24 @@
    "added": "2026-12-03T23:44:34Z",
    "updated": "2026-12-03T23:44:34Z",
    "note": ""
+  },
+  {
+   "id": "request-body-text-types",
+   "branch": "will/request-body-text-types",
+   "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text",
+   "area": "browser",
+   "priority": null,
+   "needs": [],
+   "base": "694edf828dab28f845f829da1b7e36311453dd0f",
+   "body": "bodies/request-body-text-types.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/request-body-text-types",
+   "host": "MacBook-Pro",
+   "added": "2026-12-03T23:44:43Z",
+   "updated": "2026-12-03T23:44:43Z",
+   "note": ""
   }
  ],
  "watch": {
