@@ -105414,11 +105414,8 @@
    "title": "fix(catalog,snapcompact,coding-agent): give DeepSeek V4.1 Flash its snapcompact archive as text",
    "area": "snapcompact",
    "priority": "P2",
-   "needs": [
-    "snapcompact-shape-kdl",
-    "snapcompact-rerender-on-switch"
-   ],
-   "base": "03ac8048980c40f83fff45e8ed986e2691cf8ad1",
+   "needs": [],
+   "base": "d99984859cdb242ebfc3c2a808e15cb460673c28",
    "body": "bodies/snapcompact-deepseek-text.md",
    "state": "queued",
    "pr": null,
@@ -105426,8 +105423,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-text",
    "host": "MacBook-Pro",
    "added": "2026-11-18T04:50:59Z",
-   "updated": "2026-12-01T00:31:40Z",
-   "note": "StackRework, 2026-11-30: assessed on main 08534a0094, not rebased. Still needed: every image-capable DeepSeek V4.1 Flash row (class deepseek, family flash, 4.1) still gets 8on22-bw frames at 1568 (~994 tok/frame); main has no text-archive rule. Its .535 vs .919 F1 is old-renderer evidence: re-measure on installed fonts before reopening. Its own axis (snapcompact-text-archive) uses none of #19880's axes, so the kdl need can go; its session-maintenance edits (withoutFrames sizing) overlap #19620's re-port, so rebuild on main after #19620 rather than replaying 43c9ca6736e."
+   "updated": "2026-12-03T23:26:40Z",
+   "note": "StackRework, 2026-11-30: assessed on main 08534a0094, not rebased. Still needed: every image-capable DeepSeek V4.1 Flash row (class deepseek, family flash, 4.1) still gets 8on22-bw frames at 1568 (~994 tok/frame); main has no text-archive rule. Its .535 vs .919 F1 is old-renderer evidence: re-measure on installed fonts before reopening. Its own axis (snapcompact-text-archive) uses none of #19880's axes, so the kdl need can go; its session-maintenance edits (withoutFrames sizing) overlap #19620's re-port, so rebuild on main after #19620 rather than replaying 43c9ca6736e.",
+   "kind": "fix"
   },
   {
    "id": "snapcompact-carbon-1568",
