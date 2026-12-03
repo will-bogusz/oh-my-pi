@@ -109551,8 +109551,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-frame-size-devin",
    "host": "MacBook-Pro",
    "added": "2026-12-03T22:41:58Z",
-   "updated": "2026-12-03T23:02:50Z",
-   "note": "",
+   "updated": "2026-12-03T23:09:16Z",
+   "note": "StackRework, 2026-12-03: opened #21623. Bot round 1 (roboomp + Codex P2 x2): effort uids, devin-agent api scope, axis doc fixed in 9df8fcf8044 (+ provider-less and xhigh test rows); Codex clean on 9df8fcf8044; roboomp maintainer-call (41->60 frames, 192k dropped) answered top-level. MERGEABLE. image-count-80 restacked on 9df8fcf8044 (e802d19f9cd).",
    "kind": "fix",
    "rebases_after": [
     19880
