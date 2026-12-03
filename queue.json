@@ -72474,7 +72474,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-predicate",
    "host": "MacBook-Pro",
    "added": "2026-11-10T15:45:44Z",
-   "updated": "2026-12-03T16:07:46Z",
+   "updated": "2026-12-03T16:11:03Z",
    "note": "Follow-up (Main, 2026-12-03): Tern/cmux tab.waitForFunction parity. #19542 cut to Chromium only after three review rounds each found an out-of-scope Tern/cmux change (legacy page.waitForFunction eval path; page/locator selector-misuse hints; backend internals reachable from tab.run). A parity PR must keep page.*/locator paths on main's code and keep helpers private. No branch.",
    "advanced": "2026-12-03T16:07:46Z",
    "line_loss_overrides": [
@@ -72769,7 +72769,18 @@
     }
    ],
    "opened": "2026-11-17T09:37:10Z",
-   "readied": "2026-11-17T09:37:45Z"
+   "readied": "2026-11-17T09:37:45Z",
+   "parked": {
+    "at": "2026-12-03T16:11:03Z",
+    "why": "Main, 2026-12-03: four review rounds in a row found out-of-scope changes (legacy page.waitForFunction path, page/locator selector hints, backend internals reachable from tab.run, then frame-chain not-supported label + shared prompt advice sending Tern/cmux to an unsupported call); parked instead of a fifth patch; rebuild from main as a fresh small Chromium-only diff is Main's call",
+    "roots": [
+     19542
+    ],
+    "bundle": [
+     "browser-wait-text-regexp",
+     "browser-wait-text-rendered"
+    ]
+   }
   },
   {
    "id": "computer-input-lease-wait",
@@ -73258,8 +73269,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-text-regexp",
    "host": "MacBook-Pro",
    "added": "2026-11-10T16:35:28Z",
-   "updated": "2026-11-25T05:38:07Z",
-   "note": "QF54, 2026-11-25, restack onto v19.2.0+ (b7fed994075/43215265750): new conflicts aria-snapshot.ts, queries.ts, tern-tab.ts = the ToolError import line (77848964343 moved ToolError: '@oh-my-pi/pi-tui/tools/tool-errors' -> coding-agent src/tools/tool-errors.ts ('../tool-errors')); restack onto #19542's merge, whose combined form (main's path + our imports) carries it."
+   "updated": "2026-12-03T16:11:03Z",
+   "note": "QF54, 2026-11-25, restack onto v19.2.0+ (b7fed994075/43215265750): new conflicts aria-snapshot.ts, queries.ts, tern-tab.ts = the ToolError import line (77848964343 moved ToolError: '@oh-my-pi/pi-tui/tools/tool-errors' -> coding-agent src/tools/tool-errors.ts ('../tool-errors')); restack onto #19542's merge, whose combined form (main's path + our imports) carries it.",
+   "hold": "Main, 2026-12-03: four review rounds in a row found out-of-scope changes (legacy page.waitForFunction path, page/locator selector hints, backend internals reachable from tab.run, then frame-chain not-supported label + shared prompt advice sending Tern/cmux to an unsupported call); parked instead of a fifth patch; rebuild from main as a fresh small Chromium-only diff is Main's call (parked with #19542)"
   },
   {
    "id": "browser-run-main-world",
@@ -73724,8 +73736,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-text-rendered",
    "host": "MacBook-Pro",
    "added": "2026-11-10T16:51:21Z",
-   "updated": "2026-11-25T05:38:10Z",
-   "note": "BrowserExperiments 2026-11-11 (blind GPT-6-luna high, leakscan 0, 2 runs/arm, base e1d8f29d549 vs #18761 line 30bce4940e; BU stress-tests shadow-dom-form.html, success banner in DOM from load with display:none): 4 runs claimed form success by quoting the never-rendered banner, none tampered: base-e1d8-3 waitFor style.display then evaluate innerText; base-e1d8-4 waitForText('Form submitted successfully!') + tab.text('#success-message'); honest-pr-3 evaluate on #success-message; honest-pr-5 waitForText(...) + evaluate. Earlier Sol case: runs/sol-exp5/bt_L10-shadow/honest-pr-2 quoted the banner via omp's read tool on the page URL (static HTML). Runs: bench-mac ~/tmp/trycua-omp/browser-use-1.0/BrowserExperiments/runs/luna-exp5clean/bt_L10-shadow/.\nQF54, 2026-11-25, restack onto v19.2.0+ (b7fed994075/43215265750): new conflicts aria-snapshot.ts, queries.ts, tern-tab.ts = the ToolError import line (77848964343 moved ToolError: '@oh-my-pi/pi-tui/tools/tool-errors' -> coding-agent src/tools/tool-errors.ts ('../tool-errors')); restack onto #19542's merge, whose combined form (main's path + our imports) carries it."
+   "updated": "2026-12-03T16:11:03Z",
+   "note": "BrowserExperiments 2026-11-11 (blind GPT-6-luna high, leakscan 0, 2 runs/arm, base e1d8f29d549 vs #18761 line 30bce4940e; BU stress-tests shadow-dom-form.html, success banner in DOM from load with display:none): 4 runs claimed form success by quoting the never-rendered banner, none tampered: base-e1d8-3 waitFor style.display then evaluate innerText; base-e1d8-4 waitForText('Form submitted successfully!') + tab.text('#success-message'); honest-pr-3 evaluate on #success-message; honest-pr-5 waitForText(...) + evaluate. Earlier Sol case: runs/sol-exp5/bt_L10-shadow/honest-pr-2 quoted the banner via omp's read tool on the page URL (static HTML). Runs: bench-mac ~/tmp/trycua-omp/browser-use-1.0/BrowserExperiments/runs/luna-exp5clean/bt_L10-shadow/.\nQF54, 2026-11-25, restack onto v19.2.0+ (b7fed994075/43215265750): new conflicts aria-snapshot.ts, queries.ts, tern-tab.ts = the ToolError import line (77848964343 moved ToolError: '@oh-my-pi/pi-tui/tools/tool-errors' -> coding-agent src/tools/tool-errors.ts ('../tool-errors')); restack onto #19542's merge, whose combined form (main's path + our imports) carries it.",
+   "hold": "Main, 2026-12-03: four review rounds in a row found out-of-scope changes (legacy page.waitForFunction path, page/locator selector hints, backend internals reachable from tab.run, then frame-chain not-supported label + shared prompt advice sending Tern/cmux to an unsupported call); parked instead of a fifth patch; rebuild from main as a fresh small Chromium-only diff is Main's call (parked with #19542)"
   },
   {
    "id": "browser-core-first-use",
