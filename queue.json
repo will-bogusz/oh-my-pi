@@ -105415,7 +105415,7 @@
    "area": "snapcompact",
    "priority": "P2",
    "needs": [],
-   "base": "87ea32eaa973576026bea712bd74f838e0405cb5",
+   "base": "18935d2b860988bcee2e621dbd660e30753031b1",
    "body": "bodies/snapcompact-deepseek-text.md",
    "state": "queued",
    "pr": null,
@@ -105423,7 +105423,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-text",
    "host": "MacBook-Pro",
    "added": "2026-11-18T04:50:59Z",
-   "updated": "2026-12-03T23:55:34Z",
+   "updated": "2026-12-03T23:57:42Z",
    "note": "StackRework, 2026-11-30: assessed on main 08534a0094, not rebased. Still needed: every image-capable DeepSeek V4.1 Flash row (class deepseek, family flash, 4.1) still gets 8on22-bw frames at 1568 (~994 tok/frame); main has no text-archive rule. Its .535 vs .919 F1 is old-renderer evidence: re-measure on installed fonts before reopening. Its own axis (snapcompact-text-archive) uses none of #19880's axes, so the kdl need can go; its session-maintenance edits (withoutFrames sizing) overlap #19620's re-port, so rebuild on main after #19620 rather than replaying 43c9ca6736e.",
    "kind": "fix",
    "rebases_after": [
