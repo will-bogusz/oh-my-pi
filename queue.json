@@ -108644,9 +108644,9 @@
    "area": "catalog",
    "priority": "P2",
    "needs": [
-    "snapcompact-carbon-1568"
+    "snapcompact-frame-size-devin"
    ],
-   "base": "795280e2b63d55243ffa0548145a14459561118d",
+   "base": "0ad1f8d914b7d6478a2a25b0677be995914972eb",
    "body": "bodies/devin-gemini-image-count-80.md",
    "state": "queued",
    "pr": null,
@@ -108654,7 +108654,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/devin-gemini-image-count-80",
    "host": "MacBook-Pro",
    "added": "2026-11-20T22:18:48Z",
-   "updated": "2026-12-01T00:31:47Z",
+   "updated": "2026-12-03T22:42:21Z",
    "note": "StackRework, 2026-11-30: assessed on main 08534a0094, not rebased. Edits devin.kdl only (+ coding-agent budget tests), so it rebases alone, but alone it changes nothing by default: main's Devin Gemini frames are 2048 px and the 12 MB frame byte budget binds first (Main 11-30: a 60-page Neon random-text archive rendered 15.2 MB, re-rendered at 47). At 1568 px the same text is ~0.15 MB/page by area [estimate], ~81 pages in 12 MB, so count 60 binds and 80 roughly meets the byte cap. Standalone it helps only users who configure 1568 via snapcompactShape (works on 19.4.0: 80 pages at 196 cols). Keep behind carbon-1568; settle with FontRecheck's real-archive bytes/page.",
    "kind": "fix"
   },
