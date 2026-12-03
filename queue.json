@@ -109737,6 +109737,24 @@
    "added": "2026-12-03T23:52:42Z",
    "updated": "2026-12-03T23:52:42Z",
    "note": ""
+  },
+  {
+   "id": "click-hidden-control-label",
+   "branch": "will/click-hidden-control-label",
+   "title": "fix(browser): click hidden checkboxes and radios through their label",
+   "area": "browser",
+   "priority": null,
+   "needs": [],
+   "base": "87ea32eaa973576026bea712bd74f838e0405cb5",
+   "body": "bodies/click-hidden-control-label.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/click-hidden-control-label",
+   "host": "MacBook-Pro",
+   "added": "2026-12-03T23:56:50Z",
+   "updated": "2026-12-03T23:56:50Z",
+   "note": ""
   }
  ],
  "watch": {
