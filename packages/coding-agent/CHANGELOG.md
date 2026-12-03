@@ -33,6 +33,7 @@
 
 ### Fixed
 
+- Fixed browser selectors using Playwright's `>>` chains (`button >> nth=0`) or `css=` prefix failing on Chromium, Tern and WebKit tabs with a raw "is not a valid selector" error; they now get the Playwright-only selector message, which names `xpath/(//button)[N]` for the Nth match
 - Fixed `tui.autoGraph` chart category names running into the bars, and bold group names into their members, when the chart sets in DejaVu Sans ([#16623](https://github.com/can1357/oh-my-pi/issues/16623))
 - Fixed subagents in the parent's working directory editing the wrong checkout: they are told where relative paths resolve and to use absolute paths for another checkout ([#13370](https://github.com/can1357/oh-my-pi/issues/13370))
 - Fixed attached sessions launching redundant daemons during an in-place daemon upgrade or after a daemon exit ([#21595](https://github.com/can1357/oh-my-pi/issues/21595))

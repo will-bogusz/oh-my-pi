@@ -80,7 +80,17 @@ export async function resolveAriaRefHandle(page: Page | Frame, ref: string): Pro
  * waiting out the action timeout. Skipped for query-handler prefixes ({@link SELECTOR_ENGINE_PREFIXES}).
  */
 const PLAYWRIGHT_ONLY_SELECTOR_RE =
-	/:has-text\(|:text\(|:text-is\(|:text-matches\(|:visible\b|:hidden\b|:nth-match\(|:near\(|:above\(|:below\(|:right-of\(|:left-of\(/;
+	/:has-text\(|:text\(|:text-is\(|:text-matches\(|:visible\b|:hidden\b|:nth-match\(|:near\(|:above\(|:below\(|:right-of\(|:left-of\(|^\s*css\s*=/;
+
+/** A Playwright `>>` chain (`button >> nth=0`); puppeteer's `>>>`/`>>>>` shadow combinators are not one. */
+const PLAYWRIGHT_CHAIN_RE = /(?<!>)>>(?!>)/;
+
+/** CSS strings, comments and puppeteer `::-p-…(…)` arguments, whose contents are not selector syntax. */
+const SELECTOR_LITERAL_RE =
+	/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\/\*[\s\S]*?\*\/|::-p-[a-z-]+\((?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|[^)])*\)/g;
+
+/** A query-handler selector (`text/…`, puppeteer's `text=…`, `role/…`), whose payload is the handler's own. */
+const QUERY_HANDLER_PREFIX_RE = /^[a-z][a-z-]*[/=]/;
 
 function describeNonString(selector: unknown): string {
 	if (selector === null || selector === undefined) return "no selector (null/undefined passed)";
@@ -138,12 +148,14 @@ const LEGACY_SELECTOR_PREFIXES = ["p-aria/", "p-text/", "p-xpath/", "p-pierce/"]
 export function assertSupportedSelector(selector: unknown): asserts selector is string {
 	assertSelectorString(selector);
 	if (
-		!SELECTOR_ENGINE_PREFIXES.some(prefix => selector.startsWith(prefix)) &&
-		PLAYWRIGHT_ONLY_SELECTOR_RE.test(selector)
+		(!SELECTOR_ENGINE_PREFIXES.some(prefix => selector.startsWith(prefix)) &&
+			PLAYWRIGHT_ONLY_SELECTOR_RE.test(selector)) ||
+		(!QUERY_HANDLER_PREFIX_RE.test(selector) && PLAYWRIGHT_CHAIN_RE.test(selector.replace(SELECTOR_LITERAL_RE, "")))
 	) {
 		throw new ToolError(
 			`Playwright-only selector ${JSON.stringify(selector)} is not supported by the browser tool. ` +
-				`Use a puppeteer text selector ("text/Allow all"), an aria selector ("aria/Name"), CSS, or "xpath/...".`,
+				`Use a puppeteer text selector ("text/Allow all"), an aria selector ("aria/Name"), CSS, or "xpath/...". ` +
+				`Write a chain as one CSS or xpath/ selector; for the Nth match use "xpath/(//button)[N]" (1-based).`,
 		);
 	}
 	// Only an engine-shaped `p-<name>/` prefix is a retired query handler; `p-button` is a custom element (PrimeNG).

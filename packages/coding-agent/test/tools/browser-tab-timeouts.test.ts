@@ -163,6 +163,10 @@ describe("browser selector guard", () => {
 		['button:has-text("Allow all")', /Playwright-only/],
 		["div:visible", /not supported/],
 		[':text("Login")', /Playwright-only/],
+		["figure >> nth=0", /Playwright-only/],
+		// A custom element (`p-button`) is not a query-handler prefix.
+		["p-button >> nth=0", /Playwright-only/],
+		["css=button", /Playwright-only/],
 		["p-foo/bar", /Unsupported selector prefix/],
 		// Text a role/ selector would otherwise ignore is refused before any op waits on it.
 		[
@@ -182,6 +186,13 @@ describe("browser selector guard", () => {
 		"button.cookie-accept",
 		// `:has()` is valid modern CSS and must not be mistaken for Playwright `:has-text()`.
 		"div:has(> img)",
+		// CSS child combinators, puppeteer's shadow-piercing `>>>`, and `>>` inside a string, a puppeteer
+		// pseudo's argument or a query handler's text are not chains.
+		"div>button",
+		"div >>> button",
+		'[title="Home >> Docs"]',
+		"button::-p-text(Next >>)",
+		"text=Save >> Draft",
 		// p-<element> custom elements stay CSS.
 		"p-confirmdialog",
 		"p-button.primary",
