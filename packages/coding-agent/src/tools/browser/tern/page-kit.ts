@@ -446,17 +446,18 @@ const hiddenReason = el => {
 };
 const isEnabled = el => !el.matches(":disabled") && el.getAttribute("aria-disabled") !== "true";
 const isChecked = el => (typeof el.checked === "boolean" ? el.checked : el.getAttribute("aria-checked") === "true");
-const isEditable = (el, action) => {
+// What keeps the element from taking text for the action: null when nothing does, " is read-only" when only that, else "".
+const editRefusal = (el, action) => {
 	const tag = el.localName;
-	if (tag === "textarea") return !el.readOnly;
+	if (tag === "textarea") return el.readOnly ? " is read-only" : null;
 	if (tag === "input") {
 		const type = inputType(el);
-		if (UNTYPABLE_INPUT_TYPES.has(type)) return false;
-		if (action === "type" && (type === "color" || type === "range")) return false;
-		return !el.readOnly;
+		if (UNTYPABLE_INPUT_TYPES.has(type)) return "";
+		if (action === "type" && (type === "color" || type === "range")) return "";
+		return el.readOnly ? " is read-only" : null;
 	}
-	if (tag === "select") return action === "fill";
-	return !!el.isContentEditable;
+	if (tag === "select") return action === "fill" ? null : "";
+	return el.isContentEditable ? null : "";
 };
 const isTextEditable = el => {
 	if (!el) return false;
@@ -805,9 +806,8 @@ const kit = {
 		if (hidden) return { ok: false, reason: "hidden", count, detail: hidden };
 		if (!fullyInView(el)) el.scrollIntoView({ behavior: "instant", block: "center", inline: "center" });
 		if (ENABLED_ACTIONS.has(action) && !isEnabled(el)) return { ok: false, reason: "disabled", count };
-		if (EDIT_ACTIONS.has(action) && !isEditable(el, action)) {
-			return { ok: false, reason: "notEditable", count, detail: describeElement(el) + (el.readOnly ? " is read-only" : "") };
-		}
+		const editRefused = EDIT_ACTIONS.has(action) ? editRefusal(el, action) : null;
+		if (editRefused !== null) return { ok: false, reason: "notEditable", count, detail: describeElement(el) + editRefused };
 		const pointer = POINTER_ACTIONS.has(action);
 		let rect = el.getBoundingClientRect();
 		if (pointer) {

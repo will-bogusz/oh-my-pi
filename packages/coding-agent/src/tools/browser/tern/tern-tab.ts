@@ -315,6 +315,13 @@ const RESOLVE_STABLE_UPDATES = 2;
 const RESOLVE_SETTLE_MS = 1_000;
 /** How long the reads naming why a native target was refused may take once its action gave up. */
 const REFUSAL_DETAIL_MS = 1_000;
+/** Roles of controls that take typed text, where a `readonly` state is what refuses typing. */
+const TEXT_FIELD_ROLES: Readonly<Record<string, true>> = {
+	textbox: true,
+	searchbox: true,
+	spinbutton: true,
+	combobox: true,
+};
 /** Wheels one native target may spend bringing its element into view. */
 const SCROLL_WHEEL_LIMIT = 8;
 /** How long past its own timeout a native `wait` may take to answer. */
@@ -2115,45 +2122,49 @@ export class TernTab implements InProcessRunTab {
 				delay = Math.min(250, Math.round(delay * 1.5));
 			}
 			const elapsedMs = Date.now() - started;
-			if (last?.subject) {
-				last.detail = (await this.#refusalDetail(last.reason, last.subject, frame, outer)) ?? last.detail;
-			}
+			if (last?.subject) last.detail = (await this.#refusalDetail(last, spec, frame, outer)) ?? last.detail;
 			throw targetTimeout(label, elapsedMs, last);
 		});
 	}
 
 	/**
-	 * What a native refusal's reply leaves out, read once its action gave up: why a hidden element is hidden (its
-	 * computed style, through the kit), which element refused typing and whether it is read-only or disabled, and the
-	 * id, classes and text of a cover. The reads run in `outer`, the scope the action was called in, since the
-	 * action's own deadline has passed. Undefined when they fail or add nothing.
+	 * What a native refusal's reply leaves out, read once its action gave up and without changing the page: why a
+	 * hidden element is hidden (the kit's computed style, for a selector the kit resolves to the same element), and
+	 * the id, classes and text naming an element that refused typing or covers its target. Whether a field is
+	 * read-only comes from the refusing reply; the later reads only name the element. They run only while
+	 * {@link REFUSAL_DETAIL_MS} of the cell's budget is left and stop after that long; undefined when they fail.
 	 */
 	async #refusalDetail(
-		reason: TernTargetFailure,
-		subject: DomNode,
+		failure: TargetFailure,
+		spec: TernSelector,
 		frame: FramePath,
 		outer: { deadline: number; signal?: AbortSignal } | undefined,
 	): Promise<string | undefined> {
-		const ref = subject.ref;
-		if (ref === undefined || this.#signal?.aborted) return undefined;
-		if (reason !== "hidden" && reason !== "notEditable" && reason !== "covered") return undefined;
+		const { reason, subject } = failure;
+		const ref = subject?.ref;
+		if (!subject || ref === undefined || this.#signal?.aborted) return undefined;
+		if (resolveOpTimeouts(this.#cellMs).budgetBound < REFUSAL_DETAIL_MS) return undefined;
+		const parent = outer?.signal ?? this.#runContext?.signal;
+		const expiry = AbortSignal.timeout(REFUSAL_DETAIL_MS);
+		const signal = parent ? AbortSignal.any([parent, expiry]) : expiry;
 		const deadline = Math.min(Date.now() + REFUSAL_DETAIL_MS, outer?.deadline ?? Infinity);
+		const read = async (): Promise<string | undefined> => {
+			if (reason === "hidden") {
+				// A ref or observation id reaches the kit only through a mark on the page; several matches of another
+				// engine may resolve to a different first element there.
+				if (spec.engine === "ref" || spec.engine === "id") return undefined;
+				if (failure.count > 1 && spec.engine !== "css" && spec.engine !== "xpath") return undefined;
+				return (await this.#kit<string | null>("read", [spec, "hiddenReason"], frame)) ?? undefined;
+			}
+			if (reason !== "notEditable" && reason !== "covered") return undefined;
+			const include: DomInclude[] = reason === "covered" ? ["attributes", "text"] : ["attributes"];
+			const node = (await this.#dom({ read: "query", by: "ref", value: ref, include })).nodes[0] ?? subject;
+			if (reason === "covered") return describeDomNode(node);
+			const readOnly = TEXT_FIELD_ROLES[subject.role] === true && subject.states?.includes("readonly");
+			return `${describeDomNode(node)}${readOnly ? " is read-only" : ""}`;
+		};
 		try {
-			return await this.#readScope.run({ ...outer, deadline }, async () => {
-				if (reason === "hidden") {
-					return (await this.#read<string>({ engine: "ref", ref }, "hiddenReason", undefined, frame)) ?? undefined;
-				}
-				const include: DomInclude[] = reason === "covered" ? ["attributes", "text"] : ["attributes"];
-				const node = (await this.#dom({ read: "query", by: "ref", value: ref, include })).nodes[0] ?? subject;
-				if (reason === "covered") return describeDomNode(node);
-				const states = node.states ?? [];
-				const state = states.includes("readonly")
-					? " is read-only"
-					: states.includes("disabled")
-						? " is disabled"
-						: "";
-				return `${describeDomNode(node)}${state}`;
-			});
+			return await this.#readScope.run({ deadline, signal }, () => untilAborted(signal, read));
 		} catch {
 			// The refusal stands without its detail: a failed description never replaces the action's timeout.
 			return undefined;
@@ -2383,7 +2394,11 @@ export class TernTab implements InProcessRunTab {
 	 * trusted click; any other element still takes the kit's `focus()`.
 	 */
 	async focus(selector: string | TernSelector, frame: FramePath = null): Promise<void> {
-		const label = actionLabel("focus", selector);
+		await this.#focus(actionLabel("focus", selector), selector, frame);
+	}
+
+	/** {@link focus}, its refusals named as `label`, the call that asked for it. */
+	async #focus(label: string, selector: string | TernSelector, frame: FramePath): Promise<void> {
 		const spec = this.#spec(selector);
 		if (this.#native) {
 			const target = await this.#resolveTarget(label, spec, "focus", frame);
@@ -2486,14 +2501,12 @@ export class TernTab implements InProcessRunTab {
 	): Promise<void> {
 		const { key, opts } = pressArgs(keyArg, optsArg);
 		if (opts?.selector) {
-			if (!this.#native) {
-				const label =
-					typeof opts.selector === "string"
-						? `tab.press(${JSON.stringify(key)}, { selector: ${describe(opts.selector)} })`
-						: "handle.press()";
-				await this.#target(label, opts.selector, "press", frame);
-			}
-			await this.focus(opts.selector, frame);
+			const label =
+				typeof opts.selector === "string"
+					? `tab.press(${JSON.stringify(key)}, { selector: ${describe(opts.selector)} })`
+					: "handle.press()";
+			if (!this.#native) await this.#target(label, opts.selector, "press", frame);
+			await this.#focus(label, opts.selector, frame);
 		}
 		await this.#input(pressSteps(key, this.#mods));
 	}

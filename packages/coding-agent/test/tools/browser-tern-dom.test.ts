@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, spyOn } from "bun:test";
 import * as os from "node:os";
 import { RunOutput } from "@oh-my-pi/pi-coding-agent/tools/browser/run-output";
-import { type DomQuery, domQueryFor, HANDLE_ATTRIBUTE } from "@oh-my-pi/pi-coding-agent/tools/browser/tern/dom";
+import { type DomQuery, domQueryFor } from "@oh-my-pi/pi-coding-agent/tools/browser/tern/dom";
 import { parseTernSelector, type TernSelector } from "@oh-my-pi/pi-coding-agent/tools/browser/tern/selectors";
 import { TernElementHandle, TernTab } from "@oh-my-pi/pi-coding-agent/tools/browser/tern/tern-tab";
 import { TernSocketClient } from "@oh-my-pi/pi-coding-agent/tools/browser/tern/wire";
@@ -59,6 +59,25 @@ function actionBudget(tab: TernTab, actionMs: number): void {
 		output: new RunOutput(),
 		screenshots: [],
 	});
+}
+
+/** The action ceiling of a cell with more budget than it. */
+const ACTION_CEILING_MS = 8_000;
+
+/**
+ * `Date.now`, moved past {@link ACTION_CEILING_MS} by each `skip()`: a refused action then gives up at once while its
+ * cell keeps budget for the reads that name the refusal.
+ */
+function steppedClock(): { skip: () => void; restore: () => void } {
+	const realNow = Date.now.bind(Date);
+	let offset = 0;
+	const spy = spyOn(Date, "now").mockImplementation(() => realNow() + offset);
+	return {
+		skip: () => {
+			offset += ACTION_CEILING_MS;
+		},
+		restore: () => spy.mockRestore(),
+	};
 }
 
 /** The ops sent to the page in order, each named by its op (a `dom` op by its read); event-stream reads left out. */
@@ -200,28 +219,33 @@ describe("TernTab on native DOM reads", () => {
 
 	it("spends one re-centring wheel on a covered element, then names what covers it", async () => {
 		const cover = { ref: "e1-8", tag: "div", role: "dialog", name: "Cookies", states: [], rect: [0, 0, 800, 60] };
-		const { fake, tab } = await nativeTab(request =>
-			request.read === "query"
-				? request.by === "ref"
-					? {
-							nodes: [{ ...cover, attributes: { class: "banner consent open" }, text: "We use\ncookies." }],
-							total: 1,
-						}
-					: query
-				: {
-						state: "covered",
-						node: BUTTON,
-						point: [40, 20],
-						scroll: { at: [400, 300], dx: 0, dy: -80 },
-						coveredBy: cover,
-					},
-		);
-		actionBudget(tab, 150);
-		const error = await rejectionOf(tab.click("#under"));
-		expect(String(error)).toMatch(
-			/tab\.click\("#under"\) timed out after \d+ms: the element is covered by div\.banner\.consent\[role=dialog\] "Cookies" saying "We use cookies\." \(1 match\(es\)\)/,
-		);
-		expect(inputEvents(fake)).toEqual([[{ type: "wheel", x: 400, y: 300, dx: 0, dy: -80, mods: [] }]]);
+		const clock = steppedClock();
+		let resolves = 0;
+		try {
+			const { fake, tab } = await nativeTab(request => {
+				if (request.read === "query") {
+					if (request.by !== "ref") return query;
+					const named = { ...cover, attributes: { class: "banner consent open" }, text: "We use\ncookies." };
+					return { nodes: [named], total: 1 };
+				}
+				if (++resolves === 2) clock.skip();
+				return {
+					state: "covered",
+					node: BUTTON,
+					point: [40, 20],
+					scroll: { at: [400, 300], dx: 0, dy: -80 },
+					coveredBy: cover,
+				};
+			});
+			actionBudget(tab, ACTION_CEILING_MS + 2_000);
+			const error = await rejectionOf(tab.click("#under"));
+			expect(String(error)).toMatch(
+				/tab\.click\("#under"\) timed out after \d+ms: the element is covered by div\.banner\.consent\[role=dialog\] "Cookies" saying "We use cookies\." \(1 match\(es\)\)/,
+			);
+			expect(inputEvents(fake)).toEqual([[{ type: "wheel", x: 400, y: 300, dx: 0, dy: -80, mods: [] }]]);
+		} finally {
+			clock.restore();
+		}
 	});
 
 	it.each([
@@ -236,6 +260,7 @@ describe("TernTab on native DOM reads", () => {
 		expect(trace(fake)).not.toContain("input");
 	});
 
+	// The refusing reply says read-only; the later read naming the field does not, and only names it.
 	const FIELD = {
 		ref: "e1-6",
 		tag: "input",
@@ -244,32 +269,56 @@ describe("TernTab on native DOM reads", () => {
 		states: ["readonly"],
 		rect: [20, 40, 120, 20],
 	};
+	const handle = (tab: TernTab) => new TernElementHandle(tab, { engine: "ref", ref: FIELD.ref }, null);
 	it.each([
-		["hidden", (tab: TernTab) => tab.click("#x"), 'tab.click("#x")', "the element is not visible: display:none"],
+		[
+			"hidden",
+			"#x",
+			(tab: TernTab) => tab.click("#x"),
+			'tab.click("#x")',
+			"the element is not visible: display:none",
+		],
+		// A ref reaches the kit only through a page mark, which a refusal does not make.
+		["hidden", "", (tab: TernTab) => handle(tab).press("Enter"), "handle.press()", "the element is not visible"],
 		[
 			"notEditable",
-			(tab: TernTab) => new TernElementHandle(tab, { engine: "ref", ref: FIELD.ref }, null).fill("x"),
+			"",
+			(tab: TernTab) => handle(tab).fill("x"),
 			"handle.fill()",
 			'the element is not editable: input#email[role=textbox] "Email" is read-only',
 		],
-	] as const)("says why an element stays %s, under the call the model made", async (state, act, call, why) => {
-		const { fake, tab } = await nativeTab(
-			request =>
-				request.read === "query"
-					? { nodes: [{ ...FIELD, attributes: { id: "email", [HANDLE_ATTRIBUTE]: "t1" } }], total: 1 }
-					: { state, node: FIELD },
-			{
-				markAll: () => ["t1"],
-				read: args => (args[1] === "hiddenReason" ? "display:none" : null),
-				unmark: () => null,
-			},
-		);
-		actionBudget(tab, 150);
-		const message = String(await rejectionOf(act(tab)));
-		expect(message).toContain(`${call} timed out after`);
-		expect(message).toContain(`: ${why} (1 match(es))`);
-		expect(trace(fake)).not.toContain("input");
-	});
+		// A read naming the element that never answers leaves the refusal as it was.
+		["notEditable", "stalled", (tab: TernTab) => tab.click("#x"), 'tab.click("#x")', "the element is not editable"],
+	] as const)(
+		"says why an element stays %s (%s), under the call the model made",
+		async (state, variant, act, call, why) => {
+			const clock = steppedClock();
+			try {
+				const named = { ...FIELD, states: [], attributes: { id: "email" } };
+				const { fake, tab } = await nativeTab(
+					request => {
+						if (request.read === "resolve") {
+							clock.skip();
+							return { state, node: FIELD };
+						}
+						if (request.by === "ref" && variant === "stalled") return null;
+						return { nodes: [named], total: 1 };
+					},
+					{ read: args => (args[1] === "hiddenReason" ? "display:none" : null) },
+				);
+				actionBudget(tab, ACTION_CEILING_MS + 2_000);
+				const message = String(await rejectionOf(act(tab)));
+				expect(message).toContain(`${call} timed out after`);
+				expect(message).toContain(`: ${why} (1 match(es))`);
+				expect(trace(fake)).not.toContain("input");
+				expect(
+					fake.requests.some(request => Array.isArray(request.op.args) && request.op.args[0] === "markAll"),
+				).toBe(false);
+			} finally {
+				clock.restore();
+			}
+		},
+	);
 
 	it("reports the disabled target when the next resolve exhausts the wire budget", async () => {
 		let resolves = 0;
