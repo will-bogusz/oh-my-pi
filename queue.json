@@ -118775,12 +118775,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-03T23:52:42.255353Z",
+  "at": "2026-12-03T23:57:01.712812Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 1,
-   "left": 7
+   "used": 0,
+   "left": 8
   },
   "rows": [
    {
@@ -119490,7 +119490,7 @@
      "conflicts with #21623 in packages/catalog/src/compat/axes.ts",
      "conflicts with #19880 in packages/catalog/src/compat/axes.ts"
     ],
-    "note": "accepted pair with #19620: Main for Will, 2026-12-03: rebuilt standalone on main; overlaps #19620 in session-maintenance.ts and the reader test (real textual conflict). Merged tree built and tested in both orders (502 pass each). Whichever lands first, the other rebases: keep #19620's snapcompactTextReserveTokens calling archiveTextTokens, keep snapcompactFrameCost for the dead-end rebuild.",
+    "note": "accepted pair with #19620: Main for Will, 2026-12-03: rebuilt standalone on main; overlaps #19620 in session-maintenance.ts and the reader test (real textual conflict). Merged tree built and tested in both orders (502 pass each). Whichever lands first, the other rebases: keep #19620's snapcompactTextReserveTokens calling archiveTextTokens, keep snapcompactFrameCost for the dead-end rebuild.; tests-over: StackRework for Will, 2026-12-03: seven tests, each failing with exactly one distinct line reverted (negctl-3.log): reader switch, cold /compact baseline, pre-prompt estimate (both trigger sides), planner, re-render backstop, dead-end rebuild, retry fit; the independent reviewer found no duplicate branch",
     "over": [],
     "paired": [
      "#19620"
@@ -120020,6 +120020,23 @@
     "created": "2026-11-12T04:40:13Z"
    },
    {
+    "id": "click-hidden-control-label",
+    "label": "click-hidden-control-label",
+    "number": null,
+    "state": "queued",
+    "area": "browser",
+    "priority": null,
+    "title": "fix(browser): click hidden checkboxes and radios through their label",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-03T23:56:50Z"
+   },
+   {
     "id": "encoded-prefix-count",
     "label": "encoded-prefix-count",
     "number": null,
@@ -120141,6 +120158,23 @@
     "created": "2026-12-03T23:40:41Z"
    },
    {
+    "id": "relay-not-found-says-why",
+    "label": "relay-not-found-says-why",
+    "number": null,
+    "state": "queued",
+    "area": "browser",
+    "priority": null,
+    "title": "fix(coding-agent): say why no browser relay was found",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-03T23:52:42Z"
+   },
+   {
     "id": "request-body-text-types",
     "label": "request-body-text-types",
     "number": null,
@@ -120182,7 +120216,7 @@
     "area": "computer",
     "priority": null,
     "title": "fix(coding-agent): say the macOS secure-input note once per change, not on every computer run",
-    "action": "open",
+    "action": "next-hour",
     "reasons": [],
     "note": "",
     "over": [],
