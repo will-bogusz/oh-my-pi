@@ -109773,6 +109773,24 @@
    "added": "2026-12-03T23:57:38Z",
    "updated": "2026-12-03T23:57:38Z",
    "note": ""
+  },
+  {
+   "id": "invalid-selector-with-timeout",
+   "branch": "will/invalid-selector-with-timeout",
+   "title": "fix(browser): refuse an unparseable selector at once when a wait is given a timeout",
+   "area": "browser",
+   "priority": null,
+   "needs": [],
+   "base": "87ea32eaa973576026bea712bd74f838e0405cb5",
+   "body": "bodies/invalid-selector-with-timeout.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/invalid-selector-with-timeout",
+   "host": "MacBook-Pro",
+   "added": "2026-12-03T23:58:37Z",
+   "updated": "2026-12-03T23:58:37Z",
+   "note": ""
   }
  ],
  "watch": {
