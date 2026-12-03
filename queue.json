@@ -72474,8 +72474,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-predicate",
    "host": "MacBook-Pro",
    "added": "2026-11-10T15:45:44Z",
-   "updated": "2026-12-03T15:57:08Z",
-   "note": "",
+   "updated": "2026-12-03T16:01:25Z",
+   "note": "Follow-up (Main, 2026-12-03): Tern/cmux tab.waitForFunction parity. #19542 cut to Chromium only after three review rounds each found an out-of-scope Tern/cmux change (legacy page.waitForFunction eval path; page/locator selector-misuse hints; backend internals reachable from tab.run). A parity PR must keep page.*/locator paths on main's code and keep helpers private. No branch.",
    "advanced": "2026-12-03T15:57:08Z",
    "line_loss_overrides": [
     {
