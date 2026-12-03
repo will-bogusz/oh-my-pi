@@ -105113,7 +105113,7 @@
    "area": "snapcompact",
    "priority": "P2",
    "needs": [],
-   "base": "08534a00948e2c2101869a6be2d6ab5619e6c60c",
+   "base": "d99984859cdb242ebfc3c2a808e15cb460673c28",
    "body": "bodies/snapcompact-shape-kdl.md",
    "state": "open",
    "pr": 19880,
@@ -105121,7 +105121,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-shape-kdl",
    "host": "MacBook-Pro",
    "added": "2026-11-18T00:47:39Z",
-   "updated": "2026-12-01T00:52:07Z",
+   "updated": "2026-12-03T22:58:13Z",
    "note": "StackRework, 2026-11-30: re-fit onto main 08534a0094 (head d9f27205698, pushed via advance --allow-line-loss): builds on can1357's snapcompact-variant axis (796d069236b), adds snapcompact-frame-size, moves the rest of MODEL_VARIANTS into KDL with residue. Census 0 diffs for bundled models (128 stale Fusion cache rows differ). Reviewer 2 passes (needs-changes; fixes pushed, rest declined with reasons). Codex out of usage on both pushes; old Codex P2 fixed and answered. MERGEABLE.",
    "kind": "proposal",
    "line_loss_overrides": [
@@ -105373,7 +105373,7 @@
      }
     }
    ],
-   "advanced": "2026-12-01T00:30:39Z",
+   "advanced": "2026-12-03T22:58:13Z",
    "built": [
     {
      "with": "#19620",
