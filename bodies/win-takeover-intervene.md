@@ -6,6 +6,8 @@ On Windows 11, across 40 trials per build with the person typing as the call sta
 
 This changes only when a takeover starts: as on `main`, typing does not stop one that is already running.
 
+The idle and typing rows were measured on the earlier head; the after-activation recheck is unit-tested, not re-run on a Windows guest.
+
 | Windows 11 guest, 20 trials per row (10 click, 10 type) unless noted | v19.0.1 | this PR |
 |---|---|---|
 | Person typing as the call starts, default route | 50 key events reach the target, 10 of them Space; click 0.24 s, type 0.47 s median | 0 key events; 6.4 s median for both |
@@ -54,6 +56,7 @@ Own-send attribution (inside, both ends, one tick either side, over 50 ms, acros
 - [ ] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
+
 
 
 
