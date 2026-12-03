@@ -120518,5 +120518,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "snapcompact-deepseek-text",
+  "token": "aa172e6c740441d69efb2b774d4dc712",
+  "host": "MacBook-Pro",
+  "at": "2026-12-03T23:57:56Z"
  }
 }
