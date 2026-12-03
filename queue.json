@@ -107566,6 +107566,24 @@
        "\t\t\t\tlet result = input.scroll(vertical, Axis::Vertical).map_err(enigo_error);"
       ]
      }
+    },
+    {
+     "at": "2026-12-03T16:19:15Z",
+     "reason": "QueueSixtyOne, 2026-12-03 (Main's go on Codex P1 6173350374): activating()'s doc comment rewritten for the new pre/post-activation admission checks; same function, behaviour pinned by the two new activity rows",
+     "old": "d37c0e0d683280143b2ba485c21493da3f0cf32d",
+     "new": "75851aa4e1a5534f3f5ac46d1d54a2a713167fcc",
+     "dropped": {
+      "crates/natives/src/desktop/win32/activity.rs": [
+       "/// As a takeover brings its target forward, after it found its target: fails,",
+       "/// with nothing sent, once the session has had input since [`admit`] or a",
+       "/// button or modifier is held, or then the call has no time left. A takeover",
+       "/// without an admission on this thread (the native tests' direct calls) goes",
+       "/// ahead.",
+       "\tactivating_with(ADMITTED.take(), last_input, input_held, control::time_left)",
+       "\t\t\t\"the call's deadline passed before its takeover target could come forward; nothing was \\",
+       "\t\t\t sent\","
+      ]
+     }
     }
    ],
    "push_anyway_overrides": [
