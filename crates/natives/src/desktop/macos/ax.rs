@@ -32,7 +32,8 @@ use super::{
 	super::{
 		ax::{
 			AxBounds, AxHandle, AxProps, AxReadAs, WalkBounds, bounded_number, confirm_read_as,
-			normalize_role_macos, performable_names, require_read_as, text_readback, truncate_chars,
+			covers, normalize_role_macos, performable_names, repeated, require_read_as, text_readback,
+			truncate_chars,
 		},
 		backend::{AxBackend, DeliveryMode, KeyboardFocus, is_raise_action, native_action_name},
 		control,
@@ -2146,7 +2147,26 @@ fn set_string_value(element: &AXUIElement, name: &str, text: &str) -> CoreResult
 }
 
 fn verify_text_value(element: &AXUIElement, sent: &str, expected: &str) -> CoreResult<()> {
-	text_readback(sent, expected, copy_string(element, "AXValue").as_deref(), is_secure(element))
+	let actual = copy_string(element, "AXValue");
+	let subrole = read_subrole(element);
+	if shows_secure_mask(&subrole, actual.as_deref(), expected) {
+		return Ok(());
+	}
+	text_readback(sent, expected, actual.as_deref(), secure_subrole(subrole))
+}
+
+/// Whether `actual`, read back from a field that answered `subrole`, masks
+/// `expected`: a secure text field never shows its value, so any one character
+/// it repeats once per character of the value is its mask (`AppKit` reads back
+/// U+F79A, which [`text_readback`] does not list). Only a field that answered
+/// the secure subrole counts; an unreadable subrole proves nothing.
+fn shows_secure_mask(
+	subrole: &Result<Subrole, AXError>,
+	actual: Option<&str>,
+	expected: &str,
+) -> bool {
+	matches!(subrole, Ok(Subrole::Named(name)) if name == "AXSecureTextField")
+		&& actual.is_some_and(|actual| repeated(actual) && covers(actual, expected))
 }
 
 /// Every pre-action fingerprint probe must preserve the front-app boundary,
@@ -2284,14 +2304,16 @@ pub(super) fn row_at(row: &AXUIElement, pid: libc::pid_t, x: f64, y: f64) -> boo
 }
 
 fn is_secure(element: &AXUIElement) -> bool {
-	secure_subrole(copy_attribute_result(element, "AXSubrole").map(|value| {
-		match value {
-			None => Subrole::Absent,
-			Some(value) => value
-				.downcast::<CFString>()
-				.map_or(Subrole::Malformed, |value| Subrole::Named(value.to_string())),
-		}
-	}))
+	secure_subrole(read_subrole(element))
+}
+
+fn read_subrole(element: &AXUIElement) -> Result<Subrole, AXError> {
+	copy_attribute_result(element, "AXSubrole").map(|value| match value {
+		None => Subrole::Absent,
+		Some(value) => value
+			.downcast::<CFString>()
+			.map_or(Subrole::Malformed, |value| Subrole::Named(value.to_string())),
+	})
 }
 
 /// What an element answered for `AXSubrole`.
@@ -3572,7 +3594,7 @@ mod tests {
 		WindowContent, ax_result, content_owner, create_system_wide, element_action_result,
 		focused_window, is_outside_windows, may_borrow_focus, menu_window, not_settable,
 		number_reached, number_readback, parse_number, perform_choosing, replace_utf16_selection,
-		replace_whole_value, required_string, secure_subrole, select_attached,
+		replace_whole_value, required_string, secure_subrole, select_attached, shows_secure_mask,
 		standard_window_subrole, stringify_number, stringify_value, takes_inserted_text,
 		target_window, value_kind, window_records_of, write_number,
 	};
@@ -4812,6 +4834,22 @@ mod tests {
 		assert!(!secure_subrole(Err(AXError::NoValue)));
 		assert!(!secure_subrole(Err(AXError::AttributeUnsupported)));
 		assert!(secure_subrole(Err(AXError::CannotComplete)));
+	}
+
+	#[test]
+	fn a_secure_text_field_s_own_mask_confirms_the_write() {
+		use super::Subrole;
+
+		// AppKit's secure text fields read back one U+F79A per character.
+		let appkit = |count: usize| "\u{F79A}".repeat(count);
+		let secure = Ok(Subrole::Named("AXSecureTextField".to_owned()));
+		assert!(shows_secure_mask(&secure, Some(&appkit(8)), "fakepw12"));
+		assert!(!shows_secure_mask(&secure, Some(&appkit(7)), "fakepw12"));
+		// An unreadable subrole still hides the read-back but confirms nothing,
+		// and a plain field has to read back the text itself.
+		for subrole in [Err(AXError::CannotComplete), Ok(Subrole::Malformed), Ok(Subrole::Absent)] {
+			assert!(!shows_secure_mask(&subrole, Some("000"), "123"));
+		}
 	}
 
 	#[test]

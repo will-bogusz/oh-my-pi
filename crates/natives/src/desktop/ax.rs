@@ -1941,17 +1941,28 @@ const WRITTEN: &str = "<the written text>";
 /// Whether `actual` is one repeated mask character: one of GTK's, or the `*`
 /// toolkits fall back on.
 pub(crate) fn masked(actual: &str) -> bool {
+	actual.starts_with(['●', '•', '✱', '✺', '*']) && repeated(actual)
+}
+
+/// Whether `actual` is one character, repeated.
+pub(crate) fn repeated(actual: &str) -> bool {
 	let mut chars = actual.chars();
-	chars.next().is_some_and(|first| {
-		['●', '•', '✱', '✺', '*'].contains(&first) && chars.all(|char| char == first)
-	})
+	chars
+		.next()
+		.is_some_and(|first| chars.all(|char| char == first))
 }
 
 /// Whether `actual` masks `value`: one mask character per character or UTF-16
 /// unit.
 pub(crate) fn masks(actual: &str, value: &str) -> bool {
+	masked(actual) && covers(actual, value)
+}
+
+/// Whether `actual` holds one character per character or UTF-16 unit of
+/// `value`.
+pub(crate) fn covers(actual: &str, value: &str) -> bool {
 	let shown = actual.chars().count();
-	masked(actual) && (shown == value.chars().count() || shown == value.encode_utf16().count())
+	shown == value.chars().count() || shown == value.encode_utf16().count()
 }
 
 /// `value` cut to `max` characters, the last one an ellipsis when cut.

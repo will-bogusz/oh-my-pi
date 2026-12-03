@@ -14,6 +14,7 @@
 
 - Fixed glob patterns treating a comma-less `{name}` as a brace group instead of literal braces ([#12179](https://github.com/can1357/oh-my-pi/issues/12179))
 - Fixed Windows desktop input refusals for targets with an unreadable integrity token to name the failing call and OS error and suggest an accessibility action ([#21393](https://github.com/can1357/oh-my-pi/issues/21393))
+- Fixed macOS `setValue` into an app's password field, such as Screen Sharing's sign-in, throwing `AxFailed` although the password was written
 
 ## [19.4.2] - 2026-12-03
 
