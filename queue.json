@@ -75789,6 +75789,21 @@
        "\t\t\thooks.read(`frame.isVisible(${JSON.stringify(selector)})`, hooks.quickOpMs, async signal => {"
       ]
      }
+    },
+    {
+     "at": "2026-12-03T15:57:40Z",
+     "reason": "Main, 2026-12-03: rebase onto v19.4.2 rewrote our tab-worker.ts lines into main's shape (raw handle instead of enriched, enrichElementQueries(handle) then return enriched, waitUnobscured forwarded, unknown cast); behaviour kept, pinned by the new waitUnobscured row and the settle rows",
+     "old": "4ada8912f0b24d61c156426afe3935fd7a7885ae",
+     "new": "ef7dd90558ec180c6faf6d2390719751f17d011f",
+     "dropped": {
+      "packages/coding-agent/src/tools/browser/tab-worker.ts": [
+       "\tconst raw = (handle as HandleWithRawMethods)[RAW_HANDLE_METHODS]?.reads?.evaluate;",
+       "\tguard = (label, fn, dialog) =>",
+       "\t\tactionGuard(label, signal => HANDLE_ACTION_SCOPE.run(signal, () => fn(signal)), dialog);",
+       "\t\t\tif (typeof original === \"function\") originals.reads[method] = original.bind(enriched);",
+       "\treturn enrichElementQueries(enriched, handleRead);"
+      ]
+     }
     }
    ],
    "tests_over_override": {
