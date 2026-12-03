@@ -118675,8 +118675,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-03T23:25:36.565412Z",
-  "host": "goliath",
+  "at": "2026-12-03T23:46:27.736075Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 1,
@@ -119387,24 +119387,19 @@
     "title": "fix(catalog,snapcompact,coding-agent): give DeepSeek V4.1 Flash its snapcompact archive as text",
     "action": "wait",
     "reasons": [
-     "needs #19880 (open), #19620 (open)",
-     "conflicts with #19620 in packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-snapcompact-reader.test.ts, packages/snapcompact/src/snapcompact.ts",
-     "conflicts with #21623 in packages/catalog/src/compat/rules/README.md, packages/snapcompact/src/snapcompact.ts",
-     "conflicts with #19880 in packages/catalog/src/compat/rules/README.md, packages/snapcompact/src/snapcompact.ts",
-     "conflicts with main in packages/catalog/src/compat/axes.ts, packages/coding-agent/test/agent-session-snapcompact-frame-dead-end.test.ts, packages/coding-agent/test/agent-session-snapcompact-reader.test.ts"
+     "conflicts with #21623 in packages/catalog/src/compat/axes.ts",
+     "conflicts with #19880 in packages/catalog/src/compat/axes.ts"
     ],
-    "note": "",
+    "note": "accepted pair with #19620: Main for Will, 2026-12-03: rebuilt standalone on main; overlaps #19620 in session-maintenance.ts and the reader test (real textual conflict). Merged tree built and tested in both orders (502 pass each). Whichever lands first, the other rebases: keep #19620's snapcompactTextReserveTokens calling archiveTextTokens, keep snapcompactFrameCost for the dead-end rebuild.",
     "over": [],
-    "paired": [],
+    "paired": [
+     "#19620"
+    ],
     "blocked_by": [
-     "#19620",
      "#21623",
      "#19880"
     ],
-    "needs": [
-     "snapcompact-shape-kdl",
-     "snapcompact-rerender-on-switch"
-    ],
+    "needs": [],
     "created": "2026-11-18T04:50:59Z"
    },
    {
@@ -119957,6 +119952,40 @@
     "created": "2026-11-03T01:54:17Z"
    },
    {
+    "id": "extract-form-pages",
+    "label": "extract-form-pages",
+    "number": null,
+    "state": "queued",
+    "area": "browser",
+    "priority": null,
+    "title": "fix(coding-agent): return page text from tab.extract when Readability finds no article",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-03T23:44:17Z"
+   },
+   {
+    "id": "extract-options-first",
+    "label": "extract-options-first",
+    "number": null,
+    "state": "queued",
+    "area": "browser",
+    "priority": null,
+    "title": "fix(coding-agent): accept an options-only tab.extract argument and refuse unknown formats",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-03T23:44:34Z"
+   },
+   {
     "id": "hyprland-window-list",
     "label": "hyprland-window-list",
     "number": null,
@@ -119978,6 +120007,57 @@
     "created": "2026-11-20T18:38:26Z"
    },
    {
+    "id": "playwright-chain-selector",
+    "label": "playwright-chain-selector",
+    "number": null,
+    "state": "queued",
+    "area": "browser",
+    "priority": null,
+    "title": "fix(coding-agent): refuse Playwright >> chains and css= selectors by name",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-03T23:40:41Z"
+   },
+   {
+    "id": "request-body-text-types",
+    "label": "request-body-text-types",
+    "number": null,
+    "state": "queued",
+    "area": "browser",
+    "priority": null,
+    "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-03T23:44:43Z"
+   },
+   {
+    "id": "secure-input-note-once",
+    "label": "secure-input-note-once",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": null,
+    "title": "fix(coding-agent): say the macOS secure-input note once per change, not on every computer run",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-03T23:43:56Z"
+   },
+   {
     "id": "stats-live-appends",
     "label": "stats-live-appends",
     "number": null,
@@ -119987,7 +120067,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
@@ -120065,6 +120145,7 @@
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with #19618 in docs/tools/computer.md",
      "conflicts with #19870 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
+     "conflicts with secure-input-note-once in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
@@ -120077,7 +120158,8 @@
      "#20179",
      "#19531",
      "#19618",
-     "#19870"
+     "#19870",
+     "secure-input-note-once"
     ],
     "needs": [
      "win-takeover-intervene"
@@ -120141,13 +120223,17 @@
     "action": "wait",
     "reasons": [
      "conflicts with #19620 in packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with extract-form-pages in packages/coding-agent/src/sdk.ts",
+     "conflicts with extract-options-first in packages/coding-agent/src/sdk.ts",
      "conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19620"
+     "#19620",
+     "extract-form-pages",
+     "extract-options-first"
     ],
     "needs": [],
     "created": "2026-11-03T01:33:54Z"
