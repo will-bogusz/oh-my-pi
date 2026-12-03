@@ -53,7 +53,7 @@ import {
 import type { BrowserFrameInfo } from "../frames";
 import type { InProcessRunContext, InProcessRunTab } from "../in-process-run";
 import { loadedKnownDevices, loadPuppeteer } from "../launch";
-import { parseUrlPattern, pushStateInPage, sameAddress } from "../navigation";
+import { describePage, parseUrlPattern, pushStateInPage, sameAddress } from "../navigation";
 import type {
 	HarContentPolicy,
 	NetworkPattern,
@@ -317,6 +317,8 @@ const RESOLVE_SETTLE_MS = 1_000;
 const SCROLL_WHEEL_LIMIT = 8;
 /** How long past its own timeout a native `wait` may take to answer. */
 const WAIT_REPLY_GRACE_MS = 5_000;
+/** How long an error about a selector that matched nothing waits for Tern to say where the tab is. */
+const PAGE_STATE_TIMEOUT_MS = 1_000;
 /** Matches `handlesFor` asks the native reads for (they stop at 100 by default). */
 const HANDLE_LIMIT = 10_000;
 /** The native `resolve` action checking what the kit's `target()` checks for each action. */
@@ -388,8 +390,8 @@ interface TargetFailure {
 	detail?: string;
 }
 
-/** The error of an action whose element did not become actionable within `elapsedMs`. */
-function targetTimeout(label: string, elapsedMs: number, failure?: TargetFailure): ToolError {
+/** The error of an action whose element did not become actionable within `elapsedMs`; `page` is where the tab is. */
+function targetTimeout(label: string, elapsedMs: number, failure?: TargetFailure, page?: string): ToolError {
 	const message = `${label} timed out after ${elapsedMs}ms`;
 	if (!failure) return new ToolError(message);
 	const why =
@@ -406,7 +408,7 @@ function targetTimeout(label: string, elapsedMs: number, failure?: TargetFailure
 							: failure.reason === "offViewport"
 								? "the element is outside the viewport"
 								: "the element keeps moving";
-	return new ToolError(`${message}: ${why} (${failure.count} match(es))`);
+	return new ToolError(`${message}: ${why} (${failure.count} match(es))${page ? `; the tab is at ${page}` : ""}`);
 }
 
 /** Only a read that exhausted this action's deadline can give way to its last observed refusal. */
@@ -1383,7 +1385,11 @@ export class TernTab implements InProcessRunTab {
 
 	/** Refresh url/title (and the known viewport) from Tern's `state`. */
 	async #refreshState(): Promise<Record<string, unknown>> {
-		const state = await this.#op("state", {}, resolveOpTimeouts(this.#cellMs).quickOpMs);
+		return this.#applyState(await this.#op("state", {}, resolveOpTimeouts(this.#cellMs).quickOpMs));
+	}
+
+	/** Take url/title (and the known viewport) from a `state` answer. */
+	#applyState(state: unknown): Record<string, unknown> {
 		if (!isRecord(state)) return {};
 		if (typeof state.url === "string") this.#url = state.url;
 		if (typeof state.title === "string") this.#title = state.title;
@@ -1392,6 +1398,21 @@ export class TernTab implements InProcessRunTab {
 			this.#viewport = { ...this.#viewport, width: state.width, height: state.height };
 		}
 		return state;
+	}
+
+	/**
+	 * Where the tab is, for an error about a selector that matched nothing: its URL and title from a fresh `state`
+	 * when Tern answers within {@link PAGE_STATE_TIMEOUT_MS} and half what is left of the cell, else as last reported.
+	 */
+	async #pageAt(): Promise<string> {
+		const timeoutMs = Math.min(PAGE_STATE_TIMEOUT_MS, this.#cellMs / 2);
+		const fresh = await this.#client
+			.request({ op: "state", block: this.block }, { timeoutMs, signal: this.#runContext?.signal })
+			.then(
+				state => typeof this.#applyState(state).url === "string",
+				() => false,
+			);
+		return `${describePage(this.#url, this.#title)}${fresh ? "" : " (as last reported)"}`;
 	}
 
 	// ─── Configuration and scripts ────────────────────────────────────────
@@ -1894,7 +1915,12 @@ export class TernTab implements InProcessRunTab {
 			await untilAborted(this.#signal, () => Bun.sleep(delay));
 			delay = Math.min(250, Math.round(delay * 1.5));
 		}
-		throw targetTimeout(label, Date.now() - started, last);
+		throw targetTimeout(
+			label,
+			Date.now() - started,
+			last,
+			last?.reason === "missing" ? await this.#pageAt() : undefined,
+		);
 	}
 
 	// ─── Native reads ─────────────────────────────────────────────────────
@@ -2106,7 +2132,12 @@ export class TernTab implements InProcessRunTab {
 				await untilAborted(this.#signal, () => Bun.sleep(delay));
 				delay = Math.min(250, Math.round(delay * 1.5));
 			}
-			throw targetTimeout(label, Date.now() - started, last);
+			throw targetTimeout(
+				label,
+				Date.now() - started,
+				last,
+				last?.reason === "missing" ? await this.#pageAt() : undefined,
+			);
 		});
 	}
 
@@ -2131,8 +2162,20 @@ export class TernTab implements InProcessRunTab {
 			query = await this.#poll(label, timeoutMs, async () => (await this.#queryFor(spec, frame)) ?? undefined);
 			left = Math.max(1, timeoutMs - (Date.now() - started));
 		}
-		const waited = await this.#dom({ read: "wait", for: query, state, timeout: left }, left + WAIT_REPLY_GRACE_MS);
-		if (!waited.matched) throw new ToolError(`${label} timed out after ${timeoutMs}ms`);
+		// A wait as long as the cell allows has its reply deadline clamped to the same bound, which can fire before the
+		// engine's own "not matched" answer arrives.
+		const clamped = left + WAIT_REPLY_GRACE_MS > resolveOpTimeouts(this.#cellMs).budgetBound;
+		const waited = await this.#dom(
+			{ read: "wait", for: query, state, timeout: left },
+			left + WAIT_REPLY_GRACE_MS,
+		).catch(error => {
+			if (clamped && error instanceof TernError && error.kind === "timeout") return { matched: false } as const;
+			throw error;
+		});
+		if (!waited.matched) {
+			const where = state === "attached" || state === "visible" ? `: the tab is at ${await this.#pageAt()}` : "";
+			throw new ToolError(`${label} timed out after ${timeoutMs}ms${where}`);
+		}
 		return waited.nodes ?? [];
 	}
 

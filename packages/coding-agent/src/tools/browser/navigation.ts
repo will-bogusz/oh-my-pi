@@ -1,5 +1,6 @@
 import { untilAborted, withTimeout } from "@oh-my-pi/pi-utils";
 import { ToolError } from "../tool-errors";
+import { redactUrlForLog } from "../../utils/redact-url";
 import type { Page, WaitForOptions } from "puppeteer-core";
 import { puppeteerTimeoutError } from "./launch";
 import { urlPattern } from "./network";
@@ -12,6 +13,12 @@ export function sameAddress(requested: string, current: string): boolean {
 	} catch {
 		return false;
 	}
+}
+
+/** A page as an error names it: its URL without credentials, query or fragment, then its title when it has one. */
+export function describePage(url: string, title: string | undefined): string {
+	const shown = redactUrlForLog(url, "omit");
+	return title ? `${shown} (${JSON.stringify(title)})` : shown;
 }
 
 /**

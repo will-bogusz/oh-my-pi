@@ -238,7 +238,27 @@ describe.skipIf(!CHROMIUM_AVAILABLE)("browser semantic selectors and queries", (
 		);
 		const [appeared, clicked, message] = value ?? [];
 		expect([appeared, clicked]).toEqual([true, 1]);
-		expect(message).toContain("timed out after 300ms; selector currently matches no elements");
+		expect(message).toContain("timed out after 300ms; selector currently matches no elements; the tab is at data: —");
+	});
+
+	it("says where the tab is when an action's selector matches nothing, without the URL's query", async () => {
+		using server = Bun.serve({
+			port: 0,
+			hostname: "127.0.0.1",
+			fetch: () =>
+				new Response("<title>Just a moment...</title><h1>Checking your browser</h1>", {
+					headers: { "content-type": "text/html" },
+				}),
+		});
+		const check = tab("queries-check");
+		await check.open(`http://127.0.0.1:${server.port}/check?next=/cart&token=secret`);
+		const message = browserValue<string>(
+			await check.run(`try { await tab.click("#q"); return ""; } catch (error) { return error.message; }`),
+		);
+		await check.close();
+		expect(message).toContain(
+			`failed fast after 2000ms; selector currently matches no elements; the tab is at http://127.0.0.1:${server.port}/check ("Just a moment...") —`,
+		);
 	});
 
 	it("returns DOM content, values, attributes, counts, boxes, styles, and query state branches", async () => {

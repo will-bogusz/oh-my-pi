@@ -5,6 +5,7 @@ import { type DomQuery, domQueryFor } from "@oh-my-pi/pi-coding-agent/tools/brow
 import { parseTernSelector, type TernSelector } from "@oh-my-pi/pi-coding-agent/tools/browser/tern/selectors";
 import { TernTab } from "@oh-my-pi/pi-coding-agent/tools/browser/tern/tern-tab";
 import { TernSocketClient } from "@oh-my-pi/pi-coding-agent/tools/browser/tern/wire";
+import { rejectionOf } from "../helpers/rejection";
 import { type FakeAnswer, type FakeDaemon, startFakeDaemon } from "./tern-fake-daemon";
 
 type Fields = Record<string, unknown>;
@@ -21,11 +22,12 @@ afterEach(async () => {
 
 /**
  * A tab on a daemon whose engine answers `dom` reads through `dom` (null leaves the request pending); `kit`
- * stubs the page kit's methods for the helpers that still use it.
+ * stubs the page kit's methods for the helpers that still use it; `state` is the tab's `state` answer (null: none).
  */
 async function nativeTab(
 	dom: (request: Fields) => unknown,
 	kit: Record<string, (args: unknown[]) => unknown> = {},
+	state: unknown = PAGE,
 ): Promise<{ fake: FakeDaemon; tab: TernTab }> {
 	daemon = await startFakeDaemon(
 		(op): FakeAnswer => {
@@ -39,6 +41,7 @@ async function nativeTab(
 				if (!stub) return { error: { kind: "js", message: `Error: kit method ${String(args[0])} not stubbed` } };
 				return { ok: { value: { value: stub(Array.isArray(args[1]) ? args[1] : []) } } };
 			}
+			if (op.op === "state") return state === null ? null : { ok: state };
 			return { ok: {} };
 		},
 		{ welcome: { ops: ["dom"] } },
@@ -80,6 +83,8 @@ function inputEvents(fake: FakeDaemon): unknown[] {
 const BUTTON = { ref: "e1-5", tag: "button", role: "button", name: "Sign in", states: [], rect: [20, 10, 40, 20] };
 const OK = { state: "ok", point: [40, 20], rect: [20, 10, 40, 20], node: BUTTON };
 const query = { nodes: [BUTTON], total: 1 };
+/** Where the fake's `state` says the tab is. */
+const PAGE = { url: "https://shop.test/check?next=/cart", title: "Just a moment..." };
 function actionTab(resolve: () => unknown = () => OK) {
 	return nativeTab(request => (request.read === "query" ? query : resolve()));
 }
@@ -224,6 +229,36 @@ describe("TernTab on native DOM reads", () => {
 		actionBudget(tab, 150);
 		await expect(tab.click("#x")).rejects.toThrow(why);
 		expect(trace(fake)).not.toContain("input");
+	});
+
+	it.each([
+		["names where Tern says the tab is", PAGE, 'the tab is at https://shop.test/check ("Just a moment...")'],
+		[
+			"falls back to where the tab last was when Tern does not say",
+			null,
+			"the tab is at about:blank (as last reported)",
+		],
+	])("%s when an action's selector matches nothing", async (_case, state, where) => {
+		const { tab } = await nativeTab(request => (request.read === "query" ? { nodes: [], total: 0 } : OK), {}, state);
+		actionBudget(tab, 150);
+		const error = await rejectionOf(tab.click("#x"));
+		expect(String(error)).toEndWith(`no element matches (wrong page or selector?) (0 match(es)); ${where}`);
+	});
+
+	it("names where the tab is when a selector wait's reply deadline fires before the engine answers", async () => {
+		// The engine never answers the wait: the reply deadline, clamped to the cell's bound, ends it.
+		const { tab } = await nativeTab(request => (request.read === "wait" ? null : OK));
+		actionBudget(tab, 150);
+		const error = await rejectionOf(tab.waitForSelector("#q"));
+		expect(String(error)).toMatch(
+			/tab\.waitForSelector\("#q"\) timed out after \d+ms: the tab is at https:\/\/shop\.test\/check \("Just a moment\.\.\."\)$/,
+		);
+	});
+
+	it("leaves a wait for an element to go away without the page", async () => {
+		const { tab } = await nativeTab(request => (request.read === "wait" ? { matched: false } : OK));
+		const error = await rejectionOf(tab.waitForSelector("#q", { hidden: true, timeout: 100 }));
+		expect(String(error)).toEndWith('tab.waitForSelector("#q") timed out after 100ms');
 	});
 
 	it("reports the disabled target when the next resolve exhausts the wire budget", async () => {

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed browser `tab.*` errors for a selector that matches nothing not saying which page the tab was on; on Chromium and WebKit they now name its URL and title, and WebKit's `tab.waitForSelector()` without a timeout no longer fails as "WebKit browser dom timed out"
+
 ## [19.4.3] - 2026-12-04
 
 ### Added

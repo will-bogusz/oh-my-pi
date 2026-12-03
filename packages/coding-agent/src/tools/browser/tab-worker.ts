@@ -254,6 +254,7 @@ import {
 	resolveFrame,
 } from "./frames";
 import {
+	describePage,
 	isNavigatedContextError,
 	type NavigationWaitUntil,
 	navigateMainFrame,
@@ -1923,13 +1924,16 @@ async function collectObservationEntries(
 /**
  * Hint appended to a selector op's fail-fast timeout, given the selector's current
  * match count: a missing element (consent wall, wrong page) reads differently from
- * a present-but-unactionable one.
+ * a present-but-unactionable one, and says where the tab is.
  */
-export function formatSelectorMatchHint(count: number): string {
+export function formatSelectorMatchHint(count: number, page?: string): string {
 	return count === 0
-		? "; selector currently matches no elements — run tab.observe() or tab.ariaSnapshot() to inspect the page"
+		? `; selector currently matches no elements${page ? `; the tab is at ${page}` : ""} — run tab.observe() or tab.ariaSnapshot() to inspect the page`
 		: `; selector currently matches ${count} element(s) but the action never became possible — the element may be hidden or covered (try tab.scrollIntoView() or a more specific selector)`;
 }
+
+/** The zero-match watchdog's verdict; the op that raced it adds where the tab is once its action is torn down. */
+class ZeroMatchError extends Error {}
 
 /** Chromium's `querySelectorAll` SyntaxError for selector text it cannot parse. */
 const INVALID_SELECTOR_RE = /is not a valid selector/;
@@ -3008,12 +3012,20 @@ export class WorkerCore {
 			}
 			return await Promise.race(racers);
 		} catch (err) {
+			if (err instanceof ZeroMatchError) {
+				// Tear the action down before asking the page anything, as the bare verdict would have.
+				earlyAc.abort();
+				const hint = formatSelectorMatchHint(0, await this.#pageAt(Date.now() + MATCH_COUNT_PROBE_TIMEOUT_MS));
+				throw markBrowserRunRejection(new ToolError(`${err.message}${hint}`), active.rejectionOwner);
+			}
 			// Fail fast with a named, attributable error instead of the opaque whole-cell timeout:
 			// our per-op deadline fired, or puppeteer's own (equal) timeout fired first — having
 			// already torn down the CDP action via the op signal, so no work is left dangling.
 			// Cell-budget aborts and uncapped helpers (goto/evaluate) keep their native errors.
 			if (capped && !cellSignal.aborted && (opTimeout?.aborted || isPuppeteerTimeout(err))) {
 				const refusal = err instanceof ClickRefusedError ? err.refusal : undefined;
+				// The probe and the page lookup share the probe's bound, which the cell budget leaves room for.
+				const lookupsEnd = Date.now() + MATCH_COUNT_PROBE_TIMEOUT_MS;
 				// Typing that had started proves the element was actionable; the match count would only mislead.
 				const interrupted = err instanceof TypingInterruptedError ? err : undefined;
 				const probe = selector && !interrupted ? await this.#selectorMatchCount(selector) : undefined;
@@ -3027,7 +3039,11 @@ export class WorkerCore {
 				if (interrupted) hint = `; ${interrupted.progress}`;
 				else if (refusal)
 					hint = `; the element never became clickable (last check: ${refusal}${countNote ? `; ${countNote}` : ""})`;
-				else if (probe && "count" in probe) hint = formatSelectorMatchHint(probe.count);
+				else if (probe && "count" in probe)
+					hint = formatSelectorMatchHint(
+						probe.count,
+						probe.count === 0 ? await this.#pageAt(lookupsEnd) : undefined,
+					);
 				else if (countNote) hint = `; ${countNote}`;
 				if (opts?.timeoutNote) hint += `; ${opts.timeoutNote()}`;
 				throw markBrowserRunRejection(
@@ -3040,6 +3056,16 @@ export class WorkerCore {
 			earlyAc.abort();
 			active.inflight.delete(opId);
 		}
+	}
+
+	/** The tab's URL and, when the page gives it by `until`, its title. */
+	async #pageAt(until: number): Promise<string> {
+		const page = this.#requirePage();
+		const title = await Promise.race([
+			page.title(),
+			Bun.sleep(Math.max(0, until - Date.now())).then(() => undefined),
+		]).catch(() => undefined);
+		return describePage(page.url(), title);
 	}
 
 	/**
@@ -3073,7 +3099,7 @@ export class WorkerCore {
 			}
 			if (count !== null && count > 0) break;
 			if (count === 0 && Date.now() >= deadline) {
-				throw new ToolError(`${label} failed fast after ${afterMs}ms${formatSelectorMatchHint(0)}`);
+				throw new ZeroMatchError(`${label} failed fast after ${afterMs}ms`);
 			}
 			try {
 				await untilAborted(signal, () => Bun.sleep(ZERO_MATCH_POLL_MS));
