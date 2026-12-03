@@ -109481,7 +109481,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-03T12:10:07Z",
+  "checked": "2026-12-03T13:12:07Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -109534,8 +109534,14 @@
     ]
    }
   },
-  "merged_through": "2026-12-01T10:49:53Z",
-  "unreleased": {},
+  "merged_through": "2026-12-03T12:50:32Z",
+  "unreleased": {
+   "21471": {
+    "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes",
+    "merge_commit": "fec8d9c31df50c1427f7c706701c4873c109c308",
+    "merged_at": "2026-12-03T12:50:32Z"
+   }
+  },
   "ready": [
    19195,
    19513,
@@ -109555,8 +109561,7 @@
    20019,
    20178,
    20179,
-   21223,
-   21471
+   21223
   ],
   "post_merge": {
    "18632": {
@@ -109581,6 +109586,12 @@
       "addressed_by": 18658
      }
     ]
+   },
+   "21471": {
+    "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes",
+    "merge_commit": "fec8d9c31df50c1427f7c706701c4873c109c308",
+    "merged_at": "2026-12-03T12:50:32Z",
+    "findings": []
    }
   },
   "events": [
@@ -109815,6 +109826,14 @@
     "files": [
      "packages/coding-agent/src/tools/browser/tab-worker.ts"
     ]
+   },
+   {
+    "at": "2026-12-03T13:12:07Z",
+    "kind": "merged",
+    "number": 21471,
+    "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
    }
   ]
  },
@@ -119195,7 +119214,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-03T12:10:08.509138Z",
+  "at": "2026-12-03T13:12:07.780213Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -119298,23 +119317,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-11-22T15:37:36Z"
-   },
-   {
-    "id": "retry-hint-hours-minutes",
-    "label": "#21471",
-    "number": 21471,
-    "state": "open",
-    "area": "other",
-    "priority": "P1",
-    "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-02T22:01:04Z"
    },
    {
     "id": "x11-xtest-release",
