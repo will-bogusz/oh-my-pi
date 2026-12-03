@@ -108654,8 +108654,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/devin-gemini-image-count-80",
    "host": "MacBook-Pro",
    "added": "2026-11-20T22:18:48Z",
-   "updated": "2026-12-03T22:42:21Z",
-   "note": "StackRework, 2026-11-30: assessed on main 08534a0094, not rebased. Edits devin.kdl only (+ coding-agent budget tests), so it rebases alone, but alone it changes nothing by default: main's Devin Gemini frames are 2048 px and the 12 MB frame byte budget binds first (Main 11-30: a 60-page Neon random-text archive rendered 15.2 MB, re-rendered at 47). At 1568 px the same text is ~0.15 MB/page by area [estimate], ~81 pages in 12 MB, so count 60 binds and 80 roughly meets the byte cap. Standalone it helps only users who configure 1568 via snapcompactShape (works on 19.4.0: 80 pages at 196 cols). Keep behind carbon-1568; settle with FontRecheck's real-archive bytes/page.",
+   "updated": "2026-12-03T22:42:24Z",
+   "note": "StackRework, 2026-12-03: restacked onto snapcompact-frame-size-devin (base 0ad1f8d914b, head a03383eb5ea; old head = backup/devin-gemini-image-count-80-pre-restack-1203). Tests ported to main's budget harness (maxFrames cap 80 on Devin's own host; budget-table row 80). Real compaction, installed-font renderer, 1.32M-char public coding history, stock Carbon/Hydrogen on Devin: with the frame-size rule alone 60 pages @1568 (10.16 MB, image cap binds), 192,080 chars dropped; with this entry too 70 pages (11.92 MB, 12 MB byte budget binds), 0 dropped (main at 2048: 41 pages, 0 dropped). So 80 is never reached: the gain is ~10 pages / ~190k chars, which restores main's history retention for this archive. Main to decide whether it stays.",
    "kind": "fix"
   },
   {
