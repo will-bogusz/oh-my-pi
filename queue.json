@@ -109625,6 +109625,24 @@
    "added": "2026-12-03T23:43:56Z",
    "updated": "2026-12-03T23:43:56Z",
    "note": ""
+  },
+  {
+   "id": "extract-form-pages",
+   "branch": "will/extract-form-pages",
+   "title": "fix(coding-agent): return page text from tab.extract when Readability finds no article",
+   "area": "browser",
+   "priority": null,
+   "needs": [],
+   "base": "694edf828dab28f845f829da1b7e36311453dd0f",
+   "body": "bodies/extract-form-pages.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/extract-form-pages",
+   "host": "MacBook-Pro",
+   "added": "2026-12-03T23:44:17Z",
+   "updated": "2026-12-03T23:44:17Z",
+   "note": ""
   }
  ],
  "watch": {
