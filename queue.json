@@ -105121,8 +105121,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-shape-kdl",
    "host": "MacBook-Pro",
    "added": "2026-11-18T00:47:39Z",
-   "updated": "2026-12-03T22:58:54Z",
-   "note": "StackRework, 2026-11-30: re-fit onto main 08534a0094 (head d9f27205698, pushed via advance --allow-line-loss): builds on can1357's snapcompact-variant axis (796d069236b), adds snapcompact-frame-size, moves the rest of MODEL_VARIANTS into KDL with residue. Census 0 diffs for bundled models (128 stale Fusion cache rows differ). Reviewer 2 passes (needs-changes; fixes pushed, rest declined with reasons). Codex out of usage on both pushes; old Codex P2 fixed and answered. MERGEABLE.",
+   "updated": "2026-12-03T22:59:38Z",
+   "note": "StackRework, 2026-12-03: rebased onto d99984859cd (head c0af0364563; rules.json regenerated, CHANGELOGs back under Unreleased), census 7,475 targets: 0 diffs with configured shape, 7,427 without (48 stale Fusion cache rows). Body points at #21623 (standalone frame-size axis, paired). MERGEABLE.",
    "kind": "proposal",
    "line_loss_overrides": [
     {
