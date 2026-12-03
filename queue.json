@@ -109697,6 +109697,24 @@
    "added": "2026-12-03T23:46:20Z",
    "updated": "2026-12-03T23:46:20Z",
    "note": ""
+  },
+  {
+   "id": "frame-url-substring",
+   "branch": "will/frame-url-substring",
+   "title": "fix(coding-agent): find a browser frame by part of its URL and list frames on a miss",
+   "area": "browser",
+   "priority": null,
+   "needs": [],
+   "base": "87ea32eaa973576026bea712bd74f838e0405cb5",
+   "body": "bodies/frame-url-substring.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/frame-url-substring",
+   "host": "MacBook-Pro",
+   "added": "2026-12-03T23:52:22Z",
+   "updated": "2026-12-03T23:52:22Z",
+   "note": ""
   }
  ],
  "watch": {
