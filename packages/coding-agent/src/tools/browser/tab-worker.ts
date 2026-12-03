@@ -82,6 +82,7 @@ import {
 	readPageViewport,
 } from "./launch";
 import { extractReadableFromHtml, type ReadableExtractOptions, type ReadableFormat } from "./readable";
+import { PLAYWRIGHT_PAGE_HINTS } from "./page-hints";
 import { pressArgs, optionalSelectorArgs, type PendingElement, pendingElement, scrollDeltas } from "./tab-arguments";
 import { selectorWaitOptions, type SelectorWaitOptions, waitForDetached, waitForSelectorHandle } from "./selector-wait";
 import {
@@ -914,7 +915,8 @@ function waitInPage(
  * `evaluate`, `evaluateHandle`, `$eval`, `$$eval` and `waitForFunction` in the main world, as `tab.evaluate` does.
  * Their selectors still resolve in the isolated world, and the matches are adopted for the call. Every other
  * member is the tab's own page, bound to it so Puppeteer's private fields stay reachable; one that returns the
- * page (`page.on(…)`) returns this page, so a chained call keeps the main world. `signal` ends the run.
+ * page (`page.on(…)`) returns this page, so a chained call keeps the main world. A Playwright member Puppeteer has no
+ * counterpart of ({@link PLAYWRIGHT_PAGE_HINTS}, `keyboard.insertText`) throws what does its job here. `signal` ends the run.
  */
 function createRunPage(page: Page, signal: AbortSignal): Page {
 	const realm = (): Realm => page.mainFrame().mainRealm();
@@ -1051,10 +1053,32 @@ function createRunPage(page: Page, signal: AbortSignal): Page {
 			},
 		],
 	]);
+	const missing = (member: string, hint: string) => () => {
+		throw new TypeError(`page.${member}() is Playwright's; tab.run's page on Chromium is Puppeteer's: ${hint}`);
+	};
+	let keyboard: Page["keyboard"] | undefined;
 	const runPage: Page = new Proxy(page, {
 		get(target, prop) {
 			if (mainWorld.has(prop)) return mainWorld.get(prop);
+			if (prop === "keyboard") {
+				keyboard ??= new Proxy(target.keyboard, {
+					get(keys, key) {
+						const member = Reflect.get(keys, key, keys);
+						if (member === undefined && key === "insertText") {
+							return missing(
+								"keyboard.insertText",
+								"insert text without key presses with page.keyboard.sendCharacter(text), or set a field with tab.fill(selector, text)",
+							);
+						}
+						return typeof member === "function" ? member.bind(keys) : member;
+					},
+				});
+				return keyboard;
+			}
 			const value = Reflect.get(target, prop, target);
+			if (value === undefined && typeof prop === "string" && Object.hasOwn(PLAYWRIGHT_PAGE_HINTS, prop)) {
+				return missing(prop, PLAYWRIGHT_PAGE_HINTS[prop]);
+			}
 			if (typeof value !== "function") return value;
 			return (...args: unknown[]) => {
 				const result = Reflect.apply(value, target, args);

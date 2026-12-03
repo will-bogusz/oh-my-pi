@@ -198,6 +198,7 @@ describe("browser JavaScript facade", () => {
 		],
 		['tab.waitForURL("**/done")', "did you mean tab.waitForUrl(pattern)?"],
 		["tab.setExtraHTTPHeaders({ a: 'b' })", "did you mean tab.emulate({ headers })?"],
+		["browser.discover({})", "browser.discover() does not exist; browser.targets() lists the user's browser pages"],
 	])("refuses a misuse with a hint before anything runs: %s", async (code, message) => {
 		const { calls, context } = recordingFacade();
 		runInContext('globalThis.tab = browser.tab("docs");', context);

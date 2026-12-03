@@ -54,6 +54,7 @@ import type { BrowserFrameInfo } from "../frames";
 import type { InProcessRunContext, InProcessRunTab } from "../in-process-run";
 import { loadedKnownDevices, loadPuppeteer } from "../launch";
 import { parseUrlPattern, pushStateInPage, sameAddress } from "../navigation";
+import { PLAYWRIGHT_PAGE_HINTS } from "../page-hints";
 import type {
 	HarContentPolicy,
 	NetworkPattern,
@@ -4437,10 +4438,29 @@ class TernLocator {
 	}
 }
 
+/** The web view's answer to Puppeteer's DevTools-protocol members. */
+const NO_DEVTOOLS_HINT =
+	'the web view has no DevTools protocol: catch a download with tab.waitForDownload(), manage cookies with page.cookies(), page.setCookie() and tab.clearCookies(); for raw protocol commands, open the page in Chromium from the Eval cell with browser.open({ name, url, app: "chromium" }) and run there';
+
+/** Puppeteer page members the web view has no counterpart of, each with what does the job here. */
+const UNSUPPORTED_PAGE_HINTS: Readonly<Record<string, string>> = {
+	$eval: "run the read in the page with page.evaluate(selector => document.querySelector(selector)?.textContent, selector), or use tab.text(selector), tab.attr(selector, name) or tab.value(selector)",
+	$$eval:
+		"run the read in the page with page.evaluate(selector => [...document.querySelectorAll(selector)].map(el => el.textContent), selector)",
+	frames:
+		"act in a frame with tab.frame(selectorOrNameOrUrl), whose helpers run inside it; tab.frames() lists the frames",
+	select: "choose an option with tab.select(selector, ...values) or (await page.$(selector)).select(...values)",
+	createCDPSession: NO_DEVTOOLS_HINT,
+	target: NO_DEVTOOLS_HINT,
+	deleteCookie:
+		"tab.clearCookies({ names: [name] }) deletes every cookie of that name tab.cookies() lists, whatever its domain or path",
+};
+
 /**
  * The `page` object `tab.run` code sees on the Tern backend: a Puppeteer-like
  * subset (navigation, evaluate, content, locator/$/$$, waits, screenshot,
- * keyboard, mouse, cookies, user agent) over the tab's helpers.
+ * keyboard, mouse, cookies, user agent) over the tab's helpers. Puppeteer and
+ * Playwright members outside it throw what does their job here.
  */
 export class TernPageFacade {
 	readonly #tab: TernTab;
@@ -4450,6 +4470,7 @@ export class TernPageFacade {
 		type: (text: string) => Promise<void>;
 		down: (key: string) => Promise<void>;
 		up: (key: string) => Promise<void>;
+		insertText: (text: string) => never;
 	};
 	/** Pointer input (trusted mouse events). */
 	readonly mouse: {
@@ -4467,6 +4488,12 @@ export class TernPageFacade {
 			type: text => tab.keyboardType(text),
 			down: key => tab.keyDown(key),
 			up: key => tab.keyUp(key),
+			insertText: () => {
+				throw this.#playwright(
+					"keyboard.insertText",
+					"type text with page.keyboard.type(text), or set a field with tab.fill(selector, text)",
+				);
+			},
 		};
 		// Raw page input takes viewport CSS pixels, as Puppeteer's does: no screenshot frame applies.
 		this.mouse = {
@@ -4476,6 +4503,23 @@ export class TernPageFacade {
 			click: (x, y, options) => tab.clickAt(x, y, { button: options?.button, count: options?.count, css: true }),
 			wheel: delta => tab.wheel(delta.deltaX ?? 0, delta.deltaY ?? 0),
 		};
+	}
+
+	static {
+		for (const [member, hint] of Object.entries(UNSUPPORTED_PAGE_HINTS)) {
+			Object.defineProperty(TernPageFacade.prototype, member, {
+				value(this: TernPageFacade): never {
+					throw this.#unsupported(member, hint);
+				},
+			});
+		}
+		for (const [member, hint] of Object.entries(PLAYWRIGHT_PAGE_HINTS)) {
+			Object.defineProperty(TernPageFacade.prototype, member, {
+				value(this: TernPageFacade): never {
+					throw this.#playwright(member, hint);
+				},
+			});
+		}
 	}
 
 	url(): string {
@@ -4603,6 +4647,16 @@ export class TernPageFacade {
 		);
 	}
 
+	/** Puppeteer's print to PDF: Tern prints through its tab helper, the WebKit engine cannot print. */
+	pdf(_options?: unknown): never {
+		throw this.#unsupported(
+			"pdf",
+			this.#tab.product === "Tern"
+				? "print with tab.pdf({ path })"
+				: 'the web view cannot print; open the page in Chromium from the Eval cell with browser.open({ name, url, app: "chromium" }) and call page.pdf() there',
+		);
+	}
+
 	on(event: unknown, _handler?: unknown): never {
 		throw this.#noEvents("on", event);
 	}
@@ -4643,6 +4697,18 @@ export class TernPageFacade {
 				"Read traffic with tab.requests() and tab.request(id), or wait for one with tab.waitForResponse(pattern); " +
 				"read console messages and page errors with tab.console(); see a held dialog with tab.dialog(); " +
 				"wait for navigations with tab.waitForNavigation() or tab.waitForUrl(pattern).",
+		);
+	}
+
+	/** A Puppeteer member `member` this backend cannot provide, and what does its job here; a TypeError, as calling an absent member is. */
+	#unsupported(member: string, hint: string): TypeError {
+		return new TypeError(`page.${member}() is not supported on the ${this.#tab.product} browser backend: ${hint}`);
+	}
+
+	/** A Playwright member `member`, which no Puppeteer-like page has, and what does its job here. */
+	#playwright(member: string, hint: string): TypeError {
+		return new TypeError(
+			`page.${member}() is Playwright's; tab.run's page on the ${this.#tab.product} browser backend is a Puppeteer-like subset: ${hint}`,
 		);
 	}
 }

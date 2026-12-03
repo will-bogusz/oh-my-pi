@@ -331,6 +331,30 @@
 		$$: "act on a selector directly (tab.click(selector), tab.text(selector), tab.count(selector)), or use page.$$(selector) inside tab.run",
 		on: "a tab emits no events; read what the page did with tab.console(), tab.errors() and tab.requests(), or wait with tab.waitForText(text) or tab.waitForUrl(pattern)",
 		setExtraHTTPHeaders: "did you mean tab.emulate({ headers })?",
+		waitForLoad: waitInstead,
+		waitForNavigation:
+			"wait for the URL a navigation reaches with tab.waitForUrl(pattern), or for the new page's content with tab.waitFor(selector) or tab.waitForText(text)",
+		snapshot:
+			"did you mean tab.observe() (the page's elements, each with an id for tab.id(n)) or tab.ariaSnapshot() (its accessibility tree)?",
+		content: "did you mean tab.html() or tab.text()? Without a selector they read <body>",
+	};
+	// The same for names `browser` does not have.
+	const missingBrowserMembers = {
+		discover:
+			"browser.targets() lists the user's browser pages (relay or Tern) that browser.open({ name, target }) can adopt; browser.tabs() lists the tabs omp opened",
+		claim: "adopt a page browser.targets() lists with browser.open({ name, target })",
+		pages: "browser.tabs() lists the tabs omp opened and browser.targets() the user's browser pages it can adopt; the raw browser inside tab.run has pages()",
+	};
+	const defineMissing = (target, label, members) => {
+		for (const member in members) {
+			const hint = members[member];
+			Object.defineProperty(target, member, {
+				value: () => {
+					throw new TypeError(`${label}.${member}() does not exist; ${hint}`);
+				},
+			});
+		}
+		return target;
 	};
 	const captureResult = (method, result) => {
 		if (result === null || typeof result !== "object" || !Array.isArray(result.entries)) return result;
@@ -404,14 +428,7 @@
 					captureResult(method, result),
 				);
 		}
-		for (const member in missingTabMembers) {
-			const hint = missingTabMembers[member];
-			Object.defineProperty(tab, member, {
-				value: () => {
-					throw new TypeError(`tab.${member}() does not exist; ${hint}`);
-				},
-			});
-		}
+		defineMissing(tab, "tab", missingTabMembers);
 		tab.id = id => makeElement(name, "id", encodeArgs("tab helper argument", [id]));
 		tab.ref = id => makeElement(name, "ref", encodeArgs("tab helper argument", [id]));
 		tab.frame = selector => makeFrame(name, selector);
@@ -498,7 +515,7 @@
 		const details = await invoke("answerChromeDialog", { dialog: String(id), button }, true);
 		return details.value;
 	};
-	globalThis.browser = Object.freeze({
+	const browserApi = {
 		async open(options) {
 			if (typeof options === "string") {
 				throw new TypeError(
@@ -541,5 +558,6 @@
 		async close(options) {
 			await invoke("close", validateOptions("browser.close", options));
 		},
-	});
+	};
+	globalThis.browser = Object.freeze(defineMissing(browserApi, "browser", missingBrowserMembers));
 }

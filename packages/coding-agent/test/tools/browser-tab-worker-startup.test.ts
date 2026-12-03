@@ -386,6 +386,27 @@ describe.skipIf(!CHROMIUM_AVAILABLE)("OMP-owned browser evaluation", () => {
 			],
 		],
 		[
+			"names what replaces a Playwright member and keeps Puppeteer's keyboard working",
+			`const missing = call => Promise.resolve().then(call).then(() => "resolved", error => \`\${error.name}: \${error.message}\`);
+			await page.evaluate(() => document.body.append(Object.assign(document.createElement("input"), { id: "typed" })));
+			await page.focus("#typed");
+			await page.keyboard.type("ab");
+			return [
+				await missing(() => page.fill("#first", "x")),
+				await missing(() => page.keyboard.insertText("x")),
+				await page.$eval("#typed", input => input.value),
+			];`,
+			[
+				expect.stringMatching(
+					/^TypeError: page\.fill\(\) is Playwright's; .*page\.locator\(selector\)\.fill\(value\)/,
+				),
+				expect.stringMatching(
+					/^TypeError: page\.keyboard\.insertText\(\) is Playwright's; .*page\.keyboard\.sendCharacter\(text\)/,
+				),
+				"ab",
+			],
+		],
+		[
 			"bounds false and never-settling predicates by the wait deadline",
 			`return Promise.all([() => false, () => Promise.withResolvers().promise].map(predicate =>
 				page.waitForFunction(predicate, { timeout: 200 }).then(() => "resolved", error => error.name)));`,

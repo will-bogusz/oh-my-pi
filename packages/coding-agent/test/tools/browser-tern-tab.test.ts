@@ -6,6 +6,7 @@ import type { ScreenshotResult } from "@oh-my-pi/pi-coding-agent/tools/browser/t
 import {
 	TernElementHandle,
 	type TernOpenOptions,
+	type TernPageFacade,
 	TernTab,
 	userSourceFunction,
 } from "@oh-my-pi/pi-coding-agent/tools/browser/tern/tern-tab";
@@ -592,6 +593,30 @@ describe("TernTab", () => {
 			/page\.setExtraHTTPHeaders\(\) is not supported on the Tern browser backend: .*tab\.emulate\(\{ credentials/,
 		);
 		await expect(tab.page.setExtraHTTPHeaders({})).resolves.toBeUndefined();
+	});
+
+	it("names what replaces the Puppeteer and Playwright page members the web view lacks", () => {
+		const pageOn = (product: string) => {
+			const transport = { product, peer: "test peer", waitsForEvents: false, start() {}, write() {}, close() {} };
+			return new TernTab({ client: new TernSocketClient({ transport }), block: 7, name: "main", viewport: VIEWPORT })
+				.page;
+		};
+		// `tab.run` code calls these members; they are defined at run time, outside the facade's type.
+		const tern = pageOn("Tern") as TernPageFacade & Record<"$eval" | "fill", () => unknown>;
+		expect(() => tern.$eval()).toThrow(TypeError);
+		expect(() => tern.$eval()).toThrow(
+			/^page\.\$eval\(\) is not supported on the Tern browser backend: .*page\.evaluate\(/,
+		);
+		expect(() => tern.fill()).toThrow(/^page\.fill\(\) is Playwright's; .*page\.locator\(selector\)\.fill\(value\)/);
+		expect(() => tern.keyboard.insertText("x")).toThrow(
+			/^page\.keyboard\.insertText\(\) is Playwright's; .*page\.keyboard\.type\(text\)/,
+		);
+		expect(() => tern.pdf()).toThrow(
+			/^page\.pdf\(\) is not supported on the Tern browser backend: print with tab\.pdf\(/,
+		);
+		expect(() => pageOn("WebKit").pdf()).toThrow(
+			/^page\.pdf\(\) is not supported on the WebKit browser backend: the web view cannot print; .*app: "chromium"/,
+		);
 	});
 
 	it("names the Tern backend and the reason for helpers it cannot provide", async () => {

@@ -33,6 +33,7 @@
 
 ### Fixed
 
+- Common Playwright and Puppeteer calls that the browser `tab` or `browser` handle, or a Chromium, Tern or WebKit `tab.run` page, does not have (such as `page.$eval` on Tern and WebKit, or `page.fill`) now name what to use instead of failing with `is not a function`
 - Fixed `tui.autoGraph` chart category names running into the bars, and bold group names into their members, when the chart sets in DejaVu Sans ([#16623](https://github.com/can1357/oh-my-pi/issues/16623))
 - Fixed subagents in the parent's working directory editing the wrong checkout: they are told where relative paths resolve and to use absolute paths for another checkout ([#13370](https://github.com/can1357/oh-my-pi/issues/13370))
 - Fixed attached sessions launching redundant daemons during an in-place daemon upgrade or after a daemon exit ([#21595](https://github.com/can1357/oh-my-pi/issues/21595))
