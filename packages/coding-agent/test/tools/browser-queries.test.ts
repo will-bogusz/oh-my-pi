@@ -3,6 +3,7 @@ import { disposeAllVmContexts } from "@oh-my-pi/pi-coding-agent/eval/js/context-
 import { releaseAllTabs } from "@oh-my-pi/pi-coding-agent/tools/browser/tab-supervisor";
 import { TERN_KIT_SOURCE } from "@oh-my-pi/pi-coding-agent/tools/browser/tern/page-kit";
 import { browserHarness, browserValue, htmlUrl } from "../helpers/Ucodingagen5";
+import { rejectionOf } from "../helpers/rejection";
 import { chromiumAvailable } from "./chromium-probe";
 
 const CHROMIUM_AVAILABLE = await chromiumAvailable();
@@ -338,5 +339,23 @@ describe.skipIf(!CHROMIUM_AVAILABLE)("browser semantic selectors and queries", (
 			await tab.waitForText("exact scoped text", { selector: "#empty", exact: true, timeout: 10_000 });
 			return true`),
 		).toBe(true);
+	}, 60_000);
+
+	it("says the page did not answer a timed-out action's match count", async () => {
+		const busy = tab("queries-busy");
+		// The click's own first pointer move starts a loop that never yields the page's main thread.
+		await busy.open(
+			htmlUrl(
+				`<button id="go">Go</button><script>document.addEventListener("mousemove", () => { for (;;) {} }, { once: true });</script>`,
+			),
+		);
+		try {
+			const error = await rejectionOf(busy.run(`await tab.click("#go");`));
+			expect(String(error)).toContain(
+				"timed out after 8000ms; the page did not answer a match count within 1000ms, so the selector may be fine",
+			);
+		} finally {
+			await busy.close();
+		}
 	}, 60_000);
 });

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed a Chromium `tab.*` action that timed out on a page too busy to answer (a long script, a navigation it is leaving for) reading as a selector problem; the error now says the page did not answer and that the selector may be fine
+
 ## [19.4.3] - 2026-12-04
 
 ### Added

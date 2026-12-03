@@ -3020,9 +3020,11 @@ export class WorkerCore {
 				const countNote =
 					probe === undefined
 						? undefined
-						: "count" in probe
-							? `selector matches ${probe.count} element(s)`
-							: `could not count matches: ${probe.failure}`;
+						: "unanswered" in probe
+							? `the page did not answer a match count within ${MATCH_COUNT_PROBE_TIMEOUT_MS}ms, so the selector may be fine`
+							: "count" in probe
+								? `selector matches ${probe.count} element(s)`
+								: `could not count matches: ${probe.failure}`;
 				let hint = "";
 				if (interrupted) hint = `; ${interrupted.progress}`;
 				else if (refusal)
@@ -3089,14 +3091,16 @@ export class WorkerCore {
 	 * that fails or stalls reports why, since that same probe failing is what keeps
 	 * the zero-match watchdog from failing fast. Undefined for an aria-ref.
 	 */
-	async #selectorMatchCount(selector: string): Promise<{ count: number } | { failure: string } | undefined> {
+	async #selectorMatchCount(
+		selector: string,
+	): Promise<{ count: number } | { failure: string } | { unanswered: true } | undefined> {
 		if (parseAriaRefSelector(selector) !== null) return undefined;
 		try {
 			const handles = await Promise.race([
 				this.#requirePage().$$(normalizeSelector(selector)),
 				Bun.sleep(MATCH_COUNT_PROBE_TIMEOUT_MS).then(() => null),
 			]);
-			if (!handles) return { failure: `no answer within ${MATCH_COUNT_PROBE_TIMEOUT_MS}ms` };
+			if (!handles) return { unanswered: true };
 			for (const handle of handles) void handle.dispose().catch(() => undefined);
 			return { count: handles.length };
 		} catch (err) {
