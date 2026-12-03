@@ -109551,7 +109551,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-frame-size-devin",
    "host": "MacBook-Pro",
    "added": "2026-12-03T22:41:58Z",
-   "updated": "2026-12-03T22:55:34Z",
+   "updated": "2026-12-03T23:02:50Z",
    "note": "",
    "kind": "fix",
    "rebases_after": [
@@ -109572,7 +109572,8 @@
     }
    ],
    "opened": "2026-12-03T22:54:29Z",
-   "readied": "2026-12-03T22:55:00Z"
+   "readied": "2026-12-03T22:55:00Z",
+   "advanced": "2026-12-03T23:02:50Z"
   }
  ],
  "watch": {
