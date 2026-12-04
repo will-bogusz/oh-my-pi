@@ -32,14 +32,14 @@ Limits: one route on today's renderer (opencode-go; OpenRouter on the old render
 Decisions:
 - The rule covers the classified V4.1 Flash revision across hosts (82 bundled rows).
 - It reuses the no-image-input view (`#viewWithoutFrames`); the no-installed-font route has no archive to share.
-- The pre-request check after a resume and the retry fit check count the archive as read; on `main` the retry check let oversize requests through for text-only models too. The dead-end rescue's frame budget now also counts a pending prompt, for every reader.
+- Every estimate that decides compaction or a retry for this reader (after a resume, on another or the same compaction boundary, usage measured on frames) counts the archive as text; the dead-end rescue also counts a pending prompt for it. Frame readers keep `main`'s accounting, except that usage a text reader measured is not used for them.
 
 ## Testing
 
-- Live, opencode-go: 60 archived turns, a codename at turn 10, `/compact` at a 40k threshold, then a question. This branch sent no images and the codename as text; `main` sent 5 frames. Both answered `ZEBRA-4417` (easy filler: this shows what is sent, not recall).
-- Reader test: DeepSeek gets the archive's text and only the user's image; its first `/compact` after a resume commits; a resumed session compacts before its first request when the archive's text puts it over the trigger, and not when only its frames would; an archive without kept text still sends its frames, also when a text-only profile of the same model read it first.
-- Trigger-room, dead-end and context-fit tests: the planner keeps 2 frames where image pricing plans 5, the dead-end rebuild 4 where it allows 5, and re-renders a CJK rescue that would land over the band (49.2k against 48k), also before an 11.7k-token prompt; DeepSeek behind a remote compaction no longer fits (55.8k as text, 60k window), Claude still does. Each line, reverted alone, fails its test.
-- Affected files (328 pass), coding-agent snapcompact, compaction and context-fit suites (295), snapcompact (167), catalog (1,818). The same pass merged with #19620 in either order (they overlap in `session-maintenance.ts`).
+- Live, opencode-go: 60 archived turns, a codename at turn 10, `/compact` at 40k, then a question. This branch sent no images and the codename as text; `main` sent 5 frames. Both answered `ZEBRA-4417` (easy filler: this shows what is sent, not recall).
+- Reader test: DeepSeek gets the text and only the user's image; after a resume it compacts before its first request only when the text crosses the trigger (frame-priced usage ignored); an archive without kept text keeps its frames.
+- Trigger-room, dead-end and fit tests: the planner keeps 2 frames where image pricing plans 5; a rescue re-renders under the band by text, beside a pending prompt and after a commit; DeepSeek no longer fits behind a remote compaction (55.8k, 60k window) and does fit on the same boundary despite 70k of frame usage. Each line but one (the speculation commit caller) fails its test when reverted.
+- Affected files (333 pass), coding-agent snapcompact, compaction and fit suites (300), snapcompact (167), catalog (1,818); the same with #19620 merged in either order.
 - Typecheck, oxlint and oxfmt on the changed TypeScript pass, apart from type errors `main` has too.
 
 ---
@@ -47,6 +47,7 @@ Decisions:
 - [ ] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
+
 
 
 
