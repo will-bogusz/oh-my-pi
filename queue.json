@@ -109903,7 +109903,7 @@
    "branch": "will/extract-form-pages",
    "title": "fix(coding-agent): return page text from tab.extract when Readability finds no article",
    "area": "browser",
-   "priority": null,
+   "priority": "P1",
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/extract-form-pages.md",
@@ -109913,7 +109913,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/extract-form-pages",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:44:17Z",
-   "updated": "2026-12-04T01:32:38Z",
+   "updated": "2026-12-04T01:42:32Z",
    "note": "",
    "built": [
     {
@@ -110722,7 +110722,7 @@
    "branch": "will/click-hidden-control-label",
    "title": "fix(browser): click hidden checkboxes and radios through their label",
    "area": "browser",
-   "priority": null,
+   "priority": "P1",
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/click-hidden-control-label.md",
@@ -110732,7 +110732,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/click-hidden-control-label",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:56:50Z",
-   "updated": "2026-12-04T01:14:04Z",
+   "updated": "2026-12-04T01:42:32Z",
    "note": "",
    "built": [
     {
@@ -111202,7 +111202,7 @@
    "branch": "will/app-name-invisible-chars",
    "title": "fix(natives): open an app by name when its display name hides a direction mark",
    "area": "computer",
-   "priority": null,
+   "priority": "P0",
    "needs": [],
    "base": "87ea32eaa973576026bea712bd74f838e0405cb5",
    "body": "bodies/app-name-invisible-chars.md",
@@ -111212,7 +111212,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/app-name-invisible-chars",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:08:30Z",
-   "updated": "2026-12-04T00:58:02Z",
+   "updated": "2026-12-04T01:42:32Z",
    "note": "",
    "built": [
     {
