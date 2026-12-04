@@ -19,6 +19,7 @@ import { TOOL_TIMEOUTS } from "../tool-timeouts";
 import { webpExclusionForModel } from "../../utils/image-input";
 import hiddenFramesNotice from "../../prompts/tools/browser-hidden-frames.md" with { type: "text" };
 import type { ToolSession } from "../index";
+import type { AgentRef, AgentRegistryApi } from "../../registry/agent-registry";
 import { expandPath } from "../path-utils";
 import { CELL_BUDGET_SLACK_MS } from "../run-scope";
 import { ToolAbortError, toWorkerErrorPayload } from "../tool-errors";
@@ -138,6 +139,8 @@ interface TabSessionBase<TBrowser extends BrowserHandle = BrowserHandle> {
 	 * Undefined when the acquirer did not identify itself.
 	 */
 	ownerSessionId?: string;
+	/** Live session key (`instanceKey`) of the agent that created the tab; see `claimTabName`. */
+	ownerAgentKey?: string;
 	/**
 	 * Opt out of settle-freeze and idle-close reaping, and keep a page omp
 	 * opened in the user's Chrome (relay) open when the session ends. Set at
@@ -260,6 +263,10 @@ export interface AcquireTabOptions {
 	 * dispose. Optional — omitting it opts the tab out of session-scoped reap.
 	 */
 	ownerSessionId?: string;
+	/** Live session key (`instanceKey`) of the acquiring agent, recorded on a tab it creates; see `claimTabName`. */
+	ownerAgentKey?: string;
+	/** Registry the acquiring agent is registered in, which `claimTabName` reads the agents' spawners from. */
+	agentRegistry?: AgentRegistryApi;
 	/**
 	 * Keep the tab live across turn settle and idle close, and open in the
 	 * user's Chrome (relay) after the session ends. Set at creation or explicit
@@ -586,6 +593,49 @@ function workerTargetGone(tab: TabSession): boolean {
 	return !browser.targets().some(target => privateTargetId(target) === tab.targetId);
 }
 
+/** The agent opening a tab, as `acquireTab` records it on a tab it creates and `claimTabName` checks it. */
+export type TabOpener = Pick<AcquireTabOptions, "ownerSessionId" | "ownerAgentKey" | "agentRegistry">;
+
+/**
+ * Refuses an open naming `tab` when another agent's tab holds the name and neither agent descends from the other: tab
+ * names are one namespace across the agents on a thread, and the open would drive or close a page that agent is still
+ * using. A tab of the caller's ancestor or descendant is left to the open (a parent hands its tab to a subagent by
+ * name), and so is one whose holder or caller has a line that is not known. A tab already being closed holds no claim.
+ */
+export function claimTabName(tab: TabSession, opener: TabOpener): void {
+	if (tab.state !== "alive" || !tab.ownerSessionId || !opener.ownerSessionId) return;
+	if (tab.ownerSessionId === opener.ownerSessionId) return;
+	const { agentRegistry: registry, ownerAgentKey: key } = opener;
+	const holderKey = tab.ownerAgentKey;
+	if (!registry || !key || !holderKey) return;
+	const holder = liveSpawners(registry, holderKey);
+	const caller = liveSpawners(registry, key);
+	if (!holder || !caller || holder.keys.includes(key) || caller.keys.includes(holderKey)) return;
+	throw new ToolError(
+		`Tab ${JSON.stringify(tab.name)} is open in another agent (${holder.agent.id}); open your own tab under another name.`,
+	);
+}
+
+/**
+ * The agent whose live session key is `key`, with the session keys of the agents that spawned it, nearest first, up to
+ * a top-level agent. Undefined when its line is not known: it is not registered, or a link is not a live spawner (a
+ * parked, revived or restored agent, or one launched without its spawner's key). A registry id alone proves nothing:
+ * ids are reused after an agent ends.
+ */
+function liveSpawners(registry: AgentRegistryApi, key: string): { agent: AgentRef; keys: string[] } | undefined {
+	const agent = registry.list().find(ref => ref.session?.instanceKey === key);
+	if (!agent) return undefined;
+	const keys: string[] = [];
+	let ref = agent;
+	while (ref.parentId !== undefined) {
+		const parent = registry.get(ref.parentId);
+		if (!parent?.session || parent.session.instanceKey !== ref.parentSessionKey) return undefined;
+		keys.push(parent.session.instanceKey);
+		ref = parent;
+	}
+	return { agent, keys };
+}
+
 export function acquireTab(name: string, browser: BrowserHandle, opts: AcquireTabOptions): Promise<AcquireTabResult> {
 	// Keep the supervisor's Puppeteer handle connected until initialization,
 	// worker termination, and abandoned-target cleanup have all been scheduled.
@@ -654,6 +704,7 @@ async function acquireTabImpl(
 	if (reattaching) await reattaching;
 	const existing = tabs.get(name);
 	if (existing) {
+		claimTabName(existing, opts);
 		if (existing.backend === "webkit" && existing.ternTab.rendererFailure) {
 			throw existing.ternTab.rendererFailure;
 		}
@@ -896,6 +947,7 @@ async function acquireTabImpl(
 		kindTag: browser.kind.kind,
 		ownsPage: ownsPage(initPayload),
 		ownerSessionId: opts.ownerSessionId,
+		ownerAgentKey: opts.ownerAgentKey,
 		persist: opts.persist ?? false,
 		lastActivityAt: Date.now(),
 		frozen: false,
@@ -1078,6 +1130,7 @@ async function acquireCmuxTab(
 			kindTag: browser.kind.kind,
 			cmuxAttachedSurface: attachedSurface,
 			ownerSessionId: opts.ownerSessionId,
+			ownerAgentKey: opts.ownerAgentKey,
 			persist: opts.persist ?? false,
 			lastActivityAt: Date.now(),
 			frozen: false,
@@ -1137,6 +1190,7 @@ function ternDriverTabFields<TBrowser extends TernBrowserHandle | WebKitBrowserH
 		allowedDomains: opts.allowedDomains ? [...opts.allowedDomains] : undefined,
 		kindTag: browser.kind.kind,
 		ownerSessionId: opts.ownerSessionId,
+		ownerAgentKey: opts.ownerAgentKey,
 		persist: opts.persist ?? false,
 		lastActivityAt: Date.now(),
 		frozen: false,

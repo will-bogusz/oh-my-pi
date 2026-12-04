@@ -20,6 +20,7 @@ import { afterEach, describe, expect, it, spyOn, vi } from "bun:test";
 import * as harness from "../helpers/t-agent-session-7";
 import type { CmuxKind } from "@oh-my-pi/pi-coding-agent/tools/browser/cmux/rpc";
 import { CmuxSocketClient } from "@oh-my-pi/pi-coding-agent/tools/browser/cmux/socket-client";
+import { AgentRegistry } from "@oh-my-pi/pi-coding-agent/registry/agent-registry";
 import { acquireBrowser, getBrowsersMapForTest } from "@oh-my-pi/pi-coding-agent/tools/browser/registry";
 import {
 	acquireTab,
@@ -30,8 +31,9 @@ import {
 	releaseTabsForOwner,
 	type TabSession,
 } from "@oh-my-pi/pi-coding-agent/tools/browser/tab-supervisor";
-import { ToolAbortError } from "@oh-my-pi/pi-coding-agent/tools/tool-errors";
-import { browserHarness, resultText, toolSession } from "../helpers/Ucodingagen5";
+import { ToolAbortError, ToolError } from "@oh-my-pi/pi-coding-agent/tools/tool-errors";
+import { rejectionOf } from "../helpers/rejection";
+import { browserHarness, browserSession, resultText, toolSession } from "../helpers/Ucodingagen5";
 import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
 
 function mockCmuxClient(close?: () => Promise<Record<string, unknown>>) {
@@ -50,6 +52,25 @@ function makeKind(socketSuffix: string): CmuxKind {
 	return { kind: "cmux", socketPath: `/tmp/omp-test-${socketSuffix}.sock`, surface: `surface-${socketSuffix}` };
 }
 
+/** Main spawned Lister and Packer; Lister spawned Checker, and Restored, whose live spawner key was not kept. */
+function agentTree(): { registry: AgentRegistry; keys: Map<string, string> } {
+	const registry = new AgentRegistry();
+	const keys = new Map<string, string>();
+	for (const [id, parentId, keyed] of [
+		["Main", undefined, false],
+		["Lister", "Main", true],
+		["Packer", "Main", true],
+		["Checker", "Lister", true],
+		["Restored", "Lister", false],
+	] as const) {
+		const { session } = harness.createTestSession();
+		const parentSessionKey = keyed && parentId ? keys.get(parentId) : undefined;
+		registry.register({ id, displayName: id, kind: parentId ? "sub" : "main", parentId, parentSessionKey, session });
+		keys.set(id, session.instanceKey);
+	}
+	return { registry, keys };
+}
+
 async function drainAllTabs(): Promise<void> {
 	// oxlint-disable-next-line unicorn/no-useless-spread -- releasing tabs mutates the map
 	for (const name of [...getTabsMapForTest().keys()]) {
@@ -59,6 +80,7 @@ async function drainAllTabs(): Promise<void> {
 
 afterEach(async () => {
 	await drainAllTabs();
+	await harness.disposeTestSessions();
 	vi.useRealTimers();
 	vi.restoreAllMocks();
 });
@@ -129,6 +151,57 @@ describe("browser lifecycle — session-scoped teardown reaps owned tabs", () =>
 		const releasedA = await releaseTabsForOwner("session-A", { kill: false });
 		expect(releasedA).toBe(1);
 		expect(getTabsMapForTest().has("reuse-tab")).toBe(false);
+	});
+
+	it("refuses a sibling's open queued behind the open that takes the name", async () => {
+		mockCmuxClient();
+		const { registry, keys } = agentTree();
+		const browser = await acquireBrowser(makeKind("sibling"), { cwd: "/tmp" });
+		const opener = (id: string) => ({
+			timeoutMs: 1_000,
+			ownerSessionId: `kernel-${id}`,
+			ownerAgentKey: keys.get(id),
+			agentRegistry: registry,
+		});
+		const first = acquireTab("ssa", browser, opener("Lister"));
+		const error = await rejectionOf(acquireTab("ssa", browser, opener("Packer")));
+		expect(error).toBeInstanceOf(ToolError);
+		expect(error).toMatchObject({ message: expect.stringContaining("open in another agent (Lister)") });
+		expect(getTabsMapForTest().get("ssa")).toBe((await first).tab);
+		expect((await first).tab.state).toBe("alive");
+	});
+
+	it.each([
+		["a sibling", "Packer", 'Tab "ssa" is open in another agent (Lister); open your own tab under another name.'],
+		// Agents in one line keep main's answer.
+		["its subagent", "Checker", "is bound to a different browser"],
+		["its parent", "Main", "is bound to a different browser"],
+		// No live spawner key (restored, or its parent parked or revived): its line is not known.
+		["a restored subagent of a sibling", "Restored", "is bound to a different browser"],
+	])("answers %s opening the tab's name on another browser", async (_, caller, expected) => {
+		mockCmuxClient();
+		const { registry, keys } = agentTree();
+		const browser = await acquireBrowser(makeKind("other-kind"), { cwd: "/tmp" });
+		const first = await acquireTab("ssa", browser, {
+			timeoutMs: 1_000,
+			ownerSessionId: "kernel-Lister",
+			ownerAgentKey: keys.get("Lister"),
+			agentRegistry: registry,
+		});
+		const { invoke } = browserHarness(
+			browserSession(
+				{},
+				{
+					getEvalKernelOwnerId: () => `kernel-${caller}`,
+					getAgentId: () => caller,
+					getAgentSession: () => registry.get(caller)?.session ?? undefined,
+					agentRegistry: registry,
+				},
+			),
+		);
+		const error = await rejectionOf(invoke({ action: "open", name: "ssa" }));
+		expect(error).toMatchObject({ message: expect.stringContaining(expected) });
+		expect(getTabsMapForTest().get("ssa")).toBe(first.tab);
 	});
 
 	it.each(["agent-subagent", undefined])(
