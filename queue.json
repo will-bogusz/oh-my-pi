@@ -109775,7 +109775,7 @@
    "branch": "will/secure-input-note-once",
    "title": "fix(coding-agent): say the macOS secure-input note once per change, not on every computer run",
    "area": "computer",
-   "priority": null,
+   "priority": "P2",
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/secure-input-note-once.md",
@@ -109785,7 +109785,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/secure-input-note-once",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:43:56Z",
-   "updated": "2026-12-04T02:18:39Z",
+   "updated": "2026-12-04T02:30:51Z",
    "note": "",
    "built": [
     {
@@ -110100,7 +110100,7 @@
    "branch": "will/extract-options-first",
    "title": "fix(coding-agent): accept an options-only tab.extract argument and refuse unknown formats",
    "area": "browser",
-   "priority": null,
+   "priority": "P0",
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/extract-options-first.md",
@@ -110110,7 +110110,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/extract-options-first",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:44:34Z",
-   "updated": "2026-12-04T02:28:13Z",
+   "updated": "2026-12-04T02:30:51Z",
    "note": "",
    "built": [
     {
@@ -110275,7 +110275,7 @@
    "branch": "will/request-body-text-types",
    "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text",
    "area": "browser",
-   "priority": null,
+   "priority": "P1",
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/request-body-text-types.md",
@@ -110285,7 +110285,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/request-body-text-types",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:44:43Z",
-   "updated": "2026-12-04T02:28:08Z",
+   "updated": "2026-12-04T02:30:51Z",
    "note": "",
    "built": [
     {
@@ -110490,7 +110490,7 @@
    "branch": "will/frame-url-substring",
    "title": "fix(coding-agent): find a browser frame by part of its URL and list frames on a miss",
    "area": "browser",
-   "priority": null,
+   "priority": "P2",
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/frame-url-substring.md",
@@ -110500,7 +110500,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/frame-url-substring",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:52:22Z",
-   "updated": "2026-12-04T02:27:41Z",
+   "updated": "2026-12-04T02:30:51Z",
    "note": "",
    "built": [
     {
@@ -110657,7 +110657,7 @@
    "branch": "will/relay-not-found-says-why",
    "title": "fix(coding-agent): say why no browser relay was found",
    "area": "browser",
-   "priority": null,
+   "priority": "P1",
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/relay-not-found-says-why.md",
@@ -110667,7 +110667,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/relay-not-found-says-why",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:52:42Z",
-   "updated": "2026-12-04T02:29:23Z",
+   "updated": "2026-12-04T02:30:51Z",
    "note": "",
    "built": [
     {
@@ -110927,7 +110927,7 @@
    "branch": "will/invalid-selector-with-timeout",
    "title": "fix(browser): refuse an unparseable selector at once when a wait is given a timeout",
    "area": "browser",
-   "priority": null,
+   "priority": "P1",
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/invalid-selector-with-timeout.md",
@@ -110937,7 +110937,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/invalid-selector-with-timeout",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:58:37Z",
-   "updated": "2026-12-04T01:55:35Z",
+   "updated": "2026-12-04T02:30:51Z",
    "note": "",
    "built": [
     {
