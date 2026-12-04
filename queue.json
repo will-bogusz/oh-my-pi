@@ -111558,7 +111558,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/tab-name-other-agent",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:11:33Z",
-   "updated": "2026-12-04T02:42:34Z",
+   "updated": "2026-12-04T02:43:01Z",
    "note": "",
    "built": [
     {
@@ -111685,6 +111685,15 @@
      "tip": "778037a09b2fc36ab3c5d3e885fe885a48c70e33",
      "with_tip": "b6f5f6322f33aa323aa3348ffe285f50b1a6d545",
      "at": "2026-12-04T02:42:34Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "computer-doc-ids-scroll-press",
+     "code": "10317f5a1880082db384c95623dc3a06f61d1909",
+     "with_code": "cd25300298b19cdc817c96c117357319a08a184c",
+     "tip": "778037a09b2fc36ab3c5d3e885fe885a48c70e33",
+     "with_tip": "5cad2b89f6ee203de706f1dea0aacf33c801e566",
+     "at": "2026-12-04T02:42:57Z",
      "host": "MacBook-Pro"
     }
    ],
