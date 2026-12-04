@@ -110854,7 +110854,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/click-hidden-control-label",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:56:50Z",
-   "updated": "2026-12-04T04:57:10Z",
+   "updated": "2026-12-04T05:11:52Z",
    "note": "",
    "built": [
     {
@@ -110949,6 +110949,14 @@
      "verdict": "keep",
      "note": "Round 3 already moved both hot spots onto browser answers (own-root elementFromPoint, the control's checked state); later rounds are guards on those, each tested. A synthetic label.click() model was rejected: untrusted events and no hit test.",
      "ref": "/Users/viathebrink/tmp/oh-my-pi/click-hidden-control-label/design-check.md"
+    },
+    {
+     "pr": 21654,
+     "rounds": 10,
+     "at": "2026-12-04T05:11:52Z",
+     "verdict": "keep",
+     "note": "Rounds 6-10 narrowed closed-root and delivery handling to main's plus one exact protocol check of the hit at a label point; core path unchanged since round 1",
+     "ref": "/Users/viathebrink/tmp/oh-my-pi/click-hidden-control-label/design-check-10.md"
     }
    ]
   },
