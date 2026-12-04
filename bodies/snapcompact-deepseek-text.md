@@ -32,14 +32,14 @@ Limits: one route on today's renderer (opencode-go; OpenRouter on the old render
 Decisions:
 - The rule covers the classified V4.1 Flash revision across hosts (82 bundled rows).
 - It reuses the no-image-input view (`#viewWithoutFrames`); the no-installed-font route has no archive to share.
-- The pre-request check after a resume and the retry fit on another compaction boundary count the archive as text; the dead-end rescue also counts a pending prompt for it. Frame readers keep `main`'s accounting.
+- The pre-request check after a resume and the retry fit on another compaction boundary count the archive as text; the dead-end rescue and the headroom check after a commit also count its pending prompt and the archive as read. Frame readers keep `main`'s accounting.
 
 ## Testing
 
 - Live, opencode-go: 60 archived turns, a codename at turn 10, `/compact` at 40k, then a question. This branch sent no images and the codename as text; `main` sent 5 frames. Both answered `ZEBRA-4417` (easy filler: this shows what is sent, not recall).
 - Reader test: DeepSeek gets the text and only the user's image; after a resume with no provider usage it compacts before its first request only when the text crosses the trigger; an archive without kept text keeps its frames.
-- Trigger-room, dead-end and fit tests: the planner keeps 2 frames where image pricing plans 5; a rescue re-renders under the band by text, beside a pending prompt and after a commit; DeepSeek no longer fits behind a remote compaction (55.8k, 60k window). Each line but one (the speculation commit caller) fails its test when reverted.
-- Affected files (331 pass), coding-agent snapcompact, compaction and fit suites (286), snapcompact (167), catalog (1,818); the same with #19620 merged in either order.
+- Trigger-room, dead-end and fit tests: the planner keeps 2 frames where image pricing plans 5; a rescue re-renders under the band by text, beside a pending prompt and after a commit, and a one-frame extension archive no longer passes the headroom check on its frame price; DeepSeek no longer fits behind a remote compaction (55.8k, 60k window). Each line but one (the speculation commit caller) fails its test when reverted.
+- Affected files (332 pass), coding-agent snapcompact, compaction and fit suites (287), snapcompact (167), catalog (1,818); the same with #19620 merged in either order.
 - Typecheck, oxlint and oxfmt on the changed TypeScript pass, apart from type errors `main` has too.
 
 ---

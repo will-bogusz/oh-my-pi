@@ -105423,7 +105423,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-text",
    "host": "MacBook-Pro",
    "added": "2026-11-18T04:50:59Z",
-   "updated": "2026-12-04T02:01:47Z",
+   "updated": "2026-12-04T02:02:28Z",
    "note": "StackRework, 2026-12-04: #21647 head a52cb78ea51, MERGEABLE, reviewer (Sol) ready (5 passes), stamped. Codex: 3 P1 fixed (legacy text-less archive keeps frames; text reader's rescue fits the band by text; pending prompt counted in pre-turn and post-commit rescue, text readers only); P2s on usage anchors declined (conservative, main has it for text-only readers; needs archive form recorded with usage; attempt reverted); P2 revisionless alias declined (rule stays revision-scoped). Round budget spent. roboomp P2, maintainer notes answered top-level. Armed-speculation commit caller threaded but untested.",
    "kind": "fix",
    "rebases_after": [
