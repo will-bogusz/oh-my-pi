@@ -105529,7 +105529,29 @@
     "at": "2026-12-03T23:55:25Z"
    },
    "opened": "2026-12-04T00:06:47Z",
-   "readied": "2026-12-04T00:07:13Z"
+   "readied": "2026-12-04T00:07:13Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-04T00:24:18Z",
+     "reason": "StackRework, 2026-12-04: the dropped test line is the 'seen' declaration retyped to plain counts after lint/typecheck flagged it (same test, same assertions)",
+     "old": "897d90a919a68f27ab970375531c7ca51af2c3b4",
+     "new": "f1250a2515ae76d84f2648aafaf335c6d16a9db2",
+     "dropped": {
+      "docs/compaction.md": [
+       "- A model whose catalog rule is `snapcompact-text-archive` (DeepSeek V4.1 Flash) still compacts with snapcompact, but reads the archive's kept text in place of its frames, as a model without image input does (at most 60% of its threshold, the middle dropped past that). Its own pass charges each frame the text it holds rather than its image price, and judges the result by that text. Other images it is sent stay images."
+      ],
+      "packages/coding-agent/src/session/session-maintenance.ts": [
+       "\t * It reads the archive's kept text in place of the frames: it takes no image input, so frames would reach it",
+       "\t * as placeholders, or its catalog rule says it reads that text better ({@link snapcompact.readerTakesArchiveText}).",
+       "\tconst withoutFrames = !sendsImageInputOnWire(model) || snapcompact.readerTakesArchiveText(model);",
+       "\t\t\toriginal && reader?.withoutFrames"
+      ],
+      "packages/coding-agent/test/agent-session-snapcompact-reader.test.ts": [
+       "\t\t\tlet seen: typeof atRequest | undefined;"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "snapcompact-carbon-1568",
