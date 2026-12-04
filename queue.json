@@ -122486,5 +122486,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "extract-options-first",
+  "token": "509920e0a31b49c8bca3317129d7855c",
+  "host": "MacBook-Pro",
+  "at": "2026-12-04T01:28:57Z"
  }
 }
