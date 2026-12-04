@@ -4,8 +4,8 @@ While a password field had focus, my agents got the same 430-character secure-in
 
 | A `computer` run that ends with... | `main` | This PR |
 |---|---|---|
-| secure input on, first run, or a new holder | the note (426 bytes live) | the note |
-| secure input on, same holder as the run before | the note again | one line: still on, held by the app, Escape and typing don't reach omp, see `capabilities()` (128 bytes live) |
+| secure input on, first run, or a different holder reported | the note (426 bytes live) | the note |
+| secure input on, same holder as the run before | the note again | one line: still on, held by the app, Escape does not stop takeover input, typing does not raise `UserIntervened`, input is still delivered (183 bytes live) |
 | secure input off | nothing | nothing |
 | the screen locked | the lock note only | the lock note only |
 
@@ -25,16 +25,18 @@ The real prelude, worker and macOS natives on macOS 26 (`computer` runs that onl
 
 | | `main` | This PR |
 |---|---|---|
-| Bytes of notes, 6 runs with secure input on | 2,556 (426 per run) | 1,066 (426, then 128 per run) |
+| Bytes of notes, 6 runs with secure input on | 2,556 (426 per run) | 1,341 (426, then 183 per run) |
 | Runs after it ended | nothing | nothing |
 
-On the fake native session in `test/tools/computer.test.ts`, 17 runs with one holder carry 7,140 bytes of notes on `main` and 2,372 here (50 runs: 21,000 against 6,398).
+On the fake native session in `test/tools/computer.test.ts`, 17 runs with one holder carry 7,140 bytes of notes on `main` and 3,252 here (50 runs: 21,000 against 9,093).
 
-`scopes a display-sleep notice to the session's display, and names the app holding secure input unless locked, in full once per holder` now also checks a second run with the same holder (the one line), a new holder (the full note) and secure input coming back on after it ended (the full note). With the change to `computer.ts` reverted it fails on the second run; the file passes 156 of 156 on the branch.
+`scopes a display-sleep notice to the session's display, and names the app holding secure input unless locked, in full once per holder` now also checks a second run with the same holder (one line naming the holder and what secure input stops), a new holder (the full note) and secure input coming back on after it ended (the full note). With the change to `computer.ts` reverted it fails on the second run; the file passes 156 of 156 on the branch.
 
 ```sh
 bun test packages/coding-agent/test/tools/computer.test.ts -t "secure input"
 ```
+
+Not run: a model eval of agents reading the one line instead of the full note. The line carries the same three facts as the note's bullets.
 
 ---
 
