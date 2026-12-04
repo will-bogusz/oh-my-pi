@@ -112372,7 +112372,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-04T11:42:49Z",
+  "checked": "2026-12-04T12:43:35Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -112408,8 +112408,29 @@
     ]
    }
   },
-  "merged_through": "2026-12-03T12:50:32Z",
-  "unreleased": {},
+  "merged_through": "2026-12-04T12:29:15Z",
+  "unreleased": {
+   "21677": {
+    "title": "docs(coding-agent): say computer window ids are strings",
+    "merge_commit": "a985deae8f4b562100170507702aba75b8c37089",
+    "merged_at": "2026-12-04T12:29:14Z"
+   },
+   "21671": {
+    "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal",
+    "merge_commit": "ab2a4cd75df0b4003f30241a27863fa132d46661",
+    "merged_at": "2026-12-04T12:29:15Z"
+   },
+   "21658": {
+    "title": "fix(coding-agent): accept an options-only tab.extract argument and refuse unknown formats",
+    "merge_commit": "b74ba6bc79a6539690186ccdd9ada09368d91c91",
+    "merged_at": "2026-12-04T12:29:15Z"
+   },
+   "21655": {
+    "title": "fix(natives): open an app by name when its display name hides a direction mark",
+    "merge_commit": "f3333e489b1f3854fe731d0a82941aa87812837c",
+    "merged_at": "2026-12-04T12:29:15Z"
+   }
+  },
   "ready": [
    19195,
    19513,
@@ -112431,18 +112452,14 @@
    21223,
    21623,
    21647,
-   21655,
    21657,
-   21658,
    21661,
    21662,
    21663,
    21666,
    21667,
-   21671,
    21675,
    21676,
-   21677,
    21678,
    21724
   ],
@@ -112474,6 +112491,30 @@
     "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes",
     "merge_commit": "fec8d9c31df50c1427f7c706701c4873c109c308",
     "merged_at": "2026-12-03T12:50:32Z",
+    "findings": []
+   },
+   "21655": {
+    "title": "fix(natives): open an app by name when its display name hides a direction mark",
+    "merge_commit": "f3333e489b1f3854fe731d0a82941aa87812837c",
+    "merged_at": "2026-12-04T12:29:15Z",
+    "findings": []
+   },
+   "21658": {
+    "title": "fix(coding-agent): accept an options-only tab.extract argument and refuse unknown formats",
+    "merge_commit": "b74ba6bc79a6539690186ccdd9ada09368d91c91",
+    "merged_at": "2026-12-04T12:29:15Z",
+    "findings": []
+   },
+   "21671": {
+    "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal",
+    "merge_commit": "ab2a4cd75df0b4003f30241a27863fa132d46661",
+    "merged_at": "2026-12-04T12:29:15Z",
+    "findings": []
+   },
+   "21677": {
+    "title": "docs(coding-agent): say computer window ids are strings",
+    "merge_commit": "a985deae8f4b562100170507702aba75b8c37089",
+    "merged_at": "2026-12-04T12:29:14Z",
     "findings": []
    }
   },
@@ -112910,6 +112951,38 @@
     "id": "hidden-control-names-label",
     "title": "fix(browser): name the label of a hidden checkbox or radio when its click times out",
     "why": "opened as #21724"
+   },
+   {
+    "at": "2026-12-04T12:43:35Z",
+    "kind": "merged",
+    "number": 21677,
+    "title": "docs(coding-agent): say computer window ids are strings",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-04T12:43:35Z",
+    "kind": "merged",
+    "number": 21671,
+    "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-04T12:43:35Z",
+    "kind": "merged",
+    "number": 21658,
+    "title": "fix(coding-agent): accept an options-only tab.extract argument and refuse unknown formats",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-04T12:43:35Z",
+    "kind": "merged",
+    "number": 21655,
+    "title": "fix(natives): open an app by name when its display name hides a direction mark",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
    }
   ]
  },
@@ -121561,7 +121634,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-04T11:42:50.507671Z",
+  "at": "2026-12-04T12:43:36.061970Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -121569,74 +121642,6 @@
    "left": 8
   },
   "rows": [
-   {
-    "id": "app-name-invisible-chars",
-    "label": "#21655",
-    "number": 21655,
-    "state": "open",
-    "area": "computer",
-    "priority": "P0",
-    "title": "fix(natives): open an app by name when its display name hides a direction mark",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-04T00:57:38Z"
-   },
-   {
-    "id": "extract-options-first",
-    "label": "#21658",
-    "number": 21658,
-    "state": "open",
-    "area": "browser",
-    "priority": "P0",
-    "title": "fix(coding-agent): accept an options-only tab.extract argument and refuse unknown formats",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-04T01:33:48Z"
-   },
-   {
-    "id": "screen-sharing-secret-echo",
-    "label": "#21671",
-    "number": 21671,
-    "state": "open",
-    "area": "computer",
-    "priority": "P0",
-    "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-04T02:41:26Z"
-   },
-   {
-    "id": "computer-doc-ids-scroll-press",
-    "label": "#21677",
-    "number": 21677,
-    "state": "open",
-    "area": "computer",
-    "priority": "P0",
-    "title": "docs(coding-agent): say computer window ids are strings",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-04T03:44:18Z"
-   },
    {
     "id": "macos-drag-confirm",
     "label": "#19195",
@@ -122239,7 +122244,6 @@
     "reasons": [
      "held: Main, 2026-12-03: four review rounds in a row found out-of-scope changes (legacy page.waitForFunction path, page/locator selector hints, backend internals reachable from tab.run, then frame-chain not-supported label + shared prompt advice sending Tern/cmux to an unsupported call); parked instead of a fifth patch; rebuild from main as a fresh small Chromium-only diff is Main's call (parked with #19542)",
      "needs #19542 (open)",
-     "conflicts with #21658 in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21676 in packages/coding-agent/src/prompts/tools/browser.md",
@@ -122251,7 +122255,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21658",
      "#21662",
      "#21661",
      "#21676",
@@ -122274,7 +122277,6 @@
     "reasons": [
      "held: Main, 2026-12-03: four review rounds in a row found out-of-scope changes (legacy page.waitForFunction path, page/locator selector hints, backend internals reachable from tab.run, then frame-chain not-supported label + shared prompt advice sending Tern/cmux to an unsupported call); parked instead of a fifth patch; rebuild from main as a fresh small Chromium-only diff is Main's call (parked with #19542)",
      "needs browser-wait-text-regexp (queued)",
-     "conflicts with #21658 in packages/coding-agent/src/prompts/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md",
      "conflicts with #21676 in packages/coding-agent/src/prompts/tools/browser.md",
      "its need browser-wait-text-regexp conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/aria/aria-snapshot.ts, packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/queries.ts, packages/coding-agent/src/tools/browser/tab-call.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts, packages/coding-agent/test/tools/browser-observe.test.ts, packages/coding-agent/test/tools/browser-queries.test.ts, packages/coding-agent/test/tools/browser-tab-timeouts.test.ts, packages/coding-agent/test/tools/browser-tern-tab.test.ts",
@@ -122284,7 +122286,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21658",
      "#21661",
      "#21676"
     ],
@@ -122325,8 +122326,6 @@
     "title": "fix(computer): wait for the app to finish reacting before the next read or input",
     "action": "wait",
     "reasons": [
-     "conflicts with #21655 in docs/computer-use.md",
-     "conflicts with #21677 in docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with #19195 in docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with #20019 in docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md",
@@ -122338,8 +122337,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21655",
-     "#21677",
      "#19195",
      "#20019",
      "#19531",
@@ -122401,8 +122398,6 @@
     "reasons": [
      "held: Main, 2026-11-18: rework against #19195's new drag logic after it merges (not a mechanical restack; drag_control.rs moved)",
      "needs #19195 (open)",
-     "conflicts with #21655 in docs/computer-use.md",
-     "conflicts with #21677 in docs/computer-use.md",
      "conflicts with #20019 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with #19870 in packages/coding-agent/test/tools/computer.test.ts",
@@ -122413,8 +122408,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21655",
-     "#21677",
      "#20019",
      "#19531",
      "#19870",
@@ -122435,8 +122428,6 @@
     "title": "fix(natives): type into a background macOS web page field without a takeover",
     "action": "wait",
     "reasons": [
-     "conflicts with #21655 in docs/computer-use.md",
-     "conflicts with #21677 in docs/computer-use.md",
      "conflicts with #19195 in docs/computer-use.md",
      "conflicts with #20019 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
@@ -122447,8 +122438,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21655",
-     "#21677",
      "#19195",
      "#20019",
      "#19531",
@@ -122467,7 +122456,6 @@
     "title": "fix(browser): attach only the relay tabs omp opened or borrowed",
     "action": "wait",
     "reasons": [
-     "conflicts with #21658 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21663 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md",
@@ -122480,7 +122468,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21658",
      "#21662",
      "#21663",
      "#21661",
@@ -122502,7 +122489,6 @@
     "action": "wait",
     "reasons": [
      "needs r2/relay-own-only (queued)",
-     "conflicts with #21658 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21663 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md",
@@ -122516,7 +122502,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21658",
      "#21662",
      "#21663",
      "#21661",
@@ -122540,7 +122525,6 @@
     "action": "wait",
     "reasons": [
      "needs r2/relay-popup-owned (queued), r2/page-waiting (queued)",
-     "conflicts with #21658 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21663 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md",
@@ -122555,7 +122539,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21658",
      "#21662",
      "#21663",
      "#21661",
@@ -122579,7 +122562,6 @@
     "title": "fix(coding-agent,browser-relay): fail a browser call a print preview holds in an attached browser within seconds",
     "action": "wait",
     "reasons": [
-     "conflicts with #21658 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
@@ -122589,7 +122571,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21658",
      "#21662",
      "#21661",
      "#19633"
@@ -122634,7 +122615,6 @@
     "title": "fix(natives): expose Windows control state and stale-reference matches",
     "action": "wait",
     "reasons": [
-     "conflicts with #21677 in docs/tools/computer.md",
      "conflicts with #19195 in docs/tools/computer.md",
      "conflicts with #20019 in docs/tools/computer.md",
      "conflicts with #20178 in docs/tools/computer.md",
@@ -122649,7 +122629,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21677",
      "#19195",
      "#20019",
      "#20178",
@@ -122672,7 +122651,6 @@
     "title": "fix(natives,coding-agent): show a minimized Windows app's window from apps.open instead of launching it again",
     "action": "wait",
     "reasons": [
-     "conflicts with #21677 in packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with #19195 in packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with #20019 in packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/capture.rs, crates/natives/src/desktop/win32/reopen.rs, crates/pi-natives/src/desktop/win32/mod.rs, packages/coding-agent/src/prompts/tools/computer.md"
@@ -122681,7 +122659,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21677",
      "#19195",
      "#20019"
     ],
@@ -122699,7 +122676,6 @@
     "action": "wait",
     "reasons": [
      "needs #19633 (open)",
-     "conflicts with #21658 in packages/coding-agent/src/prompts/tools/browser.md",
      "conflicts with #21661 in packages/coding-agent/src/prompts/tools/browser.md",
      "conflicts with #21676 in packages/coding-agent/src/prompts/tools/browser.md",
      "conflicts with main in packages/coding-agent/src/prompts/tools/browser.md"
@@ -122708,7 +122684,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21658",
      "#21661",
      "#21676"
     ],
@@ -122728,8 +122703,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-18: needs an independent review and a VM row before it can open; no work on it now",
-     "conflicts with #21655 in docs/computer-use.md",
-     "conflicts with #21677 in docs/computer-use.md",
      "conflicts with #19195 in docs/computer-use.md",
      "conflicts with #20019 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
@@ -122740,8 +122713,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21655",
-     "#21677",
      "#19195",
      "#20019",
      "#19531",
@@ -122760,7 +122731,6 @@
     "title": "feat(browser): print what each browser action did to the page",
     "action": "wait",
     "reasons": [
-     "conflicts with #21658 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21662 in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
@@ -122770,7 +122740,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21658",
      "#21662",
      "#21661",
      "#19633"
@@ -122789,7 +122758,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check",
-     "conflicts with #21658 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21676 in packages/coding-agent/src/tools/browser/tab-supervisor.ts",
@@ -122800,7 +122768,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21658",
      "#21662",
      "#21661",
      "#21676",
@@ -122820,7 +122787,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-11: stays held until #18786 merges with the typed-message guide channel (design check replace); then one property on the computer prelude, drop the wrap variant, re-run its blind legs",
-     "conflicts with #21677 in docs/tools/computer.md",
      "conflicts with #19195 in docs/tools/computer.md, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with #20019 in docs/tools/computer.md",
      "conflicts with #20178 in docs/tools/computer.md",
@@ -122836,7 +122802,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21677",
      "#19195",
      "#20019",
      "#20178",
@@ -122862,8 +122827,6 @@
     "reasons": [
      "held: Main for InputDiffFix, 2026-11-12: held; the fix round failed two Opus acceptance lines fixed beforehand (Finder steps 1.47x, Automator tokens 1.26x vs main); code branch stays local and unpushed; see note",
      "needs computer-ui-quiet (queued)",
-     "conflicts with #21655 in docs/computer-use.md",
-     "conflicts with #21677 in docs/computer-use.md, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with #19195 in docs/computer-use.md, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with #20019 in docs/computer-use.md, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with #20178 in docs/tools/computer.md",
@@ -122882,8 +122845,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21655",
-     "#21677",
      "#19195",
      "#20019",
      "#20178",
@@ -122912,7 +122873,6 @@
     "action": "wait",
     "reasons": [
      "needs computer-ui-quiet (queued)",
-     "conflicts with #21677 in docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with #19195 in docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with #20019 in docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with #20178 in docs/tools/computer.md",
@@ -122928,7 +122888,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21677",
      "#19195",
      "#20019",
      "#20178",
@@ -122982,8 +122941,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check | Main 2026-11-12: before it opens, the waiting-key-chord case with the cursor actually drawn (20 trials at a 20 s deadline; CursorDemo's cursor-on arm never drew one, and an early run on the combined tree returned 'Cancelled, input may be partial' 11/11, unexplained), on the polished branch will/desktop-cursor-polish.",
-     "conflicts with #21655 in docs/computer-use.md",
-     "conflicts with #21677 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with #19195 in docs/computer-use.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with #20019 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with #20178 in docs/tools/computer.md",
@@ -122999,8 +122956,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21655",
-     "#21677",
      "#19195",
      "#20019",
      "#20178",
@@ -123099,7 +123054,6 @@
     "action": "wait",
     "reasons": [
      "needs act-look-prompt (queued)",
-     "conflicts with #21658 in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21676 in packages/coding-agent/src/prompts/tools/browser.md",
@@ -123111,7 +123065,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21658",
      "#21662",
      "#21661",
      "#21676",
@@ -123133,7 +123086,6 @@
     "action": "wait",
     "reasons": [
      "needs r2/relay-own-only (queued)",
-     "conflicts with #21658 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21662 in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21663 in docs/tools/browser.md",
      "conflicts with #21724 in packages/coding-agent/src/tools/browser/interactions.ts",
@@ -123148,7 +123100,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21658",
      "#21662",
      "#21663",
      "#21724",
@@ -123173,7 +123124,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-12: proposal; opens only after entry A merges and Will has seen the body",
-     "conflicts with #21677 in docs/tools/computer.md",
      "conflicts with #19195 in docs/tools/computer.md",
      "conflicts with #20019 in docs/tools/computer.md",
      "conflicts with #20178 in docs/tools/computer.md",
@@ -123188,7 +123138,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21677",
      "#19195",
      "#20019",
      "#20178",
@@ -123212,14 +123161,12 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-12-03: built and reviewed, not opened. Model replay (Haiku 5.5 + GPT-6.1 Sol, next cell after the failed call, run live) recovered 39/40 on main and 40/40 on the branch: at ceiling, no measured gain, and optional-chained calls (tab.snapshot?.()) now throw instead of falling through. Will's bar for this round is a measured net improvement; reopen only with a case where main's bare TypeError costs more than one cell.",
-     "conflicts with #21658 in packages/coding-agent/src/tools/browser/tab-worker.ts"
+     "conflicts with main in packages/coding-agent/src/tools/browser/tab-worker.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#21658"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T00:02:05Z"
    },
@@ -123459,7 +123406,6 @@
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C (f2d071a1915): needs new production code, since the cut removed what it used: it must carry the WM_NULL settle_activation fence and the interruptible bring_forward arrival loop itself, and a \"person input since the takeover started\" veto (on cut C alone only the polled last-input date, pointer moves veto too; activity::check() only with the listener + stop-on-press follow-up). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "needs #20019 (open)",
-     "conflicts with #21677 in docs/tools/computer.md",
      "conflicts with #19195 in docs/tools/computer.md",
      "conflicts with #20019 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
      "conflicts with #20178 in docs/tools/computer.md",
@@ -123474,7 +123420,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21677",
      "#19195",
      "#20019",
      "#20178",
@@ -123528,14 +123473,12 @@
     "title": "docs(coding-agent): say what browser screenshots and request(id) return",
     "action": "wait",
     "reasons": [
-     "conflicts with #21658 in packages/coding-agent/src/prompts/tools/browser.md"
+     "conflicts with main in packages/coding-agent/src/prompts/tools/browser.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#21658"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T01:39:57Z"
    },
