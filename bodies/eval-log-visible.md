@@ -4,7 +4,7 @@ In my sessions, agents kept calling `log()` in Eval to read a value and got `(no
 
 `log(message)` sits next to `print` in the Eval prelude, but its text went only to the user's status display. The result now lists the cell's `log()` lines under `log():`, after the printed text and before an exit-code notice. The user's status lines and the cell card's output are unchanged, and Python and JavaScript both route `log()` through the same status event.
 
-The lines come from the cell's status log, which `main` already caps at 200 events. The block keeps the newest lines that fit the inline output budget the printed text left and says how many it left out; printed text that fills the budget leaves none, as on `main`. A cell that never calls `log()` returns the same text as on `main`.
+The lines come from the cell's status log, which `main` already caps at 200 events. The block keeps the newest lines that fit the inline output budget the printed text left and says when earlier ones were left out; printed text that fills the budget leaves none, as on `main`. A cell that never calls `log()` returns the same text as on `main`.
 
 Rejected: replacing `(no output)` with a note saying where the lines went. In a Haiku pilot the model still re-ran every such cell with `print`, at the same cell count as `main`.
 
@@ -25,7 +25,7 @@ Model A/B against `origin/main`: fresh headless `omp -p` runs, each in an empty 
 
 The miss is a Python data run that grouped endpoints by method too, with no `log()` call. The four tasks without `log()` calls took 61 cells on `main` and 49 here, 10 of the 12 in sign-in: run-to-run variation. Codex was at capacity for most of the GPT-6.1 Sol leg, so it has fewer valid runs: the snippet tasks took 2 cells with a `(no output)` in 6 of 6 runs on `main` and 1 cell in 8 of 8 here (4 full pairs), and the data tasks took 2 cells in all 7 runs on both sides.
 
-Regression tests in `eval-display-text.test.ts`, through `EvalTool.execute`: the log lines reach the result with and without printed text and after a cancel, the count of lines past the status cap, the budget left after printed text, and a phase-only cell still answering `(no output)`. The first three fail with the source change reverted. Live, a real JS and Python cell of `log("hello")` returns `(no output)` on `main` and the line here.
+Regression tests in `eval-display-text.test.ts`, through `EvalTool.execute`: the log lines reach the result with and without printed text and after a cancel, lines past the status cap, the budget left after printed text, and a phase-only cell still answering `(no output)`. The first three fail with the source change reverted. Live, a real JS and Python cell of `log("hello")` returns `(no output)` on `main` and the line here.
 
 `bun check` passes on Linux. Of the affected test files, three tests fail here and with the source change reverted alike (an `out://` reply, a compact-source preview, a wall-clock timeout).
 
