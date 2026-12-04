@@ -109913,7 +109913,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/extract-form-pages",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:44:17Z",
-   "updated": "2026-12-04T01:32:14Z",
+   "updated": "2026-12-04T01:32:38Z",
    "note": "",
    "built": [
     {
@@ -110080,7 +110080,8 @@
     }
    ],
    "advanced": "2026-12-04T01:30:12Z",
-   "opened": "2026-12-04T01:32:14Z"
+   "opened": "2026-12-04T01:32:14Z",
+   "readied": "2026-12-04T01:32:38Z"
   },
   {
    "id": "extract-options-first",
