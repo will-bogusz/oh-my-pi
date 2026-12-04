@@ -110420,7 +110420,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/frame-url-substring",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:52:22Z",
-   "updated": "2026-12-04T01:30:50Z",
+   "updated": "2026-12-04T01:51:09Z",
    "note": "",
    "built": [
     {
@@ -110561,10 +110561,10 @@
     {
      "with": "#21647",
      "code": "32fb259b01840aee3bc06957e88750cc7613d50a",
-     "with_code": "904495a6a9bd920a1a6195feec9780cc504b57d2",
-     "tip": "117f1a1e9b4c55239fe3eb23267e3c566966aece",
-     "with_tip": "5222d253b7fe4c102c248c7ac0213405feba59bc",
-     "at": "2026-12-04T01:26:43Z",
+     "with_code": "74d50e63973ff70fa45a84a51d1f218b25f4cffa",
+     "tip": "1ed8b3a895f5e7a185c7b988b73fedea5c99078a",
+     "with_tip": "a52cb78ea519bceef8cdf6b19bf179069fe53a9c",
+     "at": "2026-12-04T01:51:05Z",
      "host": "MacBook-Pro"
     }
    ],
