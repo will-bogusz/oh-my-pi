@@ -112375,7 +112375,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-04T17:50:05Z",
+  "checked": "2026-12-04T18:51:51Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -112411,29 +112411,8 @@
     ]
    }
   },
-  "merged_through": "2026-12-04T12:29:15Z",
-  "unreleased": {
-   "21677": {
-    "title": "docs(coding-agent): say computer window ids are strings",
-    "merge_commit": "a985deae8f4b562100170507702aba75b8c37089",
-    "merged_at": "2026-12-04T12:29:14Z"
-   },
-   "21671": {
-    "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal",
-    "merge_commit": "ab2a4cd75df0b4003f30241a27863fa132d46661",
-    "merged_at": "2026-12-04T12:29:15Z"
-   },
-   "21658": {
-    "title": "fix(coding-agent): accept an options-only tab.extract argument and refuse unknown formats",
-    "merge_commit": "b74ba6bc79a6539690186ccdd9ada09368d91c91",
-    "merged_at": "2026-12-04T12:29:15Z"
-   },
-   "21655": {
-    "title": "fix(natives): open an app by name when its display name hides a direction mark",
-    "merge_commit": "f3333e489b1f3854fe731d0a82941aa87812837c",
-    "merged_at": "2026-12-04T12:29:15Z"
-   }
-  },
+  "merged_through": "2026-12-04T18:00:57Z",
+  "unreleased": {},
   "ready": [
    19195,
    19513,
@@ -112455,11 +112434,8 @@
    21223,
    21623,
    21647,
-   21657,
    21661,
    21662,
-   21663,
-   21666,
    21667,
    21675,
    21676,
@@ -112502,10 +112478,28 @@
     "merged_at": "2026-12-04T12:29:15Z",
     "findings": []
    },
+   "21657": {
+    "title": "fix(coding-agent): return page text from tab.extract when Readability finds no article",
+    "merge_commit": "d7afa924f114a6e6dada0bf77f512280a222eb37",
+    "merged_at": "2026-12-04T18:00:56Z",
+    "findings": []
+   },
    "21658": {
     "title": "fix(coding-agent): accept an options-only tab.extract argument and refuse unknown formats",
     "merge_commit": "b74ba6bc79a6539690186ccdd9ada09368d91c91",
     "merged_at": "2026-12-04T12:29:15Z",
+    "findings": []
+   },
+   "21663": {
+    "title": "fix(coding-agent): say why no browser relay was found",
+    "merge_commit": "7c70cfe2bb2f6fbb0b0b54baed1ff0ad989e6180",
+    "merged_at": "2026-12-04T18:00:57Z",
+    "findings": []
+   },
+   "21666": {
+    "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text",
+    "merge_commit": "cab2620372dd52a779cba27b4e71c3b4bf285a22",
+    "merged_at": "2026-12-04T18:00:56Z",
     "findings": []
    },
    "21671": {
@@ -112986,6 +112980,79 @@
     "title": "fix(natives): open an app by name when its display name hides a direction mark",
     "merged_by": "H4vC",
     "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-04T18:51:51Z",
+    "kind": "released",
+    "number": 21677,
+    "title": "docs(coding-agent): say computer window ids are strings",
+    "tag": "v19.4.4"
+   },
+   {
+    "at": "2026-12-04T18:51:51Z",
+    "kind": "released",
+    "number": 21671,
+    "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal",
+    "tag": "v19.4.4"
+   },
+   {
+    "at": "2026-12-04T18:51:51Z",
+    "kind": "released",
+    "number": 21658,
+    "title": "fix(coding-agent): accept an options-only tab.extract argument and refuse unknown formats",
+    "tag": "v19.4.4"
+   },
+   {
+    "at": "2026-12-04T18:51:51Z",
+    "kind": "released",
+    "number": 21655,
+    "title": "fix(natives): open an app by name when its display name hides a direction mark",
+    "tag": "v19.4.4"
+   },
+   {
+    "at": "2026-12-04T18:51:51Z",
+    "kind": "merged",
+    "number": 21666,
+    "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-04T18:51:51Z",
+    "kind": "released",
+    "number": 21666,
+    "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text",
+    "tag": "v19.4.4"
+   },
+   {
+    "at": "2026-12-04T18:51:51Z",
+    "kind": "merged",
+    "number": 21657,
+    "title": "fix(coding-agent): return page text from tab.extract when Readability finds no article",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-04T18:51:51Z",
+    "kind": "released",
+    "number": 21657,
+    "title": "fix(coding-agent): return page text from tab.extract when Readability finds no article",
+    "tag": "v19.4.4"
+   },
+   {
+    "at": "2026-12-04T18:51:51Z",
+    "kind": "merged",
+    "number": 21663,
+    "title": "fix(coding-agent): say why no browser relay was found",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-04T18:51:51Z",
+    "kind": "released",
+    "number": 21663,
+    "title": "fix(coding-agent): say why no browser relay was found",
+    "tag": "v19.4.4"
    }
   ]
  },
@@ -121637,7 +121704,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-04T17:50:06.011162Z",
+  "at": "2026-12-04T18:51:52.601838Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -121742,23 +121809,6 @@
     "created": "2026-11-22T15:37:36Z"
    },
    {
-    "id": "extract-form-pages",
-    "label": "#21657",
-    "number": 21657,
-    "state": "open",
-    "area": "browser",
-    "priority": "P1",
-    "title": "fix(coding-agent): return page text from tab.extract when Readability finds no article",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-04T01:32:12Z"
-   },
-   {
     "id": "invalid-selector-with-timeout",
     "label": "#21662",
     "number": 21662,
@@ -121774,40 +121824,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T01:55:05Z"
-   },
-   {
-    "id": "relay-not-found-says-why",
-    "label": "#21663",
-    "number": 21663,
-    "state": "open",
-    "area": "browser",
-    "priority": "P1",
-    "title": "fix(coding-agent): say why no browser relay was found",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-04T01:56:53Z"
-   },
-   {
-    "id": "request-body-text-types",
-    "label": "#21666",
-    "number": 21666,
-    "state": "open",
-    "area": "browser",
-    "priority": "P1",
-    "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-04T02:14:53Z"
    },
    {
     "id": "hidden-control-names-label",
@@ -122460,7 +122476,6 @@
     "action": "wait",
     "reasons": [
      "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #21663 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #21676 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts",
@@ -122472,7 +122487,6 @@
     "paired": [],
     "blocked_by": [
      "#21662",
-     "#21663",
      "#21661",
      "#21675",
      "#21676",
@@ -122493,7 +122507,6 @@
     "reasons": [
      "needs r2/relay-own-only (queued)",
      "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #21663 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #21676 in docs/tools/browser.md",
@@ -122506,7 +122519,6 @@
     "paired": [],
     "blocked_by": [
      "#21662",
-     "#21663",
      "#21661",
      "#21675",
      "#21676",
@@ -122529,7 +122541,6 @@
     "reasons": [
      "needs r2/relay-popup-owned (queued), r2/page-waiting (queued)",
      "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #21663 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #21676 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts",
@@ -122543,7 +122554,6 @@
     "paired": [],
     "blocked_by": [
      "#21662",
-     "#21663",
      "#21661",
      "#21675",
      "#21676",
@@ -123090,7 +123100,6 @@
     "reasons": [
      "needs r2/relay-own-only (queued)",
      "conflicts with #21662 in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #21663 in docs/tools/browser.md",
      "conflicts with #21724 in packages/coding-agent/src/tools/browser/interactions.ts",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser-core.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with #21675 in docs/tools/browser.md",
@@ -123104,7 +123113,6 @@
     "paired": [],
     "blocked_by": [
      "#21662",
-     "#21663",
      "#21724",
      "#21661",
      "#21675",
