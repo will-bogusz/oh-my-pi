@@ -105550,6 +105550,30 @@
        "\t\t\tlet seen: typeof atRequest | undefined;"
       ]
      }
+    },
+    {
+     "at": "2026-12-04T00:55:35Z",
+     "reason": "StackRework, 2026-12-04: the legacy-archive test became three rows of one case (both profile orders, frameless archive) after review; its setup lines moved into the row body",
+     "old": "f1250a2515ae76d84f2648aafaf335c6d16a9db2",
+     "new": "8904176bf5d7f85c71f7b11d97554bb23ffafb88",
+     "dropped": {
+      "docs/compaction.md": [
+       "- A model whose catalog rule is `snapcompact-text-archive` (DeepSeek V4.1 Flash) still compacts with snapcompact, but reads the archive's kept text in place of its frames, as a model without image input does (at most 60% of its threshold, the middle dropped past that). An archive without kept text (written before `Archive.text`, or by an extension) keeps its frames for it, since its text would be the edges alone. Its own pass charges each frame the text it holds rather than its image price, and judges the result by that text. Other images it is sent stay images."
+      ],
+      "packages/coding-agent/src/session/session-maintenance.ts": [
+       "\treturn { excludeThinking, withoutFrames, readsImages, key: `${excludeThinking}:${withoutFrames}` };",
+       " * Whether `reader`, a reader of text in place of frames, keeps `archive`'s frames instead. An archive without kept",
+       " * source text (written before `Archive.text`, or by an extension) reads as its text edges alone, its imaged middle",
+       " * dropped, so a reader that takes images keeps its frames.",
+       "\treturn reader.withoutFrames && reader.readsImages && archive.text === undefined;"
+      ],
+      "packages/coding-agent/test/agent-session-snapcompact-reader.test.ts": [
+       "\tit(\"sends DeepSeek V4.1 Flash the frames of an archive with no kept source text\", async () => {",
+       "\t\t// Written before `Archive.text` (or by an extension): its middle exists only as frames.",
+       "\t\tdelete (stored as snapcompact.Archive).text;",
+       "\t\tconst { session, mock } = startSession(sessionManager, deepseekFlash);"
+      ]
+     }
     }
    ],
    "advanced": "2026-12-04T00:24:24Z"
