@@ -111731,7 +111731,7 @@
    "area": "browser",
    "priority": "P2",
    "needs": [],
-   "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
+   "base": "a9fcb2a51bc7fc9f35796d872ade47c9298e114e",
    "body": "bodies/tab-name-other-agent.md",
    "state": "open",
    "pr": 21676,
@@ -111739,7 +111739,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/tab-name-other-agent",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:11:33Z",
-   "updated": "2026-12-04T05:31:37Z",
+   "updated": "2026-12-04T18:56:23Z",
    "note": "",
    "built": [
     {
@@ -111914,7 +111914,7 @@
      "host": "MacBook-Pro"
     }
    ],
-   "advanced": "2026-12-04T05:21:38Z",
+   "advanced": "2026-12-04T18:56:23Z",
    "opened": "2026-12-04T03:42:22Z",
    "readied": "2026-12-04T03:42:53Z",
    "design_checks": [
