@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 
 **Opening:** not paused
 **Ready budget:** 1 of 8 ready events used in the hour before the last plan, 7 left (plan of 2026-12-04 01:07Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 11, conflict-held 17, stacked 12, held 21, parked 2, open PRs 24, queued since the last plan 2; merged 427, closed 46
+**Counts:** openable now 11, conflict-held 17, stacked 12, held 22, parked 2, open PRs 24, queued since the last plan 1; merged 427, closed 46
 
 ## Openable now (11)
 
@@ -61,7 +61,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | win-wpf-set-background | fix(natives): set WPF text boxes, sliders and combo boxes behind other windows | computer |  | 13d | win-wpf-press ([#20179](https://github.com/can1357/oh-my-pi/pull/20179)), win-uia-set-patterns ([#20178](https://github.com/can1357/oh-my-pi/pull/20178)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-set-background) |
 | devin-gemini-image-count-80 | fix(catalog): let Gemini on Devin's own host carry 80 images | catalog | P2 | 13d | snapcompact-frame-size-devin ([#21623](https://github.com/can1357/oh-my-pi/pull/21623)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-gemini-image-count-80) |
 
-## Held (21)
+## Held (22)
 
 | id | title | area | priority | age | hold | branch |
 |---|---|---|---|---|---|---|
@@ -86,6 +86,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | browser-missing-member-hints | fix(browser): named what to use when browser code calls a method tabs or pages lack | browser |  | 1h | Main, 2026-12-03: built and reviewed, not opened. Model replay (Haiku 5.5 + GPT-6.1 Sol, next cell after the failed call, run live) recovered 39/40 on main and 40/40 on the branch: at ceiling, no measured gain, and optional-chained calls (tab.snapshot?.()) now throw instead of falling through. Will's bar for this round is a measured net improvement; reopen only with a case where main's bare TypeError costs more than one cell. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-missing-member-hints) |
 | webkit-action-refusal-reasons | fix(coding-agent): said why WebKit and Tern refused a browser action | browser |  | 1h | Main, 2026-12-04: built and reviewed, not opened. Harness A/B on stock Haiku (16 paired runs, omp's WebKit): pass 16/16 both arms, cells +0.31 [-0.94, 1.63], tool errors +0.44 [-0.31, 1.25]: neutral; a refusal comes up in about a third of runs and saves a cell at best. Side finding: naming a cover as a cookie banner made Haiku decline to click it (3/4 vs 1/4). Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/webkit-action-refusal-reasons/ab/runs/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/webkit-action-refusal-reasons) |
 | selector-miss-names-page | fix(browser): name the page in errors for a selector that matches nothing | browser |  | 0h | Main, 2026-12-04: built and reviewed, not opened. Harness A/B, three wrong-page shapes on omp's WebKit: Haiku 27 paired runs pass 27/27 vs 26/27, cells -0.48 [-1.04, 0.07], wall +0.9 s [-16.0, 17.4]; Sol 9 pairs 0.00 [-0.33, 0.33]: no measurable change (the model looks at the page after a miss on both arms). Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-miss-names-page/harness/runs/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/selector-miss-names-page) |
+| selector-count-busy-page | fix(browser): say the page did not answer when a timed-out action's match count gets no reply | browser |  | 0h | Main, 2026-12-04: built and reviewed, not opened. Harness A/B on a page with a busy main thread (Chromium): Haiku 9 paired runs, 9/9 pass both arms, cells -0.11 [-0.33, 0.00], no evaluate/clickAt fallback on either arm; Sol leg lost to Codex capacity. No measurable change. Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-count-busy-page/harness/runs/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/selector-count-busy-page) |
 
 ## Parked (2)
 
@@ -123,9 +124,8 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | [#21654](https://github.com/can1357/oh-my-pi/pull/21654) | click-hidden-control-label | fix(browser): click hidden checkboxes and radios through their label | browser |  | 0h | draft | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/click-hidden-control-label) |
 | [#21655](https://github.com/can1357/oh-my-pi/pull/21655) | app-name-invisible-chars | fix(natives): open an app by name when its display name hides a direction mark | computer | P0 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/app-name-invisible-chars) |
 
-## Queued since the last plan (2)
+## Queued since the last plan (1)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
-| selector-count-busy-page | fix(browser): say the page did not answer when a timed-out action's match count gets no reply | browser |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/selector-count-busy-page) |
 | browser-doc-return-shapes | docs(coding-agent): say what browser screenshots and request(id) return | browser |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-doc-return-shapes) |

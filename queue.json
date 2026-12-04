@@ -111409,8 +111409,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/selector-count-busy-page",
    "host": "MacBook-Pro",
    "added": "2026-12-04T01:39:24Z",
-   "updated": "2026-12-04T01:39:24Z",
-   "note": ""
+   "updated": "2026-12-04T01:40:24Z",
+   "note": "",
+   "hold": "Main, 2026-12-04: built and reviewed, not opened. Harness A/B on a page with a busy main thread (Chromium): Haiku 9 paired runs, 9/9 pass both arms, cells -0.11 [-0.33, 0.00], no evaluate/clickAt fallback on either arm; Sol leg lost to Codex capacity. No measurable change. Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-count-busy-page/harness/runs/"
   },
   {
    "id": "browser-doc-return-shapes",
