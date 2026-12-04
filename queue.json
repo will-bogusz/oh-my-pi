@@ -111716,7 +111716,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/tab-name-other-agent",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:11:33Z",
-   "updated": "2026-12-04T05:21:38Z",
+   "updated": "2026-12-04T05:31:37Z",
    "note": "",
    "built": [
     {
@@ -111893,7 +111893,17 @@
    ],
    "advanced": "2026-12-04T05:21:38Z",
    "opened": "2026-12-04T03:42:22Z",
-   "readied": "2026-12-04T03:42:53Z"
+   "readied": "2026-12-04T03:42:53Z",
+   "design_checks": [
+    {
+     "pr": 21676,
+     "rounds": 6,
+     "at": "2026-12-04T05:31:37Z",
+     "verdict": "keep",
+     "note": "Rounds 1-3 found real gaps in the ancestor handoff (a child replacing its parent's tab, /tan and revived children losing ancestry); round 3 reshaped ancestry to live transcript trees plus the live spawner-key chain, and the child may only reuse an ancestor's tab as it is. Rounds 4-6 are work-order and close-window edges on the same mechanism (engine install before a refusal, a tab mid-release), each fixed or deferred; the last open item only moves install work earlier. Refusing another agent's open with the owner named still fits; no smaller design removes the handoff contract the maintainer is asked to keep.",
+     "ref": "https://github.com/can1357/oh-my-pi/pull/21676"
+    }
+   ]
   },
   {
    "id": "selector-miss-names-page",
