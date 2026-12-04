@@ -9,6 +9,7 @@ omp already sends a model without image input the archive's kept text; a new cat
 | DeepSeek V4.1 Flash | Before | Now |
 |---|---|---|
 | Archive it reads | `8on22-bw` frames at 1568px | the archive's kept text, up to 60% of its threshold |
+| An older archive with frames but no kept text | its frames | its frames (unchanged) |
 | Its own snapcompact pass | frames priced as images (994 tokens each) | each frame priced as the text it holds (~4k tokens), and the result judged by that text |
 | Screenshots, `read` images, pasted images | images | unchanged |
 
@@ -36,9 +37,9 @@ Decisions:
 ## Testing
 
 - Live, opencode-go: 60 archived turns, a codename at turn 10, `/compact` at a 40k threshold, then a question. This branch sent no images and the codename as text; `main` sent 5 frames. Both answered `ZEBRA-4417` (easy filler: this shows what is sent, not recall).
-- Reader test: DeepSeek gets the archive's text and only the user's image; its first `/compact` after a resume commits; a resumed session compacts before its first request when the archive's text puts it over the trigger, and not when only its frames would; an archive without kept text (older sessions) still sends its frames.
-- Trigger-room, dead-end and context-fit tests: the planner keeps 2 frames where image pricing plans 5, the dead-end rebuild 4 where it allows 5; DeepSeek behind a remote compaction no longer fits (55.8k as text, 60k window), Claude still does. Each line, reverted alone, fails its test.
-- Affected files (324 pass), coding-agent snapcompact, compaction and context-fit suites (282), snapcompact (167), catalog (1,818). The same pass merged with #19620 in either order (they overlap in `session-maintenance.ts`).
+- Reader test: DeepSeek gets the archive's text and only the user's image; its first `/compact` after a resume commits; a resumed session compacts before its first request when the archive's text puts it over the trigger, and not when only its frames would; an archive without kept text still sends its frames, also when a text-only profile of the same model read it first.
+- Trigger-room, dead-end and context-fit tests: the planner keeps 2 frames where image pricing plans 5, the dead-end rebuild 4 where it allows 5, and re-renders a CJK rescue that would land over the band (49.2k against 48k); DeepSeek behind a remote compaction no longer fits (55.8k as text, 60k window), Claude still does. Each line, reverted alone, fails its test.
+- Affected files (327 pass), coding-agent snapcompact, compaction and context-fit suites (285), snapcompact (167), catalog (1,818). The same pass merged with #19620 in either order (they overlap in `session-maintenance.ts`).
 - Typecheck, oxlint and oxfmt on the changed TypeScript pass, apart from type errors `main` has too.
 
 ---
