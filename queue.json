@@ -112178,7 +112178,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/hidden-control-names-label",
    "host": "MacBook-Pro",
    "added": "2026-12-04T07:50:45Z",
-   "updated": "2026-12-04T08:25:00Z",
+   "updated": "2026-12-04T08:25:30Z",
    "note": "",
    "built": [
     {
@@ -112362,7 +112362,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-04T08:25:00Z"
+   "opened": "2026-12-04T08:25:00Z",
+   "readied": "2026-12-04T08:25:30Z"
   }
  ],
  "watch": {
