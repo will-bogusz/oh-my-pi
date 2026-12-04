@@ -112413,8 +112413,14 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/frame-miss-lists-frames",
    "host": "MacBook-Pro",
    "added": "2026-12-04T21:13:09Z",
-   "updated": "2026-12-04T21:13:09Z",
-   "note": ""
+   "updated": "2026-12-04T21:13:23Z",
+   "note": "",
+   "rebases_after": [
+    21661
+   ],
+   "pair_reasons": {
+    "21661": "Main for Will, 2026-12-04: split of PR 21661, which keeps the URL-part matching decision and still carries the same listing code; combined form: 21661's diff is this one plus pickFrame/urlMatcher matching, so whichever merges second rebases onto the other with the shared hunks dropping out"
+   }
   }
  ],
  "watch": {
