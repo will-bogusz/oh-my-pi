@@ -9,7 +9,7 @@ On Chromium tabs, `tab.click("text/Save and Continue")` found nothing on a butto
 | `Save and Continue` | `Save&nbsp;and&nbsp;Continue` | no match | clicks | no match |
 | `VERIFY NOW` | `Verify Now`, uppercase CSS | no match | clicks | clicks |
 | `Review order` | `Review` and `order` on two source lines | no match | clicks | clicks |
-| `Next step` (control) | span `Next step` after a button `next step` | span | span | span |
+| `Next step` (control) | span `Next step` before a button `next step` | span | span | span |
 
 Reading order: `queryByLooseText` (`tools/browser/query-handlers.ts`) is the Chromium fallback, walking the page as Puppeteer's text engine does (deepest match, light children then the open shadow root, form controls by value). `registerSemanticQueryHandlers` registers a custom `text` handler, so `text/` and `text=` run Puppeteer's engine first and the fallback only when it yields nothing; `::-p-text(…)` keeps the built-in. The Tern kit's `resolveAll` reruns its own walk with the loose comparison. Spaces at the query's ends stay: `text/ Sign` does not find "Resign".
 
@@ -19,7 +19,7 @@ Mining a month of my sessions found this zero-match error 12 times in 7 sessions
 
 Case-blind rather than applying CSS: omp's WebKit engine already matches `text/` ignoring case, as `label/`, `alt/` and `title/` do, while applying `text-transform` would need every element's computed style. Normalising every query in place was rejected because it can change which element an exact query picks.
 
-Risk: when X has no exact match, a `hidden` or `detached` wait on `text/X` now waits for its variants to go too, as on WebKit, so it agrees with what a click on `text/X` hits; the test pins it. A query with no exact match walks the page twice: about 1 ms more on 6,000 elements, 89 to 118 ms p50 on 60,000.
+Risk: when X has no exact match, a `hidden` or `detached` wait on `text/X` now waits for its variants to go too, as on WebKit, so it agrees with what a click on `text/X` hits; the test pins it. A query with no exact match reads the page's text once more: about 1 ms on 6,000 elements, 89 to 118 ms p50 on 60,000, with no `<select>` on the page; one with a `<select>` also walks every element.
 
 Not in this PR: WebKit still misses the no-break-space label (ABKit matches its `text/`), and cmux's `text/` takes the outermost element containing the text.
 
