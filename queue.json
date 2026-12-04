@@ -122619,5 +122619,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "frame-url-substring",
+  "token": "e664874962524f82afc84245337a7392",
+  "host": "MacBook-Pro",
+  "at": "2026-12-04T01:52:20Z"
  }
 }
