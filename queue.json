@@ -111564,49 +111564,17 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-04T00:26:52Z",
+  "checked": "2026-12-04T02:30:55Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
-   "app-name-invisible-chars": {
-    "since": "2026-12-04T00:26:52Z",
-    "title": "fix(natives): open an app by name when its display name hides a direction mark"
-   },
-   "click-hidden-control-label": {
-    "since": "2026-12-04T00:26:52Z",
-    "title": "fix(browser): click hidden checkboxes and radios through their label"
-   },
-   "extract-form-pages": {
-    "since": "2026-12-04T00:26:52Z",
-    "title": "fix(coding-agent): return page text from tab.extract when Readability finds no article"
-   },
-   "extract-options-first": {
-    "since": "2026-12-04T00:26:52Z",
-    "title": "fix(coding-agent): accept an options-only tab.extract argument and refuse unknown formats"
-   },
-   "frame-url-substring": {
-    "since": "2026-12-04T00:26:52Z",
-    "title": "fix(coding-agent): find a browser frame by part of its URL and list frames on a miss"
-   },
-   "invalid-selector-with-timeout": {
-    "since": "2026-12-04T00:26:52Z",
-    "title": "fix(browser): refuse an unparseable selector at once when a wait is given a timeout"
-   },
-   "relay-not-found-says-why": {
-    "since": "2026-12-04T00:26:52Z",
-    "title": "fix(coding-agent): say why no browser relay was found"
-   },
-   "request-body-text-types": {
-    "since": "2026-12-04T00:26:52Z",
-    "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text"
+   "eval-log-visible": {
+    "since": "2026-12-04T02:30:55Z",
+    "title": "fix(coding-agent): show a cell's log() lines in eval results"
    },
    "screen-sharing-secret-echo": {
     "since": "2026-12-04T00:26:52Z",
     "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal"
-   },
-   "secure-input-note-once": {
-    "since": "2026-12-04T00:26:52Z",
-    "title": "fix(coding-agent): say the macOS secure-input note once per change, not on every computer run"
    },
    "tab-name-other-agent": {
     "since": "2026-12-04T00:26:52Z",
@@ -111674,7 +111642,16 @@
    20179,
    21223,
    21623,
-   21647
+   21647,
+   21654,
+   21655,
+   21657,
+   21658,
+   21661,
+   21662,
+   21663,
+   21666,
+   21667
   ],
   "post_merge": {
    "18632": {
@@ -112032,6 +112009,75 @@
     "kind": "openable",
     "id": "computer-doc-ids-scroll-press",
     "title": "docs(coding-agent): say computer window ids are strings"
+   },
+   {
+    "at": "2026-12-04T02:30:55Z",
+    "kind": "openable",
+    "id": "eval-log-visible",
+    "title": "fix(coding-agent): show a cell's log() lines in eval results"
+   },
+   {
+    "at": "2026-12-04T02:30:55Z",
+    "kind": "unopenable",
+    "id": "app-name-invisible-chars",
+    "title": "fix(natives): open an app by name when its display name hides a direction mark",
+    "why": "opened as #21655"
+   },
+   {
+    "at": "2026-12-04T02:30:55Z",
+    "kind": "unopenable",
+    "id": "click-hidden-control-label",
+    "title": "fix(browser): click hidden checkboxes and radios through their label",
+    "why": "opened as #21654"
+   },
+   {
+    "at": "2026-12-04T02:30:55Z",
+    "kind": "unopenable",
+    "id": "extract-form-pages",
+    "title": "fix(coding-agent): return page text from tab.extract when Readability finds no article",
+    "why": "opened as #21657"
+   },
+   {
+    "at": "2026-12-04T02:30:55Z",
+    "kind": "unopenable",
+    "id": "extract-options-first",
+    "title": "fix(coding-agent): accept an options-only tab.extract argument and refuse unknown formats",
+    "why": "opened as #21658"
+   },
+   {
+    "at": "2026-12-04T02:30:55Z",
+    "kind": "unopenable",
+    "id": "frame-url-substring",
+    "title": "fix(coding-agent): find a browser frame by part of its URL and list frames on a miss",
+    "why": "opened as #21661"
+   },
+   {
+    "at": "2026-12-04T02:30:55Z",
+    "kind": "unopenable",
+    "id": "invalid-selector-with-timeout",
+    "title": "fix(browser): refuse an unparseable selector at once when a wait is given a timeout",
+    "why": "opened as #21662"
+   },
+   {
+    "at": "2026-12-04T02:30:55Z",
+    "kind": "unopenable",
+    "id": "relay-not-found-says-why",
+    "title": "fix(coding-agent): say why no browser relay was found",
+    "why": "opened as #21663"
+   },
+   {
+    "at": "2026-12-04T02:30:55Z",
+    "kind": "unopenable",
+    "id": "request-body-text-types",
+    "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text",
+    "why": "opened as #21666"
+   },
+   {
+    "at": "2026-12-04T02:30:55Z",
+    "kind": "unopenable",
+    "id": "secure-input-note-once",
+    "title": "fix(coding-agent): say the macOS secure-input note once per change, not on every computer run",
+    "why": "opened as #21667"
    }
   ]
  },
@@ -120750,12 +120796,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-04T02:15:33.940532Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-04T02:30:56.639507Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 6,
-   "left": 2
+   "used": 7,
+   "left": 1
   },
   "rows": [
    {
@@ -120957,6 +121003,23 @@
     "created": "2026-12-04T01:56:53Z"
    },
    {
+    "id": "request-body-text-types",
+    "label": "#21666",
+    "number": 21666,
+    "state": "open",
+    "area": "browser",
+    "priority": "P1",
+    "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-04T02:14:53Z"
+   },
+   {
     "id": "x11-xtest-release",
     "label": "#19531",
     "number": 19531,
@@ -121101,6 +121164,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T01:53:25Z"
+   },
+   {
+    "id": "secure-input-note-once",
+    "label": "#21667",
+    "number": 21667,
+    "state": "open",
+    "area": "computer",
+    "priority": "P2",
+    "title": "fix(coding-agent): say the macOS secure-input note once per change, not on every computer run",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-04T02:18:08Z"
    },
    {
     "id": "snapcompact-shape-kdl",
@@ -121260,23 +121340,6 @@
     "created": "2026-12-01T03:30:30Z"
    },
    {
-    "id": "request-body-text-types",
-    "label": "#21666",
-    "number": 21666,
-    "state": "open",
-    "area": "browser",
-    "priority": null,
-    "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-04T02:14:53Z"
-   },
-   {
     "id": "iphone-mirror-scroll-distance",
     "label": "iphone-mirror-scroll-distance",
     "number": null,
@@ -121413,6 +121476,7 @@
      "conflicts with #20019 in docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with #19870 in packages/coding-agent/test/tools/computer.test.ts",
+     "conflicts with #21667 in docs/computer-use.md, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
     "note": "",
@@ -121423,7 +121487,8 @@
      "#19195",
      "#20019",
      "#19531",
-     "#19870"
+     "#19870",
+     "#21667"
     ],
     "needs": [],
     "created": "2026-10-19T07:26:45Z"
@@ -121484,6 +121549,7 @@
      "conflicts with #20019 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with #19870 in packages/coding-agent/test/tools/computer.test.ts",
+     "conflicts with #21667 in docs/computer-use.md, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax/drag_control.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md"
     ],
     "note": "",
@@ -121493,7 +121559,8 @@
      "#21655",
      "#20019",
      "#19531",
-     "#19870"
+     "#19870",
+     "#21667"
     ],
     "needs": [
      "macos-drag-confirm"
@@ -121514,6 +121581,7 @@
      "conflicts with #19195 in docs/computer-use.md",
      "conflicts with #20019 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
+     "conflicts with #21667 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
     "note": "",
@@ -121523,7 +121591,8 @@
      "#21655",
      "#19195",
      "#20019",
-     "#19531"
+     "#19531",
+     "#21667"
     ],
     "needs": [],
     "created": "2026-11-14T20:50:44Z"
@@ -121700,6 +121769,7 @@
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with #19618 in docs/tools/computer.md",
      "conflicts with #19870 in docs/tools/computer.md",
+     "conflicts with #21667 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -121712,7 +121782,8 @@
      "#20179",
      "#19531",
      "#19618",
-     "#19870"
+     "#19870",
+     "#21667"
     ],
     "needs": [],
     "created": "2026-11-11T10:16:04Z"
@@ -121783,6 +121854,7 @@
      "conflicts with #19195 in docs/computer-use.md",
      "conflicts with #20019 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
+     "conflicts with #21667 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
     "note": "",
@@ -121792,7 +121864,8 @@
      "#21655",
      "#19195",
      "#20019",
-     "#19531"
+     "#19531",
+     "#21667"
     ],
     "needs": [],
     "created": "2026-11-18T18:02:46Z"
@@ -121872,6 +121945,7 @@
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with #19618 in docs/tools/computer.md",
      "conflicts with #19870 in docs/tools/computer.md, packages/coding-agent/test/tools/computer.test.ts",
+     "conflicts with #21667 in docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in docs/tools/computer.md, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/prompts/tools/eval.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/test/sdk-computer-prelude-toggle.test.ts, packages/coding-agent/test/tools/computer.test.ts, packages/coding-agent/test/tools/eval-description.test.ts"
     ],
     "note": "",
@@ -121884,7 +121958,8 @@
      "#20179",
      "#19531",
      "#19618",
-     "#19870"
+     "#19870",
+     "#21667"
     ],
     "needs": [],
     "created": "2026-11-10T19:53:35Z"
@@ -121911,6 +121986,7 @@
      "conflicts with #19620 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19870 in docs/tools/computer.md, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with #21647 in packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with #21667 in docs/computer-use.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/test/tools/computer.test.ts",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -121927,7 +122003,8 @@
      "#19618",
      "#19620",
      "#19870",
-     "#21647"
+     "#21647",
+     "#21667"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -121952,6 +122029,7 @@
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with #19618 in docs/tools/computer.md",
      "conflicts with #19870 in docs/tools/computer.md, packages/coding-agent/test/tools/computer.test.ts",
+     "conflicts with #21667 in docs/tools/computer.md, packages/coding-agent/test/tools/computer.test.ts",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/natives/src/desktop/mod.rs, docs/tools/computer.md"
     ],
@@ -121965,7 +122043,8 @@
      "#20179",
      "#19531",
      "#19618",
-     "#19870"
+     "#19870",
+     "#21667"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -122019,6 +122098,7 @@
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with #19618 in docs/tools/computer.md, packages/natives/native/index.d.ts",
      "conflicts with #19870 in docs/tools/computer.md, packages/coding-agent/test/tools/computer.test.ts",
+     "conflicts with #21667 in docs/computer-use.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with #19701 in docs/settings.md",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/cursor.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/capture.rs, crates/natives/src/desktop/macos/cursor.rs, crates/natives/src/desktop/macos/cursor/helper.m, crates/natives/src/desktop/macos/mod.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, docs/settings.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
@@ -122034,6 +122114,7 @@
      "#19531",
      "#19618",
      "#19870",
+     "#21667",
      "#19701"
     ],
     "needs": [],
@@ -122199,6 +122280,7 @@
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with #19618 in docs/tools/computer.md",
      "conflicts with #19870 in docs/tools/computer.md",
+     "conflicts with #21667 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
@@ -122211,7 +122293,8 @@
      "#20179",
      "#19531",
      "#19618",
-     "#19870"
+     "#19870",
+     "#21667"
     ],
     "needs": [],
     "created": "2026-11-12T04:40:13Z"
@@ -122271,6 +122354,23 @@
     "created": "2026-11-03T01:54:17Z"
    },
    {
+    "id": "eval-log-visible",
+    "label": "eval-log-visible",
+    "number": null,
+    "state": "queued",
+    "area": "eval",
+    "priority": null,
+    "title": "fix(coding-agent): show a cell's log() lines in eval results",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-04T02:30:40Z"
+   },
+   {
     "id": "hyprland-window-list",
     "label": "hyprland-window-list",
     "number": null,
@@ -122318,7 +122418,7 @@
     "area": "computer",
     "priority": null,
     "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal",
-    "action": "open",
+    "action": "next-hour",
     "reasons": [],
     "note": "",
     "over": [],
@@ -122347,23 +122447,6 @@
     ],
     "needs": [],
     "created": "2026-12-04T00:03:11Z"
-   },
-   {
-    "id": "secure-input-note-once",
-    "label": "secure-input-note-once",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": null,
-    "title": "fix(coding-agent): say the macOS secure-input note once per change, not on every computer run",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-03T23:43:56Z"
    },
    {
     "id": "selector-count-busy-page",
@@ -122413,7 +122496,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
@@ -122546,7 +122629,7 @@
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with #19618 in docs/tools/computer.md",
      "conflicts with #19870 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
-     "conflicts with secure-input-note-once in docs/tools/computer.md",
+     "conflicts with #21667 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
@@ -122560,7 +122643,7 @@
      "#19531",
      "#19618",
      "#19870",
-     "secure-input-note-once"
+     "#21667"
     ],
     "needs": [
      "win-takeover-intervene"
