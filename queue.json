@@ -109930,6 +109930,24 @@
    "added": "2026-12-04T00:03:11Z",
    "updated": "2026-12-04T00:03:11Z",
    "note": ""
+  },
+  {
+   "id": "webkit-action-refusal-reasons",
+   "branch": "will/webkit-action-refusal-reasons",
+   "title": "fix(coding-agent): said why WebKit and Tern refused a browser action",
+   "area": "browser",
+   "priority": null,
+   "needs": [],
+   "base": "18935d2b860988bcee2e621dbd660e30753031b1",
+   "body": "bodies/webkit-action-refusal-reasons.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/webkit-action-refusal-reasons",
+   "host": "MacBook-Pro",
+   "added": "2026-12-04T00:07:09Z",
+   "updated": "2026-12-04T00:07:09Z",
+   "note": ""
   }
  ],
  "watch": {
