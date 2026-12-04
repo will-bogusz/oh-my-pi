@@ -112413,7 +112413,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/frame-miss-lists-frames",
    "host": "MacBook-Pro",
    "added": "2026-12-04T21:13:09Z",
-   "updated": "2026-12-04T21:33:48Z",
+   "updated": "2026-12-04T21:34:17Z",
    "note": "",
    "rebases_after": [
     21661
@@ -112559,7 +112559,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-04T21:33:48Z"
+   "opened": "2026-12-04T21:33:48Z",
+   "readied": "2026-12-04T21:34:17Z"
   }
  ],
  "watch": {
