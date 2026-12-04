@@ -111951,13 +111951,13 @@
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/eval-log-visible.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 21678,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/eval-log-visible",
    "host": "MacBook-Pro",
    "added": "2026-12-04T02:30:40Z",
-   "updated": "2026-12-04T03:39:00Z",
+   "updated": "2026-12-04T03:46:14Z",
    "note": "",
    "built": [
     {
@@ -112113,7 +112113,8 @@
      "at": "2026-12-04T03:39:00Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-04T03:46:14Z"
   }
  ],
  "watch": {
