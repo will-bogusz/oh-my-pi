@@ -11,7 +11,7 @@ My agents kept calling `tab.frame()` with part of an iframe's URL, getting "foun
 
 A URL string reads the way `waitForUrl`, `waitForResponse` and `requests({filter})` already read one: with a `*` it is a glob, otherwise a substring (`urlMatcher` in `tools/browser/network.ts`). Only child frames match by part. The exact lookups run first and unchanged, so on Chromium an exact URL can still name the main frame, and on WebKit and Tern a frame path still wins as before.
 
-The refusal lists each frame's name and its URL without query, fragment or credentials (they often carry session tokens), at most 10, pointing to `tab.frames()` for full URLs. On WebKit and Tern a cross-origin frame matches on its live URL or its `src`, not the URL cache `tab.frames()` reads, which is keyed by frame position and goes stale when a sibling iframe is removed.
+On WebKit and Tern a cross-origin frame matches on its live URL or its resolved `src`, not the URL cache `tab.frames()` reads, which is keyed by frame position and goes stale when a sibling iframe is removed.
 
 Chromium (`resolveFrame`) and WebKit/Tern (`TernTab.frame`) share `pickFrame` in `tools/browser/frames.ts`.
 
@@ -22,6 +22,8 @@ Chromium (`resolveFrame`) and WebKit/Tern (`TernTab.frame`) share `pickFrame` in
 Rejected: taking the first frame whose URL contains the string, which with two widgets from one host acts in the wrong one silently.
 
 Non-goal: `tab.frames()` on WebKit and Tern still reports a removed iframe's URL for the sibling that took its position; that is the cache's own fix.
+
+Related: `fix(coding-agent): list the page's frames when tab.frame() finds none` carries the miss listing alone; this PR rebases down to URL-part matching once it merges.
 
 ## Testing
 
@@ -57,3 +59,7 @@ Not run: a Tern pane; it runs the same `TernTab.frame` as the WebKit host.
 - [ ] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
+
+
+
+
