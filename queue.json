@@ -105423,7 +105423,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-text",
    "host": "MacBook-Pro",
    "added": "2026-11-18T04:50:59Z",
-   "updated": "2026-12-04T02:39:05Z",
+   "updated": "2026-12-04T02:39:18Z",
    "note": "StackRework, 2026-12-04: #21647 head 24fe8dedb01, MERGEABLE, reviewer (Sol) ready (7 passes), stamped. Codex: 4 P1 fixed (legacy text-less archive keeps frames; rescue fits the band by text; pending prompt in rescue/post-commit; post-commit headroom priced as text incl. in flight); 3 P2 declined (usage anchors x2, revisionless alias). Design check: keep (6 rounds). Round budget spent. roboomp P2 notes answered top-level.",
    "kind": "fix",
    "rebases_after": [
@@ -105433,15 +105433,6 @@
     "19620": "Main for Will, 2026-12-03: rebuilt standalone on main; overlaps #19620 in session-maintenance.ts and the reader test (real textual conflict). Merged tree built and tested in both orders (502 pass each). Whichever lands first, the other rebases: keep #19620's snapcompactTextReserveTokens calling archiveTextTokens, keep snapcompactFrameCost for the dead-end rebuild."
    },
    "built": [
-    {
-     "with": "#19620",
-     "code": "8e88b02beaf1cb78393e516cf98aa85317a37d80",
-     "with_code": "273de9eb3779e1aee6bfbd44468eb9001178301f",
-     "tip": "147646b4678b8989b9c39c6c05f68e9f54d06bef",
-     "with_tip": "9e1298dc59739d4075551698d012b2a2c6479c1d",
-     "at": "2026-12-03T23:55:30Z",
-     "host": "MacBook-Pro"
-    },
     {
      "with": "#19633",
      "code": "dd321ffede70e378d4d24456969d843a9032bf87",
@@ -105521,6 +105512,15 @@
      "tip": "29aaf6dc6ee0a4ad6d02c7b1e9a615bcedeec1f8",
      "with_tip": "6830d2eaf2a4acb3749f700a4fc130b557808e00",
      "at": "2026-12-04T00:05:32Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19620",
+     "code": "47ca3300c96b06d8c1f607859fa77e253cb240b2",
+     "with_code": "273de9eb3779e1aee6bfbd44468eb9001178301f",
+     "tip": "60a26883106e061b0fd7e1180cc6a36c744c3869",
+     "with_tip": "9e1298dc59739d4075551698d012b2a2c6479c1d",
+     "at": "2026-12-04T02:39:13Z",
      "host": "MacBook-Pro"
     }
    ],
