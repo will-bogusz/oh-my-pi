@@ -110854,7 +110854,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/click-hidden-control-label",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:56:50Z",
-   "updated": "2026-12-04T06:01:35Z",
+   "updated": "2026-12-04T06:03:52Z",
    "note": "",
    "built": [
     {
@@ -110966,7 +110966,15 @@
      "note": "Rounds 11-14 converged label-routed delivery on one rule (checked element, still forwarding, native control unchanged; no page-change stand-ins); aim path unchanged since round 1; further P2s declined unless a new false success vs main",
      "ref": "/Users/viathebrink/tmp/oh-my-pi/click-hidden-control-label/design-check-14.md"
     }
-   ]
+   ],
+   "parked": {
+    "at": "2026-12-04T06:03:52Z",
+    "why": "Main, 2026-12-04: rerouting clicks through the label drew 14 Codex finding rounds, all on when a rerouted click counts as delivered, not converging; replaced by a refusal that names the label",
+    "roots": [
+     21654
+    ],
+    "bundle": []
+   }
   },
   {
    "id": "computer-doc-ids-scroll-press",
