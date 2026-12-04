@@ -110581,13 +110581,13 @@
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/relay-not-found-says-why.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 21663,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/relay-not-found-says-why",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:52:42Z",
-   "updated": "2026-12-04T01:51:18Z",
+   "updated": "2026-12-04T01:56:54Z",
    "note": "",
    "built": [
     {
@@ -110717,7 +110717,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "advanced": "2026-12-04T01:30:50Z"
+   "advanced": "2026-12-04T01:30:50Z",
+   "opened": "2026-12-04T01:56:54Z"
   },
   {
    "id": "click-hidden-control-label",
