@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04 02:39Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04 02:40Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 7 of 8 ready events used in the hour before the last plan, 1 left (plan of 2026-12-04 02:30Z on goliath; groups below are from it, states from the manifest)
@@ -39,7 +39,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | macos-web-type-background | fix(natives): type into a background macOS web page field without a takeover | computer | P2 | 19d | [#21655](https://github.com/can1357/oh-my-pi/pull/21655), [#19195](https://github.com/can1357/oh-my-pi/pull/19195), [#20019](https://github.com/can1357/oh-my-pi/pull/20019), [#19531](https://github.com/can1357/oh-my-pi/pull/19531), [#21667](https://github.com/can1357/oh-my-pi/pull/21667), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-web-type-background) |
 | deadline-ranking | feat(ai): rank an account priority by quota deadline | ai/auth | P2 | 16d | [#19623](https://github.com/can1357/oh-my-pi/pull/19623), [#19700](https://github.com/can1357/oh-my-pi/pull/19700), [#19701](https://github.com/can1357/oh-my-pi/pull/19701), [#21223](https://github.com/can1357/oh-my-pi/pull/21223), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/deadline-ranking) |
 | secure-field-readback-mask | fix(natives): accept a macOS secure text field's own mask when setValue reads it back | computer |  | 2h | [#20178](https://github.com/can1357/oh-my-pi/pull/20178) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/secure-field-readback-mask) |
-| browser-doc-return-shapes | docs(coding-agent): say what browser screenshots and request(id) return | browser |  | 0h | [#21658](https://github.com/can1357/oh-my-pi/pull/21658) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-doc-return-shapes) |
+| browser-doc-return-shapes | docs(coding-agent): say what browser screenshots and request(id) return | browser |  | 1h | [#21658](https://github.com/can1357/oh-my-pi/pull/21658) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-doc-return-shapes) |
 
 ## Stacked (12)
 
