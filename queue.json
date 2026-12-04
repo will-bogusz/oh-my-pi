@@ -111456,7 +111456,7 @@
    "area": "computer",
    "priority": "P0",
    "needs": [],
-   "base": "87ea32eaa973576026bea712bd74f838e0405cb5",
+   "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/app-name-invisible-chars.md",
    "state": "open",
    "pr": 21655,
@@ -111464,7 +111464,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/app-name-invisible-chars",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:08:30Z",
-   "updated": "2026-12-04T01:42:32Z",
+   "updated": "2026-12-04T02:45:19Z",
    "note": "",
    "built": [
     {
@@ -111558,7 +111558,8 @@
       ]
      }
     }
-   ]
+   ],
+   "advanced": "2026-12-04T02:45:19Z"
   },
   {
    "id": "tab-name-other-agent",
