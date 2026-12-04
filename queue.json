@@ -111543,6 +111543,24 @@
    "added": "2026-12-04T01:39:57Z",
    "updated": "2026-12-04T01:39:57Z",
    "note": ""
+  },
+  {
+   "id": "eval-log-visible",
+   "branch": "will/eval-log-visible",
+   "title": "fix(coding-agent): show a cell's log() lines in eval results",
+   "area": "eval",
+   "priority": null,
+   "needs": [],
+   "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
+   "body": "bodies/eval-log-visible.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/eval-log-visible",
+   "host": "MacBook-Pro",
+   "added": "2026-12-04T02:30:40Z",
+   "updated": "2026-12-04T02:30:40Z",
+   "note": ""
   }
  ],
  "watch": {
