@@ -110408,7 +110408,7 @@
    "area": "computer",
    "priority": null,
    "needs": [],
-   "base": "87ea32eaa973576026bea712bd74f838e0405cb5",
+   "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/screen-sharing-secret-echo.md",
    "state": "queued",
    "pr": null,
@@ -110416,8 +110416,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/screen-sharing-secret-echo",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:46:20Z",
-   "updated": "2026-12-03T23:46:20Z",
-   "note": ""
+   "updated": "2026-12-04T02:19:45Z",
+   "note": "",
+   "advanced": "2026-12-04T02:19:45Z"
   },
   {
    "id": "frame-url-substring",
