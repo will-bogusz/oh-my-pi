@@ -109809,6 +109809,24 @@
    "added": "2026-12-04T00:00:50Z",
    "updated": "2026-12-04T00:00:50Z",
    "note": ""
+  },
+  {
+   "id": "browser-missing-member-hints",
+   "branch": "will/browser-missing-member-hints",
+   "title": "fix(browser): named what to use when browser code calls a method tabs or pages lack",
+   "area": "browser",
+   "priority": null,
+   "needs": [],
+   "base": "87ea32eaa973576026bea712bd74f838e0405cb5",
+   "body": "bodies/browser-missing-member-hints.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-missing-member-hints",
+   "host": "MacBook-Pro",
+   "added": "2026-12-04T00:02:05Z",
+   "updated": "2026-12-04T00:02:05Z",
+   "note": ""
   }
  ],
  "watch": {
