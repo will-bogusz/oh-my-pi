@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04 04:12Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04 04:17Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 4 of 8 ready events used in the hour before the last plan, 4 left (plan of 2026-12-04 04:02Z on goliath; groups below are from it, states from the manifest)
@@ -114,7 +114,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | [#21667](https://github.com/can1357/oh-my-pi/pull/21667) | secure-input-note-once | fix(coding-agent): send the macOS secure-input note in full once per holder, then one line per computer run | computer | P2 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/secure-input-note-once) |
 | [#21657](https://github.com/can1357/oh-my-pi/pull/21657) | extract-form-pages | fix(coding-agent): return page text from tab.extract when Readability finds no article | browser | P1 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/extract-form-pages) |
 | [#21658](https://github.com/can1357/oh-my-pi/pull/21658) | extract-options-first | fix(coding-agent): accept an options-only tab.extract argument and refuse unknown formats | browser | P0 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/extract-options-first) |
-| [#21666](https://github.com/can1357/oh-my-pi/pull/21666) | request-body-text-types | fix(coding-agent): read GraphQL and NDJSON browser response bodies as text | browser | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/request-body-text-types) |
+| [#21666](https://github.com/can1357/oh-my-pi/pull/21666) | request-body-text-types | fix(coding-agent): read GraphQL and NDJSON browser response bodies as text | browser | P1 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/request-body-text-types) |
 | [#21671](https://github.com/can1357/oh-my-pi/pull/21671) | screen-sharing-secret-echo | fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal | computer | P0 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/screen-sharing-secret-echo) |
 | [#21661](https://github.com/can1357/oh-my-pi/pull/21661) | frame-url-substring | fix(coding-agent): find a browser frame by part of its URL and list frames on a miss | browser | P2 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/frame-url-substring) |
 | [#21663](https://github.com/can1357/oh-my-pi/pull/21663) | relay-not-found-says-why | fix(coding-agent): say why no browser relay was found | browser | P1 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-not-found-says-why) |

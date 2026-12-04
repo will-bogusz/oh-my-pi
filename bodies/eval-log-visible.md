@@ -4,9 +4,9 @@ In my sessions, agents kept calling `log()` in Eval to read a value and got `(no
 
 `log(message)` sits next to `print` in the Eval prelude, but its text went only to the user's status display. The result now lists the cell's `log()` lines under `log():`, after the printed text and before an exit-code notice. The user's status lines and the cell card's output are unchanged, and Python and JavaScript both route `log()` through the same status event.
 
-The lines come from the cell's status log, which `main` already caps at 200 events. The block keeps the newest lines that fit the inline output budget the printed text left, and says how many it left out. A cell that never calls `log()` returns the same text as on `main`.
+The lines come from the cell's status log, which `main` already caps at 200 events. The block keeps the newest lines that fit the inline output budget the printed text left and says how many it left out; printed text that fills the budget leaves none, as on `main`. A cell that never calls `log()` returns the same text as on `main`.
 
-Rejected: replacing `(no output)` with a note saying where the lines went. In a Haiku pilot the model still re-ran every such cell with `print`, at the same cell count as `main`. A prompt line would cost tokens in every session.
+Rejected: replacing `(no output)` with a note saying where the lines went. In a Haiku pilot the model still re-ran every such cell with `print`, at the same cell count as `main`.
 
 ## Why
 
