@@ -110528,7 +110528,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/frame-url-substring",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:52:22Z",
-   "updated": "2026-12-04T03:10:23Z",
+   "updated": "2026-12-04T03:17:29Z",
    "note": "",
    "built": [
     {
@@ -110678,7 +110678,17 @@
    ],
    "advanced": "2026-12-04T03:10:23Z",
    "opened": "2026-12-04T01:53:26Z",
-   "readied": "2026-12-04T01:53:50Z"
+   "readied": "2026-12-04T01:53:50Z",
+   "design_checks": [
+    {
+     "pr": 21661,
+     "rounds": 6,
+     "at": "2026-12-04T03:17:29Z",
+     "verdict": "keep",
+     "note": "Six Codex rounds all hardened one helper, frameList (the refusal's frame listing): redaction, display width, shared limits and helpers. Each landed through existing utils (redactUrlForLog, truncateToWidth, TRUNCATE_LENGTHS, PREVIEW_LIMITS, shortenPath). The matching design (exact lookups as on main, then one URL part via urlMatcher) drew no finding after round 4's fallthrough fix. Listing frames stays: the URL's origin and path is what the next call matches on.",
+     "ref": "https://github.com/can1357/oh-my-pi/pull/21661"
+    }
+   ]
   },
   {
    "id": "relay-not-found-says-why",
