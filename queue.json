@@ -120111,14 +120111,31 @@
   }
  },
  "plan": {
-  "at": "2026-12-04T00:26:53.485837Z",
-  "host": "goliath",
+  "at": "2026-12-04T01:07:41.809641Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 1,
    "left": 7
   },
   "rows": [
+   {
+    "id": "app-name-invisible-chars",
+    "label": "#21655",
+    "number": 21655,
+    "state": "open",
+    "area": "computer",
+    "priority": "P0",
+    "title": "fix(natives): open an app by name when its display name hides a direction mark",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-04T00:57:38Z"
+   },
    {
     "id": "macos-drag-confirm",
     "label": "#19195",
@@ -120622,6 +120639,7 @@
     "title": "fix(computer): wait for the app to finish reacting before the next read or input",
     "action": "wait",
     "reasons": [
+     "conflicts with #21655 in docs/computer-use.md",
      "conflicts with #19195 in docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with #20019 in docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md",
@@ -120632,6 +120650,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#21655",
      "#19195",
      "#20019",
      "#19531",
@@ -120692,6 +120711,7 @@
     "reasons": [
      "held: Main, 2026-11-18: rework against #19195's new drag logic after it merges (not a mechanical restack; drag_control.rs moved)",
      "needs #19195 (open)",
+     "conflicts with #21655 in docs/computer-use.md",
      "conflicts with #20019 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with #19870 in packages/coding-agent/test/tools/computer.test.ts",
@@ -120701,6 +120721,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#21655",
      "#20019",
      "#19531",
      "#19870"
@@ -120720,6 +120741,7 @@
     "title": "fix(natives): type into a background macOS web page field without a takeover",
     "action": "wait",
     "reasons": [
+     "conflicts with #21655 in docs/computer-use.md",
      "conflicts with #19195 in docs/computer-use.md",
      "conflicts with #20019 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
@@ -120729,6 +120751,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#21655",
      "#19195",
      "#20019",
      "#19531"
@@ -120952,6 +120975,7 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-18: needs an independent review and a VM row before it can open; no work on it now",
+     "conflicts with #21655 in docs/computer-use.md",
      "conflicts with #19195 in docs/computer-use.md",
      "conflicts with #20019 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
@@ -120961,6 +120985,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#21655",
      "#19195",
      "#20019",
      "#19531"
@@ -121060,6 +121085,7 @@
     "reasons": [
      "held: Main for InputDiffFix, 2026-11-12: held; the fix round failed two Opus acceptance lines fixed beforehand (Finder steps 1.47x, Automator tokens 1.26x vs main); code branch stays local and unpushed; see note",
      "needs computer-ui-quiet (queued)",
+     "conflicts with #21655 in docs/computer-use.md",
      "conflicts with #19195 in docs/computer-use.md, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with #20019 in docs/computer-use.md, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with #20178 in docs/tools/computer.md",
@@ -121076,6 +121102,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#21655",
      "#19195",
      "#20019",
      "#20178",
@@ -121168,6 +121195,7 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check | Main 2026-11-12: before it opens, the waiting-key-chord case with the cursor actually drawn (20 trials at a 20 s deadline; CursorDemo's cursor-on arm never drew one, and an early run on the combined tree returned 'Cancelled, input may be partial' 11/11, unexplained), on the polished branch will/desktop-cursor-polish.",
+     "conflicts with #21655 in docs/computer-use.md",
      "conflicts with #19195 in docs/computer-use.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with #20019 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with #20178 in docs/tools/computer.md",
@@ -121182,6 +121210,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#21655",
      "#19195",
      "#20019",
      "#20178",
@@ -121356,23 +121385,6 @@
     "created": "2026-11-12T04:40:13Z"
    },
    {
-    "id": "app-name-invisible-chars",
-    "label": "app-name-invisible-chars",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": null,
-    "title": "fix(natives): open an app by name when its display name hides a direction mark",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-04T00:08:30Z"
-   },
-   {
     "id": "browser-missing-member-hints",
     "label": "browser-missing-member-hints",
     "number": null,
@@ -121390,23 +121402,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T00:02:05Z"
-   },
-   {
-    "id": "click-hidden-control-label",
-    "label": "click-hidden-control-label",
-    "number": null,
-    "state": "queued",
-    "area": "browser",
-    "priority": null,
-    "title": "fix(browser): click hidden checkboxes and radios through their label",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-03T23:56:50Z"
    },
    {
     "id": "encoded-prefix-count",
@@ -121539,7 +121534,7 @@
     "title": "fix(coding-agent): refuse Playwright >> chains and css= selectors by name",
     "action": "held",
     "reasons": [
-     "held: Main, 2026-12-03: awaiting the lane's model replay (does the named message change the next cell); opens or stays held on that result"
+     "held: Main, 2026-12-03: built and reviewed, not opened. Model replay (Haiku 5.5 12/arm, GPT-6.1 Sol 11/arm, next cell after the failed chain selector, run live): intended element reached 12/12 vs 12/12 (Haiku) and 10/11 vs 11/11 (Sol), cells 12 vs 14 and 15 vs 11: neutral, the models point opposite ways. Will's bar for this round is a measured net improvement; the raw error already gets fixed in one cell. Data: ~/tmp/oh-my-pi/playwright-chain-selector/replay/"
     ],
     "note": "",
     "over": [],
@@ -121573,7 +121568,7 @@
     "area": "browser",
     "priority": null,
     "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
@@ -121590,7 +121585,7 @@
     "area": "computer",
     "priority": null,
     "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
@@ -121647,7 +121642,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
@@ -122034,7 +122029,12 @@
     "created": "2026-11-03T01:24:37Z"
    }
   ],
-  "drafts": [],
+  "drafts": [
+   {
+    "label": "#21654",
+    "created": "2026-12-04T00:55:30Z"
+   }
+  ],
   "parked": [
    {
     "label": "#16611",
