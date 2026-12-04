@@ -111541,7 +111541,24 @@
     }
    ],
    "opened": "2026-12-04T00:57:40Z",
-   "readied": "2026-12-04T00:58:02Z"
+   "readied": "2026-12-04T00:58:02Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-04T02:45:13Z",
+     "reason": "the bot-round refactor replaces the as_given/any filter with a single as-given pass; final-head review nit",
+     "old": "59f09800441418fa6641fef01f52d626ca53fc9a",
+     "new": "039cb0852d32b7b6935e2440347268a6ff283496",
+     "dropped": {
+      "crates/natives/src/desktop/applications.rs": [
+       "\tlet as_given = apps.iter().any(|app| app.name.to_lowercase() == folded);",
+       "\tlet mut names = apps.iter().filter(|app| {",
+       "\t\tif as_given {",
+       "\t\t\tapp.name.to_lowercase() == folded",
+       "\t\t\tunmarked_lowercase(&app.name) == unmarked"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "tab-name-other-agent",
