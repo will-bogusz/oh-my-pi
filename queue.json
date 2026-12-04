@@ -105423,8 +105423,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-text",
    "host": "MacBook-Pro",
    "added": "2026-11-18T04:50:59Z",
-   "updated": "2026-12-04T00:56:17Z",
-   "note": "StackRework, 2026-11-30: assessed on main 08534a0094, not rebased. Still needed: every image-capable DeepSeek V4.1 Flash row (class deepseek, family flash, 4.1) still gets 8on22-bw frames at 1568 (~994 tok/frame); main has no text-archive rule. Its .535 vs .919 F1 is old-renderer evidence: re-measure on installed fonts before reopening. Its own axis (snapcompact-text-archive) uses none of #19880's axes, so the kdl need can go; its session-maintenance edits (withoutFrames sizing) overlap #19620's re-port, so rebuild on main after #19620 rather than replaying 43c9ca6736e.",
+   "updated": "2026-12-04T00:58:11Z",
+   "note": "StackRework, 2026-12-04: opened #21647 (rebuilt standalone on main; pair with #19620 recorded, both orders built). Bot round 1: roboomp P2 (maintainer notes answered top-level), Codex P1 x2 (legacy archive without text keeps frames; text reader's dead-end rescue re-renders under the band) fixed in 8904176bf5d with tests; reviewer (Sol) ready at 8904176bf5d, stamped.",
    "kind": "fix",
    "rebases_after": [
     19620

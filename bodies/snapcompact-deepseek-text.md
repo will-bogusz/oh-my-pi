@@ -31,8 +31,8 @@ Limits: one route on today's renderer (opencode-go; OpenRouter on the old render
 
 Decisions:
 - The rule covers the classified V4.1 Flash revision across hosts (82 bundled rows).
-- It reuses the no-image-input path (`withoutFrames`, `#viewWithoutFrames`); omp's no-installed-font route falls to the next compaction method before an archive exists.
-- The pre-request compaction check after a resume and the retry fit check on another compaction boundary now count the archive as its reader reads it; the retry check also let an oversize request through on `main` for models without image input.
+- It reuses the no-image-input view (`#viewWithoutFrames`); the no-installed-font route has no archive to share.
+- The pre-request check after a resume and the retry fit check count the archive as read; on `main` the retry check let oversize requests through for text-only models too.
 
 ## Testing
 
