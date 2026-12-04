@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04 01:39Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04 01:40Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 1 of 8 ready events used in the hour before the last plan, 7 left (plan of 2026-12-04 01:07Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 11, conflict-held 17, stacked 12, held 20, parked 2, open PRs 24, queued since the last plan 2; merged 427, closed 46
+**Counts:** openable now 11, conflict-held 17, stacked 12, held 20, parked 2, open PRs 24, queued since the last plan 3; merged 427, closed 46
 
 ## Openable now (11)
 
@@ -122,9 +122,10 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | [#21654](https://github.com/can1357/oh-my-pi/pull/21654) | click-hidden-control-label | fix(browser): click hidden checkboxes and radios through their label | browser |  | 0h | draft | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/click-hidden-control-label) |
 | [#21655](https://github.com/can1357/oh-my-pi/pull/21655) | app-name-invisible-chars | fix(natives): open an app by name when its display name hides a direction mark | computer | P0 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/app-name-invisible-chars) |
 
-## Queued since the last plan (2)
+## Queued since the last plan (3)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
 | selector-miss-names-page | fix(browser): name the page in errors for a selector that matches nothing | browser |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/selector-miss-names-page) |
 | selector-count-busy-page | fix(browser): say the page did not answer when a timed-out action's match count gets no reply | browser |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/selector-count-busy-page) |
+| browser-doc-return-shapes | docs(coding-agent): say what browser screenshots and request(id) return | browser |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-doc-return-shapes) |

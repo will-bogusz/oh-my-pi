@@ -111410,6 +111410,24 @@
    "added": "2026-12-04T01:39:24Z",
    "updated": "2026-12-04T01:39:24Z",
    "note": ""
+  },
+  {
+   "id": "browser-doc-return-shapes",
+   "branch": "will/browser-doc-return-shapes",
+   "title": "docs(coding-agent): say what browser screenshots and request(id) return",
+   "area": "browser",
+   "priority": null,
+   "needs": [],
+   "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
+   "body": "bodies/browser-doc-return-shapes.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-doc-return-shapes",
+   "host": "MacBook-Pro",
+   "added": "2026-12-04T01:39:57Z",
+   "updated": "2026-12-04T01:39:57Z",
+   "note": ""
   }
  ],
  "watch": {
