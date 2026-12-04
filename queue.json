@@ -110277,13 +110277,13 @@
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/request-body-text-types.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 21666,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/request-body-text-types",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:44:43Z",
-   "updated": "2026-12-04T02:13:12Z",
+   "updated": "2026-12-04T02:14:55Z",
    "note": "",
    "built": [
     {
@@ -110395,7 +110395,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "advanced": "2026-12-04T01:30:50Z"
+   "advanced": "2026-12-04T01:30:50Z",
+   "opened": "2026-12-04T02:14:55Z"
   },
   {
    "id": "screen-sharing-secret-echo",
