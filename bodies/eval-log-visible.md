@@ -23,7 +23,7 @@ Model A/B against `origin/main`: fresh headless `omp -p` runs, each in an empty 
 | Cells to finish the progress-logging task (4 runs) | 10 | 10 |
 | Passed (28 runs) | 28 | 27 |
 
-Every snippet pair took fewer cells here: seven by one, one by two. The miss is a Python data run that grouped endpoints by method too, with no `log()` call. The four tasks without `log()` calls took 61 cells on `main` and 49 here, 10 of the 12 in sign-in: run-to-run variation. Codex was at capacity for most of the GPT-6.1 Sol leg, so it has few valid runs and only one full pair: the snippet tasks took 2 cells with a `(no output)` in 3 of 3 runs on `main` and 1 cell in 4 of 4 here, and the data tasks took 2 cells in all 7 runs on both sides.
+Every snippet pair took fewer cells here: seven by one, one by two. The miss is a Python data run that grouped endpoints by method too, with no `log()` call. The four tasks without `log()` calls took 61 cells on `main` and 49 here, 10 of the 12 in sign-in: run-to-run variation. Codex was at capacity for most of the GPT-6.1 Sol leg, so it has fewer valid runs: the snippet tasks took 2 cells with a `(no output)` in 6 of 6 runs on `main` and 1 cell in 8 of 8 here (4 full pairs), and the data tasks took 2 cells in all 7 runs on both sides.
 
 Regression tests in `eval-display-text.test.ts`, through `EvalTool.execute`: the log lines reach the result with and without printed text and after a cancel, the count of lines past the status cap, the byte budget, and a phase-only cell still answering `(no output)`. The first three fail with the source change reverted. Live, a real JS and Python cell of `log("hello")` returns `(no output)` on `main` and the line here.
 
