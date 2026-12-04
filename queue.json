@@ -122486,5 +122486,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "extract-form-pages",
+  "token": "9a973d844f884f51acf7521d82667be1",
+  "host": "MacBook-Pro",
+  "at": "2026-12-04T01:27:50Z"
  }
 }
