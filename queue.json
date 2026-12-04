@@ -112183,10 +112183,14 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-04T07:06:43Z",
+  "checked": "2026-12-04T08:07:37Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
+   "hidden-control-names-label": {
+    "since": "2026-12-04T08:07:37Z",
+    "title": "fix(browser): name the label of a hidden checkbox or radio when its click times out"
+   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -112716,6 +112720,12 @@
     "id": "computer-doc-ids-scroll-press",
     "title": "docs(coding-agent): say computer window ids are strings",
     "why": "opened as #21677"
+   },
+   {
+    "at": "2026-12-04T08:07:37Z",
+    "kind": "openable",
+    "id": "hidden-control-names-label",
+    "title": "fix(browser): name the label of a hidden checkbox or radio when its click times out"
    }
   ]
  },
@@ -121367,7 +121377,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-04T07:06:44.127212Z",
+  "at": "2026-12-04T08:07:38.264799Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -123041,6 +123051,23 @@
      "wire-delta-count"
     ],
     "created": "2026-11-03T01:54:17Z"
+   },
+   {
+    "id": "hidden-control-names-label",
+    "label": "hidden-control-names-label",
+    "number": null,
+    "state": "queued",
+    "area": "browser",
+    "priority": null,
+    "title": "fix(browser): name the label of a hidden checkbox or radio when its click times out",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-04T07:50:45Z"
    },
    {
     "id": "hyprland-window-list",
