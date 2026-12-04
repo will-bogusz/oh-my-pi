@@ -111941,7 +111941,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/eval-log-visible",
    "host": "MacBook-Pro",
    "added": "2026-12-04T02:30:40Z",
-   "updated": "2026-12-04T03:18:18Z",
+   "updated": "2026-12-04T03:24:32Z",
    "note": "",
    "built": [
     {
@@ -112071,21 +112071,30 @@
      "host": "MacBook-Pro"
     },
     {
-     "with": "#21661",
-     "code": "6ba82298087d4659a58ce67616309cfb7a3036f9",
-     "with_code": "393d85636b5743cce2db00231644aaff7a5d64c3",
-     "tip": "58bd689e313ee08d57028ae273911853a2efb7db",
-     "with_tip": "33f63a7b2e9a976fdb0349424ed79fd0394c97be",
-     "at": "2026-12-04T03:18:10Z",
-     "host": "MacBook-Pro"
-    },
-    {
      "with": "#21662",
      "code": "6ba82298087d4659a58ce67616309cfb7a3036f9",
      "with_code": "a07e95e5b75c7b9885cfb195d0a63d88356307fe",
      "tip": "58bd689e313ee08d57028ae273911853a2efb7db",
      "with_tip": "fc28320b26ec3bde6852f55b9ad670f2d9924612",
      "at": "2026-12-04T03:18:15Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21654",
+     "code": "6ba82298087d4659a58ce67616309cfb7a3036f9",
+     "with_code": "870fe72367d4f4d06a38630e5d69638c9ddc0908",
+     "tip": "58bd689e313ee08d57028ae273911853a2efb7db",
+     "with_tip": "83aed7792e53eaf3d8c3f9b63282ec54ec592c27",
+     "at": "2026-12-04T03:24:28Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21661",
+     "code": "6ba82298087d4659a58ce67616309cfb7a3036f9",
+     "with_code": "1734a14bc0c8d3a806eb423c4c4dd848d342b52e",
+     "tip": "58bd689e313ee08d57028ae273911853a2efb7db",
+     "with_tip": "c75e61755a301ef501004b0c96337dec370782ff",
+     "at": "2026-12-04T03:24:32Z",
      "host": "MacBook-Pro"
     }
    ]
