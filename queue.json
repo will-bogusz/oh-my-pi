@@ -106503,7 +106503,7 @@
    "area": "computer",
    "priority": "P2",
    "needs": [],
-   "base": "52b733a8e788d9538263b1705a9eb0780938a374",
+   "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/win-wpf-scroll.md",
    "state": "open",
    "pr": 19870,
@@ -106511,7 +106511,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-wpf-scroll",
    "host": "MacBook-Pro",
    "added": "2026-11-20T04:27:43Z",
-   "updated": "2026-12-03T16:05:02Z",
+   "updated": "2026-12-04T01:17:14Z",
    "note": "QueueFortyOne.ScrollDeltaReview must-fix (split COM init/activation cutoffs in scroll) declined by Main, 2026-11-20: main's shared automation() path, used unchanged; nit fold of control.rs time_left/reply_deadline skipped by Main (don't touch #19814's merged fn)\nMain, 2026-11-21: after a195fe0e6f7 (round-5 P1 fix, past budget) no further push on this PR for bot findings below P0.\n2026-11-25T19:20:28Z: --allow-rust-check windows: full rust-check cannot complete at main's base (crates/shell/src/shell/tests/env_cwd.rs:22 missing errexit, cc3a18faa44; fix is our open main-repair PR 20516); scoped cargo xwin clippy -p omp-natives --all-targets at d7749726b06 adds 0 warning locations vs 35e66deed07; hosted windows-latest run 45679698424 (3fa23fb0d87 + two-list test) units 242 pass, two-list test 3/3 (windows)\n2026-11-25T19:20:41Z: --allow-rust-check windows: full rust-check cannot complete at main's base (crates/shell/src/shell/tests/env_cwd.rs:22 missing errexit, cc3a18faa44; fix is our open main-repair PR 20516); scoped cargo xwin clippy -p omp-natives --all-targets at d7749726b06 adds 0 warning locations vs 35e66deed07; hosted windows-latest run 45679698424 (3fa23fb0d87 + two-list test) units 242 pass, two-list test 3/3 ()\nMain, 2026-11-29: follow-up candidates after merge (Codex P2s, not fixed under the P0-only rule): (1) 4699862761 cap the UIA step count (notches x wheel setting) before the loop; (2) 4729409843 after the first axis moves a hosted native child under the point, re-run the native-child check so the second axis takes the posted-wheel route (today: AxUnconfirmed, first axis applied; the body's stated limit). Both threads replied and resolved.\nMain, 2026-12-02 (QueueSixty, #20177 learn): more follow-up candidates after merge, no push now (CHANGELOG-only): (3) P-A: scroll_at_point's hit test is window::root(visible) == root, so a scroll inside an open WPF dropdown/popup the window in front owns (its root is the popup) is refused or falls to the posted wheel; check against Brit's in_front owner walk (089209bb52e) [INFERENCE, untested]; (4) WpfList fixture reads output with blocking Lines::next().unwrap() (no message on a closed fixture); bounded reads are Will's call (P-C), so only the closed-fixture message is in scope.\nMain, 2026-12-03 (QueueSixtyOne): follow-up candidate after merge beside (1) step cap and (2) native child: (5) Codex P2 4787506465 (mod.rs:1129) the ignored pager test reads only WheelScrollLines, so a host with WheelScrollChars=0 fails it falsely; add a one-line precondition check on both settings. Declined under the P0-only rule, thread replied + resolved; rides along if #19870 is pushed again before merge.",
    "rebases_after": [
     19814
@@ -106519,7 +106519,7 @@
    "pair_reasons": {
     "19814": "Main, 2026-11-20: import-list union in win32/ax.rs; combined = both"
    },
-   "advanced": "2026-12-03T15:55:57Z",
+   "advanced": "2026-12-04T01:17:14Z",
    "line_loss_overrides": [
     {
      "at": "2026-11-20T13:09:34Z",
