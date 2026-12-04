@@ -105423,7 +105423,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-text",
    "host": "MacBook-Pro",
    "added": "2026-11-18T04:50:59Z",
-   "updated": "2026-12-03T23:57:42Z",
+   "updated": "2026-12-04T00:05:37Z",
    "note": "StackRework, 2026-11-30: assessed on main 08534a0094, not rebased. Still needed: every image-capable DeepSeek V4.1 Flash row (class deepseek, family flash, 4.1) still gets 8on22-bw frames at 1568 (~994 tok/frame); main has no text-archive rule. Its .535 vs .919 F1 is old-renderer evidence: re-measure on installed fonts before reopening. Its own axis (snapcompact-text-archive) uses none of #19880's axes, so the kdl need can go; its session-maintenance edits (withoutFrames sizing) overlap #19620's re-port, so rebuild on main after #19620 rather than replaying 43c9ca6736e.",
    "kind": "fix",
    "rebases_after": [
@@ -105440,6 +105440,87 @@
      "tip": "147646b4678b8989b9c39c6c05f68e9f54d06bef",
      "with_tip": "9e1298dc59739d4075551698d012b2a2c6479c1d",
      "at": "2026-12-03T23:55:30Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19633",
+     "code": "dd321ffede70e378d4d24456969d843a9032bf87",
+     "with_code": "5ee2f781610beefb3e401193acb251ed7b2e1173",
+     "tip": "29aaf6dc6ee0a4ad6d02c7b1e9a615bcedeec1f8",
+     "with_tip": "ef7dd90558ec180c6faf6d2390719751f17d011f",
+     "at": "2026-12-04T00:05:28Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19195",
+     "code": "dd321ffede70e378d4d24456969d843a9032bf87",
+     "with_code": "3c1aa7b89c79ca949659bae34337d656248059fa",
+     "tip": "29aaf6dc6ee0a4ad6d02c7b1e9a615bcedeec1f8",
+     "with_tip": "8ca924db59274803fe7f65a389991add35ccf296",
+     "at": "2026-12-04T00:05:32Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19626",
+     "code": "dd321ffede70e378d4d24456969d843a9032bf87",
+     "with_code": "6fa7291ef5c50fc2dec3b619b56a0f17de384688",
+     "tip": "29aaf6dc6ee0a4ad6d02c7b1e9a615bcedeec1f8",
+     "with_tip": "ef971be6a5cda02d771ec68f90b24b5a56e5b55a",
+     "at": "2026-12-04T00:05:32Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19592",
+     "code": "dd321ffede70e378d4d24456969d843a9032bf87",
+     "with_code": "8894466e4b1f2d0a4ef3040b469b9f592971614e",
+     "tip": "29aaf6dc6ee0a4ad6d02c7b1e9a615bcedeec1f8",
+     "with_tip": "af1231de056f07b56987bcef4d9ce784b8bcb707",
+     "at": "2026-12-04T00:05:32Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19701",
+     "code": "dd321ffede70e378d4d24456969d843a9032bf87",
+     "with_code": "7c652115fee6eabd421321d0c8f93d0c810028be",
+     "tip": "29aaf6dc6ee0a4ad6d02c7b1e9a615bcedeec1f8",
+     "with_tip": "b4a4021898d5a94fdb49bd422d41491b0714d427",
+     "at": "2026-12-04T00:05:32Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19880",
+     "code": "dd321ffede70e378d4d24456969d843a9032bf87",
+     "with_code": "fcd87a8650de8c9c7b50325a8758dc38ae3cdd05",
+     "tip": "29aaf6dc6ee0a4ad6d02c7b1e9a615bcedeec1f8",
+     "with_tip": "9aedc659cf55f0a103f8601bdce8218d57fd89fd",
+     "at": "2026-12-04T00:05:32Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19870",
+     "code": "dd321ffede70e378d4d24456969d843a9032bf87",
+     "with_code": "2c9adaa2a5eda30b8190494f56102758fd99f562",
+     "tip": "29aaf6dc6ee0a4ad6d02c7b1e9a615bcedeec1f8",
+     "with_tip": "51b8d3dff6c07252b4052ca2371f6b16b2549076",
+     "at": "2026-12-04T00:05:32Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#20019",
+     "code": "dd321ffede70e378d4d24456969d843a9032bf87",
+     "with_code": "92f6669b9de7f596d4208fb7e95e3659d6c2a287",
+     "tip": "29aaf6dc6ee0a4ad6d02c7b1e9a615bcedeec1f8",
+     "with_tip": "630cce7c120d8283a7bc724e10933d8307dd2490",
+     "at": "2026-12-04T00:05:32Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21623",
+     "code": "dd321ffede70e378d4d24456969d843a9032bf87",
+     "with_code": "ab68eacf15cf40d1218b87652fe8df3f56dfc12e",
+     "tip": "29aaf6dc6ee0a4ad6d02c7b1e9a615bcedeec1f8",
+     "with_tip": "6830d2eaf2a4acb3749f700a4fc130b557808e00",
+     "at": "2026-12-04T00:05:32Z",
      "host": "MacBook-Pro"
     }
    ],
