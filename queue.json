@@ -121306,7 +121306,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-04T04:02:35.094129Z",
+  "at": "2026-12-04T04:33:31.011356Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -121987,7 +121987,6 @@
      "conflicts with #21658 in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "conflicts with #21675 in packages/coding-agent/src/tools/browser/tern/page-kit.ts",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "its need #19542 conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-call.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts, packages/coding-agent/src/tools/browser/queries.ts, packages/coding-agent/test/tools/browser-queries.test.ts"
@@ -121999,7 +121998,6 @@
      "#21658",
      "#21662",
      "#21661",
-     "#21675",
      "#19633"
     ],
     "needs": [
