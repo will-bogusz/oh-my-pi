@@ -110754,13 +110754,13 @@
    "needs": [],
    "base": "87ea32eaa973576026bea712bd74f838e0405cb5",
    "body": "bodies/app-name-invisible-chars.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 21655,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/app-name-invisible-chars",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:08:30Z",
-   "updated": "2026-12-04T00:56:28Z",
+   "updated": "2026-12-04T00:57:40Z",
    "note": "",
    "built": [
     {
@@ -110835,7 +110835,8 @@
      "at": "2026-12-04T00:56:24Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-04T00:57:40Z"
   },
   {
    "id": "tab-name-other-agent",
