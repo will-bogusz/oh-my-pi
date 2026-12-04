@@ -1,6 +1,6 @@
 ## What
 
-Going through a month of our agents' computer-tool sessions, I found a 102 s poll that could never succeed because the guide never says window ids are strings, so I wrote that in.
+We mined a month of my agents' computer-tool sessions and found a 102 s poll that could never succeed because the guide never says window ids are strings, so this writes that in.
 
 The `computer` guide and `docs/tools/computer.md` now say that a `windows()` record's `id` is a string (`"39452"`, not `39452`). It is one sentence on the line that already describes those records.
 
