@@ -110939,8 +110939,109 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/computer-doc-ids-scroll-press",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:57:38Z",
-   "updated": "2026-12-04T01:18:36Z",
-   "note": ""
+   "updated": "2026-12-04T02:42:44Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#19195",
+     "code": "cd25300298b19cdc817c96c117357319a08a184c",
+     "with_code": "3c1aa7b89c79ca949659bae34337d656248059fa",
+     "tip": "5cad2b89f6ee203de706f1dea0aacf33c801e566",
+     "with_tip": "e2d5a9ddfb170042ad4516554425798fffb4c7f8",
+     "at": "2026-12-04T02:42:39Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#20019",
+     "code": "cd25300298b19cdc817c96c117357319a08a184c",
+     "with_code": "92f6669b9de7f596d4208fb7e95e3659d6c2a287",
+     "tip": "5cad2b89f6ee203de706f1dea0aacf33c801e566",
+     "with_tip": "547715067402b2bb2335488244104c40c209efa2",
+     "at": "2026-12-04T02:42:43Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19620",
+     "code": "cd25300298b19cdc817c96c117357319a08a184c",
+     "with_code": "273de9eb3779e1aee6bfbd44468eb9001178301f",
+     "tip": "5cad2b89f6ee203de706f1dea0aacf33c801e566",
+     "with_tip": "9e1298dc59739d4075551698d012b2a2c6479c1d",
+     "at": "2026-12-04T02:42:43Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19870",
+     "code": "cd25300298b19cdc817c96c117357319a08a184c",
+     "with_code": "1889f65b5c6d54ad1777e2ec9c3dfa8283af6aff",
+     "tip": "5cad2b89f6ee203de706f1dea0aacf33c801e566",
+     "with_tip": "719d7767d182fa00e4d65fadc99ea65ea84574da",
+     "at": "2026-12-04T02:42:43Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19592",
+     "code": "cd25300298b19cdc817c96c117357319a08a184c",
+     "with_code": "8894466e4b1f2d0a4ef3040b469b9f592971614e",
+     "tip": "5cad2b89f6ee203de706f1dea0aacf33c801e566",
+     "with_tip": "af1231de056f07b56987bcef4d9ce784b8bcb707",
+     "at": "2026-12-04T02:42:43Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19626",
+     "code": "cd25300298b19cdc817c96c117357319a08a184c",
+     "with_code": "6fa7291ef5c50fc2dec3b619b56a0f17de384688",
+     "tip": "5cad2b89f6ee203de706f1dea0aacf33c801e566",
+     "with_tip": "ef971be6a5cda02d771ec68f90b24b5a56e5b55a",
+     "at": "2026-12-04T02:42:43Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19633",
+     "code": "cd25300298b19cdc817c96c117357319a08a184c",
+     "with_code": "5ee2f781610beefb3e401193acb251ed7b2e1173",
+     "tip": "5cad2b89f6ee203de706f1dea0aacf33c801e566",
+     "with_tip": "a4e933ff2801419d5f07845b72e5231d7d43f5eb",
+     "at": "2026-12-04T02:42:43Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21658",
+     "code": "cd25300298b19cdc817c96c117357319a08a184c",
+     "with_code": "d3285dfdb75e45405ca2b5a2522f3ed14cbc04ba",
+     "tip": "5cad2b89f6ee203de706f1dea0aacf33c801e566",
+     "with_tip": "e44db0cbefbd610d6a214a96bcff4a396ba3fe0d",
+     "at": "2026-12-04T02:42:43Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21662",
+     "code": "cd25300298b19cdc817c96c117357319a08a184c",
+     "with_code": "dc6a92209c72d6ef089e730363052175c801c0b5",
+     "tip": "5cad2b89f6ee203de706f1dea0aacf33c801e566",
+     "with_tip": "df115d0bdfe6dc850f01d1b49d2f7736f86bf061",
+     "at": "2026-12-04T02:42:43Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21663",
+     "code": "cd25300298b19cdc817c96c117357319a08a184c",
+     "with_code": "fc528c7f9c3539eb3046d2d9a96ef93e6c546614",
+     "tip": "5cad2b89f6ee203de706f1dea0aacf33c801e566",
+     "with_tip": "b46ae63adec08e575d856277d5e2eb25c56ebbb5",
+     "at": "2026-12-04T02:42:43Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21667",
+     "code": "cd25300298b19cdc817c96c117357319a08a184c",
+     "with_code": "870f8750c9165b664cf14ad634b4520f01730274",
+     "tip": "5cad2b89f6ee203de706f1dea0aacf33c801e566",
+     "with_tip": "b6f5f6322f33aa323aa3348ffe285f50b1a6d545",
+     "at": "2026-12-04T02:42:44Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   },
   {
    "id": "invalid-selector-with-timeout",
