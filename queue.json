@@ -110459,7 +110459,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/invalid-selector-with-timeout",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:58:37Z",
-   "updated": "2026-12-04T00:35:13Z",
+   "updated": "2026-12-04T00:53:26Z",
    "note": "",
    "built": [
     {
@@ -110532,6 +110532,15 @@
      "tip": "3a2dd2d003e0ce575e3f2e730fd8dde63e339cb3",
      "with_tip": "b4a4021898d5a94fdb49bd422d41491b0714d427",
      "at": "2026-12-04T00:35:13Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21647",
+     "code": "5951643810f4f2e02a27900335e08145300fc3f7",
+     "with_code": "20357ceb713edbd4ae3e7e8a885f1db5f2062c92",
+     "tip": "3a2dd2d003e0ce575e3f2e730fd8dde63e339cb3",
+     "with_tip": "f1250a2515ae76d84f2648aafaf335c6d16a9db2",
+     "at": "2026-12-04T00:53:21Z",
      "host": "MacBook-Pro"
     }
    ]
