@@ -107314,7 +107314,7 @@
    "area": "computer",
    "priority": "P1",
    "needs": [],
-   "base": "a9fcb2a51bc7fc9f35796d872ade47c9298e114e",
+   "base": "2759e3b66652004b938b0b3c61384a091ef64818",
    "body": "bodies/win-uia-set-patterns.md",
    "state": "open",
    "pr": 20178,
@@ -107322,9 +107322,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-uia-set-patterns",
    "host": "MacBook-Pro",
    "added": "2026-11-20T06:29:20Z",
-   "updated": "2026-12-04T19:04:37Z",
+   "updated": "2026-12-04T20:02:17Z",
    "note": "Main, 2026-12-02 (QueueSixty): post-merge candidate: controls hosted in an owned WPF Popup can't be addressed (WindowNotFound for the popup HWND as a window target, 12-02 run 46971023031); if the resolver ever admits them, owns_foreground's root compare needs his in_front owner walk (diff saved: ~/tmp/oh-my-pi/queuesixty/in_front_now.diff, probe ~/tmp/oh-my-pi/queuesixty/run3/0001-probe-*.patch).",
-   "advanced": "2026-12-04T19:04:37Z",
+   "advanced": "2026-12-04T20:02:17Z",
    "line_loss_overrides": [
     {
      "at": "2026-11-20T16:01:27Z",
