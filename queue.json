@@ -109960,7 +109960,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/extract-options-first",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:44:34Z",
-   "updated": "2026-12-04T00:52:47Z",
+   "updated": "2026-12-04T01:12:28Z",
    "note": "",
    "built": [
     {
@@ -110038,10 +110038,10 @@
     {
      "with": "#21647",
      "code": "d499f6166996bcc4b5360c82492fd4879f5f92bf",
-     "with_code": "20357ceb713edbd4ae3e7e8a885f1db5f2062c92",
+     "with_code": "fda87cc5e94cfda9bcc4e6c542cc771f7d790531",
      "tip": "0553d723daf9876fd7679f67a4a2f59a9d4862be",
-     "with_tip": "f1250a2515ae76d84f2648aafaf335c6d16a9db2",
-     "at": "2026-12-04T00:52:42Z",
+     "with_tip": "8904176bf5d7f85c71f7b11d97554bb23ffafb88",
+     "at": "2026-12-04T01:12:24Z",
      "host": "MacBook-Pro"
     }
    ]
