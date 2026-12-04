@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-03 23:57Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 11, conflict-held 17, stacked 12, held 17, parked 2, open PRs 19, queued since the last plan 2; merged 427, closed 46
+**Counts:** openable now 11, conflict-held 17, stacked 12, held 17, parked 2, open PRs 19, queued since the last plan 3; merged 427, closed 46
 
 ## Openable now (11)
 
@@ -114,9 +114,10 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | [#21223](https://github.com/can1357/oh-my-pi/pull/21223) | gateway-client-reserve | feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve | auth-gateway | P2 | 2d | rebase; accepted pair with #19700: Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it; accepted pair with #19623: Main, 2026-11-30: #19623 only records why a session's account switched, beside the restriction this PR extends; combined form keeps both; whichever merges second rebases | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-client-reserve) |
 | [#21623](https://github.com/can1357/oh-my-pi/pull/21623) | snapcompact-frame-size-devin | fix(catalog,snapcompact): give Gemini 4 Carbon and Hydrogen on Devin 1568px snapcompact frames | snapcompact | P2 | 1h | keep; accepted pair with #19880: Main for Will, 2026-12-03: the frame-size axis and resolver are byte-identical to #19880's by design; snapcompact.ts idealShapeVariant and the catalog README conflict textually. Whichever merges first, the other rebases: keep the Devin Carbon/Hydrogen 1568 rule and #19880's table move, regenerate rules.json | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-frame-size-devin) |
 
-## Queued since the last plan (2)
+## Queued since the last plan (3)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
 | computer-doc-ids-scroll-press | docs(coding-agent): say computer window ids are strings | computer |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-doc-ids-scroll-press) |
 | invalid-selector-with-timeout | fix(browser): refuse an unparseable selector at once when a wait is given a timeout | browser |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/invalid-selector-with-timeout) |
+| text-selector-rendered | fix(coding-agent): match browser text/ selectors ignoring case and whitespace when the exact text matches nothing | browser |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-rendered) |

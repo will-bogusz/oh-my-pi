@@ -109791,6 +109791,24 @@
    "added": "2026-12-03T23:58:37Z",
    "updated": "2026-12-03T23:58:37Z",
    "note": ""
+  },
+  {
+   "id": "text-selector-rendered",
+   "branch": "will/text-selector-rendered",
+   "title": "fix(coding-agent): match browser text/ selectors ignoring case and whitespace when the exact text matches nothing",
+   "area": "browser",
+   "priority": null,
+   "needs": [],
+   "base": "18935d2b860988bcee2e621dbd660e30753031b1",
+   "body": "bodies/text-selector-rendered.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/text-selector-rendered",
+   "host": "MacBook-Pro",
+   "added": "2026-12-04T00:00:50Z",
+   "updated": "2026-12-04T00:00:50Z",
+   "note": ""
   }
  ],
  "watch": {
