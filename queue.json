@@ -110961,13 +110961,13 @@
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/computer-doc-ids-scroll-press.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 21677,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/computer-doc-ids-scroll-press",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:57:38Z",
-   "updated": "2026-12-04T03:38:51Z",
+   "updated": "2026-12-04T03:44:20Z",
    "note": "",
    "built": [
     {
@@ -111132,7 +111132,8 @@
      "at": "2026-12-04T03:38:51Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-04T03:44:20Z"
   },
   {
    "id": "invalid-selector-with-timeout",
