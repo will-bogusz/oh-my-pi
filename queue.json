@@ -112397,6 +112397,24 @@
     "21676": "Will, 2026-12-04: split of #21676 into its uncontested half; this entry refuses opens by agents outside the holder's line, #21676 keeps the parent/subagent rules built on the same claimTabName (combined form: #21676's use-mode and ancestry claim replaces this entry's claimTabName and liveSpawners). Whichever merges second rebases onto main."
    },
    "hold": "Main, 2026-12-04: built and reviewed, not opened. rank-forecast on tip 26f40edb7c says p2 3 of 3: refusing a sibling's same-name open that reuses the tab on main is itself the contract change, so splitting it from PR 21676 would add a second P2 in conflict with the first rather than a P1. Open only if Will or the maintainer wants the refusal without the parent/subagent rules."
+  },
+  {
+   "id": "frame-miss-lists-frames",
+   "branch": "will/frame-miss-lists-frames",
+   "title": "fix(coding-agent): list the page's frames when tab.frame() finds none",
+   "area": "browser",
+   "priority": null,
+   "needs": [],
+   "base": "2759e3b66652004b938b0b3c61384a091ef64818",
+   "body": "bodies/frame-miss-lists-frames.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/frame-miss-lists-frames",
+   "host": "MacBook-Pro",
+   "added": "2026-12-04T21:13:09Z",
+   "updated": "2026-12-04T21:13:09Z",
+   "note": ""
   }
  ],
  "watch": {
