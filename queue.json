@@ -121704,8 +121704,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-04T18:51:52.601838Z",
-  "host": "goliath",
+  "at": "2026-12-04T19:01:30.895466Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -123172,12 +123172,15 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-12-03: built and reviewed, not opened. Model replay (Haiku 5.5 + GPT-6.1 Sol, next cell after the failed call, run live) recovered 39/40 on main and 40/40 on the branch: at ceiling, no measured gain, and optional-chained calls (tab.snapshot?.()) now throw instead of falling through. Will's bar for this round is a measured net improvement; reopen only with a case where main's bare TypeError costs more than one cell.",
+     "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tab-worker.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "#21662"
+    ],
     "needs": [],
     "created": "2026-12-04T00:02:05Z"
    },
@@ -123325,7 +123328,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
@@ -123484,12 +123487,17 @@
     "title": "docs(coding-agent): say what browser screenshots and request(id) return",
     "action": "wait",
     "reasons": [
+     "conflicts with #21661 in packages/coding-agent/src/prompts/tools/browser.md",
+     "conflicts with #21676 in packages/coding-agent/src/prompts/tools/browser.md",
      "conflicts with main in packages/coding-agent/src/prompts/tools/browser.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "#21661",
+     "#21676"
+    ],
     "needs": [],
     "created": "2026-12-04T01:39:57Z"
    },
