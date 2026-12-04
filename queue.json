@@ -111847,17 +111847,13 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-04T02:30:55Z",
+  "checked": "2026-12-04T03:01:25Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
    "eval-log-visible": {
     "since": "2026-12-04T02:30:55Z",
     "title": "fix(coding-agent): show a cell's log() lines in eval results"
-   },
-   "screen-sharing-secret-echo": {
-    "since": "2026-12-04T00:26:52Z",
-    "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal"
    },
    "tab-name-other-agent": {
     "since": "2026-12-04T00:26:52Z",
@@ -111934,7 +111930,8 @@
    21662,
    21663,
    21666,
-   21667
+   21667,
+   21671
   ],
   "post_merge": {
    "18632": {
@@ -112361,6 +112358,13 @@
     "id": "secure-input-note-once",
     "title": "fix(coding-agent): say the macOS secure-input note once per change, not on every computer run",
     "why": "opened as #21667"
+   },
+   {
+    "at": "2026-12-04T03:01:25Z",
+    "kind": "unopenable",
+    "id": "screen-sharing-secret-echo",
+    "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal",
+    "why": "opened as #21671"
    }
   ]
  },
@@ -121084,12 +121088,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-04T02:30:56.639507Z",
+  "at": "2026-12-04T03:01:26.469610Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 7,
-   "left": 1
+   "used": 3,
+   "left": 5
   },
   "rows": [
    {
@@ -121125,6 +121129,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T01:33:48Z"
+   },
+   {
+    "id": "screen-sharing-secret-echo",
+    "label": "#21671",
+    "number": 21671,
+    "state": "open",
+    "area": "computer",
+    "priority": "P0",
+    "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-04T02:41:26Z"
    },
    {
     "id": "macos-drag-confirm",
@@ -121460,7 +121481,7 @@
     "state": "open",
     "area": "computer",
     "priority": "P2",
-    "title": "fix(coding-agent): say the macOS secure-input note once per change, not on every computer run",
+    "title": "fix(coding-agent): send the macOS secure-input note in full once per holder, then one line per computer run",
     "action": "keep",
     "reasons": [],
     "note": "",
@@ -122699,23 +122720,6 @@
     "created": "2026-12-03T23:40:41Z"
    },
    {
-    "id": "screen-sharing-secret-echo",
-    "label": "screen-sharing-secret-echo",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": null,
-    "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal",
-    "action": "next-hour",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-03T23:46:20Z"
-   },
-   {
     "id": "secure-field-readback-mask",
     "label": "secure-field-readback-mask",
     "number": null,
@@ -122801,7 +122805,7 @@
     "area": "browser",
     "priority": null,
     "title": "fix(browser): refuse opening a tab name another agent holds",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
@@ -122842,7 +122846,7 @@
     "area": "browser",
     "priority": null,
     "title": "fix(coding-agent): match browser text/ selectors ignoring case and whitespace when the exact text matches nothing",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
@@ -122996,7 +123000,7 @@
     "area": "computer",
     "priority": null,
     "title": "docs(coding-agent): say computer window ids are strings",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
@@ -123013,7 +123017,7 @@
     "area": "catalog",
     "priority": null,
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
