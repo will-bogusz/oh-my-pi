@@ -111359,7 +111359,7 @@
    "area": "browser",
    "priority": "P2",
    "needs": [],
-   "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
+   "base": "a9fcb2a51bc7fc9f35796d872ade47c9298e114e",
    "body": "bodies/text-selector-rendered.md",
    "state": "open",
    "pr": 21675,
@@ -111367,7 +111367,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/text-selector-rendered",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:00:50Z",
-   "updated": "2026-12-04T04:22:16Z",
+   "updated": "2026-12-04T18:56:12Z",
    "note": "",
    "built": [
     {
@@ -111551,7 +111551,7 @@
      "host": "MacBook-Pro"
     }
    ],
-   "advanced": "2026-12-04T04:22:16Z",
+   "advanced": "2026-12-04T18:56:12Z",
    "opened": "2026-12-04T03:40:21Z",
    "readied": "2026-12-04T03:40:46Z"
   },
