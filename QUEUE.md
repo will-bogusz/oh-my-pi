@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-04 19:22Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 18, stacked 12, held 22, parked 2, open PRs 27, queued since the last plan 1; merged 434, closed 47
+**Counts:** openable now 2, conflict-held 18, stacked 12, held 23, parked 2, open PRs 27; merged 434, closed 47
 
 ## Openable now (2)
 
@@ -53,7 +53,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | win-wpf-set-background | fix(natives): set WPF text boxes, sliders and combo boxes behind other windows | computer |  | 13d | win-wpf-press ([#20179](https://github.com/can1357/oh-my-pi/pull/20179)), win-uia-set-patterns ([#20178](https://github.com/can1357/oh-my-pi/pull/20178)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-set-background) |
 | devin-gemini-image-count-80 | fix(catalog): let Gemini on Devin's own host carry 80 images | catalog | P2 | 13d | snapcompact-frame-size-devin ([#21623](https://github.com/can1357/oh-my-pi/pull/21623)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-gemini-image-count-80) |
 
-## Held (22)
+## Held (23)
 
 | id | title | area | priority | age | hold | branch |
 |---|---|---|---|---|---|---|
@@ -79,6 +79,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | webkit-action-refusal-reasons | fix(coding-agent): said why WebKit and Tern refused a browser action | browser |  | 20h | Main, 2026-12-04: built and reviewed, not opened. Harness A/B on stock Haiku (16 paired runs, omp's WebKit): pass 16/16 both arms, cells +0.31 [-0.94, 1.63], tool errors +0.44 [-0.31, 1.25]: neutral; a refusal comes up in about a third of runs and saves a cell at best. Side finding: naming a cover as a cookie banner made Haiku decline to click it (3/4 vs 1/4). Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/webkit-action-refusal-reasons/ab/runs/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/webkit-action-refusal-reasons) |
 | selector-miss-names-page | fix(browser): name the page in errors for a selector that matches nothing | browser |  | 18h | Main, 2026-12-04: built and reviewed, not opened. Harness A/B, three wrong-page shapes on omp's WebKit: Haiku 27 paired runs pass 27/27 vs 26/27, cells -0.48 [-1.04, 0.07], wall +0.9 s [-16.0, 17.4]; Sol 9 pairs 0.00 [-0.33, 0.33]: no measurable change (the model looks at the page after a miss on both arms). Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-miss-names-page/harness/runs/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/selector-miss-names-page) |
 | selector-count-busy-page | fix(browser): say the page did not answer when a timed-out action's match count gets no reply | browser |  | 18h | Main, 2026-12-04: built and reviewed, not opened. Harness A/B on a page with a busy main thread (Chromium): Haiku 9 paired runs, 9/9 pass both arms, cells -0.11 [-0.33, 0.00], no evaluate/clickAt fallback on either arm; Sol leg lost to Codex capacity. No measurable change. Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-count-busy-page/harness/runs/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/selector-count-busy-page) |
+| tab-name-unrelated-agent | fix(browser): refuse opening a tab name an unrelated agent holds | browser |  | 0h | SplitTabSibling for Main, 2026-12-04: diff is +194/-13 (207 lines) against #21676's 335 (62%), above the brief's under-half bar; Main decides whether it is simple enough before it opens, then --unhold | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/tab-name-unrelated-agent) |
 
 ## Parked (2)
 
@@ -118,9 +119,3 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | [#21676](https://github.com/can1357/oh-my-pi/pull/21676) | tab-name-other-agent | fix(browser): refuse opening a tab name another agent holds | browser | P2 | 16h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/tab-name-other-agent) |
 | [#21678](https://github.com/can1357/oh-my-pi/pull/21678) | eval-log-visible | fix(coding-agent): show a cell's log() lines in eval results | eval | P2 | 16h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-log-visible) |
 | [#21724](https://github.com/can1357/oh-my-pi/pull/21724) | hidden-control-names-label | fix(browser): name the label of a hidden checkbox or radio when its click times out | browser | P1 | 11h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/hidden-control-names-label) |
-
-## Queued since the last plan (1)
-
-| id | title | area | priority | age | branch |
-|---|---|---|---|---|---|
-| tab-name-unrelated-agent | fix(browser): refuse opening a tab name an unrelated agent holds | browser |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/tab-name-unrelated-agent) |

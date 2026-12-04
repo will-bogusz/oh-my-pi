@@ -112388,14 +112388,15 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/tab-name-unrelated-agent",
    "host": "MacBook-Pro",
    "added": "2026-12-04T20:12:38Z",
-   "updated": "2026-12-04T20:13:02Z",
+   "updated": "2026-12-04T20:13:42Z",
    "note": "On open: add to #21676's stored body (bodies/tab-name-other-agent.md) and published body (scripts/pr-body 21676) under Why: 'Related: #<new> carries the refusal of unrelated agents on its own; this PR rebases down to the parent and subagent rules once that merges.'",
    "rebases_after": [
     21676
    ],
    "pair_reasons": {
     "21676": "Will, 2026-12-04: split of #21676 into its uncontested half; this entry refuses opens by agents outside the holder's line, #21676 keeps the parent/subagent rules built on the same claimTabName (combined form: #21676's use-mode and ancestry claim replaces this entry's claimTabName and liveSpawners). Whichever merges second rebases onto main."
-   }
+   },
+   "hold": "SplitTabSibling for Main, 2026-12-04: diff is +194/-13 (207 lines) against #21676's 335 (62%), above the brief's under-half bar; Main decides whether it is simple enough before it opens, then --unhold"
   }
  ],
  "watch": {
