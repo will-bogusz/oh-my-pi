@@ -104837,9 +104837,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-rerender-on-switch",
    "host": "MacBook-Pro",
    "added": "2026-11-18T00:36:24Z",
-   "updated": "2026-12-04T03:05:11Z",
+   "updated": "2026-12-04T03:05:49Z",
    "note": "StackRework, 2026-12-03: rebased onto d99984859cd + await fix for main's async scanRenderability (9e1298dc597), reviewer ready, stamped. Merged tree with #21623 built and tested. MERGEABLE.",
-   "advanced": "2026-12-04T03:05:11Z",
+   "advanced": "2026-12-04T03:05:49Z",
    "built": [
     {
      "with": "#19516",
