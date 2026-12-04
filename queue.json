@@ -111392,6 +111392,24 @@
    "added": "2026-12-04T01:20:38Z",
    "updated": "2026-12-04T01:20:38Z",
    "note": ""
+  },
+  {
+   "id": "selector-count-busy-page",
+   "branch": "will/selector-count-busy-page",
+   "title": "fix(browser): say the page did not answer when a timed-out action's match count gets no reply",
+   "area": "browser",
+   "priority": null,
+   "needs": [],
+   "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
+   "body": "bodies/selector-count-busy-page.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/selector-count-busy-page",
+   "host": "MacBook-Pro",
+   "added": "2026-12-04T01:39:24Z",
+   "updated": "2026-12-04T01:39:24Z",
+   "note": ""
   }
  ],
  "watch": {
