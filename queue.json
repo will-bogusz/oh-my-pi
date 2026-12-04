@@ -112388,7 +112388,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/tab-name-unrelated-agent",
    "host": "MacBook-Pro",
    "added": "2026-12-04T20:12:38Z",
-   "updated": "2026-12-04T20:13:42Z",
+   "updated": "2026-12-04T20:14:39Z",
    "note": "On open: add to #21676's stored body (bodies/tab-name-other-agent.md) and published body (scripts/pr-body 21676) under Why: 'Related: #<new> carries the refusal of unrelated agents on its own; this PR rebases down to the parent and subagent rules once that merges.'",
    "rebases_after": [
     21676
@@ -112396,7 +112396,7 @@
    "pair_reasons": {
     "21676": "Will, 2026-12-04: split of #21676 into its uncontested half; this entry refuses opens by agents outside the holder's line, #21676 keeps the parent/subagent rules built on the same claimTabName (combined form: #21676's use-mode and ancestry claim replaces this entry's claimTabName and liveSpawners). Whichever merges second rebases onto main."
    },
-   "hold": "SplitTabSibling for Main, 2026-12-04: diff is +194/-13 (207 lines) against #21676's 335 (62%), above the brief's under-half bar; Main decides whether it is simple enough before it opens, then --unhold"
+   "hold": "Main, 2026-12-04: built and reviewed, not opened. rank-forecast on tip 26f40edb7c says p2 3 of 3: refusing a sibling's same-name open that reuses the tab on main is itself the contract change, so splitting it from PR 21676 would add a second P2 in conflict with the first rather than a P1. Open only if Will or the maintainer wants the refusal without the parent/subagent rules."
   }
  ],
  "watch": {
