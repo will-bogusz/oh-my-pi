@@ -111139,7 +111139,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/invalid-selector-with-timeout",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:58:37Z",
-   "updated": "2026-12-04T03:04:36Z",
+   "updated": "2026-12-04T03:27:12Z",
    "note": "",
    "built": [
     {
@@ -111305,7 +111305,7 @@
      "host": "MacBook-Pro"
     }
    ],
-   "advanced": "2026-12-04T03:04:25Z",
+   "advanced": "2026-12-04T03:27:12Z",
    "opened": "2026-12-04T01:55:06Z",
    "readied": "2026-12-04T01:55:35Z"
   },
