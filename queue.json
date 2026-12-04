@@ -112178,8 +112178,172 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/hidden-control-names-label",
    "host": "MacBook-Pro",
    "added": "2026-12-04T07:50:45Z",
-   "updated": "2026-12-04T08:12:57Z",
-   "note": ""
+   "updated": "2026-12-04T08:23:16Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#19195",
+     "code": "6f3041afd3933141034c7d1738dfc2a73674cb84",
+     "with_code": "3c1aa7b89c79ca949659bae34337d656248059fa",
+     "tip": "bad747aa6bc885c9729a05e39ce62ae2ccf08dd8",
+     "with_tip": "e2d5a9ddfb170042ad4516554425798fffb4c7f8",
+     "at": "2026-12-04T08:23:11Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#20019",
+     "code": "6f3041afd3933141034c7d1738dfc2a73674cb84",
+     "with_code": "92f6669b9de7f596d4208fb7e95e3659d6c2a287",
+     "tip": "bad747aa6bc885c9729a05e39ce62ae2ccf08dd8",
+     "with_tip": "547715067402b2bb2335488244104c40c209efa2",
+     "at": "2026-12-04T08:23:14Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19620",
+     "code": "6f3041afd3933141034c7d1738dfc2a73674cb84",
+     "with_code": "273de9eb3779e1aee6bfbd44468eb9001178301f",
+     "tip": "bad747aa6bc885c9729a05e39ce62ae2ccf08dd8",
+     "with_tip": "402ae5552c4803c205f110928a17da5295bb0cb1",
+     "at": "2026-12-04T08:23:15Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19870",
+     "code": "6f3041afd3933141034c7d1738dfc2a73674cb84",
+     "with_code": "1889f65b5c6d54ad1777e2ec9c3dfa8283af6aff",
+     "tip": "bad747aa6bc885c9729a05e39ce62ae2ccf08dd8",
+     "with_tip": "719d7767d182fa00e4d65fadc99ea65ea84574da",
+     "at": "2026-12-04T08:23:15Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19592",
+     "code": "6f3041afd3933141034c7d1738dfc2a73674cb84",
+     "with_code": "8894466e4b1f2d0a4ef3040b469b9f592971614e",
+     "tip": "bad747aa6bc885c9729a05e39ce62ae2ccf08dd8",
+     "with_tip": "af1231de056f07b56987bcef4d9ce784b8bcb707",
+     "at": "2026-12-04T08:23:15Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19626",
+     "code": "6f3041afd3933141034c7d1738dfc2a73674cb84",
+     "with_code": "6fa7291ef5c50fc2dec3b619b56a0f17de384688",
+     "tip": "bad747aa6bc885c9729a05e39ce62ae2ccf08dd8",
+     "with_tip": "ef971be6a5cda02d771ec68f90b24b5a56e5b55a",
+     "at": "2026-12-04T08:23:15Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19633",
+     "code": "6f3041afd3933141034c7d1738dfc2a73674cb84",
+     "with_code": "5ee2f781610beefb3e401193acb251ed7b2e1173",
+     "tip": "bad747aa6bc885c9729a05e39ce62ae2ccf08dd8",
+     "with_tip": "a4e933ff2801419d5f07845b72e5231d7d43f5eb",
+     "at": "2026-12-04T08:23:15Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21657",
+     "code": "6f3041afd3933141034c7d1738dfc2a73674cb84",
+     "with_code": "9fff2eaa44e7ac32d41a8959719bdda84162f953",
+     "tip": "bad747aa6bc885c9729a05e39ce62ae2ccf08dd8",
+     "with_tip": "54f39587add672e8c638c922eade1230f9daa197",
+     "at": "2026-12-04T08:23:15Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21658",
+     "code": "6f3041afd3933141034c7d1738dfc2a73674cb84",
+     "with_code": "a0fb0c60c23989299a0be9c358505ceac9076c38",
+     "tip": "bad747aa6bc885c9729a05e39ce62ae2ccf08dd8",
+     "with_tip": "b74ba6bc79a6539690186ccdd9ada09368d91c91",
+     "at": "2026-12-04T08:23:15Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21661",
+     "code": "6f3041afd3933141034c7d1738dfc2a73674cb84",
+     "with_code": "1734a14bc0c8d3a806eb423c4c4dd848d342b52e",
+     "tip": "bad747aa6bc885c9729a05e39ce62ae2ccf08dd8",
+     "with_tip": "c75e61755a301ef501004b0c96337dec370782ff",
+     "at": "2026-12-04T08:23:15Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21662",
+     "code": "6f3041afd3933141034c7d1738dfc2a73674cb84",
+     "with_code": "0196c9a52c393973d8087e7da660c075aefe39a6",
+     "tip": "bad747aa6bc885c9729a05e39ce62ae2ccf08dd8",
+     "with_tip": "de260b4cdf54de86ce84d9b4f9128bae8488d53b",
+     "at": "2026-12-04T08:23:15Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21663",
+     "code": "6f3041afd3933141034c7d1738dfc2a73674cb84",
+     "with_code": "7acd892390acb4453a06ff2333920ea8c61a1e9c",
+     "tip": "bad747aa6bc885c9729a05e39ce62ae2ccf08dd8",
+     "with_tip": "f798d0893029308619782ee6fad3bf1d8aee689f",
+     "at": "2026-12-04T08:23:15Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21666",
+     "code": "6f3041afd3933141034c7d1738dfc2a73674cb84",
+     "with_code": "e2ec928cfbc98bd1144e0715265b271161d53244",
+     "tip": "bad747aa6bc885c9729a05e39ce62ae2ccf08dd8",
+     "with_tip": "e7f1988d286ba5eba6bdf50d2c25de855791f58c",
+     "at": "2026-12-04T08:23:15Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21667",
+     "code": "6f3041afd3933141034c7d1738dfc2a73674cb84",
+     "with_code": "217155e926e0c22538c4ba30828ddf1f34c3cc4c",
+     "tip": "bad747aa6bc885c9729a05e39ce62ae2ccf08dd8",
+     "with_tip": "948055cf709ec3549e7262fc8213d9454687c473",
+     "at": "2026-12-04T08:23:15Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21675",
+     "code": "6f3041afd3933141034c7d1738dfc2a73674cb84",
+     "with_code": "eca2d36ed668a08f1ca000adc6f5d4ef5201d610",
+     "tip": "bad747aa6bc885c9729a05e39ce62ae2ccf08dd8",
+     "with_tip": "9f2dd170a343322538dfaf38694cc55b16386e31",
+     "at": "2026-12-04T08:23:15Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21676",
+     "code": "6f3041afd3933141034c7d1738dfc2a73674cb84",
+     "with_code": "aa0afd98ef030d921672e09c720f40f534e9a4d5",
+     "tip": "bad747aa6bc885c9729a05e39ce62ae2ccf08dd8",
+     "with_tip": "f16c763098060767ea268461a8ab06f5e61cc3be",
+     "at": "2026-12-04T08:23:15Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21677",
+     "code": "6f3041afd3933141034c7d1738dfc2a73674cb84",
+     "with_code": "d41a900a0ae923cdf3f853c7a890a8df099a2212",
+     "tip": "bad747aa6bc885c9729a05e39ce62ae2ccf08dd8",
+     "with_tip": "a153c16c2bc6e24f697dd0a6ab6c9fca8d5c7d72",
+     "at": "2026-12-04T08:23:15Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21678",
+     "code": "6f3041afd3933141034c7d1738dfc2a73674cb84",
+     "with_code": "0e0d508d90c6459b04935401ff1707ab1920e12b",
+     "tip": "bad747aa6bc885c9729a05e39ce62ae2ccf08dd8",
+     "with_tip": "020ede1c49b2a370eef09558f30e4e2cd4cd3faa",
+     "at": "2026-12-04T08:23:16Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   }
  ],
  "watch": {
