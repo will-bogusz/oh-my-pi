@@ -112565,7 +112565,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-04T22:55:42Z",
+  "checked": "2026-12-04T23:25:59Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -112601,10 +112601,15 @@
     ]
    }
   },
-  "merged_through": "2026-12-04T18:00:57Z",
-  "unreleased": {},
+  "merged_through": "2026-12-04T23:12:38Z",
+  "unreleased": {
+   "19195": {
+    "title": "fix(natives): stop macOS background drags reporting moves that did not happen",
+    "merge_commit": "9cd56276be442683e9fa6aeff73591fce756747e",
+    "merged_at": "2026-12-04T23:12:38Z"
+   }
+  },
   "ready": [
-   19195,
    19513,
    19531,
    19592,
@@ -112656,6 +112661,12 @@
       "addressed_by": 18658
      }
     ]
+   },
+   "19195": {
+    "title": "fix(natives): stop macOS background drags reporting moves that did not happen",
+    "merge_commit": "9cd56276be442683e9fa6aeff73591fce756747e",
+    "merged_at": "2026-12-04T23:12:38Z",
+    "findings": []
    },
    "21471": {
     "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes",
@@ -113226,6 +113237,14 @@
     "id": "frame-miss-lists-frames",
     "title": "fix(coding-agent): list the page's frames when tab.frame() finds none",
     "why": "opened as #21795"
+   },
+   {
+    "at": "2026-12-04T23:25:59Z",
+    "kind": "merged",
+    "number": 19195,
+    "title": "fix(natives): stop macOS background drags reporting moves that did not happen",
+    "merged_by": "H4vC",
+    "maintainer_commits": 2
    }
   ]
  },
@@ -121877,7 +121896,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-04T22:55:43.170186Z",
+  "at": "2026-12-04T23:26:00.261451Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -121885,25 +121904,6 @@
    "left": 8
   },
   "rows": [
-   {
-    "id": "macos-drag-confirm",
-    "label": "#19195",
-    "number": 19195,
-    "state": "open",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): stop macOS background drags reporting moves that did not happen",
-    "action": "keep",
-    "reasons": [],
-    "note": "accepted pair with #20179: Main, 2026-11-21: docs/tools/computer.md only; combined = #19195's macOS drag paragraph, wbc's BM_CLICK paragraph, then this entry's WPF press paragraph, no wording change",
-    "over": [],
-    "paired": [
-     "#20179"
-    ],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-11-13T20:28:59Z"
-   },
    {
     "id": "upload-stall-error-all-providers",
     "label": "#19513",
@@ -121970,10 +121970,9 @@
     "title": "fix(natives): press WPF controls behind other windows through their default action",
     "action": "keep",
     "reasons": [],
-    "note": "accepted pair with #19195: Main, 2026-11-21: docs/tools/computer.md only; combined = #19195's macOS drag paragraph, wbc's BM_CLICK paragraph, then this entry's WPF press paragraph, no wording change; accepted pair with #19870: Main, 2026-11-21: win32/ax.rs std and windows_sys UI import lists = union (cmp::Ordering, time::{Duration, Instant}; IsWindowEnabled + SPI_GETWHEELSCROLLCHARS/LINES, SystemParametersInfoW); docs AxUnconfirmed: in the recorded wbc x #19870 sentence, 'a WinForms check box' becomes 'a WinForms or WPF check box'; accepted pair with #20178: Main, 2026-11-22: win32/ax.rs = both appended test blocks (D's WPF press fixture/test, then uia's slider/combo fixture/test; no shared item names); docs/tools/computer.md AxUnconfirmed paragraph = D's 'a WinForms or WPF check box' + uia's ', and a combo selection may already have changed even when its post-close settling period could not finish' clause; no production overlap. Form = D2's base merge 86aca62c83a, built in tree a50c4da6228 (Windows desktop unit tests + D press live + uia/D2 setValue live pass on GitHub windows-latest) Rechecked 2026-11-22 at uia 4b781b170a8 (read-back fix): conflict hunks unchanged except uia's own appended-block content; form holds.; tests-over: ReviewWpfPressCut10, 2026-11-20: one signed-in WPF fixture test whose rows each reach a distinct branch (reviewer's request)",
+    "note": "accepted pair with #19870: Main, 2026-11-21: win32/ax.rs std and windows_sys UI import lists = union (cmp::Ordering, time::{Duration, Instant}; IsWindowEnabled + SPI_GETWHEELSCROLLCHARS/LINES, SystemParametersInfoW); docs AxUnconfirmed: in the recorded wbc x #19870 sentence, 'a WinForms check box' becomes 'a WinForms or WPF check box'; accepted pair with #20178: Main, 2026-11-22: win32/ax.rs = both appended test blocks (D's WPF press fixture/test, then uia's slider/combo fixture/test; no shared item names); docs/tools/computer.md AxUnconfirmed paragraph = D's 'a WinForms or WPF check box' + uia's ', and a combo selection may already have changed even when its post-close settling period could not finish' clause; no production overlap. Form = D2's base merge 86aca62c83a, built in tree a50c4da6228 (Windows desktop unit tests + D press live + uia/D2 setValue live pass on GitHub windows-latest) Rechecked 2026-11-22 at uia 4b781b170a8 (read-back fix): conflict hunks unchanged except uia's own appended-block content; form holds.; tests-over: ReviewWpfPressCut10, 2026-11-20: one signed-in WPF fixture test whose rows each reach a distinct branch (reviewer's request)",
     "over": [],
     "paired": [
-     "#19195",
      "#19870",
      "#20178"
     ],
@@ -122519,15 +122518,12 @@
     "title": "fix(computer): say window and element filters take text when given a RegExp",
     "action": "wait",
     "reasons": [
-     "conflicts with #19195 in packages/coding-agent/src/tools/computer/worker.ts",
      "conflicts with main in packages/coding-agent/src/tools/computer/worker.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#19195"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-11-11T01:40:14Z"
    },
@@ -122541,7 +122537,6 @@
     "title": "fix(computer): wait for the app to finish reacting before the next read or input",
     "action": "wait",
     "reasons": [
-     "conflicts with #19195 in docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with #20019 in docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with #19870 in packages/coding-agent/test/tools/computer.test.ts",
@@ -122552,7 +122547,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19195",
      "#20019",
      "#19531",
      "#19870",
@@ -122612,7 +122606,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-18: rework against #19195's new drag logic after it merges (not a mechanical restack; drag_control.rs moved)",
-     "needs #19195 (open)",
      "conflicts with #20019 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with #19870 in packages/coding-agent/test/tools/computer.test.ts",
@@ -122628,9 +122621,7 @@
      "#19870",
      "#21667"
     ],
-    "needs": [
-     "macos-drag-confirm"
-    ],
+    "needs": [],
     "created": "2026-11-14T12:00:22Z"
    },
    {
@@ -122643,7 +122634,6 @@
     "title": "fix(natives): type into a background macOS web page field without a takeover",
     "action": "wait",
     "reasons": [
-     "conflicts with #19195 in docs/computer-use.md",
      "conflicts with #20019 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with #21667 in docs/computer-use.md",
@@ -122653,7 +122643,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19195",
      "#20019",
      "#19531",
      "#21667"
@@ -122824,7 +122813,6 @@
     "title": "fix(natives): expose Windows control state and stale-reference matches",
     "action": "wait",
     "reasons": [
-     "conflicts with #19195 in docs/tools/computer.md",
      "conflicts with #20019 in docs/tools/computer.md",
      "conflicts with #20178 in docs/tools/computer.md",
      "conflicts with #20179 in docs/tools/computer.md",
@@ -122838,7 +122826,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19195",
      "#20019",
      "#20178",
      "#20179",
@@ -122860,7 +122847,6 @@
     "title": "fix(natives,coding-agent): show a minimized Windows app's window from apps.open instead of launching it again",
     "action": "wait",
     "reasons": [
-     "conflicts with #19195 in packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with #20019 in packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/capture.rs, crates/natives/src/desktop/win32/reopen.rs, crates/pi-natives/src/desktop/win32/mod.rs, packages/coding-agent/src/prompts/tools/computer.md"
     ],
@@ -122868,7 +122854,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19195",
      "#20019"
     ],
     "needs": [],
@@ -122912,7 +122897,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-18: needs an independent review and a VM row before it can open; no work on it now",
-     "conflicts with #19195 in docs/computer-use.md",
      "conflicts with #20019 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with #21667 in docs/computer-use.md",
@@ -122922,7 +122906,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19195",
      "#20019",
      "#19531",
      "#21667"
@@ -123000,7 +122983,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-11: stays held until #18786 merges with the typed-message guide channel (design check replace); then one property on the computer prelude, drop the wrap variant, re-run its blind legs",
-     "conflicts with #19195 in docs/tools/computer.md, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with #20019 in docs/tools/computer.md",
      "conflicts with #20178 in docs/tools/computer.md",
      "conflicts with #20179 in docs/tools/computer.md",
@@ -123015,7 +122997,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19195",
      "#20019",
      "#20178",
      "#20179",
@@ -123040,7 +123021,6 @@
     "reasons": [
      "held: Main for InputDiffFix, 2026-11-12: held; the fix round failed two Opus acceptance lines fixed beforehand (Finder steps 1.47x, Automator tokens 1.26x vs main); code branch stays local and unpushed; see note",
      "needs computer-ui-quiet (queued)",
-     "conflicts with #19195 in docs/computer-use.md, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with #20019 in docs/computer-use.md, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with #20178 in docs/tools/computer.md",
      "conflicts with #20179 in docs/tools/computer.md",
@@ -123058,7 +123038,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19195",
      "#20019",
      "#20178",
      "#20179",
@@ -123086,7 +123065,6 @@
     "action": "wait",
     "reasons": [
      "needs computer-ui-quiet (queued)",
-     "conflicts with #19195 in docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with #20019 in docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with #20178 in docs/tools/computer.md",
      "conflicts with #20179 in docs/tools/computer.md",
@@ -123101,7 +123079,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19195",
      "#20019",
      "#20178",
      "#20179",
@@ -123154,7 +123131,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check | Main 2026-11-12: before it opens, the waiting-key-chord case with the cursor actually drawn (20 trials at a 20 s deadline; CursorDemo's cursor-on arm never drew one, and an early run on the combined tree returned 'Cancelled, input may be partial' 11/11, unexplained), on the polished branch will/desktop-cursor-polish.",
-     "conflicts with #19195 in docs/computer-use.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with #20019 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with #20178 in docs/tools/computer.md",
      "conflicts with #20179 in docs/tools/computer.md",
@@ -123169,7 +123145,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19195",
      "#20019",
      "#20178",
      "#20179",
@@ -123339,7 +123314,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-12: proposal; opens only after entry A merges and Will has seen the body",
-     "conflicts with #19195 in docs/tools/computer.md",
      "conflicts with #20019 in docs/tools/computer.md",
      "conflicts with #20178 in docs/tools/computer.md",
      "conflicts with #20179 in docs/tools/computer.md",
@@ -123353,7 +123327,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19195",
      "#20019",
      "#20178",
      "#20179",
@@ -123649,7 +123622,6 @@
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C (f2d071a1915): needs new production code, since the cut removed what it used: it must carry the WM_NULL settle_activation fence and the interruptible bring_forward arrival loop itself, and a \"person input since the takeover started\" veto (on cut C alone only the polled last-input date, pointer moves veto too; activity::check() only with the listener + stop-on-press follow-up). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "needs #20019 (open)",
-     "conflicts with #19195 in docs/tools/computer.md",
      "conflicts with #20019 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
      "conflicts with #20178 in docs/tools/computer.md",
      "conflicts with #20179 in docs/tools/computer.md",
@@ -123663,7 +123635,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19195",
      "#20019",
      "#20178",
      "#20179",
@@ -123871,7 +123842,6 @@
     "action": "wait",
     "reasons": [
      "needs token-count-policy (queued)",
-     "conflicts with #19195 in packages/natives/native/index.d.ts",
      "conflicts with #19618 in packages/natives/native/index.d.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts, packages/coding-agent/test/model-registry.test.ts",
      "conflicts with main in crates/natives/data/LICENSE.gemma4, crates/natives/data/gemma4.bin.zst, crates/natives/fixtures/gemma4.json, crates/natives/src/tokens.rs, crates/natives/src/utok/bpe.rs, crates/natives/src/utok/gemma.rs, crates/natives/src/utok/tables.rs, crates/natives/src/utok/tests/gemma.rs, crates/natives/tools/bench-natives.ts, crates/natives/tools/gen-gemma-fixtures.py, crates/natives/tools/pack-gemma.ts, crates/pi-natives/data/README.md, crates/pi-natives/src/utok/mod.rs, docs/models.md, packages/agent/src/tokenizer.ts, packages/agent/test/tokenizer.test.ts, packages/coding-agent/src/config/models-config-schema-bundle.ts, packages/coding-agent/test/config/models-config-validation.test.ts, packages/natives/THIRD-PARTY-NOTICES.txt, packages/natives/native/index.d.ts"
@@ -123880,7 +123850,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19195",
      "#19618"
     ],
     "needs": [
