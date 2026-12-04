@@ -105574,6 +105574,23 @@
        "\t\tconst { session, mock } = startSession(sessionManager, deepseekFlash);"
       ]
      }
+    },
+    {
+     "at": "2026-12-04T01:16:00Z",
+     "reason": "StackRework, 2026-12-04: the CJK rescue test became a two-row table (after a turn / before a pending prompt); the band assertion moved into the row with the pending count added",
+     "old": "8904176bf5d7f85c71f7b11d97554bb23ffafb88",
+     "new": "5222d253b7fe4c102c248c7ac0213405feba59bc",
+     "dropped": {
+      "packages/coding-agent/src/session/session-maintenance.ts": [
+       "\t\tlet maxFrames = this.#computeSnapcompactRescueMaxFrames(settings, keptTailTokens);",
+       "\t\tconst band = ctxWindow ? COMPACTION_RECOVERY_BAND * resolveThresholdTokens(ctxWindow, settings) : undefined;"
+      ],
+      "packages/coding-agent/test/agent-session-snapcompact-frame-dead-end.test.ts": [
+       "\tit(\"cuts a reader of the archive's text back under the band when its frames hold more text than their price\", async () => {",
+       "\t\tconst { session } = await setup({",
+       "\t\texpect(rebuilt?.tokensAfter).toBeLessThanOrEqual(60_000 * 0.8);"
+      ]
+     }
     }
    ],
    "advanced": "2026-12-04T01:14:45Z"
