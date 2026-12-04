@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04 01:19Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04 01:20Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 1 of 8 ready events used in the hour before the last plan, 7 left (plan of 2026-12-04 01:07Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 13, conflict-held 17, stacked 12, held 20, parked 2, open PRs 22; merged 427, closed 46
+**Counts:** openable now 13, conflict-held 17, stacked 12, held 20, parked 2, open PRs 22, queued since the last plan 1; merged 427, closed 46
 
 ## Openable now (13)
 
@@ -121,3 +121,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | [#21623](https://github.com/can1357/oh-my-pi/pull/21623) | snapcompact-frame-size-devin | fix(catalog,snapcompact): give Gemini 4 Carbon and Hydrogen on Devin 1568px snapcompact frames | snapcompact | P2 | 2h | keep; accepted pair with #19880: Main for Will, 2026-12-03: the frame-size axis and resolver are byte-identical to #19880's by design; snapcompact.ts idealShapeVariant and the catalog README conflict textually. Whichever merges first, the other rebases: keep the Devin Carbon/Hydrogen 1568 rule and #19880's table move, regenerate rules.json | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-frame-size-devin) |
 | [#21654](https://github.com/can1357/oh-my-pi/pull/21654) | click-hidden-control-label | fix(browser): click hidden checkboxes and radios through their label | browser |  | 0h | draft | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/click-hidden-control-label) |
 | [#21655](https://github.com/can1357/oh-my-pi/pull/21655) | app-name-invisible-chars | fix(natives): open an app by name when its display name hides a direction mark | computer | P0 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/app-name-invisible-chars) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| selector-miss-names-page | fix(browser): name the page in errors for a selector that matches nothing | browser |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/selector-miss-names-page) |
