@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed the `browser` tool guide leaving out `tab.screenshot({ path })`, the saved file path `tab.screenshot()` returns, and the response `body` `tab.request(id)` returns; the browser docs no longer say screenshots take no output path
+
 ## [19.4.3] - 2026-12-04
 
 ### Added

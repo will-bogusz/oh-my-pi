@@ -14,7 +14,7 @@ Drive real Chromium tabs from JavaScript or Python Eval with the global `browser
   - Look: `observe({selector?, viewportOnly?, includeAll?})` lists interactive elements with ids;
     `text(selector?)`, `extract(format?)`, `value`, `attr`, `count`, `isVisible`,
     `form(selector?)` (a form's fields with labels and current values, hidden inputs, submit buttons; no raw HTML),
-    `screenshot({selector?, fullPage?})`. `text()` without a selector reads `<body>`.
+    `screenshot({selector?, fullPage?, path?})` (returns the saved file's path). `text()` without a selector reads `<body>`.
   - Act: `click(selector, {button?, count?, waitUnobscured?})` (`waitUnobscured: ms` waits for an overlay to clear), `dblclick`, `hover`, `check`, `uncheck`,
     `fill(selector, text)`, `type(selector, text)`, `press(key, {selector?})`,
     `select(selector, …values)` (for `<select>`; `fill` does not handle them; returns the chosen `{value, label, index}`), `uploadFile(selector, …paths)`,
@@ -24,6 +24,7 @@ Drive real Chromium tabs from JavaScript or Python Eval with the global `browser
   - Frames: `frame(selectorOrNameOrUrl)` returns a handle with `click`, `fill`, `type`, `press`, `text`, `evaluate`, `waitForSelector`.
   - Dialogs: alerts are accepted automatically; confirms and prompts wait for `handleDialog`.
   - Downloads: start `waitForDownload()` and the click that downloads in one `tab.run`.
+  - Network: `requests({filter?})` lists the tab's requests; `request(id)` returns one of them plus its response `body` when one was captured.
   - Page JavaScript: `tab.evaluate(fnOrExpression)` runs in the page; a string is an expression (no top-level `return`), so pass a function to use `return`.
 {% if act %}
 - Tedious navigation through several known steps (a chain of links, menus, filters): loop `await tab.act(intent)` over them in one cell (the judge picks and clicks the element `intent` describes; throws with candidates when unsure), and check with `await tab.expect(condition)`, instead of an observe per step.

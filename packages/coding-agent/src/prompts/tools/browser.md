@@ -19,7 +19,7 @@ await browser.close({name, all, kill, timeout})
 BrowserTab, every helper awaited:
 navigation: url title goto back forward reload pushState
 inspection: observe({selector?, compact?, viewportOnly?, includeAll?}) ariaSnapshot(selector?, {interactive?, compact?, urls?, diff?}) a11y extract(format?, {selector?, outline?, filter?}) form(selector?) text html value attr count box styles isVisible isEnabled isChecked
-capture: screenshot({selector?, fullPage?, silent?, annotate?, format?, quality?, ifChanged?, threshold?}) diffScreenshot(baselinePath, {threshold?, output?}) pdf({path?, format?, landscape?, scale?, printBackground?, margin?, pageRanges?})
+capture: screenshot({selector?, fullPage?, silent?, annotate?, format?, quality?, ifChanged?, threshold?, path?}) → saved file path ({changed, path?, …} with ifChanged/threshold) diffScreenshot(baselinePath, {threshold?, output?}) pdf({path?, format?, landscape?, scale?, printBackground?, margin?, pageRanges?})
 interaction: click(selector, {button?, count?, waitUnobscured?}) dblclick(selector, {waitUnobscured?}) hover focus check uncheck type(selector, text) fill(selector, text) press(key, {selector?}) keyDown keyUp mouseMove(x, y, {steps?, css?}) mouseDown mouseUp clickAt(x, y, {button?, count?, css?}) wheel scroll(dx, dy) drag(from, to) highlight scrollIntoView select(selector, …values) uploadFile(selector, …paths)
 waiting: waitFor waitForSelector waitForUrl(urlPattern, {timeout?}) waitForText
 {% if act %}
@@ -35,7 +35,7 @@ downloads: waitForDownload({dir?, filename?, timeout?}) downloads() fetchFile(ur
 diagnostics: console errors clearConsole traceStart traceStop profileStart profileStop metrics
 recording: recordStart(path, options?) recordStop recordRestart(path, options?) recording
 vitals, React: vitals reactEnable reactTree reactInspect reactRenders reactSuspense
-network: route(urlGlob, {abort?, status?, headers?, contentType?, body?, delay?, resourceType?}) unroute routes requests({filter?, type?, method?, status?, since?, limit?}) → metadata request(id) → with bodies (Authorization/Cookie-style header values read `[redacted]`) clearRequests harStart harStop allowedDomains
+network: route(urlGlob, {abort?, status?, headers?, contentType?, body?, delay?, resourceType?}) unroute routes requests({filter?, type?, method?, status?, since?, limit?}) → metadata request(id) → that record plus the response `body` (text, or {base64}) when captured (Authorization/Cookie-style header values read `[redacted]`) clearRequests harStart harStop allowedDomains
 WebMCP (experimental, Chromium only): webmcpList webmcpInvoke webmcpEvents
 execution: evaluate(fnOrExpression) run(fnOrCode, {args?, timeout?})
 elements: id(n) ref("e5") → BrowserElement with click dblclick check uncheck highlight type fill press hover focus select uploadFile scrollIntoView boundingBox isVisible isHidden text html value attr styles isEnabled isChecked evaluate
@@ -83,7 +83,7 @@ selectors: CSS, or Puppeteer aria/… text/… xpath/… pierce/… label/… pl
 - The cell's own `wait(handles)` waits for agents and completions, not time; `wait(ms | predicate)` sleeps or polls only inside `tab.run`.
 - URL patterns (`waitForUrl`, `waitForResponse`, `requests({filter})`): a string with `*` is a glob (`*` within a path segment, `**` across: `"**/cart.php"`), any other string a substring; or a RegExp. `route` strings are always globs.
 - `route` is declarative: matching requests are aborted or fulfilled from its options; it takes no handler.
-  - Watching traffic: `requests()` lists metadata; `request(id)` adds request and response bodies. Credential header values (`Authorization`, `Cookie`, `Set-Cookie`, `Proxy-Authorization`) read `[redacted]` in both.
+  - Watching traffic: `requests()` lists metadata; `request(id)` adds the response body when one was captured. Credential header values (`Authorization`, `Cookie`, `Set-Cookie`, `Proxy-Authorization`) read `[redacted]` in both.
 - Navigation and re-renders invalidate observed ids and refs: re-observe, then act in the same cell. `pushState(url)`: SPA navigation without a document load.
 - Browser popups outside the page (macOS, a visible browser or the relay; read through macOS Accessibility, which omp's terminal needs):
   - `chromeDialogs()` lists those over omp's tabs. `kind`: `download`, `multipleDownloads` (Chrome's "Download multiple files" prompt, holding the site's downloads until answered), `saveAs`, `password`, `passkey`, `permission`, `menu` (a `<select>`'s list or a picker: use `select`/`fill` instead), `other`.
