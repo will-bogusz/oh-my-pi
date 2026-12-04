@@ -11,7 +11,7 @@ One of my agents passed a JavaScript condition to `tab.waitFor` with `{ timeout:
 | an empty selector (`""`), with a timeout or without | waits out the timeout or the run budget | fails at once: "The provided selector is empty" |
 | `waitForSelector(…, { state: "detached" })` | fails at once with Puppeteer's own error | same |
 
-`#runOp`'s zero-match watchdog (`tools/browser/tab-worker.ts`) did two jobs: refuse a selector the page cannot parse, and fail one that matches nothing for 2 s. The waits drop the second job when given a timeout or `hidden` (the caller asked to wait), and dropped the first with it. They now pass an endless window (`Number.POSITIVE_INFINITY`): the watchdog makes one `querySelector` probe, refuses a parse error, and otherwise disarms, so a valid CSS wait costs one extra single-match query. Query-handler selectors (`role/`, `text/`, …) skip that probe: their handler parses them, and a query in the top document would repeat a frame wait's work there. The parse error is now matched across lines, so a selector with a line break is caught too, and Chromium's separate empty-selector error counts as one.
+`#runOp`'s zero-match watchdog (`tools/browser/tab-worker.ts`) did two jobs: refuse a selector the page cannot parse, and fail one that matches nothing for 2 s. The waits drop the second job when given a timeout or `hidden` (the caller asked to wait), and dropped the first with it. They now pass an endless window (`Number.POSITIVE_INFINITY`): the watchdog makes one `querySelector` probe, refuses a parse error, and otherwise disarms, so a valid CSS wait costs one extra single-match query. Selectors a query handler owns (Puppeteer's `aria/`, `text/`, `xpath/`, `pierce/`, and the `role/`, `label/`… prefixes registered here) skip that probe: their handler parses them, and a query in the top document would repeat a frame wait's work there. The parse error is now matched across lines, so a selector with a line break is caught too, and Chromium's separate empty-selector error counts as one.
 
 Non-goals: WebKit and Tern tabs already refuse at once ("invalid selector: …", checked on omp's WebKit host) and are unchanged. A JavaScript string that happens to be valid CSS (`a && b`, since `&` is the nesting selector) still waits; no parse error exists to report.
 
@@ -37,10 +37,10 @@ Valid selectors with a timeout behave as on `main`: one appearing after 3 s reso
 
 An empty selector fails in 11-20 ms with or without a timeout (on `main` it waited 4,004 ms with `timeout: 4000` and 39,004 ms without, the run budget). `role/` and `text/` waits with a timeout still resolve when their element appears (2.0 s) and time out at their timeout when it never does.
 
-`browser-interactions.test.ts` gains five rows, each failing with the fix reverted (the wait times out) and passing on the branch: a timed `tab.waitFor` on a two-line JavaScript expression, a timed `tab.waitFor("")`, a timed `tab.waitForSelector("div[")`, `waitForSelector("div[", { hidden: true })`, and a timed frame `waitForSelector("div[")`.
+`browser-interactions.test.ts` gains six rows, each failing with the fix reverted (the wait times out) and passing on the branch: a timed `tab.waitFor` on a two-line JavaScript expression, a timed `tab.waitFor("")`, a timed `tab.waitFor("foo/bar")` (a prefix no handler owns, which Puppeteer reads as CSS), a timed `tab.waitForSelector("div[")`, `waitForSelector("div[", { hidden: true })`, and a timed frame `waitForSelector("div[")`.
 
 ```sh
-bun test packages/coding-agent/test/tools/browser-interactions.test.ts -t "parse|empty selector"
+bun test packages/coding-agent/test/tools/browser-interactions.test.ts -t "parse|empty selector|slash prefix"
 ```
 
 ---
