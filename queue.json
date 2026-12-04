@@ -110957,7 +110957,7 @@
    "branch": "will/computer-doc-ids-scroll-press",
    "title": "docs(coding-agent): say computer window ids are strings",
    "area": "computer",
-   "priority": null,
+   "priority": "P0",
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/computer-doc-ids-scroll-press.md",
@@ -110967,7 +110967,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/computer-doc-ids-scroll-press",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:57:38Z",
-   "updated": "2026-12-04T04:01:49Z",
+   "updated": "2026-12-04T04:02:30Z",
    "note": "",
    "built": [
     {
@@ -111327,7 +111327,7 @@
    "branch": "will/text-selector-rendered",
    "title": "fix(coding-agent): match browser text/ selectors ignoring case and whitespace when the exact text matches nothing",
    "area": "browser",
-   "priority": null,
+   "priority": "P2",
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/text-selector-rendered.md",
@@ -111337,7 +111337,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/text-selector-rendered",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:00:50Z",
-   "updated": "2026-12-04T03:40:46Z",
+   "updated": "2026-12-04T04:02:30Z",
    "note": "",
    "built": [
     {
@@ -111698,7 +111698,7 @@
    "branch": "will/tab-name-other-agent",
    "title": "fix(browser): refuse opening a tab name another agent holds",
    "area": "browser",
-   "priority": null,
+   "priority": "P2",
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/tab-name-other-agent.md",
@@ -111708,7 +111708,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/tab-name-other-agent",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:11:33Z",
-   "updated": "2026-12-04T04:00:11Z",
+   "updated": "2026-12-04T04:02:30Z",
    "note": "",
    "built": [
     {
@@ -111948,7 +111948,7 @@
    "branch": "will/eval-log-visible",
    "title": "fix(coding-agent): show a cell's log() lines in eval results",
    "area": "eval",
-   "priority": null,
+   "priority": "P2",
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/eval-log-visible.md",
@@ -111958,7 +111958,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/eval-log-visible",
    "host": "MacBook-Pro",
    "added": "2026-12-04T02:30:40Z",
-   "updated": "2026-12-04T03:58:22Z",
+   "updated": "2026-12-04T04:02:30Z",
    "note": "",
    "built": [
     {
