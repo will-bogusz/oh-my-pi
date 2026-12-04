@@ -109715,9 +109715,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/playwright-chain-selector",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:40:41Z",
-   "updated": "2026-12-04T00:04:27Z",
+   "updated": "2026-12-04T00:37:21Z",
    "note": "",
-   "hold": "Main, 2026-12-03: awaiting the lane's model replay (does the named message change the next cell); opens or stays held on that result"
+   "hold": "Main, 2026-12-03: built and reviewed, not opened. Model replay (Haiku 5.5 12/arm, GPT-6.1 Sol 11/arm, next cell after the failed chain selector, run live): intended element reached 12/12 vs 12/12 (Haiku) and 10/11 vs 11/11 (Sol), cells 12 vs 14 and 15 vs 11: neutral, the models point opposite ways. Will's bar for this round is a measured net improvement; the raw error already gets fixed in one cell. Data: ~/tmp/oh-my-pi/playwright-chain-selector/replay/"
   },
   {
    "id": "secure-input-note-once",
