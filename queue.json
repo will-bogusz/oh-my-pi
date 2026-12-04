@@ -120664,12 +120664,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-04T01:57:42.066844Z",
+  "at": "2026-12-04T02:15:33.940532Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 7,
-   "left": 1
+   "used": 6,
+   "left": 2
   },
   "rows": [
    {
@@ -120852,6 +120852,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T01:55:05Z"
+   },
+   {
+    "id": "relay-not-found-says-why",
+    "label": "#21663",
+    "number": 21663,
+    "state": "open",
+    "area": "browser",
+    "priority": "P1",
+    "title": "fix(coding-agent): say why no browser relay was found",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-04T01:56:53Z"
    },
    {
     "id": "x11-xtest-release",
@@ -121157,13 +121174,13 @@
     "created": "2026-12-01T03:30:30Z"
    },
    {
-    "id": "relay-not-found-says-why",
-    "label": "#21663",
-    "number": 21663,
+    "id": "request-body-text-types",
+    "label": "#21666",
+    "number": 21666,
     "state": "open",
     "area": "browser",
     "priority": null,
-    "title": "fix(coding-agent): say why no browser relay was found",
+    "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text",
     "action": "keep",
     "reasons": [],
     "note": "",
@@ -121171,7 +121188,7 @@
     "paired": [],
     "blocked_by": [],
     "needs": [],
-    "created": "2026-12-04T01:56:53Z"
+    "created": "2026-12-04T02:14:53Z"
    },
    {
     "id": "iphone-mirror-scroll-distance",
@@ -121437,9 +121454,9 @@
     "reasons": [
      "conflicts with #21658 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #21663 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #21663 in docs/tools/browser.md",
      "conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts"
     ],
     "note": "",
@@ -121448,9 +121465,9 @@
     "blocked_by": [
      "#21658",
      "#21662",
+     "#21663",
      "#21661",
-     "#19633",
-     "#21663"
+     "#19633"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -121468,9 +121485,9 @@
      "needs r2/relay-own-only (queued)",
      "conflicts with #21658 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #21663 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #21663 in docs/tools/browser.md",
      "its need r2/relay-own-only conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "conflicts with main in packages/browser-relay/extension/background.ts, packages/browser-relay/extension/chrome.d.ts, packages/browser-relay/extension/manifest.json, packages/coding-agent/src/tools/browser/relay/extension-assets/manifest.json.txt, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/test/cli/browser-relay-cli.test.ts"
     ],
@@ -121480,9 +121497,9 @@
     "blocked_by": [
      "#21658",
      "#21662",
+     "#21663",
      "#21661",
-     "#19633",
-     "#21663"
+     "#19633"
     ],
     "needs": [
      "r2/relay-own-only"
@@ -121502,9 +121519,9 @@
      "needs r2/relay-popup-owned (queued), r2/page-waiting (queued)",
      "conflicts with #21658 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #21663 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #21663 in docs/tools/browser.md",
      "its need r2/relay-popup-owned conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/browser-relay/extension/background.ts, packages/browser-relay/extension/chrome.d.ts, packages/browser-relay/extension/manifest.json, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/extension-assets/manifest.json.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/cli/browser-relay-cli.test.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "its need r2/page-waiting conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/dialogs.ts, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts, packages/coding-agent/test/tools/browser-upload-chooser.test.ts, packages/coding-agent/test/tools/browser-upload-contents.test.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser.ts, packages/coding-agent/src/tools/browser/console-capture.ts, packages/coding-agent/src/tools/browser/downloads.ts, packages/coding-agent/src/tools/browser/emulation.ts, packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/test/tools/browser-relay-detach.test.ts"
@@ -121515,9 +121532,9 @@
     "blocked_by": [
      "#21658",
      "#21662",
+     "#21663",
      "#21661",
-     "#19633",
-     "#21663"
+     "#19633"
     ],
     "needs": [
      "r2/relay-popup-owned",
@@ -122056,9 +122073,9 @@
      "conflicts with #21658 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21654 in packages/coding-agent/src/tools/browser/interactions.ts",
      "conflicts with #21662 in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #21663 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser-core.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
-     "conflicts with #21663 in docs/tools/browser.md",
      "its need r2/relay-own-only conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/dialogs.ts, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts, packages/coding-agent/test/tools/browser-upload-chooser.test.ts, packages/coding-agent/test/tools/browser-upload-contents.test.ts"
     ],
@@ -122069,9 +122086,9 @@
      "#21658",
      "#21654",
      "#21662",
+     "#21663",
      "#21661",
-     "#19633",
-     "#21663"
+     "#19633"
     ],
     "needs": [
      "r2/relay-own-only"
@@ -122208,23 +122225,6 @@
     "created": "2026-12-03T23:40:41Z"
    },
    {
-    "id": "request-body-text-types",
-    "label": "request-body-text-types",
-    "number": null,
-    "state": "queued",
-    "area": "browser",
-    "priority": null,
-    "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-03T23:44:43Z"
-   },
-   {
     "id": "screen-sharing-secret-echo",
     "label": "screen-sharing-secret-echo",
     "number": null,
@@ -122232,7 +122232,7 @@
     "area": "computer",
     "priority": null,
     "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
@@ -122270,7 +122270,7 @@
     "area": "computer",
     "priority": null,
     "title": "fix(coding-agent): say the macOS secure-input note once per change, not on every computer run",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
