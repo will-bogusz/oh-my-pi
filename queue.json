@@ -112165,7 +112165,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-04T05:04:05Z",
+  "checked": "2026-12-04T06:04:50Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -112224,7 +112224,6 @@
    21223,
    21623,
    21647,
-   21654,
    21655,
    21657,
    21658,
@@ -121350,7 +121349,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-04T05:04:06.278806Z",
+  "at": "2026-12-04T06:04:50.659239Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -121521,23 +121520,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-11-22T15:37:36Z"
-   },
-   {
-    "id": "click-hidden-control-label",
-    "label": "#21654",
-    "number": 21654,
-    "state": "open",
-    "area": "browser",
-    "priority": "P1",
-    "title": "fix(browser): click hidden checkboxes and radios through their label",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-04T00:55:30Z"
    },
    {
     "id": "extract-form-pages",
@@ -122923,7 +122905,6 @@
     "reasons": [
      "needs r2/relay-own-only (queued)",
      "conflicts with #21658 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "conflicts with #21654 in packages/coding-agent/src/tools/browser/interactions.ts",
      "conflicts with #21662 in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21663 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser-core.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
@@ -122938,7 +122919,6 @@
     "paired": [],
     "blocked_by": [
      "#21658",
-     "#21654",
      "#21662",
      "#21663",
      "#21661",
@@ -123524,6 +123504,10 @@
    {
     "label": "#19542",
     "wake": ""
+   },
+   {
+    "label": "#21654",
+    "wake": "now ranked P1"
    }
   ]
  }
