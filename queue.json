@@ -110406,7 +110406,7 @@
    "branch": "will/screen-sharing-secret-echo",
    "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal",
    "area": "computer",
-   "priority": null,
+   "priority": "P0",
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/screen-sharing-secret-echo.md",
@@ -110416,7 +110416,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/screen-sharing-secret-echo",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:46:20Z",
-   "updated": "2026-12-04T02:41:54Z",
+   "updated": "2026-12-04T03:01:21Z",
    "note": "",
    "advanced": "2026-12-04T02:19:45Z",
    "built": [

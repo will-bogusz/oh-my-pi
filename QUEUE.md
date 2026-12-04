@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04 03:00Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04 03:01Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 7 of 8 ready events used in the hour before the last plan, 1 left (plan of 2026-12-04 02:30Z on goliath; groups below are from it, states from the manifest)
@@ -13,7 +13,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | factory-droid-1100-pin | feat(catalog): identify Factory Droid requests as droid 1.10.0 | factory-droid |  | 20d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-1100-pin) |
 | devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog |  | 3d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
 | computer-doc-ids-scroll-press | docs(coding-agent): say computer window ids are strings | computer |  | 3h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-doc-ids-scroll-press) |
-| text-selector-rendered | fix(coding-agent): match browser text/ selectors ignoring case and whitespace when the exact text matches nothing | browser |  | 2h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-rendered) |
+| text-selector-rendered | fix(coding-agent): match browser text/ selectors ignoring case and whitespace when the exact text matches nothing | browser |  | 3h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-rendered) |
 | tab-name-other-agent | fix(browser): refuse opening a tab name another agent holds | browser |  | 2h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/tab-name-other-agent) |
 | eval-log-visible | fix(coding-agent): show a cell's log() lines in eval results | eval |  | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-log-visible) |
 
@@ -119,7 +119,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | [#21657](https://github.com/can1357/oh-my-pi/pull/21657) | extract-form-pages | fix(coding-agent): return page text from tab.extract when Readability finds no article | browser | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/extract-form-pages) |
 | [#21658](https://github.com/can1357/oh-my-pi/pull/21658) | extract-options-first | fix(coding-agent): accept an options-only tab.extract argument and refuse unknown formats | browser | P0 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/extract-options-first) |
 | [#21666](https://github.com/can1357/oh-my-pi/pull/21666) | request-body-text-types | fix(coding-agent): read GraphQL and NDJSON browser response bodies as text | browser | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/request-body-text-types) |
-| [#21671](https://github.com/can1357/oh-my-pi/pull/21671) | screen-sharing-secret-echo | fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal | computer |  | 3h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/screen-sharing-secret-echo) |
+| [#21671](https://github.com/can1357/oh-my-pi/pull/21671) | screen-sharing-secret-echo | fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal | computer | P0 | 3h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/screen-sharing-secret-echo) |
 | [#21661](https://github.com/can1357/oh-my-pi/pull/21661) | frame-url-substring | fix(coding-agent): find a browser frame by part of its URL and list frames on a miss | browser | P2 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/frame-url-substring) |
 | [#21663](https://github.com/can1357/oh-my-pi/pull/21663) | relay-not-found-says-why | fix(coding-agent): say why no browser relay was found | browser | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-not-found-says-why) |
 | [#21654](https://github.com/can1357/oh-my-pi/pull/21654) | click-hidden-control-label | fix(browser): click hidden checkboxes and radios through their label | browser | P1 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/click-hidden-control-label) |
