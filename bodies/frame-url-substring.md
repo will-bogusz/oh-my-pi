@@ -23,7 +23,7 @@ Rejected: taking the first frame whose URL contains the string, which with two w
 
 Non-goal: `tab.frames()` on WebKit and Tern still reports a removed iframe's URL for the sibling that took its position; that is the cache's own fix.
 
-Related: `fix(coding-agent): list the page's frames when tab.frame() finds none` carries the miss listing alone; this PR rebases down to URL-part matching once it merges.
+Related: #21795 carries the miss listing alone; this PR rebases down to URL-part matching once it merges.
 
 ## Testing
 
@@ -59,6 +59,7 @@ Not run: a Tern pane; it runs the same `TernTab.frame` as the WebKit host.
 - [ ] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
+
 
 
 
