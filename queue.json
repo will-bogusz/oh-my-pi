@@ -111699,13 +111699,13 @@
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/tab-name-other-agent.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 21676,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/tab-name-other-agent",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:11:33Z",
-   "updated": "2026-12-04T03:38:42Z",
+   "updated": "2026-12-04T03:42:22Z",
    "note": "",
    "built": [
     {
@@ -111880,7 +111880,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "advanced": "2026-12-04T01:30:50Z"
+   "advanced": "2026-12-04T01:30:50Z",
+   "opened": "2026-12-04T03:42:22Z"
   },
   {
    "id": "selector-miss-names-page",
