@@ -111305,18 +111305,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/text-selector-rendered",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:00:50Z",
-   "updated": "2026-12-04T03:11:28Z",
+   "updated": "2026-12-04T03:17:01Z",
    "note": "",
    "built": [
-    {
-     "with": "#19620",
-     "code": "b168d9e99937176d2d232afa445877d4f1a25c72",
-     "with_code": "273de9eb3779e1aee6bfbd44468eb9001178301f",
-     "tip": "654a99e481eed592eac7221068238512ea4cc6e3",
-     "with_tip": "9e1298dc59739d4075551698d012b2a2c6479c1d",
-     "at": "2026-12-04T02:42:23Z",
-     "host": "MacBook-Pro"
-    },
     {
      "with": "#21662",
      "code": "b168d9e99937176d2d232afa445877d4f1a25c72",
@@ -111453,12 +111444,21 @@
      "host": "MacBook-Pro"
     },
     {
+     "with": "#19620",
+     "code": "b168d9e99937176d2d232afa445877d4f1a25c72",
+     "with_code": "273de9eb3779e1aee6bfbd44468eb9001178301f",
+     "tip": "654a99e481eed592eac7221068238512ea4cc6e3",
+     "with_tip": "402ae5552c4803c205f110928a17da5295bb0cb1",
+     "at": "2026-12-04T03:16:55Z",
+     "host": "MacBook-Pro"
+    },
+    {
      "with": "tab-name-other-agent",
      "code": "b168d9e99937176d2d232afa445877d4f1a25c72",
      "with_code": "10317f5a1880082db384c95623dc3a06f61d1909",
      "tip": "654a99e481eed592eac7221068238512ea4cc6e3",
      "with_tip": "778037a09b2fc36ab3c5d3e885fe885a48c70e33",
-     "at": "2026-12-04T03:11:27Z",
+     "at": "2026-12-04T03:17:00Z",
      "host": "MacBook-Pro"
     },
     {
@@ -111467,7 +111467,7 @@
      "with_code": "cd25300298b19cdc817c96c117357319a08a184c",
      "tip": "654a99e481eed592eac7221068238512ea4cc6e3",
      "with_tip": "5cad2b89f6ee203de706f1dea0aacf33c801e566",
-     "at": "2026-12-04T03:11:27Z",
+     "at": "2026-12-04T03:17:00Z",
      "host": "MacBook-Pro"
     },
     {
@@ -111476,7 +111476,7 @@
      "with_code": "6ba82298087d4659a58ce67616309cfb7a3036f9",
      "tip": "654a99e481eed592eac7221068238512ea4cc6e3",
      "with_tip": "58bd689e313ee08d57028ae273911853a2efb7db",
-     "at": "2026-12-04T03:11:27Z",
+     "at": "2026-12-04T03:17:00Z",
      "host": "MacBook-Pro"
     }
    ],
