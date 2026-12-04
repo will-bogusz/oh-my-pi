@@ -110848,14 +110848,14 @@
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/click-hidden-control-label.md",
-   "state": "open",
+   "state": "closed",
    "pr": 21654,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/click-hidden-control-label",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:56:50Z",
-   "updated": "2026-12-04T06:03:52Z",
-   "note": "",
+   "updated": "2026-12-04T08:29:54Z",
+   "note": "Main, 2026-12-04: superseded by hidden-control-names-label (#21724) after 14 Codex finding rounds on the rerouting design; #21654 closed without comment. Branch and stored body kept.",
    "built": [
     {
      "with": "#19195",
