@@ -112425,10 +112425,14 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-04T20:23:37Z",
+  "checked": "2026-12-04T21:24:04Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
+   "frame-miss-lists-frames": {
+    "since": "2026-12-04T21:24:04Z",
+    "title": "fix(coding-agent): list the page's frames when tab.frame() finds none"
+   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -113072,6 +113076,12 @@
     "number": 21663,
     "title": "fix(coding-agent): say why no browser relay was found",
     "tag": "v19.4.4"
+   },
+   {
+    "at": "2026-12-04T21:24:04Z",
+    "kind": "openable",
+    "id": "frame-miss-lists-frames",
+    "title": "fix(coding-agent): list the page's frames when tab.frame() finds none"
    }
   ]
  },
@@ -121723,8 +121733,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-04T21:15:21.292290Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-04T21:24:05.000680Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -123370,7 +123380,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
