@@ -104829,7 +104829,7 @@
    "area": "snapcompact",
    "priority": "P2",
    "needs": [],
-   "base": "d99984859cdb242ebfc3c2a808e15cb460673c28",
+   "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/snapcompact-rerender-on-switch.md",
    "state": "open",
    "pr": 19620,
@@ -104837,9 +104837,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-rerender-on-switch",
    "host": "MacBook-Pro",
    "added": "2026-11-18T00:36:24Z",
-   "updated": "2026-12-03T22:59:42Z",
+   "updated": "2026-12-04T03:05:11Z",
    "note": "StackRework, 2026-12-03: rebased onto d99984859cd + await fix for main's async scanRenderability (9e1298dc597), reviewer ready, stamped. Merged tree with #21623 built and tested. MERGEABLE.",
-   "advanced": "2026-12-03T22:46:28Z",
+   "advanced": "2026-12-04T03:05:11Z",
    "built": [
     {
      "with": "#19516",
