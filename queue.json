@@ -109904,7 +109904,7 @@
    "area": "browser",
    "priority": null,
    "needs": [],
-   "base": "18935d2b860988bcee2e621dbd660e30753031b1",
+   "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/extract-form-pages.md",
    "state": "queued",
    "pr": null,
@@ -109912,7 +109912,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/extract-form-pages",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:44:17Z",
-   "updated": "2026-12-04T01:26:29Z",
+   "updated": "2026-12-04T01:30:12Z",
    "note": "",
    "built": [
     {
@@ -110077,7 +110077,8 @@
      "at": "2026-12-04T01:26:25Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "advanced": "2026-12-04T01:30:12Z"
   },
   {
    "id": "extract-options-first",
