@@ -105423,7 +105423,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-text",
    "host": "MacBook-Pro",
    "added": "2026-11-18T04:50:59Z",
-   "updated": "2026-12-04T02:28:26Z",
+   "updated": "2026-12-04T02:39:05Z",
    "note": "StackRework, 2026-12-04: #21647 head 24fe8dedb01, MERGEABLE, reviewer (Sol) ready (7 passes), stamped. Codex: 4 P1 fixed (legacy text-less archive keeps frames; rescue fits the band by text; pending prompt in rescue/post-commit; post-commit headroom priced as text incl. in flight); 3 P2 declined (usage anchors x2, revisionless alias). Design check: keep (6 rounds). Round budget spent. roboomp P2 notes answered top-level.",
    "kind": "fix",
    "rebases_after": [
@@ -105593,7 +105593,7 @@
      }
     }
    ],
-   "advanced": "2026-12-04T02:22:48Z",
+   "advanced": "2026-12-04T02:39:05Z",
    "design_checks": [
     {
      "pr": 21647,
