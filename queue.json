@@ -110845,7 +110845,7 @@
    "area": "browser",
    "priority": null,
    "needs": [],
-   "base": "87ea32eaa973576026bea712bd74f838e0405cb5",
+   "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/invalid-selector-with-timeout.md",
    "state": "queued",
    "pr": null,
@@ -110853,7 +110853,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/invalid-selector-with-timeout",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:58:37Z",
-   "updated": "2026-12-04T01:26:58Z",
+   "updated": "2026-12-04T01:34:23Z",
    "note": "",
    "built": [
     {
@@ -110991,7 +110991,8 @@
      "at": "2026-12-04T01:26:53Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "advanced": "2026-12-04T01:34:23Z"
   },
   {
    "id": "text-selector-rendered",
