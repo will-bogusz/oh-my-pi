@@ -1,19 +1,18 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04 03:39Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04 03:40Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 3 of 8 ready events used in the hour before the last plan, 5 left (plan of 2026-12-04 03:02Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 6, conflict-held 18, stacked 12, held 22, parked 2, open PRs 30; merged 427, closed 46
+**Counts:** openable now 5, conflict-held 18, stacked 12, held 22, parked 2, open PRs 31; merged 427, closed 46
 
-## Openable now (6)
+## Openable now (5)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | factory-droid-1100-pin | feat(catalog): identify Factory Droid requests as droid 1.10.0 | factory-droid |  | 20d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-1100-pin) |
 | devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog |  | 3d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
 | computer-doc-ids-scroll-press | docs(coding-agent): say computer window ids are strings | computer |  | 3h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-doc-ids-scroll-press) |
-| text-selector-rendered | fix(coding-agent): match browser text/ selectors ignoring case and whitespace when the exact text matches nothing | browser |  | 3h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-rendered) |
 | tab-name-other-agent | fix(browser): refuse opening a tab name another agent holds | browser |  | 3h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/tab-name-other-agent) |
 | eval-log-visible | fix(coding-agent): show a cell's log() lines in eval results | eval |  | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-log-visible) |
 
@@ -38,7 +37,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | macos-web-type-background | fix(natives): type into a background macOS web page field without a takeover | computer | P2 | 19d | [#21655](https://github.com/can1357/oh-my-pi/pull/21655), [#19195](https://github.com/can1357/oh-my-pi/pull/19195), [#20019](https://github.com/can1357/oh-my-pi/pull/20019), [#19531](https://github.com/can1357/oh-my-pi/pull/19531), [#21667](https://github.com/can1357/oh-my-pi/pull/21667), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-web-type-background) |
 | deadline-ranking | feat(ai): rank an account priority by quota deadline | ai/auth | P2 | 16d | [#19623](https://github.com/can1357/oh-my-pi/pull/19623), [#19700](https://github.com/can1357/oh-my-pi/pull/19700), [#19701](https://github.com/can1357/oh-my-pi/pull/19701), [#21223](https://github.com/can1357/oh-my-pi/pull/21223), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/deadline-ranking) |
 | secure-field-readback-mask | fix(natives): accept a macOS secure text field's own mask when setValue reads it back | computer |  | 3h | [#20178](https://github.com/can1357/oh-my-pi/pull/20178) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/secure-field-readback-mask) |
-| browser-doc-return-shapes | docs(coding-agent): say what browser screenshots and request(id) return | browser |  | 1h | [#21658](https://github.com/can1357/oh-my-pi/pull/21658) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-doc-return-shapes) |
+| browser-doc-return-shapes | docs(coding-agent): say what browser screenshots and request(id) return | browser |  | 2h | [#21658](https://github.com/can1357/oh-my-pi/pull/21658) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-doc-return-shapes) |
 
 ## Stacked (12)
 
@@ -82,7 +81,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | browser-missing-member-hints | fix(browser): named what to use when browser code calls a method tabs or pages lack | browser |  | 3h | Main, 2026-12-03: built and reviewed, not opened. Model replay (Haiku 5.5 + GPT-6.1 Sol, next cell after the failed call, run live) recovered 39/40 on main and 40/40 on the branch: at ceiling, no measured gain, and optional-chained calls (tab.snapshot?.()) now throw instead of falling through. Will's bar for this round is a measured net improvement; reopen only with a case where main's bare TypeError costs more than one cell. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-missing-member-hints) |
 | webkit-action-refusal-reasons | fix(coding-agent): said why WebKit and Tern refused a browser action | browser |  | 3h | Main, 2026-12-04: built and reviewed, not opened. Harness A/B on stock Haiku (16 paired runs, omp's WebKit): pass 16/16 both arms, cells +0.31 [-0.94, 1.63], tool errors +0.44 [-0.31, 1.25]: neutral; a refusal comes up in about a third of runs and saves a cell at best. Side finding: naming a cover as a cookie banner made Haiku decline to click it (3/4 vs 1/4). Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/webkit-action-refusal-reasons/ab/runs/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/webkit-action-refusal-reasons) |
 | selector-miss-names-page | fix(browser): name the page in errors for a selector that matches nothing | browser |  | 2h | Main, 2026-12-04: built and reviewed, not opened. Harness A/B, three wrong-page shapes on omp's WebKit: Haiku 27 paired runs pass 27/27 vs 26/27, cells -0.48 [-1.04, 0.07], wall +0.9 s [-16.0, 17.4]; Sol 9 pairs 0.00 [-0.33, 0.33]: no measurable change (the model looks at the page after a miss on both arms). Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-miss-names-page/harness/runs/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/selector-miss-names-page) |
-| selector-count-busy-page | fix(browser): say the page did not answer when a timed-out action's match count gets no reply | browser |  | 1h | Main, 2026-12-04: built and reviewed, not opened. Harness A/B on a page with a busy main thread (Chromium): Haiku 9 paired runs, 9/9 pass both arms, cells -0.11 [-0.33, 0.00], no evaluate/clickAt fallback on either arm; Sol leg lost to Codex capacity. No measurable change. Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-count-busy-page/harness/runs/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/selector-count-busy-page) |
+| selector-count-busy-page | fix(browser): say the page did not answer when a timed-out action's match count gets no reply | browser |  | 2h | Main, 2026-12-04: built and reviewed, not opened. Harness A/B on a page with a busy main thread (Chromium): Haiku 9 paired runs, 9/9 pass both arms, cells -0.11 [-0.33, 0.00], no evaluate/clickAt fallback on either arm; Sol leg lost to Codex capacity. No measurable change. Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-count-busy-page/harness/runs/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/selector-count-busy-page) |
 
 ## Parked (2)
 
@@ -91,7 +90,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 16d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 | [#19542](https://github.com/can1357/oh-my-pi/pull/19542) | browser-wait-predicate | feat(browser): add waitForFunction to tabs and frames | browser | P2 | 11h | Main, 2026-12-03: four review rounds in a row found out-of-scope changes (legacy page.waitForFunction path, page/locator selector hints, backend internals reachable from tab.run, then frame-chain not-supported label + shared prompt advice sending Tern/cmux to an unsupported call); parked instead of a fifth patch; rebuild from main as a fresh small Chromium-only diff is Main's call | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-wait-predicate) |
 
-## Open PRs (30)
+## Open PRs (31)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -124,4 +123,5 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | [#21663](https://github.com/can1357/oh-my-pi/pull/21663) | relay-not-found-says-why | fix(coding-agent): say why no browser relay was found | browser | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-not-found-says-why) |
 | [#21654](https://github.com/can1357/oh-my-pi/pull/21654) | click-hidden-control-label | fix(browser): click hidden checkboxes and radios through their label | browser | P1 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/click-hidden-control-label) |
 | [#21662](https://github.com/can1357/oh-my-pi/pull/21662) | invalid-selector-with-timeout | fix(browser): refuse an unparseable selector at once when a wait is given a timeout | browser | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/invalid-selector-with-timeout) |
+| [#21675](https://github.com/can1357/oh-my-pi/pull/21675) | text-selector-rendered | fix(coding-agent): match browser text/ selectors ignoring case and whitespace when the exact text matches nothing | browser |  | 3h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-rendered) |
 | [#21655](https://github.com/can1357/oh-my-pi/pull/21655) | app-name-invisible-chars | fix(natives): open an app by name when its display name hides a direction mark | computer | P0 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/app-name-invisible-chars) |

@@ -111328,13 +111328,13 @@
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/text-selector-rendered.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 21675,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/text-selector-rendered",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:00:50Z",
-   "updated": "2026-12-04T03:38:33Z",
+   "updated": "2026-12-04T03:40:21Z",
    "note": "",
    "built": [
     {
@@ -111518,7 +111518,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "advanced": "2026-12-04T01:30:50Z"
+   "advanced": "2026-12-04T01:30:50Z",
+   "opened": "2026-12-04T03:40:21Z"
   },
   {
    "id": "browser-missing-member-hints",
