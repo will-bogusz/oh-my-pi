@@ -110854,7 +110854,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/click-hidden-control-label",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:56:50Z",
-   "updated": "2026-12-04T05:50:13Z",
+   "updated": "2026-12-04T06:01:25Z",
    "note": "",
    "built": [
     {
@@ -110957,6 +110957,14 @@
      "verdict": "keep",
      "note": "Rounds 6-10 narrowed closed-root and delivery handling to main's plus one exact protocol check of the hit at a label point; core path unchanged since round 1",
      "ref": "/Users/viathebrink/tmp/oh-my-pi/click-hidden-control-label/design-check-10.md"
+    },
+    {
+     "pr": 21654,
+     "rounds": 14,
+     "at": "2026-12-04T06:01:25Z",
+     "verdict": "keep",
+     "note": "Rounds 11-14 converged label-routed delivery on one rule (checked element, still forwarding, native control unchanged; no page-change stand-ins); aim path unchanged since round 1; further P2s declined unless a new false success vs main",
+     "ref": "/Users/viathebrink/tmp/oh-my-pi/click-hidden-control-label/design-check-14.md"
     }
    ]
   },
