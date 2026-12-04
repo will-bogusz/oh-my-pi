@@ -112407,13 +112407,13 @@
    "needs": [],
    "base": "d9cccc82ec376441caf3e4b9ebbbdfc4852e7bb3",
    "body": "bodies/frame-miss-lists-frames.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 21795,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/frame-miss-lists-frames",
    "host": "MacBook-Pro",
    "added": "2026-12-04T21:13:09Z",
-   "updated": "2026-12-04T21:32:21Z",
+   "updated": "2026-12-04T21:33:48Z",
    "note": "",
    "rebases_after": [
     21661
@@ -112558,7 +112558,8 @@
      "at": "2026-12-04T21:32:21Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-04T21:33:48Z"
   }
  ],
  "watch": {
