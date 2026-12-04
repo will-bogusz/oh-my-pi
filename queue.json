@@ -112375,7 +112375,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-04T18:51:51Z",
+  "checked": "2026-12-04T19:22:17Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -112516,37 +112516,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-11-27T18:56:55Z",
-    "kind": "conflict",
-    "label": "#19880",
-    "title": "refactor(catalog,snapcompact): move snapcompact frame shapes into catalog rules",
-    "files": [
-     "docs/compaction.md",
-     "packages/catalog/src/compat/image-tokenization.ts",
-     "packages/snapcompact/README.md",
-     "packages/snapcompact/src/snapcompact.ts",
-     "packages/snapcompact/test/snapcompact.test.ts"
-    ]
-   },
-   {
-    "at": "2026-11-27T18:56:55Z",
-    "kind": "conflict",
-    "label": "#19870",
-    "title": "fix(natives): scroll WPF windows through UI Automation and report a scroll that moved nothing",
-    "files": [
-     "crates/natives/src/desktop/win32/input.rs"
-    ]
-   },
-   {
-    "at": "2026-11-27T18:56:55Z",
-    "kind": "conflict",
-    "label": "#20019",
-    "title": "fix(natives): wait for the user to pause before a Windows takeover",
-    "files": [
-     "crates/natives/src/desktop/win32/input.rs"
-    ]
-   },
    {
     "at": "2026-11-28T22:59:00Z",
     "kind": "released",
@@ -121704,8 +121673,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-04T19:01:30.895466Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-04T19:22:17.903997Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -123248,12 +123217,14 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-12-03: built and reviewed, not opened. Model replay (Haiku 5.5 12/arm, GPT-6.1 Sol 11/arm, next cell after the failed chain selector, run live): intended element reached 12/12 vs 12/12 (Haiku) and 10/11 vs 11/11 (Sol), cells 12 vs 14 and 15 vs 11: neutral, the models point opposite ways. Will's bar for this round is a measured net improvement; the raw error already gets fixed in one cell. Data: ~/tmp/oh-my-pi/playwright-chain-selector/replay/",
+     "conflicts with #21724 in packages/coding-agent/src/tools/browser/aria/aria-snapshot.ts",
      "conflicts with #21675 in docs/tools/browser.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#21724",
      "#21675"
     ],
     "needs": [],
@@ -123328,7 +123299,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
