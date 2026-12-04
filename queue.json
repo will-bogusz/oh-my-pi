@@ -111334,7 +111334,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/text-selector-rendered",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:00:50Z",
-   "updated": "2026-12-04T03:40:21Z",
+   "updated": "2026-12-04T03:40:46Z",
    "note": "",
    "built": [
     {
@@ -111519,7 +111519,8 @@
     }
    ],
    "advanced": "2026-12-04T01:30:50Z",
-   "opened": "2026-12-04T03:40:21Z"
+   "opened": "2026-12-04T03:40:21Z",
+   "readied": "2026-12-04T03:40:46Z"
   },
   {
    "id": "browser-missing-member-hints",
