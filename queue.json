@@ -110352,13 +110352,13 @@
    "needs": [],
    "base": "87ea32eaa973576026bea712bd74f838e0405cb5",
    "body": "bodies/click-hidden-control-label.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 21654,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/click-hidden-control-label",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:56:50Z",
-   "updated": "2026-12-04T00:53:17Z",
+   "updated": "2026-12-04T00:55:31Z",
    "note": "",
    "built": [
     {
@@ -110442,7 +110442,8 @@
      "at": "2026-12-04T00:53:12Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-04T00:55:31Z"
   },
   {
    "id": "computer-doc-ids-scroll-press",
