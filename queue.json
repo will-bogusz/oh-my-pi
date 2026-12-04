@@ -105423,7 +105423,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-text",
    "host": "MacBook-Pro",
    "added": "2026-11-18T04:50:59Z",
-   "updated": "2026-12-04T01:16:10Z",
+   "updated": "2026-12-04T01:17:18Z",
    "note": "StackRework, 2026-12-04: opened #21647 (rebuilt standalone on main; pair with #19620 recorded, both orders built). Bot round 1: roboomp P2 (maintainer notes answered top-level), Codex P1 x2 (legacy archive without text keeps frames; text reader's dead-end rescue re-renders under the band) fixed in 8904176bf5d with tests; reviewer (Sol) ready at 8904176bf5d, stamped.",
    "kind": "fix",
    "rebases_after": [
