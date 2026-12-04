@@ -105417,13 +105417,13 @@
    "needs": [],
    "base": "18935d2b860988bcee2e621dbd660e30753031b1",
    "body": "bodies/snapcompact-deepseek-text.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 21647,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-text",
    "host": "MacBook-Pro",
    "added": "2026-11-18T04:50:59Z",
-   "updated": "2026-12-04T00:05:37Z",
+   "updated": "2026-12-04T00:06:47Z",
    "note": "StackRework, 2026-11-30: assessed on main 08534a0094, not rebased. Still needed: every image-capable DeepSeek V4.1 Flash row (class deepseek, family flash, 4.1) still gets 8on22-bw frames at 1568 (~994 tok/frame); main has no text-archive rule. Its .535 vs .919 F1 is old-renderer evidence: re-measure on installed fonts before reopening. Its own axis (snapcompact-text-archive) uses none of #19880's axes, so the kdl need can go; its session-maintenance edits (withoutFrames sizing) overlap #19620's re-port, so rebuild on main after #19620 rather than replaying 43c9ca6736e.",
    "kind": "fix",
    "rebases_after": [
@@ -105527,7 +105527,8 @@
    "tests_over_override": {
     "reason": "StackRework for Will, 2026-12-03: seven tests, each failing with exactly one distinct line reverted (negctl-3.log): reader switch, cold /compact baseline, pre-prompt estimate (both trigger sides), planner, re-render backstop, dead-end rebuild, retry fit; the independent reviewer found no duplicate branch",
     "at": "2026-12-03T23:55:25Z"
-   }
+   },
+   "opened": "2026-12-04T00:06:47Z"
   },
   {
    "id": "snapcompact-carbon-1568",
