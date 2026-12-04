@@ -111958,7 +111958,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/eval-log-visible",
    "host": "MacBook-Pro",
    "added": "2026-12-04T02:30:40Z",
-   "updated": "2026-12-04T04:54:42Z",
+   "updated": "2026-12-04T04:54:59Z",
    "note": "",
    "built": [
     {
@@ -112117,7 +112117,17 @@
    ],
    "opened": "2026-12-04T03:46:14Z",
    "readied": "2026-12-04T03:46:38Z",
-   "advanced": "2026-12-04T04:45:37Z"
+   "advanced": "2026-12-04T04:45:37Z",
+   "design_checks": [
+    {
+     "pr": 21678,
+     "rounds": 6,
+     "at": "2026-12-04T04:54:59Z",
+     "verdict": "change",
+     "note": "Rounds 1-6 all landed on the log() block's byte budgeting (own spill, then hand-rolled keep-newest loop with a count row whose width the budget tracked). Changed: no artifact of its own; the block is cut by the central truncateTail under one fixed omission line with no count, charged against everything else the result carries. Rejected: routing log() into the stdout sink (one cap/spill/redaction path) because it would put each log line in the user's cell output beside its status line, reversing the status-line design.",
+     "ref": "https://github.com/can1357/oh-my-pi/pull/21678"
+    }
+   ]
   }
  ],
  "watch": {
