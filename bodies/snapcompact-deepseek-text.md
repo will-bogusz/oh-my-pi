@@ -36,9 +36,9 @@ Decisions:
 ## Testing
 
 - Live, opencode-go: 60 archived turns, a codename at turn 10, `/compact` at a 40k threshold, then a question. This branch sent no images and the codename as text; `main` sent 5 frames. Both answered `ZEBRA-4417` (easy filler: this shows what is sent, not recall).
-- Reader test: DeepSeek gets the archive's text and only the user's image; its first `/compact` after a resume commits; a resumed session compacts before its first request when the archive's text puts it over the trigger, and not when only its frames would.
+- Reader test: DeepSeek gets the archive's text and only the user's image; its first `/compact` after a resume commits; a resumed session compacts before its first request when the archive's text puts it over the trigger, and not when only its frames would; an archive without kept text (older sessions) still sends its frames.
 - Trigger-room, dead-end and context-fit tests: the planner keeps 2 frames where image pricing plans 5, the dead-end rebuild 4 where it allows 5; DeepSeek behind a remote compaction no longer fits (55.8k as text, 60k window), Claude still does. Each line, reverted alone, fails its test.
-- Affected files (323 pass), coding-agent snapcompact, compaction and context-fit suites (281), snapcompact (167), catalog (1,818). The same pass merged with #19620 in either order (they overlap in `session-maintenance.ts`).
+- Affected files (324 pass), coding-agent snapcompact, compaction and context-fit suites (282), snapcompact (167), catalog (1,818). The same pass merged with #19620 in either order (they overlap in `session-maintenance.ts`).
 - Typecheck, oxlint and oxfmt on the changed TypeScript pass, apart from type errors `main` has too.
 
 ---
@@ -46,4 +46,5 @@ Decisions:
 - [ ] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
+
 
