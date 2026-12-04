@@ -52,7 +52,10 @@ function makeKind(socketSuffix: string): CmuxKind {
 	return { kind: "cmux", socketPath: `/tmp/omp-test-${socketSuffix}.sock`, surface: `surface-${socketSuffix}` };
 }
 
-/** Main spawned Lister and Packer; Lister spawned Checker, and Restored, whose live spawner key was not kept. */
+/**
+ * Main spawned Lister and Packer; Lister spawned Checker, and Restored, whose live spawner key was not kept; Restored
+ * spawned Sorter and Reader.
+ */
 function agentTree(): { registry: AgentRegistry; keys: Map<string, string> } {
 	const registry = new AgentRegistry();
 	const keys = new Map<string, string>();
@@ -62,6 +65,8 @@ function agentTree(): { registry: AgentRegistry; keys: Map<string, string> } {
 		["Packer", "Main", true],
 		["Checker", "Lister", true],
 		["Restored", "Lister", false],
+		["Sorter", "Restored", true],
+		["Reader", "Restored", true],
 	] as const) {
 		const { session } = harness.createTestSession();
 		const parentSessionKey = keyed && parentId ? keys.get(parentId) : undefined;
@@ -172,20 +177,27 @@ describe("browser lifecycle — session-scoped teardown reaps owned tabs", () =>
 	});
 
 	it.each([
-		["a sibling", "Packer", 'Tab "ssa" is open in another agent (Lister); open your own tab under another name.'],
+		[
+			"a sibling",
+			"Lister",
+			"Packer",
+			'Tab "ssa" is open in another agent (Lister); open your own tab under another name.',
+		],
+		// Below an agent whose own spawner is not known, its live subagents are still siblings.
+		["a sibling under a restored agent", "Sorter", "Reader", "open in another agent (Sorter)"],
 		// Agents in one line keep main's answer.
-		["its subagent", "Checker", "is bound to a different browser"],
-		["its parent", "Main", "is bound to a different browser"],
-		// No live spawner key (restored, or its parent parked or revived): its line is not known.
-		["a restored subagent of a sibling", "Restored", "is bound to a different browser"],
-	])("answers %s opening the tab's name on another browser", async (_, caller, expected) => {
+		["its subagent", "Lister", "Checker", "is bound to a different browser"],
+		["its parent", "Lister", "Main", "is bound to a different browser"],
+		// No live spawner key (restored, or its parent parked or revived): how it relates to the holder is not known.
+		["its restored subagent", "Lister", "Restored", "is bound to a different browser"],
+	])("answers %s opening the tab's name on another browser", async (_, holder, caller, expected) => {
 		mockCmuxClient();
 		const { registry, keys } = agentTree();
 		const browser = await acquireBrowser(makeKind("other-kind"), { cwd: "/tmp" });
 		const first = await acquireTab("ssa", browser, {
 			timeoutMs: 1_000,
-			ownerSessionId: "kernel-Lister",
-			ownerAgentKey: keys.get("Lister"),
+			ownerSessionId: `kernel-${holder}`,
+			ownerAgentKey: keys.get(holder),
 			agentRegistry: registry,
 		});
 		const { invoke } = browserHarness(

@@ -4,7 +4,7 @@
 
 ### Fixed
 
-- Fixed a subagent's `browser.open` taking over a tab a sibling opened under the same name: it drove the sibling's page, or, on another browser, was told to close it. An open of a name another agent's tab holds is now refused and names that agent, unless one of the two descends from the other
+- Fixed a subagent's `browser.open` taking over a tab a sibling opened under the same name: it drove the sibling's page, or, on another browser, was told to close it. The open is now refused and names the sibling; opens between a parent and its subagents are unchanged
 
 ## [19.4.4] - 2026-12-04
 

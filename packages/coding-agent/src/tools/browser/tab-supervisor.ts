@@ -600,7 +600,8 @@ export type TabOpener = Pick<AcquireTabOptions, "ownerSessionId" | "ownerAgentKe
  * Refuses an open naming `tab` when another agent's tab holds the name and neither agent descends from the other: tab
  * names are one namespace across the agents on a thread, and the open would drive or close a page that agent is still
  * using. A tab of the caller's ancestor or descendant is left to the open (a parent hands its tab to a subagent by
- * name), and so is one whose holder or caller has a line that is not known. A tab already being closed holds no claim.
+ * name). So is one whose holder the live spawners do not show to be unrelated: the two lines must meet at a common
+ * ancestor, or each reach a top-level agent. A tab already being closed holds no claim.
  */
 export function claimTabName(tab: TabSession, opener: TabOpener): void {
 	if (tab.state !== "alive" || !tab.ownerSessionId || !opener.ownerSessionId) return;
@@ -611,29 +612,35 @@ export function claimTabName(tab: TabSession, opener: TabOpener): void {
 	const holder = liveSpawners(registry, holderKey);
 	const caller = liveSpawners(registry, key);
 	if (!holder || !caller || holder.keys.includes(key) || caller.keys.includes(holderKey)) return;
+	if (!(holder.topLevel && caller.topLevel) && !holder.keys.some(ancestor => caller.keys.includes(ancestor))) return;
 	throw new ToolError(
 		`Tab ${JSON.stringify(tab.name)} is open in another agent (${holder.agent.id}); open your own tab under another name.`,
 	);
 }
 
 /**
- * The agent whose live session key is `key`, with the session keys of the agents that spawned it, nearest first, up to
- * a top-level agent. Undefined when its line is not known: it is not registered, or a link is not a live spawner (a
- * parked, revived or restored agent, or one launched without its spawner's key). A registry id alone proves nothing:
+ * The agent whose live session key is `key`, with the session keys of the agents that spawned it, nearest first, as
+ * far as each link is a live spawner; `topLevel` when they reach an agent nobody spawned. A link is not live for a
+ * parked, revived or restored agent, or one launched without its spawner's key. A registry id alone proves nothing:
  * ids are reused after an agent ends.
  */
-function liveSpawners(registry: AgentRegistryApi, key: string): { agent: AgentRef; keys: string[] } | undefined {
+function liveSpawners(
+	registry: AgentRegistryApi,
+	key: string,
+): { agent: AgentRef; keys: string[]; topLevel: boolean } | undefined {
 	const agent = registry.list().find(ref => ref.session?.instanceKey === key);
 	if (!agent) return undefined;
 	const keys: string[] = [];
 	let ref = agent;
 	while (ref.parentId !== undefined) {
 		const parent = registry.get(ref.parentId);
-		if (!parent?.session || parent.session.instanceKey !== ref.parentSessionKey) return undefined;
+		if (!parent?.session || parent.session.instanceKey !== ref.parentSessionKey) {
+			return { agent, keys, topLevel: false };
+		}
 		keys.push(parent.session.instanceKey);
 		ref = parent;
 	}
-	return { agent, keys };
+	return { agent, keys, topLevel: true };
 }
 
 export function acquireTab(name: string, browser: BrowserHandle, opts: AcquireTabOptions): Promise<AcquireTabResult> {
