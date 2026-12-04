@@ -110112,13 +110112,13 @@
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/extract-options-first.md",
-   "state": "open",
+   "state": "merged",
    "pr": 21658,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/extract-options-first",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:44:34Z",
-   "updated": "2026-12-04T02:54:07Z",
+   "updated": "2026-12-04T12:43:32Z",
    "note": "",
    "built": [
     {
@@ -110276,7 +110276,8 @@
     }
    ],
    "advanced": "2026-12-04T02:54:07Z",
-   "opened": "2026-12-04T01:33:49Z"
+   "opened": "2026-12-04T01:33:49Z",
+   "merged_by": "pr"
   },
   {
    "id": "request-body-text-types",
@@ -110418,13 +110419,13 @@
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/screen-sharing-secret-echo.md",
-   "state": "open",
+   "state": "merged",
    "pr": 21671,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/screen-sharing-secret-echo",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:46:20Z",
-   "updated": "2026-12-04T04:01:37Z",
+   "updated": "2026-12-04T12:43:32Z",
    "note": "",
    "advanced": "2026-12-04T04:01:37Z",
    "built": [
@@ -110511,7 +110512,8 @@
     }
    ],
    "opened": "2026-12-04T02:41:27Z",
-   "readied": "2026-12-04T02:41:53Z"
+   "readied": "2026-12-04T02:41:53Z",
+   "merged_by": "pr"
   },
   {
    "id": "frame-url-substring",
@@ -110985,13 +110987,13 @@
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/computer-doc-ids-scroll-press.md",
-   "state": "open",
+   "state": "merged",
    "pr": 21677,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/computer-doc-ids-scroll-press",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:57:38Z",
-   "updated": "2026-12-04T04:02:30Z",
+   "updated": "2026-12-04T12:43:32Z",
    "note": "",
    "built": [
     {
@@ -111159,7 +111161,8 @@
    ],
    "opened": "2026-12-04T03:44:20Z",
    "readied": "2026-12-04T03:44:46Z",
-   "advanced": "2026-12-04T04:01:49Z"
+   "advanced": "2026-12-04T04:01:49Z",
+   "merged_by": "pr"
   },
   {
    "id": "invalid-selector-with-timeout",
@@ -111614,13 +111617,13 @@
    "needs": [],
    "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
    "body": "bodies/app-name-invisible-chars.md",
-   "state": "open",
+   "state": "merged",
    "pr": 21655,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/app-name-invisible-chars",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:08:30Z",
-   "updated": "2026-12-04T02:45:19Z",
+   "updated": "2026-12-04T12:43:32Z",
    "note": "",
    "built": [
     {
@@ -111715,7 +111718,8 @@
      }
     }
    ],
-   "advanced": "2026-12-04T02:45:19Z"
+   "advanced": "2026-12-04T02:45:19Z",
+   "merged_by": "pr"
   },
   {
    "id": "tab-name-other-agent",
