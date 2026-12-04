@@ -110967,7 +110967,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/computer-doc-ids-scroll-press",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:57:38Z",
-   "updated": "2026-12-04T04:01:41Z",
+   "updated": "2026-12-04T04:01:49Z",
    "note": "",
    "built": [
     {
@@ -111134,7 +111134,8 @@
     }
    ],
    "opened": "2026-12-04T03:44:20Z",
-   "readied": "2026-12-04T03:44:46Z"
+   "readied": "2026-12-04T03:44:46Z",
+   "advanced": "2026-12-04T04:01:49Z"
   },
   {
    "id": "invalid-selector-with-timeout",
