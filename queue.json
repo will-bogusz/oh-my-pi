@@ -122043,5 +122043,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "app-name-invisible-chars",
+  "token": "d521eb9e8c4e4f0ba248e49947f7cf90",
+  "host": "MacBook-Pro",
+  "at": "2026-12-04T00:56:33Z"
  }
 }
