@@ -119008,12 +119008,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-04T00:06:48.756528Z",
+  "at": "2026-12-04T00:08:44.217091Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 0,
-   "left": 8
+   "used": 1,
+   "left": 7
   },
   "rows": [
    {
@@ -119173,9 +119173,11 @@
     "title": "fix(snapcompact,coding-agent): re-render a snapcompact archive in the frame shape of the model reading it",
     "action": "keep",
     "reasons": [],
-    "note": "",
+    "note": "accepted pair with #21647: Main for Will, 2026-12-03: rebuilt standalone on main; overlaps #19620 in session-maintenance.ts and the reader test (real textual conflict). Merged tree built and tested in both orders (502 pass each). Whichever lands first, the other rebases: keep #19620's snapcompactTextReserveTokens calling archiveTextTokens, keep snapcompactFrameCost for the dead-end rebuild.",
     "over": [],
-    "paired": [],
+    "paired": [
+     "#21647"
+    ],
     "blocked_by": [],
     "needs": [],
     "created": "2026-11-18T02:06:12Z"
@@ -119219,6 +119221,25 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-03T22:54:28Z"
+   },
+   {
+    "id": "snapcompact-deepseek-text",
+    "label": "#21647",
+    "number": 21647,
+    "state": "open",
+    "area": "snapcompact",
+    "priority": "P2",
+    "title": "fix(catalog,snapcompact,coding-agent): give DeepSeek V4.1 Flash its snapcompact archive as text",
+    "action": "keep",
+    "reasons": [],
+    "note": "accepted pair with #19620: Main for Will, 2026-12-03: rebuilt standalone on main; overlaps #19620 in session-maintenance.ts and the reader test (real textual conflict). Merged tree built and tested in both orders (502 pass each). Whichever lands first, the other rebases: keep #19620's snapcompactTextReserveTokens calling archiveTextTokens, keep snapcompactFrameCost for the dead-end rebuild.; tests-over: StackRework for Will, 2026-12-03: seven tests, each failing with exactly one distinct line reverted (negctl-3.log): reader switch, cold /compact baseline, pre-prompt estimate (both trigger sides), planner, re-render backstop, dead-end rebuild, retry fit; the independent reviewer found no duplicate branch",
+    "over": [],
+    "paired": [
+     "#19620"
+    ],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-04T00:06:45Z"
    },
    {
     "id": "snapcompact-shape-kdl",
@@ -119711,25 +119732,6 @@
     "created": "2026-11-11T07:04:56Z"
    },
    {
-    "id": "snapcompact-deepseek-text",
-    "label": "snapcompact-deepseek-text",
-    "number": null,
-    "state": "queued",
-    "area": "snapcompact",
-    "priority": "P2",
-    "title": "fix(catalog,snapcompact,coding-agent): give DeepSeek V4.1 Flash its snapcompact archive as text",
-    "action": "open",
-    "reasons": [],
-    "note": "accepted pair with #19620: Main for Will, 2026-12-03: rebuilt standalone on main; overlaps #19620 in session-maintenance.ts and the reader test (real textual conflict). Merged tree built and tested in both orders (502 pass each). Whichever lands first, the other rebases: keep #19620's snapcompactTextReserveTokens calling archiveTextTokens, keep snapcompactFrameCost for the dead-end rebuild.; tests-over: StackRework for Will, 2026-12-03: seven tests, each failing with exactly one distinct line reverted (negctl-3.log): reader switch, cold /compact baseline, pre-prompt estimate (both trigger sides), planner, re-render backstop, dead-end rebuild, retry fit; the independent reviewer found no duplicate branch",
-    "over": [],
-    "paired": [
-     "#19620"
-    ],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-11-18T04:50:59Z"
-   },
-   {
     "id": "snapcompact-shape-reader-identity",
     "label": "snapcompact-shape-reader-identity",
     "number": null,
@@ -119963,7 +119965,7 @@
      "conflicts with #19618 in docs/tools/computer.md",
      "conflicts with #19620 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19870 in docs/tools/computer.md, packages/coding-agent/test/tools/computer.test.ts",
-     "conflicts with snapcompact-deepseek-text in packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with #21647 in packages/coding-agent/src/session/session-maintenance.ts",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -119979,7 +119981,7 @@
      "#19618",
      "#19620",
      "#19870",
-     "snapcompact-deepseek-text"
+     "#21647"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -120120,11 +120122,11 @@
     "reasons": [
      "held: Will, 2026-11-02: account-broker cluster on hold for redesign (Codex flagged codex-auto-reset.ts over 9 rounds on #15128); do not open or advance",
      "conflicts with #19620 in packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with #21647 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19626 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in packages/ai/src/auth/health.ts, packages/ai/test/auth-storage-model-usage-health.test.ts",
      "conflicts with #19701 in docs/settings.md, packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with snapcompact-deepseek-text in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
     ],
     "note": "",
@@ -120132,11 +120134,11 @@
     "paired": [],
     "blocked_by": [
      "#19620",
+     "#21647",
      "#19623",
      "#19626",
      "#19700",
-     "#19701",
-     "snapcompact-deepseek-text"
+     "#19701"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -120249,6 +120251,23 @@
     ],
     "needs": [],
     "created": "2026-11-12T04:40:13Z"
+   },
+   {
+    "id": "app-name-invisible-chars",
+    "label": "app-name-invisible-chars",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": null,
+    "title": "fix(natives): open an app by name when its display name hides a direction mark",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-04T00:08:30Z"
    },
    {
     "id": "browser-missing-member-hints",
@@ -120451,7 +120470,7 @@
     "area": "browser",
     "priority": null,
     "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text",
-    "action": "open",
+    "action": "next-hour",
     "reasons": [],
     "note": "",
     "over": [],
@@ -120545,7 +120564,7 @@
     "action": "wait",
     "reasons": [
      "conflicts with #19620 in packages/coding-agent/src/session/session-maintenance.ts",
-     "conflicts with snapcompact-deepseek-text in packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/context-fits-model.test.ts",
+     "conflicts with #21647 in packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/context-fits-model.test.ts",
      "conflicts with main in packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/context-fits-model.test.ts"
     ],
     "note": "",
@@ -120553,7 +120572,7 @@
     "paired": [],
     "blocked_by": [
      "#19620",
-     "snapcompact-deepseek-text"
+     "#21647"
     ],
     "needs": [],
     "created": "2026-10-31T21:07:28Z"
@@ -120574,6 +120593,25 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T00:00:50Z"
+   },
+   {
+    "id": "webkit-action-refusal-reasons",
+    "label": "webkit-action-refusal-reasons",
+    "number": null,
+    "state": "queued",
+    "area": "browser",
+    "priority": null,
+    "title": "fix(coding-agent): said why WebKit and Tern refused a browser action",
+    "action": "held",
+    "reasons": [
+     "held: Main, 2026-12-03: awaiting the lane's model A/B (does the reason change what the agent does next); opens or stays held on that result"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-04T00:07:09Z"
    },
    {
     "id": "win-takeover-selection",
@@ -120717,7 +120755,7 @@
     "action": "wait",
     "reasons": [
      "conflicts with #19620 in packages/coding-agent/src/session/session-maintenance.ts",
-     "conflicts with snapcompact-deepseek-text in packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with #21647 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts"
     ],
     "note": "",
@@ -120725,7 +120763,7 @@
     "paired": [],
     "blocked_by": [
      "#19620",
-     "snapcompact-deepseek-text"
+     "#21647"
     ],
     "needs": [],
     "created": "2026-11-03T01:33:54Z"
@@ -120741,10 +120779,10 @@
     "action": "wait",
     "reasons": [
      "conflicts with #19620 in packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with #21647 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19623 in packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19626 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19701 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with snapcompact-deepseek-text in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/agent/src/compaction/messages.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-context.ts, packages/coding-agent/src/session/session-entries.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts, packages/tui/src/chat/compaction-summary-message.ts, packages/tui/test/compaction-divider.test.ts"
     ],
     "note": "",
@@ -120752,10 +120790,10 @@
     "paired": [],
     "blocked_by": [
      "#19620",
+     "#21647",
      "#19623",
      "#19626",
-     "#19701",
-     "snapcompact-deepseek-text"
+     "#19701"
     ],
     "needs": [],
     "created": "2026-10-20T23:41:41Z"
@@ -120859,8 +120897,8 @@
     "reasons": [
      "conflicts with #19620 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #21623 in packages/catalog/src/compat/rules/README.md",
+     "conflicts with #21647 in packages/catalog/src/compat/rules/README.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/context-fits-model.test.ts",
      "conflicts with #19880 in packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl",
-     "conflicts with snapcompact-deepseek-text in packages/catalog/src/compat/rules/README.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/context-fits-model.test.ts",
      "conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts, packages/coding-agent/test/model-registry.test.ts"
     ],
     "note": "",
@@ -120869,19 +120907,14 @@
     "blocked_by": [
      "#19620",
      "#21623",
-     "#19880",
-     "snapcompact-deepseek-text"
+     "#21647",
+     "#19880"
     ],
     "needs": [],
     "created": "2026-11-03T01:24:37Z"
    }
   ],
-  "drafts": [
-   {
-    "label": "#21647",
-    "created": "2026-12-04T00:06:45Z"
-   }
-  ],
+  "drafts": [],
   "parked": [
    {
     "label": "#16611",
