@@ -109825,8 +109825,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-missing-member-hints",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:02:05Z",
-   "updated": "2026-12-04T00:02:05Z",
-   "note": ""
+   "updated": "2026-12-04T00:04:16Z",
+   "note": "",
+   "hold": "Main, 2026-12-03: built and reviewed, not opened. Model replay (Haiku 5.5 + GPT-6.1 Sol, next cell after the failed call, run live) recovered 39/40 on main and 40/40 on the branch: at ceiling, no measured gain, and optional-chained calls (tab.snapshot?.()) now throw instead of falling through. Will's bar for this round is a measured net improvement; reopen only with a case where main's bare TypeError costs more than one cell."
   },
   {
    "id": "secure-field-readback-mask",

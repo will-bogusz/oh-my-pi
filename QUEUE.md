@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04 00:03Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04 00:04Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-03 23:57Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 11, conflict-held 17, stacked 12, held 17, parked 2, open PRs 19, queued since the last plan 5; merged 427, closed 46
+**Counts:** openable now 11, conflict-held 17, stacked 12, held 18, parked 2, open PRs 19, queued since the last plan 4; merged 427, closed 46
 
 ## Openable now (11)
 
@@ -61,7 +61,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | win-wpf-set-background | fix(natives): set WPF text boxes, sliders and combo boxes behind other windows | computer |  | 13d | win-wpf-press ([#20179](https://github.com/can1357/oh-my-pi/pull/20179)), win-uia-set-patterns ([#20178](https://github.com/can1357/oh-my-pi/pull/20178)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-set-background) |
 | devin-gemini-image-count-80 | fix(catalog): let Gemini on Devin's own host carry 80 images | catalog | P2 | 13d | snapcompact-frame-size-devin ([#21623](https://github.com/can1357/oh-my-pi/pull/21623)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-gemini-image-count-80) |
 
-## Held (17)
+## Held (18)
 
 | id | title | area | priority | age | hold | branch |
 |---|---|---|---|---|---|---|
@@ -82,6 +82,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | win-takeover-selection | fix(natives): keep the user's caret through a Windows takeover's hand-back | computer |  | 13d | Main, 2026-11-21: waits on a restack lane onto cut C via win-takeover-settle: needs the "person input since the takeover started" veto in its caret loops and a restack on the new restore code (cut C removed activity::check). Spec: WinTakeoverCut PLAN.md (d) and "What a/b need" | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-takeover-selection) |
 | iphone-mirror-scroll-unprimed | fix(natives): restore iPhone Mirroring scrolling after takeover taps | computer | P1 | 10d | Main, 2026-11-23: live run owed | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/iphone-mirror-scroll-unprimed) |
 | gateway-client-budgets | feat(ai,coding-agent): cap auth-gateway client spend with budgets | auth-gateway | P2 | 2d | Main for Will, 2026-11-30: superseded by the client reserve PR; dollars cannot meter unpriced routes | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-client-budgets) |
+| browser-missing-member-hints | fix(browser): named what to use when browser code calls a method tabs or pages lack | browser |  | 0h | Main, 2026-12-03: built and reviewed, not opened. Model replay (Haiku 5.5 + GPT-6.1 Sol, next cell after the failed call, run live) recovered 39/40 on main and 40/40 on the branch: at ceiling, no measured gain, and optional-chained calls (tab.snapshot?.()) now throw instead of falling through. Will's bar for this round is a measured net improvement; reopen only with a case where main's bare TypeError costs more than one cell. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-missing-member-hints) |
 
 ## Parked (2)
 
@@ -114,12 +115,11 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-04
 | [#21223](https://github.com/can1357/oh-my-pi/pull/21223) | gateway-client-reserve | feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve | auth-gateway | P2 | 2d | rebase; accepted pair with #19700: Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it; accepted pair with #19623: Main, 2026-11-30: #19623 only records why a session's account switched, beside the restriction this PR extends; combined form keeps both; whichever merges second rebases | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-client-reserve) |
 | [#21623](https://github.com/can1357/oh-my-pi/pull/21623) | snapcompact-frame-size-devin | fix(catalog,snapcompact): give Gemini 4 Carbon and Hydrogen on Devin 1568px snapcompact frames | snapcompact | P2 | 1h | keep; accepted pair with #19880: Main for Will, 2026-12-03: the frame-size axis and resolver are byte-identical to #19880's by design; snapcompact.ts idealShapeVariant and the catalog README conflict textually. Whichever merges first, the other rebases: keep the Devin Carbon/Hydrogen 1568 rule and #19880's table move, regenerate rules.json | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-frame-size-devin) |
 
-## Queued since the last plan (5)
+## Queued since the last plan (4)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
 | computer-doc-ids-scroll-press | docs(coding-agent): say computer window ids are strings | computer |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-doc-ids-scroll-press) |
 | invalid-selector-with-timeout | fix(browser): refuse an unparseable selector at once when a wait is given a timeout | browser |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/invalid-selector-with-timeout) |
 | text-selector-rendered | fix(coding-agent): match browser text/ selectors ignoring case and whitespace when the exact text matches nothing | browser |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-rendered) |
-| browser-missing-member-hints | fix(browser): named what to use when browser code calls a method tabs or pages lack | browser |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-missing-member-hints) |
 | secure-field-readback-mask | fix(natives): accept a macOS secure text field's own mask when setValue reads it back | computer |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/secure-field-readback-mask) |
