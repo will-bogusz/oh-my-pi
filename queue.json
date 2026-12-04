@@ -110577,7 +110577,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/relay-not-found-says-why",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:52:42Z",
-   "updated": "2026-12-04T01:16:41Z",
+   "updated": "2026-12-04T01:27:06Z",
    "note": "",
    "built": [
     {
@@ -110653,15 +110653,6 @@
      "host": "MacBook-Pro"
     },
     {
-     "with": "#21647",
-     "code": "3fa50e1aa334b49664435383e5b989b3e4dc2785",
-     "with_code": "fda87cc5e94cfda9bcc4e6c542cc771f7d790531",
-     "tip": "dbe0f7a9278dbb68f371539b7c26b289c138fca7",
-     "with_tip": "8904176bf5d7f85c71f7b11d97554bb23ffafb88",
-     "at": "2026-12-04T01:12:33Z",
-     "host": "MacBook-Pro"
-    },
-    {
      "with": "#21654",
      "code": "3fa50e1aa334b49664435383e5b989b3e4dc2785",
      "with_code": "00031faf41f7965f8d8762bfc58078d3778c59ea",
@@ -110704,6 +110695,15 @@
      "tip": "dbe0f7a9278dbb68f371539b7c26b289c138fca7",
      "with_tip": "dfe669f345bc394ccc5dc4e13863201c9fc03e56",
      "at": "2026-12-04T01:16:40Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21647",
+     "code": "3fa50e1aa334b49664435383e5b989b3e4dc2785",
+     "with_code": "904495a6a9bd920a1a6195feec9780cc504b57d2",
+     "tip": "dbe0f7a9278dbb68f371539b7c26b289c138fca7",
+     "with_tip": "5222d253b7fe4c102c248c7ac0213405feba59bc",
+     "at": "2026-12-04T01:27:02Z",
      "host": "MacBook-Pro"
     }
    ]
