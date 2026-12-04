@@ -111390,8 +111390,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/selector-miss-names-page",
    "host": "MacBook-Pro",
    "added": "2026-12-04T01:20:38Z",
-   "updated": "2026-12-04T01:20:38Z",
-   "note": ""
+   "updated": "2026-12-04T01:40:20Z",
+   "note": "",
+   "hold": "Main, 2026-12-04: built and reviewed, not opened. Harness A/B, three wrong-page shapes on omp's WebKit: Haiku 27 paired runs pass 27/27 vs 26/27, cells -0.48 [-1.04, 0.07], wall +0.9 s [-16.0, 17.4]; Sol 9 pairs 0.00 [-0.33, 0.33]: no measurable change (the model looks at the page after a miss on both arms). Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-miss-names-page/harness/runs/"
   },
   {
    "id": "selector-count-busy-page",
