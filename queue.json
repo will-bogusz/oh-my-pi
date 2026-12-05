@@ -108859,8 +108859,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/devin-gemini-image-count-80",
    "host": "MacBook-Pro",
    "added": "2026-11-20T22:18:48Z",
-   "updated": "2026-12-05T18:27:00Z",
-   "note": "StackRework, 2026-12-05: opened #21881 on main 5cab7d8349c (head adf3496962e) after #21623 merged; Brit's bdccb0f20c4 (fallback image budget) does not cover it. Reviewer (Sol) 2 passes, stamped needs-changes: body accuracy and GPT-on-Devin 60 row fixed; auth-reroute finding (customApiServerUrl gets 80 instead of 60) DECLINED BY DESIGN per Main 12-05 (same ruling as 11-21): every on-host Devin budget already follows the configured base URL, so a reroute gets #19619's 60 today and this changes the number, not the path; (b) would change pi-ai's budget-host choice for a case we cannot exercise (no account returning customApiServerUrl); exposure bounded (Gemini only, rerouted enterprise accounts, 12 MB byte budget binds first at 70 pages). If raised, answer with the first reason and offer (b) as a follow-up.",
+   "updated": "2026-12-05T18:27:11Z",
+   "note": "StackRework, 2026-12-05: #21881 open. roboomp P1 should-fix (class-wide 80 covers unmeasured Gemini lines) fixed in 56204cec3d3: rule names Carbon/Hydrogen/Neon + effort uids only, Flash row at 60; stale provider comment fixed; maintainer call answered top-level. Reviewer (Sol) delta ready, stamped. Auth-reroute finding declined by design per Main 12-05 (same as 11-21): budgets already follow the configured base URL so a reroute gets 60 today; the alternative changes pi-ai's budget-host choice for a case we cannot exercise; exposure bounded (12 MB byte budget binds at 70 pages). Offer it as a follow-up if a maintainer asks.",
    "kind": "fix",
    "built": [
     {
