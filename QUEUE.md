@@ -1,9 +1,9 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-05 09:23Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-05 09:37Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-05 09:22Z on MacBook-Pro; groups below are from it, states from the manifest)
+**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-05 09:36Z on goliath; groups below are from it, states from the manifest)
 **Counts:** openable now 2, conflict-held 18, stacked 12, held 23, parked 2, open PRs 27; merged 435, closed 47
 
 ## Openable now (2)
@@ -118,4 +118,4 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-05
 | [#21676](https://github.com/can1357/oh-my-pi/pull/21676) | tab-name-other-agent | fix(browser): refuse opening a tab name another agent holds | browser | P2 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/tab-name-other-agent) |
 | [#21678](https://github.com/can1357/oh-my-pi/pull/21678) | eval-log-visible | fix(coding-agent): show a cell's log() lines in eval results | eval | P2 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-log-visible) |
 | [#21724](https://github.com/can1357/oh-my-pi/pull/21724) | hidden-control-names-label | fix(browser): name the label of a hidden checkbox or radio when its click times out | browser | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/hidden-control-names-label) |
-| [#21795](https://github.com/can1357/oh-my-pi/pull/21795) | frame-miss-lists-frames | fix(coding-agent): list the page's frames when tab.frame() finds none | browser | P1 | 11h | keep; accepted pair with #21661: Main for Will, 2026-12-04: split of PR 21661, which keeps the URL-part matching decision and still carries the same listing code; combined form: 21661's diff is this one plus pickFrame/urlMatcher matching, so whichever merges second rebases onto the other with the shared hunks dropping out | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/frame-miss-lists-frames) |
+| [#21795](https://github.com/can1357/oh-my-pi/pull/21795) | frame-miss-lists-frames | fix(coding-agent): list the page's frames when tab.frame() finds none | browser | P1 | 12h | keep; accepted pair with #21661: Main for Will, 2026-12-04: split of PR 21661, which keeps the URL-part matching decision and still carries the same listing code; combined form: 21661's diff is this one plus pickFrame/urlMatcher matching, so whichever merges second rebases onto the other with the shared hunks dropping out | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/frame-miss-lists-frames) |
