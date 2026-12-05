@@ -112769,13 +112769,13 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-05T19:17:41Z",
+  "checked": "2026-12-05T19:48:29Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
-   "win-wpf-scroll-cap": {
-    "since": "2026-12-05T19:17:41Z",
-    "title": "fix(natives): refuse oversized WPF scrolls before sending input"
+   "win-wpf-click": {
+    "since": "2026-12-05T19:48:29Z",
+    "title": "fix(natives): click WPF controls behind other windows through their default action"
    },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
@@ -112916,7 +112916,8 @@
    21724,
    21880,
    21881,
-   21882
+   21882,
+   21893
   ],
   "post_merge": {
    "18632": {
@@ -113784,6 +113785,19 @@
     "kind": "openable",
     "id": "win-wpf-scroll-cap",
     "title": "fix(natives): refuse oversized WPF scrolls before sending input"
+   },
+   {
+    "at": "2026-12-05T19:48:29Z",
+    "kind": "openable",
+    "id": "win-wpf-click",
+    "title": "fix(natives): click WPF controls behind other windows through their default action"
+   },
+   {
+    "at": "2026-12-05T19:48:29Z",
+    "kind": "unopenable",
+    "id": "win-wpf-scroll-cap",
+    "title": "fix(natives): refuse oversized WPF scrolls before sending input",
+    "why": "opened as #21893"
    }
   ]
  },
@@ -122368,8 +122382,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-05T19:44:07.834333Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-05T19:48:30.025459Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 1,
@@ -123514,7 +123528,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
