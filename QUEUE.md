@@ -4,15 +4,14 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-05
 
 **Opening:** not paused
 **Ready budget:** 2 of 8 ready events used in the hour before the last plan, 6 left (plan of 2026-12-05 18:35Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 3, conflict-held 19, stacked 9, held 23, parked 1, open PRs 12; merged 452, closed 49
+**Counts:** openable now 2, conflict-held 19, stacked 9, held 23, parked 1, open PRs 13; merged 452, closed 49
 
-## Openable now (3)
+## Openable now (2)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | factory-droid-1100-pin | feat(catalog): identify Factory Droid requests as droid 1.10.0 | factory-droid |  | 22d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-1100-pin) |
 | devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog |  | 4d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
-| snapcompact-deepseek-switch-test | test(coding-agent): pin DeepSeek's text view over a re-render after a model switch | coding-agent | P3 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-deepseek-switch-test) |
 
 ## Conflict-held (19)
 
@@ -86,7 +85,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-05
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 17d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (12)
+## Open PRs (13)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -102,3 +101,4 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-05
 | [#21675](https://github.com/can1357/oh-my-pi/pull/21675) | text-selector-rendered | fix(coding-agent): match browser text/ selectors ignoring case and whitespace when the exact text matches nothing | browser | P2 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-rendered) |
 | [#21724](https://github.com/can1357/oh-my-pi/pull/21724) | hidden-control-names-label | fix(browser): name the label of a hidden checkbox or radio when its click times out | browser | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/hidden-control-names-label) |
 | [#21880](https://github.com/can1357/oh-my-pi/pull/21880) | snapcompact-neon-1568 | fix(catalog): give Gemini 4 Neon on Devin 1568px snapcompact frames | snapcompact | P2 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-neon-1568) |
+| [#21882](https://github.com/can1357/oh-my-pi/pull/21882) | snapcompact-deepseek-switch-test | test(coding-agent): pin DeepSeek's text view over a re-render after a model switch | coding-agent | P3 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-deepseek-switch-test) |

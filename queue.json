@@ -112649,13 +112649,13 @@
    "needs": [],
    "base": "5cab7d8349cc936c05a24c1882da55c96b9fee80",
    "body": "bodies/snapcompact-deepseek-switch-test.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 21882,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-switch-test",
    "host": "MacBook-Pro",
    "added": "2026-12-05T18:35:08Z",
-   "updated": "2026-12-05T18:38:52Z",
+   "updated": "2026-12-05T18:39:40Z",
    "note": "",
    "built": [
     {
@@ -112694,7 +112694,8 @@
      "at": "2026-12-05T18:38:48Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-05T18:39:40Z"
   }
  ],
  "watch": {
