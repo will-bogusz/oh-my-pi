@@ -112714,7 +112714,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-wpf-scroll-cap",
    "host": "MacBook-Pro",
    "added": "2026-12-05T18:53:40Z",
-   "updated": "2026-12-05T19:43:48Z",
+   "updated": "2026-12-05T19:44:08Z",
    "note": "",
    "built": [
     {
@@ -112727,7 +112727,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-05T19:43:48Z"
+   "opened": "2026-12-05T19:43:48Z",
+   "readied": "2026-12-05T19:44:08Z"
   },
   {
    "id": "computer-guide-first-reply",
