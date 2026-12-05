@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-05
 
 **Opening:** not paused
 **Ready budget:** 3 of 8 ready events used in the hour before the last plan, 5 left (plan of 2026-12-05 18:47Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 19, stacked 9, held 23, parked 1, open PRs 13, queued since the last plan 2; merged 452, closed 49
+**Counts:** openable now 2, conflict-held 19, stacked 9, held 22, parked 1, open PRs 13, queued since the last plan 2; merged 452, closed 50
 
 ## Openable now (2)
 
@@ -51,7 +51,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-05
 | observe-stable-ids | feat(browser): keep observe() ids stable across observations | browser | P2 | 24d | act-look-prompt | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-observe-stable-ids) |
 | factory-droid-1100-models | feat(catalog): add the Factory Droid models droid 1.10.0 serves | factory-droid |  | 22d | factory-droid-1100-pin | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-1100-models) |
 
-## Held (23)
+## Held (22)
 
 | id | title | area | priority | age | hold | branch |
 |---|---|---|---|---|---|---|
@@ -61,7 +61,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-05
 | iphone-mirror-scroll-distance | fix(natives): scroll iPhone Mirroring the whole distance asked for in the background | computer | P1 | 35d | needs one live iPhone Mirroring run on the restacked head (scroll both directions, distance vs the table; first scroll after a takeover activation); Main, 2026-11-22 | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/iphone-mirror-scroll-distance) |
 | browser-wait-text-regexp | fix(browser): accept a RegExp in waitForText, as waitForUrl does | browser | P2 | 25d | Main, 2026-12-03: four review rounds in a row found out-of-scope changes (legacy page.waitForFunction path, page/locator selector hints, backend internals reachable from tab.run, then frame-chain not-supported label + shared prompt advice sending Tern/cmux to an unsupported call); parked instead of a fifth patch; rebuild from main as a fresh small Chromium-only diff is Main's call (parked with #19542) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-wait-text-regexp) |
 | browser-wait-text-rendered | fix(browser): let a scoped waitForText match only text the page renders | browser | P2 | 25d | Main, 2026-12-03: four review rounds in a row found out-of-scope changes (legacy page.waitForFunction path, page/locator selector hints, backend internals reachable from tab.run, then frame-chain not-supported label + shared prompt advice sending Tern/cmux to an unsupported call); parked instead of a fifth patch; rebuild from main as a fresh small Chromium-only diff is Main's call (parked with #19542) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-wait-text-rendered) |
-| computer-guide-first-use | feat(coding-agent): send the computer guide with the first computer call | computer | P2 | 24d | Main, 2026-11-11: stays held until #18786 merges with the typed-message guide channel (design check replace); then one property on the computer prelude, drop the wrap variant, re-run its blind legs | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-guide-first-use) |
 | browser-cursor | feat(browser): draw the acting agent's cursor in OMP-driven tabs | browser | P2 | 24d | Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-cursor) |
 | desktop-cursor | feat(coding-agent,natives): show each agent's cursor where its computer input lands on macOS | coding-agent | P2 | 24d | Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check \| Main 2026-11-12: before it opens, the waiting-key-chord case with the cursor actually drawn (20 trials at a 20 s deadline; CursorDemo's cursor-on arm never drew one, and an early run on the combined tree returned 'Cancelled, input may be partial' 11/11, unexplained), on the polished branch will/desktop-cursor-polish. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/desktop-cursor) |
 | win-type-insert | feat(natives): insert typed text into a focused Windows multi-line edit control | computer | P2 | 23d | Main, 2026-11-12: proposal; opens only after entry A merges and Will has seen the body | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-type-insert) |

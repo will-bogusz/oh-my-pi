@@ -77677,14 +77677,14 @@
    ],
    "base": "587f6a295787619384743711852c8f926ec03cc2",
    "body": "bodies/computer-guide-first-use.md",
-   "state": "queued",
+   "state": "closed",
    "pr": null,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/computer-guide-first-use",
    "host": "MacBook-Pro",
    "added": "2026-11-10T19:53:35Z",
-   "updated": "2026-11-11T17:43:32Z",
-   "note": "",
+   "updated": "2026-12-05T18:55:46Z",
+   "note": "superseded by computer-guide-first-reply (rebuild on 5cab7d8349c, QueueSixtyFive 2026-12-05); old commits in tag backup/computer-guide-first-use-e10960b and ~/tmp/oh-my-pi/queuesixtyfive/GuideFirstUse/old-branch.bundle; fork branch will/computer-guide-first-use kept",
    "hold": "Main, 2026-11-11: stays held until #18786 merges with the typed-message guide channel (design check replace); then one property on the computer prelude, drop the wrap variant, re-run its blind legs"
   },
   {
