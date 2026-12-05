@@ -112778,13 +112778,13 @@
    "needs": [],
    "base": "0c829830874b67f7e2a7759126e42890ca4d44c3",
    "body": "bodies/win-wpf-click.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 21900,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-wpf-click",
    "host": "MacBook-Pro",
    "added": "2026-12-05T19:43:54Z",
-   "updated": "2026-12-05T20:25:20Z",
+   "updated": "2026-12-05T20:26:11Z",
    "note": "",
    "built": [
     {
@@ -112814,7 +112814,8 @@
      "at": "2026-12-05T20:25:16Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-05T20:26:11Z"
   },
   {
    "id": "win-takeover-held-release",
