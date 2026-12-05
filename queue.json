@@ -112438,14 +112438,14 @@
    "needs": [],
    "base": "2759e3b66652004b938b0b3c61384a091ef64818",
    "body": "bodies/tab-name-unrelated-agent.md",
-   "state": "queued",
+   "state": "closed",
    "pr": null,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/tab-name-unrelated-agent",
    "host": "MacBook-Pro",
    "added": "2026-12-04T20:12:38Z",
-   "updated": "2026-12-04T20:14:39Z",
-   "note": "On open: add to #21676's stored body (bodies/tab-name-other-agent.md) and published body (scripts/pr-body 21676) under Why: 'Related: #<new> carries the refusal of unrelated agents on its own; this PR rebases down to the parent and subagent rules once that merges.'",
+   "updated": "2026-12-05T23:23:52Z",
+   "note": "Main, 2026-12-05: moot. PR 21676 merged whole on 12-05 (v19.4.5), so the split of its sibling refusal has nothing left to carry.",
    "rebases_after": [
     21676
    ],
