@@ -112579,6 +112579,24 @@
    "opened": "2026-12-04T21:33:48Z",
    "readied": "2026-12-04T21:34:17Z",
    "merged_by": "pr"
+  },
+  {
+   "id": "snapcompact-neon-1568",
+   "branch": "will/snapcompact-neon-1568",
+   "title": "fix(catalog): give Gemini 4 Neon on Devin 1568px snapcompact frames",
+   "area": "snapcompact",
+   "priority": "P2",
+   "needs": [],
+   "base": "aa7699eb33355ecdbee53d8368e4d5fb2dce79e4",
+   "body": "bodies/snapcompact-neon-1568.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-neon-1568",
+   "host": "MacBook-Pro",
+   "added": "2026-12-05T18:07:52Z",
+   "updated": "2026-12-05T18:07:52Z",
+   "note": ""
   }
  ],
  "watch": {
