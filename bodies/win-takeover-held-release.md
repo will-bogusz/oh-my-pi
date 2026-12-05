@@ -6,7 +6,7 @@ A button or modifier observed held within the final 5 s before admission expires
 
 ## Why
 
-The last poll could see only a release dated after the deadline and forget that held input had prevented admission. Keeping the most recent held observation avoids treating that as a deadline-only `Timeout`.
+The last poll could see only a release dated after the deadline and forget that held input had prevented admission. Keeping the most recent held observation avoids treating that as a deadline-only `Timeout`. Input seen before the deadline keeps its existing message; only a button or modifier observed held before the deadline and released before the final poll changes a deadline-only `Timeout` into `UserIntervened`.
 
 Related: #20019, shipped in v19.4.5. This does not add interruption of a running takeover.
 
@@ -28,4 +28,4 @@ Review first: the held observation must expire after the quiet interval, rather 
 
 - [ ] `bun check` passes
 - [x] Tested locally
-- [ ] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
+- [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
