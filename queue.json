@@ -112802,7 +112802,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-takeover-held-release",
    "host": "MacBook-Pro",
    "added": "2026-12-05T19:51:10Z",
-   "updated": "2026-12-05T20:09:14Z",
+   "updated": "2026-12-05T20:09:37Z",
    "note": "",
    "line_loss_overrides": [
     {
@@ -112838,7 +112838,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-05T20:09:14Z"
+   "opened": "2026-12-05T20:09:14Z",
+   "readied": "2026-12-05T20:09:37Z"
   }
  ],
  "watch": {
