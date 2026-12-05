@@ -112655,7 +112655,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-switch-test",
    "host": "MacBook-Pro",
    "added": "2026-12-05T18:35:08Z",
-   "updated": "2026-12-05T18:39:40Z",
+   "updated": "2026-12-05T18:40:01Z",
    "note": "",
    "built": [
     {
@@ -112695,7 +112695,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-05T18:39:40Z"
+   "opened": "2026-12-05T18:39:40Z",
+   "readied": "2026-12-05T18:40:00Z"
   }
  ],
  "watch": {
