@@ -72468,13 +72468,13 @@
    "needs": [],
    "base": "fc690c544c205744005b58e890d0592726500290",
    "body": "bodies/browser-wait-predicate.md",
-   "state": "open",
+   "state": "closed",
    "pr": 19542,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-predicate",
    "host": "MacBook-Pro",
    "added": "2026-11-10T15:45:44Z",
-   "updated": "2026-12-03T16:16:48Z",
+   "updated": "2026-12-05T18:01:39Z",
    "note": "Follow-up (Main, 2026-12-03): Tern/cmux tab.waitForFunction parity. #19542 cut to Chromium only after three review rounds each found an out-of-scope Tern/cmux change (legacy page.waitForFunction eval path; page/locator selector-misuse hints; backend internals reachable from tab.run). A parity PR must keep page.*/locator paths on main's code and keep helpers private. No branch.\nREBUILD SPEC (Main, 2026-12-03, QueueSixtyOne; rebuild later, not by QS61; draft stays at pushed head 6a85c2ebf85, close/reuse is Will's call). Evidence kept: ~/tmp/oh-my-pi/queuesixtyone/reviews-19542/ (cut d3f359dceca bundle, reviewer transcript with 3 verdicts, analyst report, cut body draft).\nShape: ONE commit off current main, Chromium tabs and frames only, ~300-350 lines.\n1. First, list every backend's dispatch with file:line: chromium (managed), relay Chrome, webkit / app \"own\", tern, cmux; for each, how a direct tool-surface call and a guest tab.run call reach the tab/frame object.\n2. Code: queries.ts waitForPagePredicate (one page-side wrapper in the frame's main world); tab-worker.ts tab.waitForFunction + the function-valued selector-wait misuse hint, both Chromium only; frames.ts frame.waitForFunction; tab-call.ts allowlist; in-process-run.ts gate before direct dispatch naming tab. or frame. by the call chain (\"<tab|frame>.waitForFunction() is not supported on the <backend> backend\"); prelude.js/py pass strings. Tern/cmux backend files and tests zero diff (their public waitForFunction is main's page-facade helper, reachable from guest tab.run).\n3. Prompt line 82 keeps main's sentence (\"wait on a page condition with page.waitForFunction(fn) inside tab.run\") and adds the Chromium-tab alternative; no backend template var exists (only {% if act %}). docs/tools/browser.md and CHANGELOG say Chromium tabs.\n4. Tests: browser-queries predicate rows (truthy, JSON-less truthy value -> true, timeout text, throw, navigation); one browser-nav-frames-dialogs frame row; one browser-tab-timeouts budget row; browser-in-process-run rows: tab. and frame. not-supported labels on Tern and cmux, guest tab.run statement-body waitForFunction unchanged on both.\n5. Evidence that carries over: model trial table (Chromium headless, GPT-6.1 Sol + Haiku 5.5, 4/arm) and the 106 hand-written loops / 32 attempts (16 failed) session counts. Everything else re-measured on the new head; fresh review from the start.\nChecklist (out-of-scope classes the four reviews found): (a) legacy page.waitForFunction inside tab.run rerouted through the new evaluator (statement bodies broke on Tern/cmux); (b) page/locator selector-misuse hints on Tern/cmux changed via shared tab waits; (c) backend internals (waitForFunctionIn/pollFunction/waitForPageFunction) reachable from guest tab.run; (d) gate checking only the leaf method mislabels frame chains; (e) shared prompt/docs advice pointing Tern/cmux users at a call their backend rejects.",
    "advanced": "2026-12-03T16:07:46Z",
    "line_loss_overrides": [
@@ -105121,13 +105121,13 @@
    "needs": [],
    "base": "142a6b685f27b9d65d891ff143003d793d6cfa86",
    "body": "bodies/snapcompact-shape-kdl.md",
-   "state": "open",
+   "state": "merged",
    "pr": 19880,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-shape-kdl",
    "host": "MacBook-Pro",
    "added": "2026-11-18T00:47:39Z",
-   "updated": "2026-12-05T09:21:50Z",
+   "updated": "2026-12-05T18:01:39Z",
    "note": "StackRework, 2026-12-05: rebased onto 142a6b685f2 (v19.4.4), rules.json regenerated, CHANGELOG under Unreleased; head 2003f6a73a6, MERGEABLE. Census 12-05 (census-1205): 7,512 targets, 0 diffs with configured shape (7,429), 48 without = stale Devin Fusion cache rows. Tests: catalog+snapcompact+affected+coding-agent snapcompact/compaction 2,442 pass, 7 skip, 0 fail.",
    "kind": "proposal",
    "line_loss_overrides": [
@@ -105392,7 +105392,8 @@
     }
    ],
    "opened": "2026-11-20T17:58:37Z",
-   "readied": "2026-11-20T17:59:01Z"
+   "readied": "2026-11-20T17:59:01Z",
+   "merged_by": "content"
   },
   {
    "id": "snapcompact-shape-reader-identity",
@@ -105423,13 +105424,13 @@
    "needs": [],
    "base": "142a6b685f27b9d65d891ff143003d793d6cfa86",
    "body": "bodies/snapcompact-deepseek-text.md",
-   "state": "open",
+   "state": "merged",
    "pr": 21647,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-text",
    "host": "MacBook-Pro",
    "added": "2026-11-18T04:50:59Z",
-   "updated": "2026-12-05T09:22:29Z",
+   "updated": "2026-12-05T18:01:39Z",
    "note": "StackRework, 2026-12-05: rebased onto 142a6b685f2 (v19.4.4), rules.json regenerated, CHANGELOGs under Unreleased; head 1dfd99bb215 (code unchanged from 0e3e69eb235), MERGEABLE. Tests 2,546 pass, 7 skip, 0 fail. Pair with #19620 rebuilt both orders (506 pass, 5 skip each; snapcompact 167; catalog 1,822); merged with #19880 and #21623 built (2,433 pass each).",
    "kind": "fix",
    "rebases_after": [
@@ -105617,7 +105618,8 @@
      "note": "StackRework for Will, 2026-12-04: rounds 7-10 were further per-site accounting fixes for the text reader (fixed) and two safe-direction/placement findings (declined); design holds, no more code pushes planned",
      "ref": "/Users/viathebrink/tmp/oh-my-pi/snapcompact-deepseek-text/design-check.md"
     }
-   ]
+   ],
+   "merged_by": "content"
   },
   {
    "id": "snapcompact-carbon-1568",
@@ -109739,13 +109741,13 @@
    "needs": [],
    "base": "142a6b685f27b9d65d891ff143003d793d6cfa86",
    "body": "bodies/snapcompact-frame-size-devin.md",
-   "state": "open",
+   "state": "merged",
    "pr": 21623,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-frame-size-devin",
    "host": "MacBook-Pro",
    "added": "2026-12-03T22:41:58Z",
-   "updated": "2026-12-05T09:21:54Z",
+   "updated": "2026-12-05T18:01:39Z",
    "note": "StackRework, 2026-12-05: rebased onto 142a6b685f2, rules.json regenerated; head 443361fdc1f, MERGEABLE. Body: Carbon now all 3 archives (.924 -> 1.000, +.076 [+.038, +.120], ids .78 -> 1.00, $0.62 vs $1.04), supersedes the 107-question figures in the 12-03 top-level comment. Tests 2,442 pass. Merged with #19620 and #21647 built (2,416 / 2,433 pass).",
    "kind": "fix",
    "rebases_after": [
@@ -109767,7 +109769,8 @@
    ],
    "opened": "2026-12-03T22:54:29Z",
    "readied": "2026-12-03T22:55:00Z",
-   "advanced": "2026-12-05T09:17:18Z"
+   "advanced": "2026-12-05T09:17:18Z",
+   "merged_by": "content"
   },
   {
    "id": "playwright-chain-selector",
