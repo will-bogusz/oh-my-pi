@@ -122624,7 +122624,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-05T23:47:20.449284Z",
+  "at": "2026-12-05T23:48:22.455785Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -124007,6 +124007,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-11-30T21:19:07Z"
+   },
+   {
+    "id": "windows-session-read",
+    "label": "windows-session-read",
+    "number": null,
+    "state": "queued",
+    "area": "other",
+    "priority": null,
+    "title": "perf(coding-agent): load large sessions faster on Windows",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-05T23:48:08Z"
    },
    {
     "id": "wire-delta-count",
