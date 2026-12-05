@@ -122310,6 +122310,13 @@
     "at": "2026-12-05T19:17:34Z",
     "host": "goliath"
    }
+  },
+  "411c05fc9fe3fa636b7dd3cc754a103087a81f7e": {
+   "windows": {
+    "sha": "db20c5ed4d2eb7d28cafcd0b62d372a3fcd5e32b",
+    "at": "2026-12-05T19:37:27Z",
+    "host": "goliath"
+   }
   }
  },
  "plan": {
