@@ -10,7 +10,7 @@ I raised the image count for Gemini 4 Carbon, Hydrogen and Neon on Devin's own h
 | `main` (1568 px, 60 images) | 60 | 10.2 MB | 1.13M (192k dropped) |
 | this PR (1568 px, 80 images) | 70 | 11.9 MB | all 1.32M |
 
-This archive fits in 70 pages at 11.9 MB, under the unchanged 12 MB frame byte budget, so it never reaches 80. Neon stays on 2048 px pages (41) on `main`; #21880 puts it on 1568 px pages, where it draws the same 60 pages as Carbon so the same 70 apply (same frames, same text).
+This archive fits in 70 pages at 11.9 MB, under the unchanged 12 MB frame byte budget, so it never reaches 80. Neon stays on 2048 px pages (41) on `main`; With #21880 (open) it moves to 1568 px pages and goes 60 → 70 the same way (reproduced offline).
 
 It is one rule in `providers/devin.kdl`: `official-image-count-budget 80` for those three lines and their effort uids on Devin's own endpoint. Other Gemini lines (Flash, Pro, Argon) were not tried past 60 and keep it, as do other Devin models; Claude keeps 20, a custom base URL 40.
 
@@ -35,4 +35,4 @@ Non-goals: going past 80, where snapcompact's own `MAX_FRAMES_DEFAULT` binds as 
 
 - [ ] `bun check` passes
 - [x] Tested locally
-- [ ] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
+- [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
