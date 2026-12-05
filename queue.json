@@ -112634,7 +112634,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-neon-1568",
    "host": "MacBook-Pro",
    "added": "2026-12-05T18:07:52Z",
-   "updated": "2026-12-05T18:17:15Z",
+   "updated": "2026-12-05T18:27:22Z",
    "note": "StackRework, 2026-12-05: opened #21880 (head f963dddad61 incl. CHANGELOG link). Reviewer (Sol) ready after 3 passes (body scoped to dense pages, wire-API boundary, raw Neon uids + Google Neon in test), stamped. Codex clean on first head; roboomp P2 maintainer-call answered top-level (issuecomment-7442987436).",
    "kind": "fix",
    "opened": "2026-12-05T18:08:58Z",
