@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-05
 
 **Opening:** not paused
 **Ready budget:** 3 of 8 ready events used in the hour before the last plan, 5 left (plan of 2026-12-05 18:47Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 19, stacked 9, held 22, parked 1, open PRs 13, queued since the last plan 2; merged 452, closed 50
+**Counts:** openable now 2, conflict-held 19, stacked 9, held 23, parked 1, open PRs 13, queued since the last plan 1; merged 452, closed 50
 
 ## Openable now (2)
 
@@ -48,10 +48,10 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-05
 | gemma-tokenizer | feat(natives,catalog): count Gemini in the Gemma vocabulary | catalog |  | 32d | token-count-policy | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gemma-tokenizer) |
 | encoded-prefix-count | fix(ai,agent,tui,coding-agent): count the system prompt and tools as the provider request encodes them | other |  | 32d | token-count-policy, wire-delta-count | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/encoded-prefix-count) |
 | act-look-prompt | docs(browser): teach acting and looking in one Eval cell without sleeps | browser | P2 | 25d | settle-reads ([#19633](https://github.com/can1357/oh-my-pi/pull/19633)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-act-look-prompt) |
-| observe-stable-ids | feat(browser): keep observe() ids stable across observations | browser | P2 | 24d | act-look-prompt | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-observe-stable-ids) |
+| observe-stable-ids | feat(browser): keep observe() ids stable across observations | browser | P2 | 25d | act-look-prompt | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-observe-stable-ids) |
 | factory-droid-1100-models | feat(catalog): add the Factory Droid models droid 1.10.0 serves | factory-droid |  | 22d | factory-droid-1100-pin | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-1100-models) |
 
-## Held (22)
+## Held (23)
 
 | id | title | area | priority | age | hold | branch |
 |---|---|---|---|---|---|---|
@@ -77,6 +77,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-05
 | selector-miss-names-page | fix(browser): name the page in errors for a selector that matches nothing | browser |  | 1d | Main, 2026-12-04: built and reviewed, not opened. Harness A/B, three wrong-page shapes on omp's WebKit: Haiku 27 paired runs pass 27/27 vs 26/27, cells -0.48 [-1.04, 0.07], wall +0.9 s [-16.0, 17.4]; Sol 9 pairs 0.00 [-0.33, 0.33]: no measurable change (the model looks at the page after a miss on both arms). Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-miss-names-page/harness/runs/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/selector-miss-names-page) |
 | selector-count-busy-page | fix(browser): say the page did not answer when a timed-out action's match count gets no reply | browser |  | 1d | Main, 2026-12-04: built and reviewed, not opened. Harness A/B on a page with a busy main thread (Chromium): Haiku 9 paired runs, 9/9 pass both arms, cells -0.11 [-0.33, 0.00], no evaluate/clickAt fallback on either arm; Sol leg lost to Codex capacity. No measurable change. Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-count-busy-page/harness/runs/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/selector-count-busy-page) |
 | tab-name-unrelated-agent | fix(browser): refuse opening a tab name an unrelated agent holds | browser |  | 22h | Main, 2026-12-04: built and reviewed, not opened. rank-forecast on tip 26f40edb7c says p2 3 of 3: refusing a sibling's same-name open that reuses the tab on main is itself the contract change, so splitting it from PR 21676 would add a second P2 in conflict with the first rather than a P1. Open only if Will or the maintainer wants the refusal without the parent/subagent rules. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/tab-name-unrelated-agent) |
+| computer-guide-first-reply | feat(coding-agent): send the computer guide with the first computer call | computer | P2 | 0h | Main, 2026-12-05: not opened. (1) The September case (a wasted first step reading the doc) is gone, since main inlines the guide; what is left is a token trade. (2) Arm B: without a new model-facing line the first call fails 9/10 on Haiku, so the description carries load, and the fix rests on one sentence sampled on one model at n=10. (3) Cost goes the wrong way for sessions that use the tool (~1.5x on a short desktop task: a cache write per conversation vs a shared cached prefix); the saving for sessions that never call computer is cache-read tokens. (4) A default change with a Breaking line and a P2 forecast is the shape that waits. Reopen only if a maintainer moves the computer guide to the first-call channel or asks for it, then with Sol and Gemini samples and the post-review fixes re-reviewed. A/B: ~/tmp/oh-my-pi/queuesixtyfive/GuideFirstUse/ab/RESULTS.md | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-guide-first-reply) |
 
 ## Parked (1)
 
@@ -102,9 +103,8 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-05
 | [#21880](https://github.com/can1357/oh-my-pi/pull/21880) | snapcompact-neon-1568 | fix(catalog): give Gemini 4 Neon on Devin 1568px snapcompact frames | snapcompact | P2 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-neon-1568) |
 | [#21882](https://github.com/can1357/oh-my-pi/pull/21882) | snapcompact-deepseek-switch-test | test(coding-agent): pin DeepSeek's text view over a re-render after a model switch | coding-agent | P0 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-deepseek-switch-test) |
 
-## Queued since the last plan (2)
+## Queued since the last plan (1)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
 | win-wpf-scroll-cap | fix(natives): refuse oversized WPF scrolls before sending input | computer | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-scroll-cap) |
-| computer-guide-first-reply | feat(coding-agent): send the computer guide with the first computer call | computer | P2 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-guide-first-reply) |
