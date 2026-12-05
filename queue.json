@@ -112752,7 +112752,7 @@
   {
    "id": "win-wpf-click",
    "branch": "will/win-wpf-click",
-   "title": "fix(natives): click WPF controls behind other windows through their default action",
+   "title": "fix(natives): click WPF buttons behind other windows through their default action",
    "area": "computer",
    "priority": null,
    "needs": [],
@@ -112764,7 +112764,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-wpf-click",
    "host": "MacBook-Pro",
    "added": "2026-12-05T19:43:54Z",
-   "updated": "2026-12-05T19:43:54Z",
+   "updated": "2026-12-05T20:01:19Z",
    "note": ""
   },
   {
