@@ -112639,6 +112639,24 @@
    "kind": "fix",
    "opened": "2026-12-05T18:08:58Z",
    "readied": "2026-12-05T18:09:19Z"
+  },
+  {
+   "id": "snapcompact-deepseek-switch-test",
+   "branch": "will/snapcompact-deepseek-switch-test",
+   "title": "test(coding-agent): pin DeepSeek's text view over a re-render after a model switch",
+   "area": "coding-agent",
+   "priority": "P3",
+   "needs": [],
+   "base": "5cab7d8349cc936c05a24c1882da55c96b9fee80",
+   "body": "bodies/snapcompact-deepseek-switch-test.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-switch-test",
+   "host": "MacBook-Pro",
+   "added": "2026-12-05T18:35:08Z",
+   "updated": "2026-12-05T18:35:08Z",
+   "note": ""
   }
  ],
  "watch": {
