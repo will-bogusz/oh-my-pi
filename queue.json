@@ -112601,10 +112601,14 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-05T17:14:33Z",
+  "checked": "2026-12-05T18:15:41Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
+   "devin-gemini-image-count-80": {
+    "since": "2026-12-05T18:15:41Z",
+    "title": "fix(catalog): let Gemini on Devin's own host carry 80 images"
+   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -112636,37 +112640,11 @@
      "packages/coding-agent/src/session/agent-session.ts"
     ]
    },
-   "#19880": {
-    "since": "2026-12-05T11:07:40Z",
-    "title": "refactor(catalog,snapcompact): move snapcompact frame shapes into catalog rules",
-    "files": [
-     "packages/catalog/src/compat/rules/providers/snapcompact-shape.kdl"
-    ]
-   },
-   "#21647": {
-    "since": "2026-12-05T11:07:40Z",
-    "title": "fix(catalog,snapcompact,coding-agent): give DeepSeek V4.1 Flash its snapcompact archive as text",
-    "files": [
-     "packages/coding-agent/src/session/session-maintenance.ts",
-     "packages/coding-agent/test/agent-session-snapcompact-frame-dead-end.test.ts",
-     "packages/coding-agent/test/agent-session-snapcompact-reader.test.ts",
-     "packages/coding-agent/test/agent-session-snapcompact-trigger-room.test.ts"
-    ]
-   },
    "#21223": {
     "since": "2026-12-03T01:56:44Z",
     "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
     "files": [
      "packages/ai/src/auth/usage-report.ts"
-    ]
-   },
-   "#21623": {
-    "since": "2026-12-05T11:07:40Z",
-    "title": "fix(catalog,snapcompact): give Gemini 4 Carbon and Hydrogen on Devin 1568px snapcompact frames",
-    "files": [
-     "packages/catalog/src/compat/axes.ts",
-     "packages/catalog/src/compat/rules/README.md",
-     "packages/snapcompact/src/snapcompact.ts"
     ]
    },
    "#21661": {
@@ -112764,13 +112742,11 @@
    19633,
    19700,
    19701,
-   19880,
    21223,
-   21623,
-   21647,
    21661,
    21675,
-   21724
+   21724,
+   21880
   ],
   "post_merge": {
    "18632": {
@@ -113619,6 +113595,12 @@
      "packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts"
     ]
+   },
+   {
+    "at": "2026-12-05T18:15:41Z",
+    "kind": "openable",
+    "id": "devin-gemini-image-count-80",
+    "title": "fix(catalog): let Gemini on Devin's own host carry 80 images"
    }
   ]
  },
@@ -122270,12 +122252,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-05T18:08:47.535484Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-05T18:15:42.312437Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 0,
-   "left": 8
+   "used": 1,
+   "left": 7
   },
   "rows": [
    {
@@ -122364,6 +122346,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T03:40:19Z"
+   },
+   {
+    "id": "snapcompact-neon-1568",
+    "label": "#21880",
+    "number": 21880,
+    "state": "open",
+    "area": "snapcompact",
+    "priority": "P2",
+    "title": "fix(catalog): give Gemini 4 Neon on Devin 1568px snapcompact frames",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-05T18:08:57Z"
    },
    {
     "id": "account-switch-reason",
@@ -122612,7 +122611,7 @@
     "title": "fix(catalog): let Gemini on Devin's own host carry 80 images",
     "action": "open",
     "reasons": [],
-    "note": "advance first",
+    "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [],
@@ -122796,23 +122795,6 @@
     "created": "2026-11-11T07:04:56Z"
    },
    {
-    "id": "snapcompact-neon-1568",
-    "label": "snapcompact-neon-1568",
-    "number": null,
-    "state": "queued",
-    "area": "snapcompact",
-    "priority": "P2",
-    "title": "fix(catalog): give Gemini 4 Neon on Devin 1568px snapcompact frames",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-05T18:07:52Z"
-   },
-   {
     "id": "snapcompact-shape-reader-identity",
     "label": "snapcompact-shape-reader-identity",
     "number": null,
@@ -122822,14 +122804,14 @@
     "title": "fix(catalog): give snapcompact readers their lead model's frame shape",
     "action": "wait",
     "reasons": [
-     "conflicts with snapcompact-neon-1568 in packages/snapcompact/test/snapcompact.test.ts",
+     "conflicts with #21880 in packages/snapcompact/test/snapcompact.test.ts",
      "conflicts with main in packages/catalog/src/compat/rules/providers/snapcompact-shape.kdl, packages/snapcompact/test/snapcompact.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "snapcompact-neon-1568"
+     "#21880"
     ],
     "needs": [],
     "created": "2026-11-18T00:48:33Z"
@@ -123415,7 +123397,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
