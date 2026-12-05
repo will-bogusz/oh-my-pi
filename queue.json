@@ -112579,7 +112579,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-05T12:08:47Z",
+  "checked": "2026-12-05T12:39:37Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -112626,7 +112626,9 @@
     "title": "fix(catalog,snapcompact,coding-agent): give DeepSeek V4.1 Flash its snapcompact archive as text",
     "files": [
      "packages/coding-agent/src/session/session-maintenance.ts",
-     "packages/coding-agent/test/agent-session-snapcompact-reader.test.ts"
+     "packages/coding-agent/test/agent-session-snapcompact-frame-dead-end.test.ts",
+     "packages/coding-agent/test/agent-session-snapcompact-reader.test.ts",
+     "packages/coding-agent/test/agent-session-snapcompact-trigger-room.test.ts"
     ]
    },
    "#21223": {
@@ -122252,7 +122254,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-05T12:08:48.118475Z",
+  "at": "2026-12-05T12:39:38.010810Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -122342,7 +122344,7 @@
     "title": "fix(catalog,snapcompact,coding-agent): give DeepSeek V4.1 Flash its snapcompact archive as text",
     "action": "rebase",
     "reasons": [
-     "conflicts with main in packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-snapcompact-reader.test.ts"
+     "conflicts with main in packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-snapcompact-frame-dead-end.test.ts, packages/coding-agent/test/agent-session-snapcompact-reader.test.ts, packages/coding-agent/test/agent-session-snapcompact-trigger-room.test.ts"
     ],
     "note": "tests-over: StackRework for Will, 2026-12-03: seven tests, each failing with exactly one distinct line reverted (negctl-3.log): reader switch, cold /compact baseline, pre-prompt estimate (both trigger sides), planner, re-render backstop, dead-end rebuild, retry fit; the independent reviewer found no duplicate branch",
     "over": [],
