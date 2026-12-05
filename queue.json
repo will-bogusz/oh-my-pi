@@ -112698,6 +112698,24 @@
    "opened": "2026-12-05T18:39:40Z",
    "readied": "2026-12-05T18:40:00Z",
    "advanced": "2026-12-05T18:43:58Z"
+  },
+  {
+   "id": "win-wpf-scroll-cap",
+   "branch": "will/win-wpf-scroll-cap",
+   "title": "fix(natives): refuse oversized WPF scrolls before sending input",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [],
+   "base": "5cab7d8349cc936c05a24c1882da55c96b9fee80",
+   "body": "bodies/win-wpf-scroll-cap.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-wpf-scroll-cap",
+   "host": "MacBook-Pro",
+   "added": "2026-12-05T18:53:40Z",
+   "updated": "2026-12-05T18:53:40Z",
+   "note": ""
   }
  ],
  "watch": {
