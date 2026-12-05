@@ -105114,7 +105114,7 @@
    "area": "snapcompact",
    "priority": "P2",
    "needs": [],
-   "base": "87ea32eaa973576026bea712bd74f838e0405cb5",
+   "base": "142a6b685f27b9d65d891ff143003d793d6cfa86",
    "body": "bodies/snapcompact-shape-kdl.md",
    "state": "open",
    "pr": 19880,
@@ -105122,7 +105122,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-shape-kdl",
    "host": "MacBook-Pro",
    "added": "2026-11-18T00:47:39Z",
-   "updated": "2026-12-03T23:35:03Z",
+   "updated": "2026-12-05T09:17:09Z",
    "note": "StackRework, 2026-12-03: rebased onto d99984859cd (head c0af0364563; rules.json regenerated, CHANGELOGs back under Unreleased), census 7,475 targets: 0 diffs with configured shape, 7,427 without (48 stale Fusion cache rows). Body points at #21623 (standalone frame-size axis, paired). MERGEABLE.",
    "kind": "proposal",
    "line_loss_overrides": [
@@ -105374,7 +105374,7 @@
      }
     }
    ],
-   "advanced": "2026-12-03T23:35:03Z",
+   "advanced": "2026-12-05T09:17:09Z",
    "built": [
     {
      "with": "#19620",
