@@ -109728,7 +109728,7 @@
    "area": "snapcompact",
    "priority": "P2",
    "needs": [],
-   "base": "87ea32eaa973576026bea712bd74f838e0405cb5",
+   "base": "142a6b685f27b9d65d891ff143003d793d6cfa86",
    "body": "bodies/snapcompact-frame-size-devin.md",
    "state": "open",
    "pr": 21623,
@@ -109736,7 +109736,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-frame-size-devin",
    "host": "MacBook-Pro",
    "added": "2026-12-03T22:41:58Z",
-   "updated": "2026-12-03T23:34:50Z",
+   "updated": "2026-12-05T09:17:18Z",
    "note": "StackRework, 2026-12-03: opened #21623. Bot round 1 (roboomp + Codex P2 x2): effort uids, devin-agent api scope, axis doc fixed in 9df8fcf8044 (+ provider-less and xhigh test rows); Codex clean on 9df8fcf8044; roboomp maintainer-call (41->60 frames, 192k dropped) answered top-level. MERGEABLE. image-count-80 restacked on 9df8fcf8044 (e802d19f9cd).",
    "kind": "fix",
    "rebases_after": [
@@ -109758,7 +109758,7 @@
    ],
    "opened": "2026-12-03T22:54:29Z",
    "readied": "2026-12-03T22:55:00Z",
-   "advanced": "2026-12-03T23:34:50Z"
+   "advanced": "2026-12-05T09:17:18Z"
   },
   {
    "id": "playwright-chain-selector",
