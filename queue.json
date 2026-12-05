@@ -112774,7 +112774,7 @@
    "branch": "will/win-wpf-click",
    "title": "fix(natives): click WPF buttons behind other windows through their default action",
    "area": "computer",
-   "priority": null,
+   "priority": "P1",
    "needs": [],
    "base": "0c829830874b67f7e2a7759126e42890ca4d44c3",
    "body": "bodies/win-wpf-click.md",
@@ -112784,7 +112784,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-wpf-click",
    "host": "MacBook-Pro",
    "added": "2026-12-05T19:43:54Z",
-   "updated": "2026-12-05T20:41:56Z",
+   "updated": "2026-12-05T20:49:29Z",
    "note": "dispatch-fence Windows click requests; every click send path marks its boundary (Codex 4813218165 on #21900)",
    "built": [
     {
