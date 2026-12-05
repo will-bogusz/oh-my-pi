@@ -108847,7 +108847,7 @@
   {
    "id": "devin-gemini-image-count-80",
    "branch": "will/devin-gemini-image-count-80",
-   "title": "fix(catalog): let Gemini on Devin's own host carry 80 images",
+   "title": "fix(catalog): let Gemini 4 Carbon, Hydrogen and Neon on Devin's own host carry 80 images",
    "area": "catalog",
    "priority": "P1",
    "needs": [],
@@ -108859,7 +108859,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/devin-gemini-image-count-80",
    "host": "MacBook-Pro",
    "added": "2026-11-20T22:18:48Z",
-   "updated": "2026-12-05T18:28:04Z",
+   "updated": "2026-12-05T18:28:32Z",
    "note": "StackRework, 2026-12-05: #21881 open. roboomp P1 should-fix (class-wide 80 covers unmeasured Gemini lines) fixed in 56204cec3d3: rule names Carbon/Hydrogen/Neon + effort uids only, Flash row at 60; stale provider comment fixed; maintainer call answered top-level. Reviewer (Sol) delta ready, stamped. Auth-reroute finding declined by design per Main 12-05 (same as 11-21): budgets already follow the configured base URL so a reroute gets 60 today; the alternative changes pi-ai's budget-host choice for a case we cannot exercise; exposure bounded (12 MB byte budget binds at 70 pages). Offer it as a follow-up if a maintainer asks.",
    "kind": "fix",
    "built": [
