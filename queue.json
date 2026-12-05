@@ -105424,8 +105424,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-text",
    "host": "MacBook-Pro",
    "added": "2026-11-18T04:50:59Z",
-   "updated": "2026-12-05T09:18:27Z",
-   "note": "StackRework, 2026-12-04: #21647 head 0e3e69eb235, MERGEABLE, reviewer (Sol) ready (9 passes), stamped. Codex 10 rounds: P1s fixed (legacy text-less archive keeps frames, also in rescue; text reader's rescue fits band by text; pending prompt; post-commit headroom as read incl. in flight; backstop cut-back by measured text); declined: usage anchors x2, revisionless alias, uniform-density average, alias rule placement. Design checks at 6 and 10: keep. roboomp notes answered top-level.",
+   "updated": "2026-12-05T09:22:29Z",
+   "note": "StackRework, 2026-12-05: rebased onto 142a6b685f2 (v19.4.4), rules.json regenerated, CHANGELOGs under Unreleased; head 1dfd99bb215 (code unchanged from 0e3e69eb235), MERGEABLE. Tests 2,546 pass, 7 skip, 0 fail. Pair with #19620 rebuilt both orders (506 pass, 5 skip each; snapcompact 167; catalog 1,822); merged with #19880 and #21623 built (2,433 pass each).",
    "kind": "fix",
    "rebases_after": [
     19620
