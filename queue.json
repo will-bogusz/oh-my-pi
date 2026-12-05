@@ -112802,7 +112802,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-takeover-held-release",
    "host": "MacBook-Pro",
    "added": "2026-12-05T19:51:10Z",
-   "updated": "2026-12-05T19:55:19Z",
+   "updated": "2026-12-05T20:04:01Z",
    "note": "",
    "line_loss_overrides": [
     {
@@ -112817,7 +112817,27 @@
      }
     }
    ],
-   "advanced": "2026-12-05T19:55:19Z"
+   "advanced": "2026-12-05T19:55:19Z",
+   "built": [
+    {
+     "with": "#19531",
+     "code": "df86afa8ca58a535c843efe4fd10d88845d02577",
+     "with_code": "59e1ceb847f9a90b728c2f308b6d160b43ba1fd2",
+     "tip": "4eb3233ee7ffa267afef85b50909cd03afd3427e",
+     "with_tip": "24a059680ce26f97b8e3d5e34de5d712d98dbc8d",
+     "at": "2026-12-05T20:03:57Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21893",
+     "code": "df86afa8ca58a535c843efe4fd10d88845d02577",
+     "with_code": "f35c7318af03626ee92dc0c2de64a300082a0f1b",
+     "tip": "4eb3233ee7ffa267afef85b50909cd03afd3427e",
+     "with_tip": "3dcd5c066a3d1282487f3d6190eeea15159cdfb5",
+     "at": "2026-12-05T20:04:00Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   }
  ],
  "watch": {
