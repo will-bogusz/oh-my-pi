@@ -108850,8 +108850,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/devin-gemini-image-count-80",
    "host": "MacBook-Pro",
    "added": "2026-11-20T22:18:48Z",
-   "updated": "2026-12-05T09:18:18Z",
-   "note": "StackRework, 2026-12-03: restacked onto snapcompact-frame-size-devin (base 0ad1f8d914b, head a03383eb5ea; old head = backup/devin-gemini-image-count-80-pre-restack-1203). Tests ported to main's budget harness (maxFrames cap 80 on Devin's own host; budget-table row 80). Real compaction, installed-font renderer, 1.32M-char public coding history, stock Carbon/Hydrogen on Devin: with the frame-size rule alone 60 pages @1568 (10.16 MB, image cap binds), 192,080 chars dropped; with this entry too 70 pages (11.92 MB, 12 MB byte budget binds), 0 dropped (main at 2048: 41 pages, 0 dropped). So 80 is never reached: the gain is ~10 pages / ~190k chars, which restores main's history retention for this archive. Main to decide whether it stays.",
+   "updated": "2026-12-05T09:21:58Z",
+   "note": "StackRework, 2026-12-05: restacked onto #21623 head 443361fdc1f (head 9a0befc9ecb, rules.json regenerated), budget/provider/snapcompact tests 257 pass. Still Main/Will's call whether it stays (worth ~10 pages: 60 -> 70 on the 1.32M-char archive).",
    "kind": "fix"
   },
   {
