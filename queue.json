@@ -123822,5 +123822,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "win-wpf-scroll-cap",
+  "token": "25be2a1f6c7f459a8a18c93640a170fe",
+  "host": "MacBook-Pro",
+  "at": "2026-12-05T19:43:01Z"
  }
 }
