@@ -122313,12 +122313,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-05T19:17:41.979331Z",
-  "host": "goliath",
+  "at": "2026-12-05T19:36:27.010329Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 2,
-   "left": 6
+   "used": 1,
+   "left": 7
   },
   "rows": [
    {
@@ -123459,7 +123459,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
