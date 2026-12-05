@@ -105416,7 +105416,7 @@
    "area": "snapcompact",
    "priority": "P2",
    "needs": [],
-   "base": "95ebe3e61da61c2d6e1bfaee8e95f604db5312f0",
+   "base": "142a6b685f27b9d65d891ff143003d793d6cfa86",
    "body": "bodies/snapcompact-deepseek-text.md",
    "state": "open",
    "pr": 21647,
@@ -105424,7 +105424,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-text",
    "host": "MacBook-Pro",
    "added": "2026-11-18T04:50:59Z",
-   "updated": "2026-12-04T03:04:47Z",
+   "updated": "2026-12-05T09:17:28Z",
    "note": "StackRework, 2026-12-04: #21647 head 0e3e69eb235, MERGEABLE, reviewer (Sol) ready (9 passes), stamped. Codex 10 rounds: P1s fixed (legacy text-less archive keeps frames, also in rescue; text reader's rescue fits band by text; pending prompt; post-commit headroom as read incl. in flight; backstop cut-back by measured text); declined: usage anchors x2, revisionless alias, uniform-density average, alias rule placement. Design checks at 6 and 10: keep. roboomp notes answered top-level.",
    "kind": "fix",
    "rebases_after": [
@@ -105594,7 +105594,7 @@
      }
     }
    ],
-   "advanced": "2026-12-04T02:53:03Z",
+   "advanced": "2026-12-05T09:17:28Z",
    "design_checks": [
     {
      "pr": 21647,
