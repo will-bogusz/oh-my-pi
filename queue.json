@@ -112908,6 +112908,24 @@
    ],
    "opened": "2026-12-05T20:09:14Z",
    "readied": "2026-12-05T20:09:37Z"
+  },
+  {
+   "id": "windows-session-read",
+   "branch": "will/windows-session-read",
+   "title": "perf(coding-agent): load large sessions faster on Windows",
+   "area": "other",
+   "priority": null,
+   "needs": [],
+   "base": "8079c28c3803d6c5de5378ca884c9d178680f55c",
+   "body": "bodies/windows-session-read.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/windows-session-read",
+   "host": "MacBook-Pro",
+   "added": "2026-12-05T23:48:08Z",
+   "updated": "2026-12-05T23:48:08Z",
+   "note": ""
   }
  ],
  "watch": {
