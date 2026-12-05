@@ -16,9 +16,9 @@ The existing injected-clock admission test now covers a release exactly at the d
 
 On Linux, all 7 activity tests passed with `cargo nextest run -p omp-natives --lib -E 'test(desktop::win32::activity::tests)'`. Reverting only the production fix made the admission regression fail with `Timeout` instead of `UserIntervened`.
 
-The same 7 tests passed on Windows in [the fork run](https://github.com/will-bogusz/oh-my-pi/actions/runs/47561106618); the production-only revert failed with the same error mismatch, and restoring the fix passed again.
+The same 7 tests passed on Windows at `812910977721` in [the fork run](https://github.com/will-bogusz/oh-my-pi/actions/runs/47561106618); the production-only revert failed with the same error mismatch, and restoring the fix passed again. Only the prompt hunk was dropped afterward; the Rust is identical.
 
-Linux and Windows cross-target `rust-check` pass at this head.
+Linux and Windows cross-target `rust-check` pass for this Rust diff.
 
 Not run: full `bun check`; the change is Rust and prose only, so verification is scoped to the affected Rust code.
 
