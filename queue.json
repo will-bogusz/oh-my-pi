@@ -112655,8 +112655,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-switch-test",
    "host": "MacBook-Pro",
    "added": "2026-12-05T18:35:08Z",
-   "updated": "2026-12-05T18:43:58Z",
-   "note": "StackRework, 2026-12-05: opened #21882 (test only, P3) from Main's ds-main change, trimmed to two rows. Controls: re-render tried before the text view fails the Claude row only (6 images vs 1; main's old test passes); text branch reverted fails both; reviewer's control C (same-shape shortcut) fails the GPT row only. Reviewer (Sol) ready after body fix, stamped. Merged trees with #21724/#21881/#21675/#19633 built.",
+   "updated": "2026-12-05T18:44:12Z",
+   "note": "StackRework, 2026-12-05: opened #21882 (test only, P3) from Main's ds-main change. Controls: re-render tried before the text view fails the Claude row only (6 images vs 1; main's old test passes); text branch reverted fails both; reviewer's control C (same-shape shortcut) fails the GPT row only. Reviewer (Sol) ready, stamped. roboomp P0 green light; its nit (assert each row's shape premise) fixed in ae765cd6295. Codex clean on the first head. Merged trees with #21724/#21881/#21675/#19633 built.",
    "built": [
     {
      "with": "#21724",
