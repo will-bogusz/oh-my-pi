@@ -1,6 +1,6 @@
 ## What
 
-I raised the image count for Gemini models on Devin's own host from 60 to 80 per request, so a snapcompact archive on 1568 px pages is no longer cut short by the count.
+I raised the image count for Gemini 4 Carbon, Hydrogen and Neon on Devin's own host from 60 to 80 per request, so a snapcompact archive on 1568 px pages is no longer cut short by the count.
 
 #21623 put Carbon and Hydrogen on Devin on 1568 px pages, which they read back far more exactly; 60 images then hold less history than 2048 px pages did. A real compaction of a 1.32M-character coding history at default budgets, nothing sent:
 
@@ -12,7 +12,7 @@ I raised the image count for Gemini models on Devin's own host from 60 to 80 per
 
 This archive fits in 70 pages at 11.9 MB, under the unchanged 12 MB frame byte budget, so it never reaches 80. Neon stays on 2048 px pages (41) on `main`; #21880 puts it on 1568 px pages, where it draws the same 60 pages as Carbon so the same 70 apply (same frames, same text).
 
-It is one rule in `providers/devin.kdl`: `official-image-count-budget 80` for the `gemini` class on Devin's own endpoint. Claude on Devin keeps 20, other Devin models 60, a custom base URL 40.
+It is one rule in `providers/devin.kdl`: `official-image-count-budget 80` for those three lines and their effort uids on Devin's own endpoint. Other Gemini lines (Flash, Pro, Argon) were not tried past 60 and keep it, as do other Devin models; Claude keeps 20, a custom base URL 40.
 
 ## Why
 
@@ -28,7 +28,7 @@ Non-goals: going past 80, where snapcompact's own `MAX_FRAMES_DEFAULT` binds as 
 
 - The compaction above, through `session.compact` with snapcompact, on `main` and here: Carbon and Hydrogen 60 → 70 pages, 192k dropped → none.
 - `agent-session-snapcompact-budget.test.ts`: a compaction on Devin's own host plans up to 80 Gemini frames; with the rule reverted, 60.
-- `provider-image-budget.test.ts`: Gemini on Devin keeps the newest 80 images (fails with the rule reverted); GPT on Devin keeps 60, Claude 20, a gateway 40.
+- `provider-image-budget.test.ts`: Gemini on Devin keeps the newest 80 images (fails with the rule reverted); Gemini Flash and GPT on Devin keep 60, Claude 20, a gateway 40.
 - `bun test packages/catalog/test packages/snapcompact/test` plus both files above: 2,083 pass.
 
 ---
