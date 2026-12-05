@@ -112929,13 +112929,17 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-05T23:22:40Z",
+  "checked": "2026-12-05T23:53:28Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
+   },
+   "windows-session-read": {
+    "since": "2026-12-05T23:53:28Z",
+    "title": "perf(coding-agent): load large sessions faster on Windows"
    },
    "factory-droid-1100-pin": {
     "since": "2026-11-17T00:39:57Z",
@@ -112969,15 +112973,6 @@
     "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
     "files": [
      "packages/ai/src/auth/usage-report.ts"
-    ]
-   },
-   "#21661": {
-    "since": "2026-12-05T11:07:40Z",
-    "title": "fix(coding-agent): find a browser frame by part of its URL and list frames on a miss",
-    "files": [
-     "packages/coding-agent/src/tools/browser/frames.ts",
-     "packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts"
     ]
    }
   },
@@ -113978,6 +113973,12 @@
     "id": "win-wpf-click",
     "title": "fix(natives): click WPF buttons behind other windows through their default action",
     "why": "opened as #21900"
+   },
+   {
+    "at": "2026-12-05T23:53:28Z",
+    "kind": "openable",
+    "id": "windows-session-read",
+    "title": "perf(coding-agent): load large sessions faster on Windows"
    }
   ]
  },
@@ -122636,8 +122637,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-05T23:48:22.455785Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-05T23:53:28.822959Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -123851,7 +123852,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
