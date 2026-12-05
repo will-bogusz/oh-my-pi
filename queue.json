@@ -112738,10 +112738,14 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-05T18:47:03Z",
+  "checked": "2026-12-05T19:17:41Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
+   "win-wpf-scroll-cap": {
+    "since": "2026-12-05T19:17:41Z",
+    "title": "fix(natives): refuse oversized WPF scrolls before sending input"
+   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -113743,6 +113747,12 @@
     "id": "devin-gemini-image-count-80",
     "title": "fix(catalog): let Gemini on Devin's own host carry 80 images",
     "why": "opened as #21881"
+   },
+   {
+    "at": "2026-12-05T19:17:41Z",
+    "kind": "openable",
+    "id": "win-wpf-scroll-cap",
+    "title": "fix(natives): refuse oversized WPF scrolls before sending input"
    }
   ]
  },
@@ -122303,12 +122313,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-05T18:47:03.868934Z",
+  "at": "2026-12-05T19:17:41.979331Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 3,
-   "left": 5
+   "used": 2,
+   "left": 6
   },
   "rows": [
    {
@@ -122595,6 +122605,23 @@
     "created": "2026-11-23T22:14:52Z"
    },
    {
+    "id": "win-wpf-scroll-cap",
+    "label": "win-wpf-scroll-cap",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): refuse oversized WPF scrolls before sending input",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-05T18:53:40Z"
+   },
+   {
     "id": "browser-wait-text-regexp",
     "label": "browser-wait-text-regexp",
     "number": null,
@@ -122867,13 +122894,15 @@
     "action": "wait",
     "reasons": [
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with win-wpf-scroll-cap in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531"
+     "#19531",
+     "win-wpf-scroll-cap"
     ],
     "needs": [],
     "created": "2026-11-11T10:16:04Z"
@@ -122991,8 +123020,8 @@
     "created": "2026-11-10T23:39:37Z"
    },
    {
-    "id": "computer-guide-first-use",
-    "label": "computer-guide-first-use",
+    "id": "computer-guide-first-reply",
+    "label": "computer-guide-first-reply",
     "number": null,
     "state": "queued",
     "area": "computer",
@@ -123000,18 +123029,14 @@
     "title": "feat(coding-agent): send the computer guide with the first computer call",
     "action": "held",
     "reasons": [
-     "held: Main, 2026-11-11: stays held until #18786 merges with the typed-message guide channel (design check replace); then one property on the computer prelude, drop the wrap variant, re-run its blind legs",
-     "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with main in docs/tools/computer.md, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/prompts/tools/eval.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/test/sdk-computer-prelude-toggle.test.ts, packages/coding-agent/test/tools/computer.test.ts, packages/coding-agent/test/tools/eval-description.test.ts"
+     "held: Main, 2026-12-05: not opened. (1) The September case (a wasted first step reading the doc) is gone, since main inlines the guide; what is left is a token trade. (2) Arm B: without a new model-facing line the first call fails 9/10 on Haiku, so the description carries load, and the fix rests on one sentence sampled on one model at n=10. (3) Cost goes the wrong way for sessions that use the tool (~1.5x on a short desktop task: a cache write per conversation vs a shared cached prefix); the saving for sessions that never call computer is cache-read tokens. (4) A default change with a Breaking line and a P2 forecast is the shape that waits. Reopen only if a maintainer moves the computer guide to the first-call channel or asks for it, then with Sol and Gemini samples and the post-review fixes re-reviewed. A/B: ~/tmp/oh-my-pi/queuesixtyfive/GuideFirstUse/ab/RESULTS.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#19531"
-    ],
+    "blocked_by": [],
     "needs": [],
-    "created": "2026-11-10T19:53:35Z"
+    "created": "2026-12-05T18:55:36Z"
    },
    {
     "id": "computer-input-diff-report",
@@ -123026,6 +123051,7 @@
      "held: Main for InputDiffFix, 2026-11-12: held; the fix round failed two Opus acceptance lines fixed beforehand (Finder steps 1.47x, Automator tokens 1.26x vs main); code branch stays local and unpushed; see note",
      "needs computer-ui-quiet (queued)",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
+     "conflicts with win-wpf-scroll-cap in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -123033,7 +123059,8 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531"
+     "#19531",
+     "win-wpf-scroll-cap"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -123052,6 +123079,7 @@
     "reasons": [
      "needs computer-ui-quiet (queued)",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with win-wpf-scroll-cap in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/natives/src/desktop/mod.rs, docs/tools/computer.md"
     ],
@@ -123059,7 +123087,8 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531"
+     "#19531",
+     "win-wpf-scroll-cap"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -123107,6 +123136,7 @@
      "held: Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check | Main 2026-11-12: before it opens, the waiting-key-chord case with the cursor actually drawn (20 trials at a 20 s deadline; CursorDemo's cursor-on arm never drew one, and an early run on the combined tree returned 'Cancelled, input may be partial' 11/11, unexplained), on the polished branch will/desktop-cursor-polish.",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with #19701 in docs/settings.md",
+     "conflicts with win-wpf-scroll-cap in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/cursor.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/capture.rs, crates/natives/src/desktop/macos/cursor.rs, crates/natives/src/desktop/macos/cursor/helper.m, crates/natives/src/desktop/macos/mod.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, docs/settings.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
     "note": "",
@@ -123114,7 +123144,8 @@
     "paired": [],
     "blocked_by": [
      "#19531",
-     "#19701"
+     "#19701",
+     "win-wpf-scroll-cap"
     ],
     "needs": [],
     "created": "2026-11-11T00:21:12Z"
@@ -123255,13 +123286,15 @@
     "reasons": [
      "held: Main, 2026-11-12: proposal; opens only after entry A merges and Will has seen the body",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with win-wpf-scroll-cap in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531"
+     "#19531",
+     "win-wpf-scroll-cap"
     ],
     "needs": [],
     "created": "2026-11-12T04:40:13Z"
@@ -123505,12 +123538,15 @@
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C via win-takeover-settle: needs the \"person input since the takeover started\" veto in its caret loops and a restack on the new restore code (cut C removed activity::check). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "needs win-takeover-settle (queued)",
+     "conflicts with win-wpf-scroll-cap in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs",
      "its need win-takeover-settle conflicts with main in crates/natives/src/desktop/win32/activity.rs, crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/natives/native/index.d.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "win-wpf-scroll-cap"
+    ],
     "needs": [
      "win-takeover-settle"
     ],
@@ -123528,13 +123564,15 @@
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C (f2d071a1915): needs new production code, since the cut removed what it used: it must carry the WM_NULL settle_activation fence and the interruptible bring_forward arrival loop itself, and a \"person input since the takeover started\" veto (on cut C alone only the polled last-input date, pointer moves veto too; activity::check() only with the listener + stop-on-press follow-up). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with win-wpf-scroll-cap in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531"
+     "#19531",
+     "win-wpf-scroll-cap"
     ],
     "needs": [],
     "created": "2026-11-20T13:55:57Z"
@@ -123550,13 +123588,15 @@
     "action": "wait",
     "reasons": [
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with win-wpf-scroll-cap in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531"
+     "#19531",
+     "win-wpf-scroll-cap"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"
