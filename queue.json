@@ -112714,8 +112714,19 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-wpf-scroll-cap",
    "host": "MacBook-Pro",
    "added": "2026-12-05T18:53:40Z",
-   "updated": "2026-12-05T18:57:08Z",
-   "note": ""
+   "updated": "2026-12-05T19:40:02Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#19531",
+     "code": "f35c7318af03626ee92dc0c2de64a300082a0f1b",
+     "with_code": "59e1ceb847f9a90b728c2f308b6d160b43ba1fd2",
+     "tip": "3dcd5c066a3d1282487f3d6190eeea15159cdfb5",
+     "with_tip": "24a059680ce26f97b8e3d5e34de5d712d98dbc8d",
+     "at": "2026-12-05T19:39:58Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   },
   {
    "id": "computer-guide-first-reply",
