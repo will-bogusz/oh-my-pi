@@ -109736,7 +109736,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-frame-size-devin",
    "host": "MacBook-Pro",
    "added": "2026-12-03T22:41:58Z",
-   "updated": "2026-12-05T09:17:40Z",
+   "updated": "2026-12-05T09:18:36Z",
    "note": "StackRework, 2026-12-03: opened #21623. Bot round 1 (roboomp + Codex P2 x2): effort uids, devin-agent api scope, axis doc fixed in 9df8fcf8044 (+ provider-less and xhigh test rows); Codex clean on 9df8fcf8044; roboomp maintainer-call (41->60 frames, 192k dropped) answered top-level. MERGEABLE. image-count-80 restacked on 9df8fcf8044 (e802d19f9cd).",
    "kind": "fix",
    "rebases_after": [
@@ -109748,11 +109748,11 @@
    "built": [
     {
      "with": "#19620",
-     "code": "4e605731bbbc625b78be79ad4152733679717f34",
+     "code": "d9f0239dddc80651ca318ef1d0b4510b39e19875",
      "with_code": "273de9eb3779e1aee6bfbd44468eb9001178301f",
-     "tip": "0ad1f8d914b7d6478a2a25b0677be995914972eb",
-     "with_tip": "9e1298dc59739d4075551698d012b2a2c6479c1d",
-     "at": "2026-12-03T22:47:01Z",
+     "tip": "443361fdc1fb7cccb65f2af999fbd97804f0b7bc",
+     "with_tip": "402ae5552c4803c205f110928a17da5295bb0cb1",
+     "at": "2026-12-05T09:18:32Z",
      "host": "MacBook-Pro"
     }
    ],
