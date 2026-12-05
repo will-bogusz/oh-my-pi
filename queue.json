@@ -112875,7 +112875,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-05T22:51:57Z",
+  "checked": "2026-12-05T23:22:40Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113105,20 +113105,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-11-28T22:59:00Z",
-    "kind": "released",
-    "number": 20524,
-    "title": "fix(ai): rotate Devin logins whose weekly quota is spent",
-    "tag": "v19.3.0"
-   },
-   {
-    "at": "2026-11-28T22:59:00Z",
-    "kind": "released",
-    "number": 20516,
-    "title": "fix(shell): build the Windows env_cwd test with the errexit field",
-    "tag": "v19.3.0"
-   },
    {
     "at": "2026-11-29T12:12:35Z",
     "kind": "conflict",
