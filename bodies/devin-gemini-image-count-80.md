@@ -10,7 +10,7 @@ I raised the image count for Gemini models on Devin's own host from 60 to 80 per
 | `main` (1568 px, 60 images) | 60 | 10.2 MB | 1.13M (192k dropped) |
 | this PR (1568 px, 80 images) | 70 | 11.9 MB | all 1.32M |
 
-This archive fits in 70 pages at 11.9 MB, under the unchanged 12 MB frame byte budget, so it never reaches 80. Neon stays on 2048 px pages (41) on `main`; with Neon on 1568 px pages it would match Carbon.
+This archive fits in 70 pages at 11.9 MB, under the unchanged 12 MB frame byte budget, so it never reaches 80. Neon stays on 2048 px pages (41) on `main`; #21880 puts it on 1568 px pages, where it draws the same 60 pages as Carbon so the same 70 apply (same frames, same text).
 
 It is one rule in `providers/devin.kdl`: `official-image-count-budget 80` for the `gemini` class on Devin's own endpoint. Claude on Devin keeps 20, other Devin models 60, a custom base URL 40.
 
