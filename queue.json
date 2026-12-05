@@ -112655,8 +112655,37 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-switch-test",
    "host": "MacBook-Pro",
    "added": "2026-12-05T18:35:08Z",
-   "updated": "2026-12-05T18:35:08Z",
-   "note": ""
+   "updated": "2026-12-05T18:37:28Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#21724",
+     "code": "10b5e23b637b0ed034a1410437e8f982d1c0942b",
+     "with_code": "c308284f6de4fc24aeef9f44b83a13c1900ece87",
+     "tip": "c82f1da82ac7a685e82cb5b72a338789ae4af5ba",
+     "with_tip": "10f59bacf50a317c1d8f45d6db428c029baece7a",
+     "at": "2026-12-05T18:37:23Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21881",
+     "code": "10b5e23b637b0ed034a1410437e8f982d1c0942b",
+     "with_code": "b2dbd3d2155771184942e68fa4c0c47693fd3ca9",
+     "tip": "c82f1da82ac7a685e82cb5b72a338789ae4af5ba",
+     "with_tip": "56204cec3d3a6d6633cb591518a9f83c5fa9ded2",
+     "at": "2026-12-05T18:37:26Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21675",
+     "code": "10b5e23b637b0ed034a1410437e8f982d1c0942b",
+     "with_code": "174e0c9eaad6404026ff9de17dbc867aa4976e85",
+     "tip": "c82f1da82ac7a685e82cb5b72a338789ae4af5ba",
+     "with_tip": "542a451fb84cb86671798c538e536b6b4f41cfdb",
+     "at": "2026-12-05T18:37:26Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   }
  ],
  "watch": {
