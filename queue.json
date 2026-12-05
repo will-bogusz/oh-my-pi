@@ -110745,6 +110745,42 @@
      "note": "Six Codex rounds all hardened one helper, frameList (the refusal's frame listing): redaction, display width, shared limits and helpers. Each landed through existing utils (redactUrlForLog, truncateToWidth, TRUNCATE_LENGTHS, PREVIEW_LIMITS, shortenPath). The matching design (exact lookups as on main, then one URL part via urlMatcher) drew no finding after round 4's fallthrough fix. Listing frames stays: the URL's origin and path is what the next call matches on.",
      "ref": "https://github.com/can1357/oh-my-pi/pull/21661"
     }
+   ],
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-05T23:41:26Z",
+     "reason": "Main for Will, 2026-12-05: rebase down to the URL-part decision after PR 21795 merged; dropped lines are the listing, redaction and file: test copies main now carries (9e17805dd9), and refusal text reworded onto main's noFrameError",
+     "old": "7bbdedbe77cd041a7b164c63abb590bf037f9e46",
+     "new": "d1eca120b92cc969ebb8d9c91ddae7f21baa8470",
+     "dropped": {
+      "docs/tools/browser.md": [
+       "- Frames: `frames()` lists the frame tree; `frame(selectorOrNameOrUrl)` returns a scoped proxy with `click`, `fill`, `type`, `press`, `text`, `html`, `value`, `attr`, `count`, `isVisible`, `ariaSnapshot`, `evaluate`, `waitFor`, `waitForSelector`, and `screenshot`. A string that is no `<iframe>` selector and no frame's exact name or URL picks the one child frame whose URL contains it, or, with a `*`, matches it as a glob (`*` within a path segment, `**` across, and a `*` at either end spans `/` too); several matches or none throw, listing the child frames with each URL's query cut. On WebKit and Tern a cross-origin frame's live URL cannot be read, so it matches by its `src` resolved to an absolute URL."
+      ],
+      "packages/coding-agent/src/tools/browser/frames.ts": [
+       "\t\t\t`tab.frame(${quoted}) matches ${found.length} frame URLs; pass more of the URL, the frame name, or its <iframe> selector:\\n${frameList(found)}`,",
+       "\tif (children.length === 0) throw new ToolError(`tab.frame(${quoted}) found no frame: the page has no child frames`);",
+       "\t\t`tab.frame(${quoted}) matched no <iframe> selector, frame name, or frame URL; the page's child frames:\\n${frameList(children)}`,",
+       "\t\tconst label = redacted.startsWith(\"file:\") ? shortenPath(uriToFile(redacted)) : redacted;"
+      ],
+      "packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts": [
+       "import * as fs from \"node:fs/promises\";",
+       "\t\t\t\t\theaders,",
+       "\t\tconst cards = [`${baseUrl}/card`, `localhost:${server.port}/card`];",
+       "\ttest(\"lists a file: frame by its home-relative path, unescaped\", async () => {",
+       "\t\tconst dir = await fs.mkdtemp(path.join(os.homedir(), \".omp frame test \"));",
+       "\t\t\tfor (const name of [\"one\", \"two\"]) await Bun.write(path.join(dir, `child-${name}.html`), `<p>${name}</p>`);",
+       "\t\t\tawait Bun.write(",
+       "\t\t\t\tpath.join(dir, \"top.html\"),",
+       "\t\t\t\t`<iframe src=\"child-one.html\"></iframe><iframe src=\"child-two.html\"></iframe>`,",
+       "\t\t\tconst tab = host.tab(\"file-home\");",
+       "\t\t\tawait tab.open(pathToFileURL(path.join(dir, \"top.html\")).href);",
+       "\t\t\tconst refusal = await tab.run<string>(",
+       "\t\t\t\t`try { await tab.frame(\"child\"); } catch (error) { return error.message; }`,",
+       "\t\t\texpect(refusal).toContain(`~/${path.basename(dir)}/child-one.html`);",
+       "\t\t\tawait fs.rm(dir, { recursive: true, force: true });"
+      ]
+     }
+    }
    ]
   },
   {
