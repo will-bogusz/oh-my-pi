@@ -105406,14 +105406,14 @@
    ],
    "base": "a0078fecb1842eceed362b538e6a9d0b698ca2c2",
    "body": "bodies/snapcompact-shape-reader-identity.md",
-   "state": "queued",
+   "state": "closed",
    "pr": null,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-shape-reader-identity",
    "host": "MacBook-Pro",
    "added": "2026-11-18T00:48:33Z",
-   "updated": "2026-12-01T00:31:36Z",
-   "note": "StackRework, 2026-11-30: assessed on main 08534a0094, not rebased. Of the 297 rows it fixed (11-17), the 280 Devin Fusion pairings are obsolete: main stopped discovering pairings (0ba99d7b351), and Opus-led ones already resolve by identity since 796d069236b. Still needed for 17 rows: OpenAI o-series behind Cloudflare (6) and Vercel (8) anthropic-messages wires keep Claude's 11on16-bw, Abliteration's 3 GLM-classed rows keep 8on22-bw. On re-fitted #19880 (03e3a696a9a+) the entry is: delete the o-series/Abliteration residue block in providers/snapcompact-shape.kdl, regen, one test row; rebuild after #19880 merges."
+   "updated": "2026-12-05T18:20:51Z",
+   "note": "StackRework, 2026-12-05: obsolete. Fusion pairings no longer discovered (0ba99d7b351); the remaining o-series (Vercel/Cloudflare anthropic-messages) and Abliteration GLM rows now resolve to their lineage grids on main (o3/o4-mini 8x22@1568, abliterated GLM 8x16@1568) after Brit's f54f611c01d dropped #19880's residue rules. Branch kept."
   },
   {
    "id": "snapcompact-deepseek-text",
