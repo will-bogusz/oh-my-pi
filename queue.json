@@ -112796,13 +112796,13 @@
    "needs": [],
    "base": "0c829830874b67f7e2a7759126e42890ca4d44c3",
    "body": "bodies/win-takeover-held-release.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 21896,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-takeover-held-release",
    "host": "MacBook-Pro",
    "added": "2026-12-05T19:51:10Z",
-   "updated": "2026-12-05T20:07:00Z",
+   "updated": "2026-12-05T20:09:14Z",
    "note": "",
    "line_loss_overrides": [
     {
@@ -112837,7 +112837,8 @@
      "at": "2026-12-05T20:04:00Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-05T20:09:14Z"
   }
  ],
  "watch": {
