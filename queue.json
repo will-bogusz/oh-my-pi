@@ -112728,7 +112728,26 @@
     }
    ],
    "opened": "2026-12-05T19:43:48Z",
-   "readied": "2026-12-05T19:44:08Z"
+   "readied": "2026-12-05T19:44:08Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-05T20:12:21Z",
+     "reason": "roboomp 4812986074 requests removing dead across/notches result fields; 4812986078 requests deleting incidental zero-step assertions; both decision tests still pass and Windows live run 47562894949 passed",
+     "old": "3dcd5c066a3d1282487f3d6190eeea15159cdfb5",
+     "new": "4a5d2190a15dee5658e28ca04b6062a52e4835d2",
+     "dropped": {
+      "crates/natives/src/desktop/win32/ax.rs": [
+       "\t\t\tlet (_, _, amount, steps) = prepared.as_ref().map_err(Clone::clone)?[usize::from(!across)];",
+       "fn wheel_axes(axes: [(bool, i32, u32); 2]) -> CoreResult<[(bool, i32, ScrollAmount, u32); 2]> {",
+       "\tlet amounts = axes.map(|(across, notches, per_notch)| {",
+       "\t\twheel_amount(notches, per_notch).map(|(amount, steps)| (across, notches, amount, steps))",
+       "\t\t\tassert_eq!(wheel_amount(direction, 0), Some((small, 0)));",
+       "\t\tassert_eq!(wheel_amount(0, 100), Some((ScrollAmount::SmallDecrement, 0)));",
+       "\t\tassert_eq!((axes[0].3, axes[1].3), (3, 273));"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "computer-guide-first-reply",
