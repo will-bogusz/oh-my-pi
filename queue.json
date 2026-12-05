@@ -112701,14 +112701,10 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-05T18:15:41Z",
+  "checked": "2026-12-05T18:47:03Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
-   "devin-gemini-image-count-80": {
-    "since": "2026-12-05T18:15:41Z",
-    "title": "fix(catalog): let Gemini on Devin's own host carry 80 images"
-   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -112846,7 +112842,9 @@
    21661,
    21675,
    21724,
-   21880
+   21880,
+   21881,
+   21882
   ],
   "post_merge": {
    "18632": {
@@ -113701,6 +113699,13 @@
     "kind": "openable",
     "id": "devin-gemini-image-count-80",
     "title": "fix(catalog): let Gemini on Devin's own host carry 80 images"
+   },
+   {
+    "at": "2026-12-05T18:47:03Z",
+    "kind": "unopenable",
+    "id": "devin-gemini-image-count-80",
+    "title": "fix(catalog): let Gemini on Devin's own host carry 80 images",
+    "why": "opened as #21881"
    }
   ]
  },
@@ -122201,14 +122206,31 @@
   }
  },
  "plan": {
-  "at": "2026-12-05T18:35:17.205250Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-05T18:47:03.868934Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 2,
-   "left": 6
+   "used": 3,
+   "left": 5
   },
   "rows": [
+   {
+    "id": "snapcompact-deepseek-switch-test",
+    "label": "#21882",
+    "number": 21882,
+    "state": "open",
+    "area": "coding-agent",
+    "priority": "P0",
+    "title": "test(coding-agent): pin DeepSeek's text view over a re-render after a model switch",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-05T18:39:38Z"
+   },
    {
     "id": "upload-stall-error-all-providers",
     "label": "#19513",
@@ -123148,23 +123170,6 @@
     "created": "2026-11-12T04:40:13Z"
    },
    {
-    "id": "snapcompact-deepseek-switch-test",
-    "label": "snapcompact-deepseek-switch-test",
-    "number": null,
-    "state": "queued",
-    "area": "coding-agent",
-    "priority": "P3",
-    "title": "test(coding-agent): pin DeepSeek's text view over a re-render after a model switch",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-05T18:35:08Z"
-   },
-   {
     "id": "browser-missing-member-hints",
     "label": "browser-missing-member-hints",
     "number": null,
@@ -123324,7 +123329,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
