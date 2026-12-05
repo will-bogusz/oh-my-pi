@@ -112708,13 +112708,13 @@
    "needs": [],
    "base": "5cab7d8349cc936c05a24c1882da55c96b9fee80",
    "body": "bodies/win-wpf-scroll-cap.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 21893,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-wpf-scroll-cap",
    "host": "MacBook-Pro",
    "added": "2026-12-05T18:53:40Z",
-   "updated": "2026-12-05T19:42:37Z",
+   "updated": "2026-12-05T19:43:48Z",
    "note": "",
    "built": [
     {
@@ -112726,7 +112726,8 @@
      "at": "2026-12-05T19:39:58Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-05T19:43:48Z"
   },
   {
    "id": "computer-guide-first-reply",
