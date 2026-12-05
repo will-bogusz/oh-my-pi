@@ -112579,7 +112579,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-05T10:06:18Z",
+  "checked": "2026-12-05T11:07:40Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -112607,50 +112607,146 @@
      "packages/ai/test/auth-storage-account-reclaim.test.ts"
     ]
    },
+   "#19701": {
+    "since": "2026-12-05T11:07:40Z",
+    "title": "feat(ai,coding-agent): let an account policy decide its own saved-reset spending",
+    "files": [
+     "packages/coding-agent/src/session/agent-session.ts"
+    ]
+   },
+   "#19880": {
+    "since": "2026-12-05T11:07:40Z",
+    "title": "refactor(catalog,snapcompact): move snapcompact frame shapes into catalog rules",
+    "files": [
+     "packages/catalog/src/compat/rules/providers/snapcompact-shape.kdl"
+    ]
+   },
+   "#21647": {
+    "since": "2026-12-05T11:07:40Z",
+    "title": "fix(catalog,snapcompact,coding-agent): give DeepSeek V4.1 Flash its snapcompact archive as text",
+    "files": [
+     "packages/coding-agent/src/session/session-maintenance.ts",
+     "packages/coding-agent/test/agent-session-snapcompact-reader.test.ts"
+    ]
+   },
    "#21223": {
     "since": "2026-12-03T01:56:44Z",
     "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
     "files": [
      "packages/ai/src/auth/usage-report.ts"
     ]
+   },
+   "#21623": {
+    "since": "2026-12-05T11:07:40Z",
+    "title": "fix(catalog,snapcompact): give Gemini 4 Carbon and Hydrogen on Devin 1568px snapcompact frames",
+    "files": [
+     "packages/catalog/src/compat/axes.ts",
+     "packages/catalog/src/compat/rules/README.md",
+     "packages/snapcompact/src/snapcompact.ts"
+    ]
+   },
+   "#21661": {
+    "since": "2026-12-05T11:07:40Z",
+    "title": "fix(coding-agent): find a browser frame by part of its URL and list frames on a miss",
+    "files": [
+     "packages/coding-agent/src/tools/browser/frames.ts",
+     "packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts"
+    ]
    }
   },
-  "merged_through": "2026-12-04T23:12:38Z",
+  "merged_through": "2026-12-05T10:49:22Z",
   "unreleased": {
    "19195": {
     "title": "fix(natives): stop macOS background drags reporting moves that did not happen",
     "merge_commit": "9cd56276be442683e9fa6aeff73591fce756747e",
     "merged_at": "2026-12-04T23:12:38Z"
+   },
+   "21795": {
+    "title": "fix(coding-agent): list the page's frames when tab.frame() finds none",
+    "merge_commit": "74fdbcb0eeae02a7d500a5a0c291c9da305f4849",
+    "merged_at": "2026-12-05T10:49:22Z"
+   },
+   "21678": {
+    "title": "fix(coding-agent): show a cell's log() lines in eval results",
+    "merge_commit": "a67a29ee7453340c5ba8ba2536ff71446496af28",
+    "merged_at": "2026-12-05T10:49:22Z"
+   },
+   "21676": {
+    "title": "fix(browser): refuse opening a tab name another agent holds",
+    "merge_commit": "72c62af51c80eb2c540f8b31c4206fc92ca413c4",
+    "merged_at": "2026-12-05T10:49:22Z"
+   },
+   "21667": {
+    "title": "fix(coding-agent): send the macOS secure-input note in full once per holder, then one line per computer run",
+    "merge_commit": "7a6da64b28ba629df03cd4777c3b203a545c4ea7",
+    "merged_at": "2026-12-05T10:49:22Z"
+   },
+   "21662": {
+    "title": "fix(browser): refuse an unparseable selector at once when a wait is given a timeout",
+    "merge_commit": "35be9ce67fbe50a824d9e5937936ccf3bab64a6d",
+    "merged_at": "2026-12-05T10:49:22Z"
+   },
+   "20179": {
+    "title": "fix(natives): press WPF controls behind other windows through their default action",
+    "merge_commit": "87bf7a963a58a80503cf5ca46a3f4c5020e42299",
+    "merged_at": "2026-12-05T10:49:22Z"
+   },
+   "20178": {
+    "title": "fix(natives): set WPF sliders and combo boxes through RangeValue and SelectionItem",
+    "merge_commit": "b8f17c3fc158fa1a250abb8ec5fcadc42b2e3aa5",
+    "merged_at": "2026-12-05T10:49:22Z"
+   },
+   "20019": {
+    "title": "fix(natives): wait for the user to pause before a Windows takeover",
+    "merge_commit": "73aff7bbaa10cabf57e79127035bda6896e70cf7",
+    "merged_at": "2026-12-05T10:49:22Z"
+   },
+   "19870": {
+    "title": "fix(natives): scroll WPF windows through UI Automation and report a scroll that moved nothing",
+    "merge_commit": "25eae0ea20f5a1dc2c19add2f5b62ad7cc6b26a8",
+    "merged_at": "2026-12-05T10:49:22Z"
+   },
+   "19626": {
+    "title": "feat(coding-agent): log every saved-reset spend attempt at info",
+    "merge_commit": "92a1b67800c94011fef58650e4ae58052c71fbea",
+    "merged_at": "2026-12-05T10:49:22Z"
+   },
+   "19620": {
+    "title": "fix(snapcompact,coding-agent): re-render a snapcompact archive in the frame shape of the model reading it",
+    "merge_commit": "4e950d001d93fa2e731aa9b81cd44349184feec2",
+    "merged_at": "2026-12-05T10:49:22Z"
+   },
+   "19618": {
+    "title": "fix(natives): report the Wayland display count as unknown before the first capture",
+    "merge_commit": "bbc8fc462debae963426cbfdd9cd684f35190777",
+    "merged_at": "2026-12-05T10:49:22Z"
+   },
+   "19615": {
+    "title": "fix(natives): keep the Wayland ScreenCast stream open between screenshots on Hyprland and wlroots",
+    "merge_commit": "afc08890faf4dc8580afeb121a16e03ebf7280ac",
+    "merged_at": "2026-12-05T10:49:22Z"
+   },
+   "19592": {
+    "title": "feat(ai,coding-agent): exchanged omp versions between auth-broker clients and the broker",
+    "merge_commit": "b249279f14d36c651f833a2f2e86c85a78138f95",
+    "merged_at": "2026-12-05T10:49:22Z"
    }
   },
   "ready": [
    19513,
    19531,
-   19592,
-   19615,
-   19618,
-   19620,
    19623,
-   19626,
    19633,
    19700,
    19701,
-   19870,
    19880,
-   20019,
-   20178,
-   20179,
    21223,
    21623,
    21647,
    21661,
-   21662,
-   21667,
    21675,
-   21676,
-   21678,
-   21724,
-   21795
+   21724
   ],
   "post_merge": {
    "18632": {
@@ -112682,6 +112778,60 @@
     "merged_at": "2026-12-04T23:12:38Z",
     "findings": []
    },
+   "19592": {
+    "title": "feat(ai,coding-agent): exchanged omp versions between auth-broker clients and the broker",
+    "merge_commit": "b249279f14d36c651f833a2f2e86c85a78138f95",
+    "merged_at": "2026-12-05T10:49:22Z",
+    "findings": []
+   },
+   "19615": {
+    "title": "fix(natives): keep the Wayland ScreenCast stream open between screenshots on Hyprland and wlroots",
+    "merge_commit": "afc08890faf4dc8580afeb121a16e03ebf7280ac",
+    "merged_at": "2026-12-05T10:49:22Z",
+    "findings": []
+   },
+   "19618": {
+    "title": "fix(natives): report the Wayland display count as unknown before the first capture",
+    "merge_commit": "bbc8fc462debae963426cbfdd9cd684f35190777",
+    "merged_at": "2026-12-05T10:49:22Z",
+    "findings": []
+   },
+   "19620": {
+    "title": "fix(snapcompact,coding-agent): re-render a snapcompact archive in the frame shape of the model reading it",
+    "merge_commit": "4e950d001d93fa2e731aa9b81cd44349184feec2",
+    "merged_at": "2026-12-05T10:49:22Z",
+    "findings": []
+   },
+   "19626": {
+    "title": "feat(coding-agent): log every saved-reset spend attempt at info",
+    "merge_commit": "92a1b67800c94011fef58650e4ae58052c71fbea",
+    "merged_at": "2026-12-05T10:49:22Z",
+    "findings": []
+   },
+   "19870": {
+    "title": "fix(natives): scroll WPF windows through UI Automation and report a scroll that moved nothing",
+    "merge_commit": "25eae0ea20f5a1dc2c19add2f5b62ad7cc6b26a8",
+    "merged_at": "2026-12-05T10:49:22Z",
+    "findings": []
+   },
+   "20019": {
+    "title": "fix(natives): wait for the user to pause before a Windows takeover",
+    "merge_commit": "73aff7bbaa10cabf57e79127035bda6896e70cf7",
+    "merged_at": "2026-12-05T10:49:22Z",
+    "findings": []
+   },
+   "20178": {
+    "title": "fix(natives): set WPF sliders and combo boxes through RangeValue and SelectionItem",
+    "merge_commit": "b8f17c3fc158fa1a250abb8ec5fcadc42b2e3aa5",
+    "merged_at": "2026-12-05T10:49:22Z",
+    "findings": []
+   },
+   "20179": {
+    "title": "fix(natives): press WPF controls behind other windows through their default action",
+    "merge_commit": "87bf7a963a58a80503cf5ca46a3f4c5020e42299",
+    "merged_at": "2026-12-05T10:49:22Z",
+    "findings": []
+   },
    "21471": {
     "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes",
     "merge_commit": "fec8d9c31df50c1427f7c706701c4873c109c308",
@@ -112706,6 +112856,12 @@
     "merged_at": "2026-12-04T12:29:15Z",
     "findings": []
    },
+   "21662": {
+    "title": "fix(browser): refuse an unparseable selector at once when a wait is given a timeout",
+    "merge_commit": "35be9ce67fbe50a824d9e5937936ccf3bab64a6d",
+    "merged_at": "2026-12-05T10:49:22Z",
+    "findings": []
+   },
    "21663": {
     "title": "fix(coding-agent): say why no browser relay was found",
     "merge_commit": "7c70cfe2bb2f6fbb0b0b54baed1ff0ad989e6180",
@@ -112718,16 +112874,40 @@
     "merged_at": "2026-12-04T18:00:56Z",
     "findings": []
    },
+   "21667": {
+    "title": "fix(coding-agent): send the macOS secure-input note in full once per holder, then one line per computer run",
+    "merge_commit": "7a6da64b28ba629df03cd4777c3b203a545c4ea7",
+    "merged_at": "2026-12-05T10:49:22Z",
+    "findings": []
+   },
    "21671": {
     "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal",
     "merge_commit": "ab2a4cd75df0b4003f30241a27863fa132d46661",
     "merged_at": "2026-12-04T12:29:15Z",
     "findings": []
    },
+   "21676": {
+    "title": "fix(browser): refuse opening a tab name another agent holds",
+    "merge_commit": "72c62af51c80eb2c540f8b31c4206fc92ca413c4",
+    "merged_at": "2026-12-05T10:49:22Z",
+    "findings": []
+   },
    "21677": {
     "title": "docs(coding-agent): say computer window ids are strings",
     "merge_commit": "a985deae8f4b562100170507702aba75b8c37089",
     "merged_at": "2026-12-04T12:29:14Z",
+    "findings": []
+   },
+   "21678": {
+    "title": "fix(coding-agent): show a cell's log() lines in eval results",
+    "merge_commit": "a67a29ee7453340c5ba8ba2536ff71446496af28",
+    "merged_at": "2026-12-05T10:49:22Z",
+    "findings": []
+   },
+   "21795": {
+    "title": "fix(coding-agent): list the page's frames when tab.frame() finds none",
+    "merge_commit": "74fdbcb0eeae02a7d500a5a0c291c9da305f4849",
+    "merged_at": "2026-12-05T10:49:22Z",
     "findings": []
    }
   },
@@ -113259,6 +113439,168 @@
     "title": "fix(natives): stop macOS background drags reporting moves that did not happen",
     "merged_by": "H4vC",
     "maintainer_commits": 2
+   },
+   {
+    "at": "2026-12-05T11:07:40Z",
+    "kind": "merged",
+    "number": 21795,
+    "title": "fix(coding-agent): list the page's frames when tab.frame() finds none",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-05T11:07:40Z",
+    "kind": "merged",
+    "number": 21678,
+    "title": "fix(coding-agent): show a cell's log() lines in eval results",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-05T11:07:40Z",
+    "kind": "merged",
+    "number": 21676,
+    "title": "fix(browser): refuse opening a tab name another agent holds",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-05T11:07:40Z",
+    "kind": "merged",
+    "number": 21667,
+    "title": "fix(coding-agent): send the macOS secure-input note in full once per holder, then one line per computer run",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-05T11:07:40Z",
+    "kind": "merged",
+    "number": 21662,
+    "title": "fix(browser): refuse an unparseable selector at once when a wait is given a timeout",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-05T11:07:40Z",
+    "kind": "merged",
+    "number": 20179,
+    "title": "fix(natives): press WPF controls behind other windows through their default action",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-05T11:07:40Z",
+    "kind": "merged",
+    "number": 20178,
+    "title": "fix(natives): set WPF sliders and combo boxes through RangeValue and SelectionItem",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-05T11:07:40Z",
+    "kind": "merged",
+    "number": 20019,
+    "title": "fix(natives): wait for the user to pause before a Windows takeover",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-05T11:07:40Z",
+    "kind": "merged",
+    "number": 19870,
+    "title": "fix(natives): scroll WPF windows through UI Automation and report a scroll that moved nothing",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-05T11:07:40Z",
+    "kind": "merged",
+    "number": 19626,
+    "title": "feat(coding-agent): log every saved-reset spend attempt at info",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-05T11:07:40Z",
+    "kind": "merged",
+    "number": 19620,
+    "title": "fix(snapcompact,coding-agent): re-render a snapcompact archive in the frame shape of the model reading it",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-05T11:07:40Z",
+    "kind": "merged",
+    "number": 19618,
+    "title": "fix(natives): report the Wayland display count as unknown before the first capture",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-05T11:07:40Z",
+    "kind": "merged",
+    "number": 19615,
+    "title": "fix(natives): keep the Wayland ScreenCast stream open between screenshots on Hyprland and wlroots",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-05T11:07:40Z",
+    "kind": "merged",
+    "number": 19592,
+    "title": "feat(ai,coding-agent): exchanged omp versions between auth-broker clients and the broker",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-05T11:07:40Z",
+    "kind": "conflict",
+    "label": "#19701",
+    "title": "feat(ai,coding-agent): let an account policy decide its own saved-reset spending",
+    "files": [
+     "packages/coding-agent/src/session/agent-session.ts"
+    ]
+   },
+   {
+    "at": "2026-12-05T11:07:40Z",
+    "kind": "conflict",
+    "label": "#19880",
+    "title": "refactor(catalog,snapcompact): move snapcompact frame shapes into catalog rules",
+    "files": [
+     "packages/catalog/src/compat/rules/providers/snapcompact-shape.kdl"
+    ]
+   },
+   {
+    "at": "2026-12-05T11:07:40Z",
+    "kind": "conflict",
+    "label": "#21647",
+    "title": "fix(catalog,snapcompact,coding-agent): give DeepSeek V4.1 Flash its snapcompact archive as text",
+    "files": [
+     "packages/coding-agent/src/session/session-maintenance.ts",
+     "packages/coding-agent/test/agent-session-snapcompact-reader.test.ts"
+    ]
+   },
+   {
+    "at": "2026-12-05T11:07:40Z",
+    "kind": "conflict",
+    "label": "#21623",
+    "title": "fix(catalog,snapcompact): give Gemini 4 Carbon and Hydrogen on Devin 1568px snapcompact frames",
+    "files": [
+     "packages/catalog/src/compat/axes.ts",
+     "packages/catalog/src/compat/rules/README.md",
+     "packages/snapcompact/src/snapcompact.ts"
+    ]
+   },
+   {
+    "at": "2026-12-05T11:07:40Z",
+    "kind": "conflict",
+    "label": "#21661",
+    "title": "fix(coding-agent): find a browser frame by part of its URL and list frames on a miss",
+    "files": [
+     "packages/coding-agent/src/tools/browser/frames.ts",
+     "packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts"
+    ]
    }
   ]
  },
@@ -121910,7 +122252,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-05T10:36:45.805408Z",
+  "at": "2026-12-05T11:07:41.081183Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -121936,82 +122278,6 @@
     "created": "2026-11-17T02:58:47Z"
    },
    {
-    "id": "win-takeover-intervene",
-    "label": "#20019",
-    "number": 20019,
-    "state": "open",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): wait for the user to pause before a Windows takeover",
-    "action": "keep",
-    "reasons": [],
-    "note": "accepted pair with #19870: Main, 2026-11-20: win32/mod.rs tests-module import list only; combined = union of both WindowsAndMessaging imports",
-    "over": [],
-    "paired": [
-     "#19870"
-    ],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-11-21T05:22:39Z"
-   },
-   {
-    "id": "win-uia-set-patterns",
-    "label": "#20178",
-    "number": 20178,
-    "state": "open",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): set WPF sliders and combo boxes through RangeValue and SelectionItem",
-    "action": "keep",
-    "reasons": [],
-    "note": "accepted pair with #19870: Main, 2026-11-22: rechecked at #19870's head 42c28e0aaa9: win32/ax.rs = uiautomation patterns/types import unions + both appended blocks (methods of each inside the impl, then free items of each); docs AxUnconfirmed paragraph = #19870's approved text with uia's combo clause as the middle item ('a WinForms check box can process press() without changing its state, a combo selection may already have changed even when its post-close settling period could not finish, and a WPF scroll may report it ...') Rechecked 2026-11-22 at uia 4b781b170a8 (read-back fix): conflict hunks unchanged except uia's own appended-block content; form holds. Tree 9f869465ff (uia x #19870 by this form, free helpers after the impl): linux tests 373/0, linux+windows clippy pass, windows test build ok.; accepted pair with #20179: Main, 2026-11-22: win32/ax.rs = both appended test blocks (D's WPF press fixture/test, then uia's slider/combo fixture/test; no shared item names); docs/tools/computer.md AxUnconfirmed paragraph = D's 'a WinForms or WPF check box' + uia's ', and a combo selection may already have changed even when its post-close settling period could not finish' clause; no production overlap. Form = D2's base merge 86aca62c83a, built in tree a50c4da6228 (Windows desktop unit tests + D press live + uia/D2 setValue live pass on GitHub windows-latest) Rechecked 2026-11-22 at uia 4b781b170a8 (read-back fix): conflict hunks unchanged except uia's own appended-block content; form holds.",
-    "over": [],
-    "paired": [
-     "#19870",
-     "#20179"
-    ],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-11-22T15:35:02Z"
-   },
-   {
-    "id": "win-wpf-press",
-    "label": "#20179",
-    "number": 20179,
-    "state": "open",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): press WPF controls behind other windows through their default action",
-    "action": "keep",
-    "reasons": [],
-    "note": "accepted pair with #19870: Main, 2026-11-21: win32/ax.rs std and windows_sys UI import lists = union (cmp::Ordering, time::{Duration, Instant}; IsWindowEnabled + SPI_GETWHEELSCROLLCHARS/LINES, SystemParametersInfoW); docs AxUnconfirmed: in the recorded wbc x #19870 sentence, 'a WinForms check box' becomes 'a WinForms or WPF check box'; accepted pair with #20178: Main, 2026-11-22: win32/ax.rs = both appended test blocks (D's WPF press fixture/test, then uia's slider/combo fixture/test; no shared item names); docs/tools/computer.md AxUnconfirmed paragraph = D's 'a WinForms or WPF check box' + uia's ', and a combo selection may already have changed even when its post-close settling period could not finish' clause; no production overlap. Form = D2's base merge 86aca62c83a, built in tree a50c4da6228 (Windows desktop unit tests + D press live + uia/D2 setValue live pass on GitHub windows-latest) Rechecked 2026-11-22 at uia 4b781b170a8 (read-back fix): conflict hunks unchanged except uia's own appended-block content; form holds.; tests-over: ReviewWpfPressCut10, 2026-11-20: one signed-in WPF fixture test whose rows each reach a distinct branch (reviewer's request)",
-    "over": [],
-    "paired": [
-     "#19870",
-     "#20178"
-    ],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-11-22T15:37:36Z"
-   },
-   {
-    "id": "invalid-selector-with-timeout",
-    "label": "#21662",
-    "number": 21662,
-    "state": "open",
-    "area": "browser",
-    "priority": "P1",
-    "title": "fix(browser): refuse an unparseable selector at once when a wait is given a timeout",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-04T01:55:05Z"
-   },
-   {
     "id": "hidden-control-names-label",
     "label": "#21724",
     "number": 21724,
@@ -122027,25 +122293,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T08:24:59Z"
-   },
-   {
-    "id": "frame-miss-lists-frames",
-    "label": "#21795",
-    "number": 21795,
-    "state": "open",
-    "area": "browser",
-    "priority": "P1",
-    "title": "fix(coding-agent): list the page's frames when tab.frame() finds none",
-    "action": "keep",
-    "reasons": [],
-    "note": "accepted pair with #21661: Main for Will, 2026-12-04: split of PR 21661, which keeps the URL-part matching decision and still carries the same listing code; combined form: 21661's diff is this one plus pickFrame/urlMatcher matching, so whichever merges second rebases onto the other with the shared hunks dropping out",
-    "over": [],
-    "paired": [
-     "#21661"
-    ],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-04T21:33:46Z"
    },
    {
     "id": "x11-xtest-release",
@@ -122065,80 +122312,6 @@
     "created": "2026-11-17T06:32:59Z"
    },
    {
-    "id": "wayland-still-capture",
-    "label": "#19615",
-    "number": 19615,
-    "state": "open",
-    "area": "natives",
-    "priority": "P2",
-    "title": "fix(natives): keep the Wayland ScreenCast stream open between screenshots on Hyprland and wlroots",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-11-18T01:48:58Z"
-   },
-   {
-    "id": "wayland-display-count",
-    "label": "#19618",
-    "number": 19618,
-    "state": "open",
-    "area": "natives",
-    "priority": "P2",
-    "title": "fix(natives): report the Wayland display count as unknown before the first capture",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-11-18T01:58:21Z"
-   },
-   {
-    "id": "snapcompact-rerender-on-switch",
-    "label": "#19620",
-    "number": 19620,
-    "state": "open",
-    "area": "snapcompact",
-    "priority": "P2",
-    "title": "fix(snapcompact,coding-agent): re-render a snapcompact archive in the frame shape of the model reading it",
-    "action": "keep",
-    "reasons": [],
-    "note": "accepted pair with #21647: Main for Will, 2026-12-03: rebuilt standalone on main; overlaps #19620 in session-maintenance.ts and the reader test (real textual conflict). Merged tree built and tested in both orders (502 pass each). Whichever lands first, the other rebases: keep #19620's snapcompactTextReserveTokens calling archiveTextTokens, keep snapcompactFrameCost for the dead-end rebuild.",
-    "over": [],
-    "paired": [
-     "#21647"
-    ],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-11-18T02:06:12Z"
-   },
-   {
-    "id": "win-wpf-scroll",
-    "label": "#19870",
-    "number": 19870,
-    "state": "open",
-    "area": "computer",
-    "priority": "P2",
-    "title": "fix(natives): scroll WPF windows through UI Automation and report a scroll that moved nothing",
-    "action": "keep",
-    "reasons": [],
-    "note": "accepted pair with #20178: Main, 2026-11-22: rechecked at #19870's head 42c28e0aaa9: win32/ax.rs = uiautomation patterns/types import unions + both appended blocks (methods of each inside the impl, then free items of each); docs AxUnconfirmed paragraph = #19870's approved text with uia's combo clause as the middle item ('a WinForms check box can process press() without changing its state, a combo selection may already have changed even when its post-close settling period could not finish, and a WPF scroll may report it ...') Rechecked 2026-11-22 at uia 4b781b170a8 (read-back fix): conflict hunks unchanged except uia's own appended-block content; form holds. Tree 9f869465ff (uia x #19870 by this form, free helpers after the impl): linux tests 373/0, linux+windows clippy pass, windows test build ok.; accepted pair with #20019: Main, 2026-11-20: win32/mod.rs tests-module import list only; combined = union of both WindowsAndMessaging imports; accepted pair with #20179: Main, 2026-11-21: win32/ax.rs std and windows_sys UI import lists = union (cmp::Ordering, time::{Duration, Instant}; IsWindowEnabled + SPI_GETWHEELSCROLLCHARS/LINES, SystemParametersInfoW); docs AxUnconfirmed: in the recorded wbc x #19870 sentence, 'a WinForms check box' becomes 'a WinForms or WPF check box'",
-    "over": [],
-    "paired": [
-     "#20178",
-     "#20019",
-     "#20179"
-    ],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-11-20T16:06:33Z"
-   },
-   {
     "id": "snapcompact-frame-size-devin",
     "label": "#21623",
     "number": 21623,
@@ -122146,8 +122319,10 @@
     "area": "snapcompact",
     "priority": "P2",
     "title": "fix(catalog,snapcompact): give Gemini 4 Carbon and Hydrogen on Devin 1568px snapcompact frames",
-    "action": "keep",
-    "reasons": [],
+    "action": "rebase",
+    "reasons": [
+     "conflicts with main in packages/catalog/src/compat/axes.ts, packages/catalog/src/compat/rules/README.md, packages/snapcompact/src/snapcompact.ts"
+    ],
     "note": "accepted pair with #19880: Main for Will, 2026-12-03: the frame-size axis and resolver are byte-identical to #19880's by design; snapcompact.ts idealShapeVariant and the catalog README conflict textually. Whichever merges first, the other rebases: keep the Devin Carbon/Hydrogen 1568 rule and #19880's table move, regenerate rules.json",
     "over": [],
     "paired": [
@@ -122165,13 +122340,13 @@
     "area": "snapcompact",
     "priority": "P2",
     "title": "fix(catalog,snapcompact,coding-agent): give DeepSeek V4.1 Flash its snapcompact archive as text",
-    "action": "keep",
-    "reasons": [],
-    "note": "accepted pair with #19620: Main for Will, 2026-12-03: rebuilt standalone on main; overlaps #19620 in session-maintenance.ts and the reader test (real textual conflict). Merged tree built and tested in both orders (502 pass each). Whichever lands first, the other rebases: keep #19620's snapcompactTextReserveTokens calling archiveTextTokens, keep snapcompactFrameCost for the dead-end rebuild.; tests-over: StackRework for Will, 2026-12-03: seven tests, each failing with exactly one distinct line reverted (negctl-3.log): reader switch, cold /compact baseline, pre-prompt estimate (both trigger sides), planner, re-render backstop, dead-end rebuild, retry fit; the independent reviewer found no duplicate branch",
-    "over": [],
-    "paired": [
-     "#19620"
+    "action": "rebase",
+    "reasons": [
+     "conflicts with main in packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-snapcompact-reader.test.ts"
     ],
+    "note": "tests-over: StackRework for Will, 2026-12-03: seven tests, each failing with exactly one distinct line reverted (negctl-3.log): reader switch, cold /compact baseline, pre-prompt estimate (both trigger sides), planner, re-render backstop, dead-end rebuild, retry fit; the independent reviewer found no duplicate branch",
+    "over": [],
+    "paired": [],
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T00:06:45Z"
@@ -122184,33 +122359,16 @@
     "area": "browser",
     "priority": "P2",
     "title": "fix(coding-agent): find a browser frame by part of its URL and list frames on a miss",
-    "action": "keep",
-    "reasons": [],
-    "note": "accepted pair with #21795: Main for Will, 2026-12-04: split of PR 21661, which keeps the URL-part matching decision and still carries the same listing code; combined form: 21661's diff is this one plus pickFrame/urlMatcher matching, so whichever merges second rebases onto the other with the shared hunks dropping out",
-    "over": [],
-    "paired": [
-     "#21795"
+    "action": "rebase",
+    "reasons": [
+     "conflicts with main in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts"
     ],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-04T01:53:25Z"
-   },
-   {
-    "id": "secure-input-note-once",
-    "label": "#21667",
-    "number": 21667,
-    "state": "open",
-    "area": "computer",
-    "priority": "P2",
-    "title": "fix(coding-agent): send the macOS secure-input note in full once per holder, then one line per computer run",
-    "action": "keep",
-    "reasons": [],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [],
     "needs": [],
-    "created": "2026-12-04T02:18:08Z"
+    "created": "2026-12-04T01:53:25Z"
    },
    {
     "id": "text-selector-rendered",
@@ -122230,40 +122388,6 @@
     "created": "2026-12-04T03:40:19Z"
    },
    {
-    "id": "tab-name-other-agent",
-    "label": "#21676",
-    "number": 21676,
-    "state": "open",
-    "area": "browser",
-    "priority": "P2",
-    "title": "fix(browser): refuse opening a tab name another agent holds",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-04T03:42:21Z"
-   },
-   {
-    "id": "eval-log-visible",
-    "label": "#21678",
-    "number": 21678,
-    "state": "open",
-    "area": "eval",
-    "priority": "P2",
-    "title": "fix(coding-agent): show a cell's log() lines in eval results",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-04T03:46:13Z"
-   },
-   {
     "id": "snapcompact-shape-kdl",
     "label": "#19880",
     "number": 19880,
@@ -122271,8 +122395,10 @@
     "area": "snapcompact",
     "priority": "P2",
     "title": "refactor(catalog,snapcompact): move snapcompact frame shapes into catalog rules",
-    "action": "keep",
-    "reasons": [],
+    "action": "rebase",
+    "reasons": [
+     "conflicts with main in packages/catalog/src/compat/rules/providers/snapcompact-shape.kdl"
+    ],
     "note": "accepted pair with #21623: Main for Will, 2026-12-03: the frame-size axis and resolver are byte-identical to #19880's by design; snapcompact.ts idealShapeVariant and the catalog README conflict textually. Whichever merges first, the other rebases: keep the Devin Carbon/Hydrogen 1568 rule and #19880's table move, regenerate rules.json",
     "over": [],
     "paired": [
@@ -122281,23 +122407,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-11-20T17:58:36Z"
-   },
-   {
-    "id": "broker-version-skew",
-    "label": "#19592",
-    "number": 19592,
-    "state": "open",
-    "area": "auth-broker",
-    "priority": "P2",
-    "title": "feat(ai,coding-agent): exchanged omp versions between auth-broker clients and the broker",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-11-17T22:07:16Z"
    },
    {
     "id": "account-switch-reason",
@@ -122319,25 +122428,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-11-18T02:27:27Z"
-   },
-   {
-    "id": "reset-spend-log",
-    "label": "#19626",
-    "number": 19626,
-    "state": "open",
-    "area": "coding-agent",
-    "priority": "P2",
-    "title": "feat(coding-agent): log every saved-reset spend attempt at info",
-    "action": "keep",
-    "reasons": [],
-    "note": "accepted pair with #19701: Main, 2026-11-18: adjacent call-site edits in agent-session.ts #redeemConsentedResets and its three callers; #19626 adds a trigger argument, this adds a consent argument; the combined form passes both (provider, trigger, actions, coordinator, consent) and keeps this PR's per-action credentialResetModes",
-    "over": [],
-    "paired": [
-     "#19701"
-    ],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-11-18T02:55:17Z"
    },
    {
     "id": "settle-reads",
@@ -122386,12 +122476,13 @@
     "area": "broker",
     "priority": "P2",
     "title": "feat(ai,coding-agent): let an account policy decide its own saved-reset spending",
-    "action": "keep",
-    "reasons": [],
-    "note": "accepted pair with #19626: Main, 2026-11-18: adjacent call-site edits in agent-session.ts #redeemConsentedResets and its three callers; #19626 adds a trigger argument, this adds a consent argument; the combined form passes both (provider, trigger, actions, coordinator, consent) and keeps this PR's per-action credentialResetModes; accepted pair with #19700: Main, 2026-11-18: both add account-policy keys side by side in docs/auth-broker-gateway.md (table row), ai auth-broker/discover.ts (allowed keys) and cli/usage-cli.ts (diagnostics fields, base spread, policy-line prefix); the combined form keeps both: reservePctByLimit/scopedInsideReserve plus autoRedeem*, prefix with limit reserves then reclaim then auto-redeem",
+    "action": "rebase",
+    "reasons": [
+     "conflicts with main in packages/coding-agent/src/session/agent-session.ts"
+    ],
+    "note": "accepted pair with #19700: Main, 2026-11-18: both add account-policy keys side by side in docs/auth-broker-gateway.md (table row), ai auth-broker/discover.ts (allowed keys) and cli/usage-cli.ts (diagnostics fields, base spread, policy-line prefix); the combined form keeps both: reservePctByLimit/scopedInsideReserve plus autoRedeem*, prefix with limit reserves then reclaim then auto-redeem",
     "over": [],
     "paired": [
-     "#19626",
      "#19700"
     ],
     "blocked_by": [],
@@ -122470,22 +122561,16 @@
     "reasons": [
      "held: Main, 2026-12-03: four review rounds in a row found out-of-scope changes (legacy page.waitForFunction path, page/locator selector hints, backend internals reachable from tab.run, then frame-chain not-supported label + shared prompt advice sending Tern/cmux to an unsupported call); parked instead of a fifth patch; rebuild from main as a fresh small Chromium-only diff is Main's call (parked with #19542)",
      "needs #19542 (open)",
-     "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #21795 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "conflicts with #21676 in packages/coding-agent/src/prompts/tools/browser.md",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "its need #19542 conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-call.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "its need #19542 conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-call.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts, packages/coding-agent/src/tools/browser/queries.ts, packages/coding-agent/test/tools/browser-queries.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21662",
-     "#21795",
      "#21661",
-     "#21676",
      "#19633"
     ],
     "needs": [
@@ -122506,7 +122591,6 @@
      "held: Main, 2026-12-03: four review rounds in a row found out-of-scope changes (legacy page.waitForFunction path, page/locator selector hints, backend internals reachable from tab.run, then frame-chain not-supported label + shared prompt advice sending Tern/cmux to an unsupported call); parked instead of a fifth patch; rebuild from main as a fresh small Chromium-only diff is Main's call (parked with #19542)",
      "needs browser-wait-text-regexp (queued)",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md",
-     "conflicts with #21676 in packages/coding-agent/src/prompts/tools/browser.md",
      "its need browser-wait-text-regexp conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/aria/aria-snapshot.ts, packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/queries.ts, packages/coding-agent/src/tools/browser/tab-call.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts, packages/coding-agent/test/tools/browser-observe.test.ts, packages/coding-agent/test/tools/browser-queries.test.ts, packages/coding-agent/test/tools/browser-tab-timeouts.test.ts, packages/coding-agent/test/tools/browser-tern-tab.test.ts",
      "conflicts with main in packages/coding-agent/test/tools/browser-cmux-page-text.test.ts"
     ],
@@ -122514,8 +122598,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21661",
-     "#21676"
+     "#21661"
     ],
     "needs": [
      "browser-wait-text-regexp"
@@ -122551,20 +122634,14 @@
     "title": "fix(computer): wait for the app to finish reacting before the next read or input",
     "action": "wait",
     "reasons": [
-     "conflicts with #20019 in docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md",
-     "conflicts with #19870 in packages/coding-agent/test/tools/computer.test.ts",
-     "conflicts with #21667 in docs/computer-use.md, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#20019",
-     "#19531",
-     "#19870",
-     "#21667"
+     "#19531"
     ],
     "needs": [],
     "created": "2026-10-19T07:26:45Z"
@@ -122579,7 +122656,8 @@
     "title": "fix(catalog): let Gemini on Devin's own host carry 80 images",
     "action": "wait",
     "reasons": [
-     "needs #21623 (open)"
+     "needs #21623 (open)",
+     "its need #21623 conflicts with main in packages/catalog/src/compat/axes.ts, packages/catalog/src/compat/rules/README.md, packages/snapcompact/src/snapcompact.ts"
     ],
     "note": "",
     "over": [],
@@ -122620,20 +122698,14 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-18: rework against #19195's new drag logic after it merges (not a mechanical restack; drag_control.rs moved)",
-     "conflicts with #20019 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
-     "conflicts with #19870 in packages/coding-agent/test/tools/computer.test.ts",
-     "conflicts with #21667 in docs/computer-use.md, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax/drag_control.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#20019",
-     "#19531",
-     "#19870",
-     "#21667"
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-14T12:00:22Z"
@@ -122648,18 +122720,14 @@
     "title": "fix(natives): type into a background macOS web page field without a takeover",
     "action": "wait",
     "reasons": [
-     "conflicts with #20019 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
-     "conflicts with #21667 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#20019",
-     "#19531",
-     "#21667"
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-14T20:50:44Z"
@@ -122674,10 +122742,8 @@
     "title": "fix(browser): attach only the relay tabs omp opened or borrowed",
     "action": "wait",
     "reasons": [
-     "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
-     "conflicts with #21676 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts"
     ],
@@ -122685,10 +122751,8 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21662",
      "#21661",
      "#21675",
-     "#21676",
      "#19633"
     ],
     "needs": [],
@@ -122705,10 +122769,8 @@
     "action": "wait",
     "reasons": [
      "needs r2/relay-own-only (queued)",
-     "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
-     "conflicts with #21676 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "its need r2/relay-own-only conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "conflicts with main in packages/browser-relay/extension/background.ts, packages/browser-relay/extension/chrome.d.ts, packages/browser-relay/extension/manifest.json, packages/coding-agent/src/tools/browser/relay/extension-assets/manifest.json.txt, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/test/cli/browser-relay-cli.test.ts"
@@ -122717,10 +122779,8 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21662",
      "#21661",
      "#21675",
-     "#21676",
      "#19633"
     ],
     "needs": [
@@ -122739,10 +122799,8 @@
     "action": "wait",
     "reasons": [
      "needs r2/relay-popup-owned (queued), r2/page-waiting (queued)",
-     "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
-     "conflicts with #21676 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "its need r2/relay-popup-owned conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/browser-relay/extension/background.ts, packages/browser-relay/extension/chrome.d.ts, packages/browser-relay/extension/manifest.json, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/extension-assets/manifest.json.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/cli/browser-relay-cli.test.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "its need r2/page-waiting conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/dialogs.ts, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts, packages/coding-agent/test/tools/browser-upload-chooser.test.ts, packages/coding-agent/test/tools/browser-upload-contents.test.ts",
@@ -122752,10 +122810,8 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21662",
      "#21661",
      "#21675",
-     "#21676",
      "#19633"
     ],
     "needs": [
@@ -122774,7 +122830,6 @@
     "title": "fix(coding-agent,browser-relay): fail a browser call a print preview holds in an attached browser within seconds",
     "action": "wait",
     "reasons": [
-     "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in packages/browser-relay/extension/background.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-detach.test.ts"
@@ -122783,7 +122838,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21662",
      "#21661",
      "#19633"
     ],
@@ -122803,7 +122857,8 @@
      "needs #19880 (open)",
      "conflicts with #21623 in packages/snapcompact/test/snapcompact.test.ts",
      "conflicts with #19880 in packages/catalog/src/compat/rules/providers/snapcompact-shape.kdl, packages/snapcompact/test/snapcompact.test.ts",
-     "conflicts with main in packages/catalog/src/compat/rules/providers/snapcompact-shape.kdl, packages/snapcompact/test/snapcompact.test.ts"
+     "its need #19880 conflicts with main in packages/catalog/src/compat/rules/providers/snapcompact-shape.kdl",
+     "conflicts with main in packages/snapcompact/test/snapcompact.test.ts"
     ],
     "note": "",
     "over": [],
@@ -122827,26 +122882,14 @@
     "title": "fix(natives): expose Windows control state and stale-reference matches",
     "action": "wait",
     "reasons": [
-     "conflicts with #20019 in docs/tools/computer.md",
-     "conflicts with #20178 in docs/tools/computer.md",
-     "conflicts with #20179 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with #19618 in docs/tools/computer.md",
-     "conflicts with #19870 in docs/tools/computer.md",
-     "conflicts with #21667 in docs/tools/computer.md",
-     "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
+     "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#20019",
-     "#20178",
-     "#20179",
-     "#19531",
-     "#19618",
-     "#19870",
-     "#21667"
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-11T10:16:04Z"
@@ -122861,15 +122904,12 @@
     "title": "fix(natives,coding-agent): show a minimized Windows app's window from apps.open instead of launching it again",
     "action": "wait",
     "reasons": [
-     "conflicts with #20019 in packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/capture.rs, crates/natives/src/desktop/win32/reopen.rs, crates/pi-natives/src/desktop/win32/mod.rs, packages/coding-agent/src/prompts/tools/computer.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#20019"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-11-11T09:06:32Z"
    },
@@ -122885,15 +122925,13 @@
     "reasons": [
      "needs #19633 (open)",
      "conflicts with #21661 in packages/coding-agent/src/prompts/tools/browser.md",
-     "conflicts with #21676 in packages/coding-agent/src/prompts/tools/browser.md",
      "conflicts with main in packages/coding-agent/src/prompts/tools/browser.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21661",
-     "#21676"
+     "#21661"
     ],
     "needs": [
      "settle-reads"
@@ -122911,18 +122949,14 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-18: needs an independent review and a VM row before it can open; no work on it now",
-     "conflicts with #20019 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
-     "conflicts with #21667 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#20019",
-     "#19531",
-     "#21667"
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-18T18:02:46Z"
@@ -122937,8 +122971,6 @@
     "title": "feat(browser): print what each browser action did to the page",
     "action": "wait",
     "reasons": [
-     "conflicts with #21662 in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #21795 in packages/coding-agent/src/tools/browser/frames.ts",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts"
@@ -122947,8 +122979,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21662",
-     "#21795",
      "#21661",
      "#19633"
     ],
@@ -122966,10 +122996,7 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check",
-     "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #21795 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21661 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "conflicts with #21676 in packages/coding-agent/src/tools/browser/tab-supervisor.ts",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts"
     ],
@@ -122977,10 +123004,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21662",
-     "#21795",
      "#21661",
-     "#21676",
      "#19633"
     ],
     "needs": [],
@@ -122997,28 +123021,14 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-11: stays held until #18786 merges with the typed-message guide channel (design check replace); then one property on the computer prelude, drop the wrap variant, re-run its blind legs",
-     "conflicts with #20019 in docs/tools/computer.md",
-     "conflicts with #20178 in docs/tools/computer.md",
-     "conflicts with #20179 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with #19618 in docs/tools/computer.md",
-     "conflicts with #19870 in docs/tools/computer.md, packages/coding-agent/test/tools/computer.test.ts",
-     "conflicts with #21667 in docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/test/tools/computer.test.ts",
-     "conflicts with #21678 in packages/coding-agent/src/tools/eval.ts",
      "conflicts with main in docs/tools/computer.md, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/prompts/tools/eval.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/test/sdk-computer-prelude-toggle.test.ts, packages/coding-agent/test/tools/computer.test.ts, packages/coding-agent/test/tools/eval-description.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#20019",
-     "#20178",
-     "#20179",
-     "#19531",
-     "#19618",
-     "#19870",
-     "#21667",
-     "#21678"
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-10T19:53:35Z"
@@ -123035,16 +123045,8 @@
     "reasons": [
      "held: Main for InputDiffFix, 2026-11-12: held; the fix round failed two Opus acceptance lines fixed beforehand (Finder steps 1.47x, Automator tokens 1.26x vs main); code branch stays local and unpushed; see note",
      "needs computer-ui-quiet (queued)",
-     "conflicts with #20019 in docs/computer-use.md, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md",
-     "conflicts with #20178 in docs/tools/computer.md",
-     "conflicts with #20179 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
-     "conflicts with #19618 in docs/tools/computer.md",
-     "conflicts with #19620 in packages/coding-agent/src/session/session-maintenance.ts",
-     "conflicts with #19870 in docs/tools/computer.md, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with #21647 in packages/coding-agent/src/session/session-maintenance.ts",
-     "conflicts with #21667 in docs/computer-use.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/test/tools/computer.test.ts",
-     "conflicts with #21678 in packages/coding-agent/src/tools/eval.ts",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -123052,16 +123054,8 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#20019",
-     "#20178",
-     "#20179",
      "#19531",
-     "#19618",
-     "#19620",
-     "#19870",
-     "#21647",
-     "#21667",
-     "#21678"
+     "#21647"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -123079,13 +123073,7 @@
     "action": "wait",
     "reasons": [
      "needs computer-ui-quiet (queued)",
-     "conflicts with #20019 in docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md",
-     "conflicts with #20178 in docs/tools/computer.md",
-     "conflicts with #20179 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with #19618 in docs/tools/computer.md",
-     "conflicts with #19870 in docs/tools/computer.md, packages/coding-agent/test/tools/computer.test.ts",
-     "conflicts with #21667 in docs/tools/computer.md, packages/coding-agent/test/tools/computer.test.ts",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/natives/src/desktop/mod.rs, docs/tools/computer.md"
     ],
@@ -123093,13 +123081,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#20019",
-     "#20178",
-     "#20179",
-     "#19531",
-     "#19618",
-     "#19870",
-     "#21667"
+     "#19531"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -123145,13 +123127,7 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check | Main 2026-11-12: before it opens, the waiting-key-chord case with the cursor actually drawn (20 trials at a 20 s deadline; CursorDemo's cursor-on arm never drew one, and an early run on the combined tree returned 'Cancelled, input may be partial' 11/11, unexplained), on the polished branch will/desktop-cursor-polish.",
-     "conflicts with #20019 in docs/computer-use.md, docs/tools/computer.md",
-     "conflicts with #20178 in docs/tools/computer.md",
-     "conflicts with #20179 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
-     "conflicts with #19618 in docs/tools/computer.md, packages/natives/native/index.d.ts",
-     "conflicts with #19870 in docs/tools/computer.md, packages/coding-agent/test/tools/computer.test.ts",
-     "conflicts with #21667 in docs/computer-use.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with #19701 in docs/settings.md",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/cursor.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/capture.rs, crates/natives/src/desktop/macos/cursor.rs, crates/natives/src/desktop/macos/cursor/helper.m, crates/natives/src/desktop/macos/mod.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, docs/settings.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
@@ -123159,13 +123135,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#20019",
-     "#20178",
-     "#20179",
      "#19531",
-     "#19618",
-     "#19870",
-     "#21667",
      "#19701"
     ],
     "needs": [],
@@ -123201,10 +123171,8 @@
     "action": "held",
     "reasons": [
      "held: Will, 2026-11-02: account-broker cluster on hold for redesign (Codex flagged codex-auto-reset.ts over 9 rounds on #15128); do not open or advance",
-     "conflicts with #19620 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #21647 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with #19626 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in packages/ai/src/auth/health.ts, packages/ai/test/auth-storage-model-usage-health.test.ts",
      "conflicts with #19701 in docs/settings.md, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
@@ -123213,10 +123181,8 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19620",
      "#21647",
      "#19623",
-     "#19626",
      "#19700",
      "#19701"
     ],
@@ -123256,10 +123222,7 @@
     "action": "wait",
     "reasons": [
      "needs act-look-prompt (queued)",
-     "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #21795 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21661 in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "conflicts with #21676 in packages/coding-agent/src/prompts/tools/browser.md",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-observe.test.ts",
      "its need act-look-prompt conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-observe.test.ts"
@@ -123268,10 +123231,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21662",
-     "#21795",
      "#21661",
-     "#21676",
      "#19633"
     ],
     "needs": [
@@ -123290,12 +123250,9 @@
     "action": "wait",
     "reasons": [
      "needs r2/relay-own-only (queued)",
-     "conflicts with #21662 in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21724 in packages/coding-agent/src/tools/browser/interactions.ts",
-     "conflicts with #21795 in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser-core.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with #21675 in docs/tools/browser.md",
-     "conflicts with #21676 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "its need r2/relay-own-only conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/dialogs.ts, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts, packages/coding-agent/test/tools/browser-upload-chooser.test.ts, packages/coding-agent/test/tools/browser-upload-contents.test.ts"
@@ -123304,12 +123261,9 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21662",
      "#21724",
-     "#21795",
      "#21661",
      "#21675",
-     "#21676",
      "#19633"
     ],
     "needs": [
@@ -123328,26 +123282,14 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-12: proposal; opens only after entry A merges and Will has seen the body",
-     "conflicts with #20019 in docs/tools/computer.md",
-     "conflicts with #20178 in docs/tools/computer.md",
-     "conflicts with #20179 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with #19618 in docs/tools/computer.md",
-     "conflicts with #19870 in docs/tools/computer.md",
-     "conflicts with #21667 in docs/tools/computer.md",
-     "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
+     "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#20019",
-     "#20178",
-     "#20179",
-     "#19531",
-     "#19618",
-     "#19870",
-     "#21667"
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-12T04:40:13Z"
@@ -123363,7 +123305,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-12-03: built and reviewed, not opened. Model replay (Haiku 5.5 + GPT-6.1 Sol, next cell after the failed call, run live) recovered 39/40 on main and 40/40 on the branch: at ceiling, no measured gain, and optional-chained calls (tab.snapshot?.()) now throw instead of falling through. Will's bar for this round is a measured net improvement; reopen only with a case where main's bare TypeError costs more than one cell.",
-     "conflicts with #21662 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tab-worker.ts"
     ],
@@ -123371,7 +123312,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21662",
      "#19633"
     ],
     "needs": [],
@@ -123389,9 +123329,8 @@
     "reasons": [
      "needs token-count-policy (queued), wire-delta-count (queued)",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with #19626 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19701 in packages/coding-agent/src/session/agent-session.ts",
-     "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts, packages/coding-agent/test/model-registry.test.ts",
+     "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts, packages/coding-agent/test/model-registry.test.ts",
      "its need wire-delta-count conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/agent/test/normalize-tools-prune.test.ts, packages/ai/src/providers/anthropic.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/google-gemini-cli.ts, packages/ai/src/providers/google-shared.ts, packages/ai/src/providers/openai-responses.ts, packages/coding-agent/scripts/measure-prompt-tokens.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/context-usage.ts, packages/coding-agent/src/session/context-view.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/test/modes/context-usage.test.ts, packages/coding-agent/test/modes/context-view.test.ts, packages/coding-agent/test/status-line-context-cache.test.ts, packages/tui/src/status-line/component.ts, packages/tui/test/context-usage.test.ts"
     ],
@@ -123400,7 +123339,6 @@
     "paired": [],
     "blocked_by": [
      "#19623",
-     "#19626",
      "#19701"
     ],
     "needs": [
@@ -123421,11 +123359,9 @@
     "reasons": [
      "held: LinuxUpstream2, 2026-11-20: delta review ReviewHyprList (gpt-6.2-sol) on 50e036edcd6 needs-changes, 3 must-fixes in new code (positional j/clients rows accepted; Hyprland::detect connects at backend startup and caches a failed probe; accept-queue test hits the FD limit); parked for Main/Will"
     ],
-    "note": "accepted pair with #19615: Main, 2026-11-20: wayland/mod.rs capture: hyprland's before-listing then #19615's shares.capture; combined, a kept stream's newest frame can predate the listing by about one frame",
+    "note": "",
     "over": [],
-    "paired": [
-     "#19615"
-    ],
+    "paired": [],
     "blocked_by": [],
     "needs": [],
     "created": "2026-11-20T18:38:26Z"
@@ -123464,14 +123400,12 @@
     "title": "fix(natives): accept a macOS secure text field's own mask when setValue reads it back",
     "action": "wait",
     "reasons": [
-     "conflicts with #20178 in crates/natives/src/desktop/macos/ax.rs"
+     "conflicts with main in crates/natives/src/desktop/macos/ax.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#20178"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T00:03:11Z"
    },
@@ -123542,13 +123476,12 @@
     "title": "fix(browser): refuse opening a tab name an unrelated agent holds",
     "action": "held",
     "reasons": [
-     "held: Main, 2026-12-04: built and reviewed, not opened. rank-forecast on tip 26f40edb7c says p2 3 of 3: refusing a sibling's same-name open that reuses the tab on main is itself the contract change, so splitting it from PR 21676 would add a second P2 in conflict with the first rather than a P1. Open only if Will or the maintainer wants the refusal without the parent/subagent rules."
+     "held: Main, 2026-12-04: built and reviewed, not opened. rank-forecast on tip 26f40edb7c says p2 3 of 3: refusing a sibling's same-name open that reuses the tab on main is itself the contract change, so splitting it from PR 21676 would add a second P2 in conflict with the first rather than a P1. Open only if Will or the maintainer wants the refusal without the parent/subagent rules.",
+     "conflicts with main in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/actions.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/test/tools/browser-lifecycle-leak.test.ts"
     ],
-    "note": "accepted pair with #21676: Will, 2026-12-04: split of #21676 into its uncontested half; this entry refuses opens by agents outside the holder's line, #21676 keeps the parent/subagent rules built on the same claimTabName (combined form: #21676's use-mode and ancestry claim replaces this entry's claimTabName and liveSpawners). Whichever merges second rebases onto main.",
+    "note": "",
     "over": [],
-    "paired": [
-     "#21676"
-    ],
+    "paired": [],
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T20:12:38Z"
@@ -123563,7 +123496,6 @@
     "title": "fix(coding-agent): price a text-only fallback's archive text, not the failed request's frames, in the fit check",
     "action": "wait",
     "reasons": [
-     "conflicts with #19620 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #21647 in packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/context-fits-model.test.ts",
      "conflicts with main in packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/context-fits-model.test.ts"
     ],
@@ -123571,7 +123503,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19620",
      "#21647"
     ],
     "needs": [],
@@ -123608,17 +123539,12 @@
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C via win-takeover-settle: needs the \"person input since the takeover started\" veto in its caret loops and a restack on the new restore code (cut C removed activity::check). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "needs win-takeover-settle (queued)",
-     "conflicts with #20019 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs",
-     "conflicts with #19870 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs",
-     "its need win-takeover-settle conflicts with main in crates/natives/src/desktop/win32/input.rs, docs/tools/computer.md, packages/natives/native/index.d.ts"
+     "its need win-takeover-settle conflicts with main in crates/natives/src/desktop/win32/activity.rs, crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/natives/native/index.d.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#20019",
-     "#19870"
-    ],
+    "blocked_by": [],
     "needs": [
      "win-takeover-settle"
     ],
@@ -123635,31 +123561,16 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C (f2d071a1915): needs new production code, since the cut removed what it used: it must carry the WM_NULL settle_activation fence and the interruptible bring_forward arrival loop itself, and a \"person input since the takeover started\" veto (on cut C alone only the polled last-input date, pointer moves veto too; activity::check() only with the listener + stop-on-press follow-up). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
-     "needs #20019 (open)",
-     "conflicts with #20019 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
-     "conflicts with #20178 in docs/tools/computer.md",
-     "conflicts with #20179 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with #19618 in docs/tools/computer.md",
-     "conflicts with #19870 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
-     "conflicts with #21667 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#20019",
-     "#20178",
-     "#20179",
-     "#19531",
-     "#19618",
-     "#19870",
-     "#21667"
+     "#19531"
     ],
-    "needs": [
-     "win-takeover-intervene"
-    ],
+    "needs": [],
     "created": "2026-11-20T13:55:57Z"
    },
    {
@@ -123672,23 +123583,13 @@
     "title": "fix(natives): set WPF text boxes, sliders and combo boxes behind other windows",
     "action": "wait",
     "reasons": [
-     "needs #20179 (open), #20178 (open)",
-     "conflicts with #20179 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
-     "its need #20178 conflicts with main in docs/tools/computer.md",
-     "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/win32/ax.rs"
+     "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
-    "note": "accepted pair with #19870: Main, 2026-11-21: win32/ax.rs std + windows_sys UI import unions (as D's form); D2's appended impl methods and #19870's scroll_at_point methods insert at one point: combined = both blocks (methods of each inside the impl, then free items of each), no shared item names; docs: D2's 'and setValue() calls' goes inside the recorded #19871 x #19870 dispatch line. Combined tree (sim main+wbc+#19871+D+uia+D2 x #19870, 6ae79fb584) passed Windows clippy/rustfmt on goliath. The docs AxUnconfirmed paragraph written by #19870, wbc, #19871 and D/D2 is read once as a whole by whoever merges last (Main's ruling). Rechecked 2026-11-22 at uia 4b781b170a8 (read-back fix): conflict hunks unchanged except uia's own appended-block content; form holds. D2 restacked to 0f9805df404 on base b55dc22512a (D cd555199939 x uia); D2 rust-check linux+windows recorded.",
+    "note": "",
     "over": [],
-    "paired": [
-     "#19870"
-    ],
-    "blocked_by": [
-     "#20179"
-    ],
-    "needs": [
-     "win-wpf-press",
-     "win-uia-set-patterns"
-    ],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
     "created": "2026-11-20T21:08:35Z"
    },
    {
@@ -123702,15 +123603,13 @@
     "action": "wait",
     "reasons": [
      "conflicts with #21661 in packages/coding-agent/src/prompts/tools/browser.md",
-     "conflicts with #21676 in packages/coding-agent/src/prompts/tools/browser.md",
      "conflicts with main in packages/coding-agent/src/prompts/tools/browser.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21661",
-     "#21676"
+     "#21661"
     ],
     "needs": [],
     "created": "2026-12-04T01:39:57Z"
@@ -123742,7 +123641,6 @@
     "title": "refactor(agent,ai): count the anchored delta from the reader's transformed wire messages",
     "action": "wait",
     "reasons": [
-     "conflicts with #19620 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #21647 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts"
     ],
@@ -123750,7 +123648,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19620",
      "#21647"
     ],
     "needs": [],
@@ -123766,10 +123663,8 @@
     "title": "feat(coding-agent): record what triggered each compaction",
     "action": "wait",
     "reasons": [
-     "conflicts with #19620 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #21647 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19623 in packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with #19626 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19701 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with main in packages/agent/src/compaction/messages.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-context.ts, packages/coding-agent/src/session/session-entries.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts, packages/tui/src/chat/compaction-summary-message.ts, packages/tui/test/compaction-divider.test.ts"
     ],
@@ -123777,10 +123672,8 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19620",
      "#21647",
      "#19623",
-     "#19626",
      "#19701"
     ],
     "needs": [],
@@ -123856,16 +123749,13 @@
     "action": "wait",
     "reasons": [
      "needs token-count-policy (queued)",
-     "conflicts with #19618 in packages/natives/native/index.d.ts",
-     "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts, packages/coding-agent/test/model-registry.test.ts",
+     "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts, packages/coding-agent/test/model-registry.test.ts",
      "conflicts with main in crates/natives/data/LICENSE.gemma4, crates/natives/data/gemma4.bin.zst, crates/natives/fixtures/gemma4.json, crates/natives/src/tokens.rs, crates/natives/src/utok/bpe.rs, crates/natives/src/utok/gemma.rs, crates/natives/src/utok/tables.rs, crates/natives/src/utok/tests/gemma.rs, crates/natives/tools/bench-natives.ts, crates/natives/tools/gen-gemma-fixtures.py, crates/natives/tools/pack-gemma.ts, crates/pi-natives/data/README.md, crates/pi-natives/src/utok/mod.rs, docs/models.md, packages/agent/src/tokenizer.ts, packages/agent/test/tokenizer.test.ts, packages/coding-agent/src/config/models-config-schema-bundle.ts, packages/coding-agent/test/config/models-config-validation.test.ts, packages/natives/THIRD-PARTY-NOTICES.txt, packages/natives/native/index.d.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#19618"
-    ],
+    "blocked_by": [],
     "needs": [
      "token-count-policy"
     ],
@@ -123881,17 +123771,15 @@
     "title": "feat(catalog,coding-agent): token-count framing policy in KDL",
     "action": "wait",
     "reasons": [
-     "conflicts with #19620 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #21623 in packages/catalog/src/compat/rules/README.md",
      "conflicts with #21647 in packages/catalog/src/compat/rules/README.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/context-fits-model.test.ts",
      "conflicts with #19880 in packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl",
-     "conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts, packages/coding-agent/test/model-registry.test.ts"
+     "conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts, packages/coding-agent/test/model-registry.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19620",
      "#21623",
      "#21647",
      "#19880"
