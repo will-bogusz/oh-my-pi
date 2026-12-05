@@ -16,6 +16,7 @@
 ### Changed
 
 - `/` command autocomplete ranks commands by frecency: recent uses count more than old ones, so commands you have stopped using drift down
+- With `computer.enabled`, requests no longer carry the whole computer guide: the Eval tool description keeps its one-line `computer` entry, and the guide arrives once, after your agent's first computer call
 
 ### Fixed
 

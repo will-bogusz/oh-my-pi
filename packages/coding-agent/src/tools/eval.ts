@@ -130,13 +130,7 @@ const LIVE_UPDATE_INTERVAL_MS = 50;
 export function getEvalToolDescription(options: EvalToolDescriptionOptions = {}): string {
 	const preludes: { name: string; summary: string }[] = [];
 	const firstCallPreludes: { name: string; summary: string }[] = [];
-	const inlinePreludes: { name: string; documentation: string }[] = [];
 	for (const prelude of options.preludes ?? []) {
-		if (prelude.inlineDocumentation && !options.inlineTopics) {
-			const documentation = prelude.documentation.trim();
-			if (documentation) inlinePreludes.push({ name: prelude.name, documentation });
-			continue;
-		}
 		const summary = evalPreludeSummary(prelude);
 		if (summary === undefined) continue;
 		// Without `read` every topic is inlined in full, so a first-call guide changes nothing there.
@@ -149,7 +143,6 @@ export function getEvalToolDescription(options: EvalToolDescriptionOptions = {})
 		preludes,
 		firstCallPreludes: firstCallPreludes.length > 0 ? firstCallPreludes : undefined,
 		toolNames: options.toolNames,
-		inlinePreludes,
 		inlineTopics: inlineTopics.length > 0,
 	});
 	for (const topic of inlineTopics) description.block("inlineTopics").append(topic);

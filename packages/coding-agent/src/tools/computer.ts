@@ -222,7 +222,10 @@ export function createComputerPrelude(
 				isActEnabled(session),
 			);
 		},
-		inlineDocumentation: true,
+		// The whole guide follows the conversation's first computer call; the Eval description keeps its first line.
+		get firstCallDocumentation() {
+			return this.documentation;
+		},
 		javascript: computerPreludeAssets.javascript,
 		python: computerPreludeAssets.python,
 		exports: ["computer"],

@@ -40,7 +40,11 @@ describe("Eval first-call guide messages", () => {
 	});
 
 	// In-memory sessions default to the process cwd, which keys the process-wide eval registry; keep them in `dir`.
-	async function open(sessionManager = SessionManager.inMemory(dir), toolNames?: string[]) {
+	async function open(
+		sessionManager = SessionManager.inMemory(dir),
+		toolNames?: string[],
+		prelude: "browser" | "computer" = "browser",
+	) {
 		const { session } = await createAgentSession({
 			cwd: dir,
 			agentDir: dir,
@@ -60,6 +64,7 @@ describe("Eval first-call guide messages", () => {
 				"tools.artifactSpillThreshold": 1,
 				"tools.artifactHeadBytes": 0,
 				"tools.artifactTailBytes": 1,
+				"computer.enabled": prelude === "computer",
 			}),
 			model: getBundledModel("openai", "gpt-4o-mini"),
 			disableExtensionDiscovery: true,
@@ -72,8 +77,8 @@ describe("Eval first-call guide messages", () => {
 			skipPythonPreflight: true,
 		});
 		sessions.push(session);
-		const definition = session.getEvalPreludes().find(prelude => prelude.name === "browser");
-		if (!definition?.firstCallDocumentation) throw new Error("Expected browser first-call guide");
+		const definition = session.getEvalPreludes().find(candidate => candidate.name === prelude);
+		if (!definition?.firstCallDocumentation) throw new Error(`Expected ${prelude} first-call guide`);
 		definition.invoke = async () => ({ content: [{ type: "text", text: "page text" }], details: {} });
 		return { session, definition, guide: definition.firstCallDocumentation.trim() };
 	}
@@ -220,5 +225,17 @@ describe("Eval first-call guide messages", () => {
 		const calls = await drive(resumed.session, ["await browser.tabs()"]);
 		expect(text(calls[1]!).split(first.guide)).toHaveLength(2);
 		expect(guides(resumed.session)).toHaveLength(1);
+	});
+
+	it("sends the computer guide once after its first call, keeping only its first line in the Eval description", async () => {
+		const { session, guide } = await open(SessionManager.inMemory(dir), undefined, "computer");
+		const calls = await drive(session, ['await computer.window({ app: "Notes" })', "await computer.windows()"]);
+		const description = calls[0]!.tools?.find(tool => tool.name === "eval")?.description ?? "";
+		expect(description).toContain(`- \`computer\`: ${guide.split("\n", 1)[0]} → \`help://eval/computer\``);
+		expect(description).not.toContain(guide);
+		expect(text(calls[0]!)).not.toContain(guide);
+		expect(text(calls[1]!)).toContain(guide);
+		expect(text(calls[2]!).split(guide)).toHaveLength(2);
+		expect(guides(session)).toMatchObject([{ details: { names: ["computer"] } }]);
 	});
 });

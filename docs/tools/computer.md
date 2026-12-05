@@ -24,7 +24,7 @@ User setup, permissions, safety guidance, examples, and platform limitations: [S
 - The prelude is available only through enabled Eval runtimes; it is not an AgentTool.
 - The worker permits one active run; concurrent direct helpers/runs fail with `Computer worker is busy`. Capability inspection remains available during a run. The active Eval documentation and globals update with the current enabled state.
 - Unlike `browser`, this prelude can operate IDEs, terminals, native applications, browser windows, and system dialogs. It has no browser DOM or web ARIA surface; its accessibility methods use the host OS.
-- When enabled at session start, the computer guide is included in the Eval tool description before the first call. It also remains readable at `help://eval/computer`. Enabling it mid-session announces that link instead, since the advertised description is frozen.
+- The Eval tool description lists `computer` by the guide's first line. The whole guide (`firstCallDocumentation`, the same text as `help://eval/computer`) arrives as the hidden first-call guide message described in [browser.md](browser.md), after the tool batch whose cell first names or calls `computer`. It is sent again only when the context no longer holds the current guide whole: a compaction, rewind or shake dropped it, or a change to `computer.takeover` or to whether `act` is available rendered different text. Enabled mid-session, the prelude notice marks `computer` as needing no `read` first. A session without `read` gets the guide inlined in the description; an advisor, which has no hidden-message channel, reads `help://eval/computer` before first use.
 
 ## Settings
 
