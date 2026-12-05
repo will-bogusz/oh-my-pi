@@ -105424,7 +105424,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-text",
    "host": "MacBook-Pro",
    "added": "2026-11-18T04:50:59Z",
-   "updated": "2026-12-05T09:17:28Z",
+   "updated": "2026-12-05T09:18:27Z",
    "note": "StackRework, 2026-12-04: #21647 head 0e3e69eb235, MERGEABLE, reviewer (Sol) ready (9 passes), stamped. Codex 10 rounds: P1s fixed (legacy text-less archive keeps frames, also in rescue; text reader's rescue fits band by text; pending prompt; post-commit headroom as read incl. in flight; backstop cut-back by measured text); declined: usage anchors x2, revisionless alias, uniform-density average, alias rule placement. Design checks at 6 and 10: keep. roboomp notes answered top-level.",
    "kind": "fix",
    "rebases_after": [
@@ -105480,15 +105480,6 @@
      "host": "MacBook-Pro"
     },
     {
-     "with": "#19880",
-     "code": "dd321ffede70e378d4d24456969d843a9032bf87",
-     "with_code": "fcd87a8650de8c9c7b50325a8758dc38ae3cdd05",
-     "tip": "29aaf6dc6ee0a4ad6d02c7b1e9a615bcedeec1f8",
-     "with_tip": "9aedc659cf55f0a103f8601bdce8218d57fd89fd",
-     "at": "2026-12-04T00:05:32Z",
-     "host": "MacBook-Pro"
-    },
-    {
      "with": "#19870",
      "code": "dd321ffede70e378d4d24456969d843a9032bf87",
      "with_code": "2c9adaa2a5eda30b8190494f56102758fd99f562",
@@ -105507,21 +105498,30 @@
      "host": "MacBook-Pro"
     },
     {
-     "with": "#21623",
-     "code": "dd321ffede70e378d4d24456969d843a9032bf87",
-     "with_code": "ab68eacf15cf40d1218b87652fe8df3f56dfc12e",
-     "tip": "29aaf6dc6ee0a4ad6d02c7b1e9a615bcedeec1f8",
-     "with_tip": "6830d2eaf2a4acb3749f700a4fc130b557808e00",
-     "at": "2026-12-04T00:05:32Z",
+     "with": "#19620",
+     "code": "5928b02f6281bd1951c1f6f79cce38e61edb4d2c",
+     "with_code": "273de9eb3779e1aee6bfbd44468eb9001178301f",
+     "tip": "1dfd99bb2157175a18e73e7b7ab869c258c3902f",
+     "with_tip": "402ae5552c4803c205f110928a17da5295bb0cb1",
+     "at": "2026-12-05T09:18:22Z",
      "host": "MacBook-Pro"
     },
     {
-     "with": "#19620",
-     "code": "47ca3300c96b06d8c1f607859fa77e253cb240b2",
-     "with_code": "273de9eb3779e1aee6bfbd44468eb9001178301f",
-     "tip": "60a26883106e061b0fd7e1180cc6a36c744c3869",
-     "with_tip": "9e1298dc59739d4075551698d012b2a2c6479c1d",
-     "at": "2026-12-04T02:39:13Z",
+     "with": "#19880",
+     "code": "5928b02f6281bd1951c1f6f79cce38e61edb4d2c",
+     "with_code": "5ed4c427247fd78e0145a32e6318648984f174cd",
+     "tip": "1dfd99bb2157175a18e73e7b7ab869c258c3902f",
+     "with_tip": "2003f6a73a6128ef1fed6341ea9de85d04c95e31",
+     "at": "2026-12-05T09:18:26Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21623",
+     "code": "5928b02f6281bd1951c1f6f79cce38e61edb4d2c",
+     "with_code": "d9f0239dddc80651ca318ef1d0b4510b39e19875",
+     "tip": "1dfd99bb2157175a18e73e7b7ab869c258c3902f",
+     "with_tip": "443361fdc1fb7cccb65f2af999fbd97804f0b7bc",
+     "at": "2026-12-05T09:18:26Z",
      "host": "MacBook-Pro"
     }
    ],
