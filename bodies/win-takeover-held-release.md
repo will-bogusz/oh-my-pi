@@ -8,7 +8,7 @@ A button or modifier observed held within the final 5 s before admission expires
 
 The last poll could see only a release dated after the deadline and forget that held input had prevented admission. Keeping the most recent held observation avoids treating that as a deadline-only `Timeout`.
 
-Related: #20019. No CHANGELOG entry: its admission behavior has not shipped in a release. This does not add interruption of a running takeover.
+Related: #20019, shipped in v19.4.5. This does not add interruption of a running takeover.
 
 ## Testing
 
@@ -16,7 +16,7 @@ The existing injected-clock admission test now covers a release exactly at the d
 
 On Linux, all 7 activity tests passed with `cargo nextest run -p omp-natives --lib -E 'test(desktop::win32::activity::tests)'`. Reverting only the production fix made the admission regression fail with `Timeout` instead of `UserIntervened`.
 
-The same 7 tests passed on Windows at `812910977721` in [the fork run](https://github.com/will-bogusz/oh-my-pi/actions/runs/47561106618); the production-only revert failed with the same error mismatch, and restoring the fix passed again. Only the prompt hunk was dropped afterward; the Rust is identical.
+The same 7 tests passed on Windows at `812910977721` in [the fork run](https://github.com/will-bogusz/oh-my-pi/actions/runs/47561106618); the production-only revert failed with the same error mismatch, and restoring the fix passed again. The Rust is identical at the current head.
 
 Linux and Windows cross-target `rust-check` pass for this Rust diff.
 
