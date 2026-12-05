@@ -112579,7 +112579,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-05T12:39:37Z",
+  "checked": "2026-12-05T13:10:20Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -112832,12 +112832,6 @@
     "title": "fix(natives): press WPF controls behind other windows through their default action",
     "merge_commit": "87bf7a963a58a80503cf5ca46a3f4c5020e42299",
     "merged_at": "2026-12-05T10:49:22Z",
-    "findings": []
-   },
-   "21471": {
-    "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes",
-    "merge_commit": "fec8d9c31df50c1427f7c706701c4873c109c308",
-    "merged_at": "2026-12-03T12:50:32Z",
     "findings": []
    },
    "21655": {
