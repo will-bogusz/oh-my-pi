@@ -112863,13 +112863,13 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-05T19:48:29Z",
+  "checked": "2026-12-05T20:19:05Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
    "win-wpf-click": {
     "since": "2026-12-05T19:48:29Z",
-    "title": "fix(natives): click WPF controls behind other windows through their default action"
+    "title": "fix(natives): click WPF buttons behind other windows through their default action"
    },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
@@ -112920,83 +112920,7 @@
    }
   },
   "merged_through": "2026-12-05T10:49:22Z",
-  "unreleased": {
-   "19195": {
-    "title": "fix(natives): stop macOS background drags reporting moves that did not happen",
-    "merge_commit": "9cd56276be442683e9fa6aeff73591fce756747e",
-    "merged_at": "2026-12-04T23:12:38Z"
-   },
-   "21795": {
-    "title": "fix(coding-agent): list the page's frames when tab.frame() finds none",
-    "merge_commit": "74fdbcb0eeae02a7d500a5a0c291c9da305f4849",
-    "merged_at": "2026-12-05T10:49:22Z"
-   },
-   "21678": {
-    "title": "fix(coding-agent): show a cell's log() lines in eval results",
-    "merge_commit": "a67a29ee7453340c5ba8ba2536ff71446496af28",
-    "merged_at": "2026-12-05T10:49:22Z"
-   },
-   "21676": {
-    "title": "fix(browser): refuse opening a tab name another agent holds",
-    "merge_commit": "72c62af51c80eb2c540f8b31c4206fc92ca413c4",
-    "merged_at": "2026-12-05T10:49:22Z"
-   },
-   "21667": {
-    "title": "fix(coding-agent): send the macOS secure-input note in full once per holder, then one line per computer run",
-    "merge_commit": "7a6da64b28ba629df03cd4777c3b203a545c4ea7",
-    "merged_at": "2026-12-05T10:49:22Z"
-   },
-   "21662": {
-    "title": "fix(browser): refuse an unparseable selector at once when a wait is given a timeout",
-    "merge_commit": "35be9ce67fbe50a824d9e5937936ccf3bab64a6d",
-    "merged_at": "2026-12-05T10:49:22Z"
-   },
-   "20179": {
-    "title": "fix(natives): press WPF controls behind other windows through their default action",
-    "merge_commit": "87bf7a963a58a80503cf5ca46a3f4c5020e42299",
-    "merged_at": "2026-12-05T10:49:22Z"
-   },
-   "20178": {
-    "title": "fix(natives): set WPF sliders and combo boxes through RangeValue and SelectionItem",
-    "merge_commit": "b8f17c3fc158fa1a250abb8ec5fcadc42b2e3aa5",
-    "merged_at": "2026-12-05T10:49:22Z"
-   },
-   "20019": {
-    "title": "fix(natives): wait for the user to pause before a Windows takeover",
-    "merge_commit": "73aff7bbaa10cabf57e79127035bda6896e70cf7",
-    "merged_at": "2026-12-05T10:49:22Z"
-   },
-   "19870": {
-    "title": "fix(natives): scroll WPF windows through UI Automation and report a scroll that moved nothing",
-    "merge_commit": "25eae0ea20f5a1dc2c19add2f5b62ad7cc6b26a8",
-    "merged_at": "2026-12-05T10:49:22Z"
-   },
-   "19626": {
-    "title": "feat(coding-agent): log every saved-reset spend attempt at info",
-    "merge_commit": "92a1b67800c94011fef58650e4ae58052c71fbea",
-    "merged_at": "2026-12-05T10:49:22Z"
-   },
-   "19620": {
-    "title": "fix(snapcompact,coding-agent): re-render a snapcompact archive in the frame shape of the model reading it",
-    "merge_commit": "4e950d001d93fa2e731aa9b81cd44349184feec2",
-    "merged_at": "2026-12-05T10:49:22Z"
-   },
-   "19618": {
-    "title": "fix(natives): report the Wayland display count as unknown before the first capture",
-    "merge_commit": "bbc8fc462debae963426cbfdd9cd684f35190777",
-    "merged_at": "2026-12-05T10:49:22Z"
-   },
-   "19615": {
-    "title": "fix(natives): keep the Wayland ScreenCast stream open between screenshots on Hyprland and wlroots",
-    "merge_commit": "afc08890faf4dc8580afeb121a16e03ebf7280ac",
-    "merged_at": "2026-12-05T10:49:22Z"
-   },
-   "19592": {
-    "title": "feat(ai,coding-agent): exchanged omp versions between auth-broker clients and the broker",
-    "merge_commit": "b249279f14d36c651f833a2f2e86c85a78138f95",
-    "merged_at": "2026-12-05T10:49:22Z"
-   }
-  },
+  "unreleased": {},
   "ready": [
    19513,
    19531,
@@ -113011,7 +112935,8 @@
    21880,
    21881,
    21882,
-   21893
+   21893,
+   21896
   ],
   "post_merge": {
    "18632": {
@@ -113892,6 +113817,111 @@
     "id": "win-wpf-scroll-cap",
     "title": "fix(natives): refuse oversized WPF scrolls before sending input",
     "why": "opened as #21893"
+   },
+   {
+    "at": "2026-12-05T20:19:05Z",
+    "kind": "released",
+    "number": 19195,
+    "title": "fix(natives): stop macOS background drags reporting moves that did not happen",
+    "tag": "v19.4.5"
+   },
+   {
+    "at": "2026-12-05T20:19:05Z",
+    "kind": "released",
+    "number": 21795,
+    "title": "fix(coding-agent): list the page's frames when tab.frame() finds none",
+    "tag": "v19.4.5"
+   },
+   {
+    "at": "2026-12-05T20:19:05Z",
+    "kind": "released",
+    "number": 21678,
+    "title": "fix(coding-agent): show a cell's log() lines in eval results",
+    "tag": "v19.4.5"
+   },
+   {
+    "at": "2026-12-05T20:19:05Z",
+    "kind": "released",
+    "number": 21676,
+    "title": "fix(browser): refuse opening a tab name another agent holds",
+    "tag": "v19.4.5"
+   },
+   {
+    "at": "2026-12-05T20:19:05Z",
+    "kind": "released",
+    "number": 21667,
+    "title": "fix(coding-agent): send the macOS secure-input note in full once per holder, then one line per computer run",
+    "tag": "v19.4.5"
+   },
+   {
+    "at": "2026-12-05T20:19:05Z",
+    "kind": "released",
+    "number": 21662,
+    "title": "fix(browser): refuse an unparseable selector at once when a wait is given a timeout",
+    "tag": "v19.4.5"
+   },
+   {
+    "at": "2026-12-05T20:19:05Z",
+    "kind": "released",
+    "number": 20179,
+    "title": "fix(natives): press WPF controls behind other windows through their default action",
+    "tag": "v19.4.5"
+   },
+   {
+    "at": "2026-12-05T20:19:05Z",
+    "kind": "released",
+    "number": 20178,
+    "title": "fix(natives): set WPF sliders and combo boxes through RangeValue and SelectionItem",
+    "tag": "v19.4.5"
+   },
+   {
+    "at": "2026-12-05T20:19:05Z",
+    "kind": "released",
+    "number": 20019,
+    "title": "fix(natives): wait for the user to pause before a Windows takeover",
+    "tag": "v19.4.5"
+   },
+   {
+    "at": "2026-12-05T20:19:05Z",
+    "kind": "released",
+    "number": 19870,
+    "title": "fix(natives): scroll WPF windows through UI Automation and report a scroll that moved nothing",
+    "tag": "v19.4.5"
+   },
+   {
+    "at": "2026-12-05T20:19:05Z",
+    "kind": "released",
+    "number": 19626,
+    "title": "feat(coding-agent): log every saved-reset spend attempt at info",
+    "tag": "v19.4.5"
+   },
+   {
+    "at": "2026-12-05T20:19:05Z",
+    "kind": "released",
+    "number": 19620,
+    "title": "fix(snapcompact,coding-agent): re-render a snapcompact archive in the frame shape of the model reading it",
+    "tag": "v19.4.5"
+   },
+   {
+    "at": "2026-12-05T20:19:05Z",
+    "kind": "released",
+    "number": 19618,
+    "title": "fix(natives): report the Wayland display count as unknown before the first capture",
+    "tag": "v19.4.5"
+   },
+   {
+    "at": "2026-12-05T20:19:05Z",
+    "kind": "released",
+    "number": 19615,
+    "title": "fix(natives): keep the Wayland ScreenCast stream open between screenshots on Hyprland and wlroots",
+    "tag": "v19.4.5"
+   },
+   {
+    "at": "2026-12-05T20:19:05Z",
+    "kind": "released",
+    "number": 19592,
+    "title": "feat(ai,coding-agent): exchanged omp versions between auth-broker clients and the broker",
+    "tag": "v19.4.5"
    }
   ]
  },
@@ -122536,14 +122566,31 @@
   }
  },
  "plan": {
-  "at": "2026-12-05T20:01:48.449271Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-05T20:19:05.906403Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 1,
-   "left": 7
+   "used": 2,
+   "left": 6
   },
   "rows": [
+   {
+    "id": "win-takeover-held-release",
+    "label": "#21896",
+    "number": 21896,
+    "state": "open",
+    "area": "computer",
+    "priority": "P0",
+    "title": "fix(natives): remember held input at the Windows takeover deadline",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-05T20:09:13Z"
+   },
    {
     "id": "snapcompact-deepseek-switch-test",
     "label": "#21882",
@@ -123116,6 +123163,7 @@
     "title": "fix(natives): expose Windows control state and stale-reference matches",
     "action": "wait",
     "reasons": [
+     "conflicts with #21896 in docs/tools/computer.md",
      "conflicts with #21893 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
@@ -123124,6 +123172,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#21896",
      "#21893",
      "#19531"
     ],
@@ -123273,6 +123322,7 @@
     "reasons": [
      "held: Main for InputDiffFix, 2026-11-12: held; the fix round failed two Opus acceptance lines fixed beforehand (Finder steps 1.47x, Automator tokens 1.26x vs main); code branch stays local and unpushed; see note",
      "needs computer-ui-quiet (queued)",
+     "conflicts with #21896 in docs/tools/computer.md",
      "conflicts with #21893 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
@@ -123282,6 +123332,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#21896",
      "#21893",
      "#19531"
     ],
@@ -123301,6 +123352,7 @@
     "action": "wait",
     "reasons": [
      "needs computer-ui-quiet (queued)",
+     "conflicts with #21896 in docs/tools/computer.md",
      "conflicts with #21893 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
@@ -123310,6 +123362,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#21896",
      "#21893",
      "#19531"
     ],
@@ -123357,6 +123410,7 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check | Main 2026-11-12: before it opens, the waiting-key-chord case with the cursor actually drawn (20 trials at a 20 s deadline; CursorDemo's cursor-on arm never drew one, and an early run on the combined tree returned 'Cancelled, input may be partial' 11/11, unexplained), on the polished branch will/desktop-cursor-polish.",
+     "conflicts with #21896 in docs/tools/computer.md",
      "conflicts with #21893 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with #19701 in docs/settings.md",
@@ -123366,6 +123420,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#21896",
      "#21893",
      "#19531",
      "#19701"
@@ -123508,6 +123563,7 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-12: proposal; opens only after entry A merges and Will has seen the body",
+     "conflicts with #21896 in docs/tools/computer.md",
      "conflicts with #21893 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
@@ -123516,6 +123572,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#21896",
      "#21893",
      "#19531"
     ],
@@ -123682,7 +123739,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
@@ -123750,23 +123807,6 @@
     "created": "2026-12-04T00:07:09Z"
    },
    {
-    "id": "win-takeover-held-release",
-    "label": "win-takeover-held-release",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": null,
-    "title": "fix(natives): remember held input at the Windows takeover deadline",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-05T19:51:10Z"
-   },
-   {
     "id": "win-takeover-selection",
     "label": "win-takeover-selection",
     "number": null,
@@ -123803,18 +123843,18 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C (f2d071a1915): needs new production code, since the cut removed what it used: it must carry the WM_NULL settle_activation fence and the interruptible bring_forward arrival loop itself, and a \"person input since the takeover started\" veto (on cut C alone only the polled last-input date, pointer moves veto too; activity::check() only with the listener + stop-on-press follow-up). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
+     "conflicts with #21896 in docs/tools/computer.md",
      "conflicts with #21893 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with win-takeover-held-release in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#21896",
      "#21893",
-     "#19531",
-     "win-takeover-held-release"
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-20T13:55:57Z"
@@ -123846,9 +123886,9 @@
     "title": "fix(natives): set WPF text boxes, sliders and combo boxes behind other windows",
     "action": "wait",
     "reasons": [
+     "conflicts with #21896 in docs/tools/computer.md",
      "conflicts with #21893 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with win-takeover-held-release in docs/tools/computer.md",
      "conflicts with win-wpf-click in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
@@ -123856,9 +123896,9 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#21896",
      "#21893",
      "#19531",
-     "win-takeover-held-release",
      "win-wpf-click"
     ],
     "needs": [],
