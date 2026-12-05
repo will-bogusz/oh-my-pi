@@ -238,4 +238,19 @@ describe("Eval first-call guide messages", () => {
 		expect(text(calls[2]!).split(guide)).toHaveLength(2);
 		expect(guides(session)).toMatchObject([{ details: { names: ["computer"] } }]);
 	});
+
+	it("keeps a browser guide sent beside the computer guide delivered after computer is disabled", async () => {
+		const sessionDir = path.join(dir, "saved-both");
+		const first = await open(SessionManager.create(dir, sessionDir), undefined, "computer");
+		await drive(first.session, ["await computer.windows(); typeof browser"]);
+		expect(guides(first.session)).toMatchObject([{ details: { names: ["browser", "computer"] } }]);
+		const file = first.session.sessionManager.getSessionFile();
+		if (!file) throw new Error("Expected persistent session");
+		await first.session.dispose();
+		sessions.splice(sessions.indexOf(first.session), 1);
+		const resumed = await open(await SessionManager.open(file, sessionDir));
+		const calls = await drive(resumed.session, ["await browser.tabs()"]);
+		expect(text(calls[1]!).split(resumed.guide)).toHaveLength(2);
+		expect(guides(resumed.session)).toHaveLength(1);
+	});
 });

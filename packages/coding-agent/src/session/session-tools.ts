@@ -2425,6 +2425,10 @@ export class SessionTools {
 			) {
 				continue;
 			}
+			// Each prelude's section is checked on its own, so a sibling disabled or changed since a shared message
+			// was sent leaves this prelude's guide counted as delivered.
+			const rendered = prompt.render(evalPreludeGuidePrompt, { guides: [{ name: definition.name, guide }] });
+			const section = rendered.slice(rendered.indexOf("\n"), rendered.lastIndexOf("\n</system-notice>") + 1);
 			let found = false;
 			for (let index = messages.length - 1; index >= 0; index--) {
 				const message = messages[index];
@@ -2432,14 +2436,12 @@ export class SessionTools {
 				const details = message.details;
 				if (!isRecord(details) || !Array.isArray(details.names) || !details.names.includes(definition.name))
 					continue;
-				const expected = details.names.flatMap(name => {
-					const prelude = definitions.find(candidate => candidate.name === name);
-					const text = prelude?.firstCallDocumentation?.trim();
-					return prelude && text ? [{ name: prelude.name, guide: text }] : [];
-				});
-				if (expected.length !== details.names.length) continue;
-				const content = prompt.render(evalPreludeGuidePrompt, { guides: expected });
-				if (message.content !== content) continue;
+				const content = message.content;
+				if (
+					typeof content !== "string" ||
+					!(content.includes(`${section}\``) || content.includes(`${section}</system-notice>`))
+				)
+					continue;
 				this.#evalPreludeGuideHits.set(definition.name, { index, message, content, guide });
 				found = true;
 				break;

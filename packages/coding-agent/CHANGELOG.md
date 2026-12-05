@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Breaking Changes
+
+- Removed `inlineDocumentation` from `EvalPreludeDefinition` (`@oh-my-pi/pi-coding-agent/eval`): set `firstCallDocumentation` instead, which sends the guide after the prelude's first call
+
 ### Added
 
 - Every saved-reset spend attempt, automatic or from `/usage reset` and `omp usage reset`, is now recorded in the omp log, so it shows which process spent an account's reset and why ([#19626](https://github.com/can1357/oh-my-pi/pull/19626) by [@will-bogusz](https://github.com/will-bogusz))
@@ -16,7 +20,7 @@
 ### Changed
 
 - `/` command autocomplete ranks commands by frecency: recent uses count more than old ones, so commands you have stopped using drift down
-- With `computer.enabled`, requests no longer carry the whole computer guide: the Eval tool description keeps its one-line `computer` entry, and the guide arrives once, after your agent's first computer call
+- With `computer.enabled`, requests no longer carry the whole computer guide: the Eval tool description keeps its one-line `computer` entry, and the guide follows your agent's first computer call
 
 ### Fixed
 
