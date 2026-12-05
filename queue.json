@@ -124035,5 +124035,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "win-wpf-click",
+  "token": "b242f3d6f6e042a5acf95e66a7256dfd",
+  "host": "MacBook-Pro",
+  "at": "2026-12-05T20:11:20Z"
  }
 }
