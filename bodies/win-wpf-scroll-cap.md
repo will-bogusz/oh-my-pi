@@ -2,7 +2,7 @@
 
 I made oversized WPF background scrolls fall back before they send anything, rather than spend the call stepping through the Windows wheel setting.
 
-Requests that expand beyond 273 UI Automation steps on either axis now return `BackgroundUnavailable` with nothing sent. The existing default fallback can deliver the whole request with a real wheel instead of retrying a partly applied scroll.
+Within the raw wheel range, both a single-axis request above the expanded cap and a mixed request with either axis above it return `BackgroundUnavailable` with nothing sent; the default background fallback reruns the whole scroll as a real wheel.
 
 ## Why
 
@@ -16,7 +16,7 @@ Related: #19870.
 
 ## Testing
 
-- Both new unit tests passed in an isolated host Rust probe using the exact decision functions and rows; removing the cap made both fail. The probe substitutes only UI Automation's enum variants, not scroll behavior, and does not exercise Windows dispatch.
+- Both new unit tests passed in an isolated macOS Rust probe using the exact decision functions and rows; removing the cap made both fail. The probe substitutes only UI Automation's enum variants, not scroll behavior, and does not exercise Windows dispatch.
 - The rows cover at/over the cap, 100 lines per notch, both directions, page mode, zero/overflow, and a valid first axis with an oversized second axis. The existing live fixture's scroll-to-end request is scaled to stay within the expanded cap.
 - Linux and Windows clippy/rustfmt passed. Windows test compilation passed with `cargo xwin test -p omp-natives --target x86_64-pc-windows-msvc --no-run`; this compiles, but does not execute, the Windows-only unit rows.
 - Not run: a live Windows scroll; no Windows desktop was used. The unit rows are part of the Windows test target.
