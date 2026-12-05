@@ -112764,8 +112764,28 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-wpf-click",
    "host": "MacBook-Pro",
    "added": "2026-12-05T19:43:54Z",
-   "updated": "2026-12-05T20:01:19Z",
-   "note": ""
+   "updated": "2026-12-05T20:02:49Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#21893",
+     "code": "491d45fab9aef90cb87c7adb1682a38d2f834ef5",
+     "with_code": "f35c7318af03626ee92dc0c2de64a300082a0f1b",
+     "tip": "3ce704fa00d7053b169a72eebd8b45b466ac53a7",
+     "with_tip": "3dcd5c066a3d1282487f3d6190eeea15159cdfb5",
+     "at": "2026-12-05T20:02:44Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19531",
+     "code": "491d45fab9aef90cb87c7adb1682a38d2f834ef5",
+     "with_code": "59e1ceb847f9a90b728c2f308b6d160b43ba1fd2",
+     "tip": "3ce704fa00d7053b169a72eebd8b45b466ac53a7",
+     "with_tip": "24a059680ce26f97b8e3d5e34de5d712d98dbc8d",
+     "at": "2026-12-05T20:02:48Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   },
   {
    "id": "win-takeover-held-release",
