@@ -112595,10 +112595,11 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-neon-1568",
    "host": "MacBook-Pro",
    "added": "2026-12-05T18:07:52Z",
-   "updated": "2026-12-05T18:08:58Z",
+   "updated": "2026-12-05T18:09:19Z",
    "note": "",
    "kind": "fix",
-   "opened": "2026-12-05T18:08:58Z"
+   "opened": "2026-12-05T18:08:58Z",
+   "readied": "2026-12-05T18:09:19Z"
   }
  ],
  "watch": {
