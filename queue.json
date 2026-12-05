@@ -112784,7 +112784,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-wpf-click",
    "host": "MacBook-Pro",
    "added": "2026-12-05T19:43:54Z",
-   "updated": "2026-12-05T20:26:11Z",
+   "updated": "2026-12-05T20:26:38Z",
    "note": "",
    "built": [
     {
@@ -112815,7 +112815,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-05T20:26:11Z"
+   "opened": "2026-12-05T20:26:11Z",
+   "readied": "2026-12-05T20:26:38Z"
   },
   {
    "id": "win-takeover-held-release",
