@@ -112233,7 +112233,7 @@
    "area": "browser",
    "priority": "P1",
    "needs": [],
-   "base": "a9fcb2a51bc7fc9f35796d872ade47c9298e114e",
+   "base": "8079c28c3803d6c5de5378ca884c9d178680f55c",
    "body": "bodies/hidden-control-names-label.md",
    "state": "open",
    "pr": 21724,
@@ -112241,7 +112241,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/hidden-control-names-label",
    "host": "MacBook-Pro",
    "added": "2026-12-04T07:50:45Z",
-   "updated": "2026-12-04T19:15:10Z",
+   "updated": "2026-12-05T23:23:47Z",
    "note": "",
    "built": [
     {
@@ -112427,7 +112427,7 @@
    ],
    "opened": "2026-12-04T08:25:00Z",
    "readied": "2026-12-04T08:25:30Z",
-   "advanced": "2026-12-04T19:15:10Z"
+   "advanced": "2026-12-05T23:23:47Z"
   },
   {
    "id": "tab-name-unrelated-agent",
