@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-05 20:35Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-05 20:41Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 2 of 8 ready events used in the hour before the last plan, 6 left (plan of 2026-12-05 20:21Z on MacBook-Pro; groups below are from it, states from the manifest)
@@ -18,7 +18,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-05
 | id | title | area | priority | age | blocked by | branch |
 |---|---|---|---|---|---|---|
 | r2/relay-own-only | fix(browser): attach only the relay tabs omp opened or borrowed | browser | P2 | 52d | [#21661](https://github.com/can1357/oh-my-pi/pull/21661), [#21675](https://github.com/can1357/oh-my-pi/pull/21675), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/r2/relay-own-only) |
-| factory-droid-web-search | feat(coding-agent): search the web through a Factory Droid login (web/factory) | web | P2 | 47d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-web-search) |
+| factory-droid-web-search | feat(coding-agent): search the web through a Factory Droid login (web/factory) | web | P2 | 48d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-web-search) |
 | computer-ui-quiet | fix(computer): wait for the app to finish reacting before the next read or input | computer | P2 | 47d | [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-ui-quiet) |
 | compaction-trigger | feat(coding-agent): record what triggered each compaction | other |  | 45d | [#19623](https://github.com/can1357/oh-my-pi/pull/19623), [#19701](https://github.com/can1357/oh-my-pi/pull/19701), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/compaction-trigger) |
 | text-reader-usage-shift | fix(coding-agent): price a text-only fallback's archive text, not the failed request's frames, in the fit check | coding-agent |  | 34d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-reader-usage-shift) |
@@ -101,7 +101,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-05
 | [#21675](https://github.com/can1357/oh-my-pi/pull/21675) | text-selector-rendered | fix(coding-agent): match browser text/ selectors ignoring case and whitespace when the exact text matches nothing | browser | P2 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-rendered) |
 | [#21724](https://github.com/can1357/oh-my-pi/pull/21724) | hidden-control-names-label | fix(browser): name the label of a hidden checkbox or radio when its click times out | browser | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/hidden-control-names-label) |
 | [#21880](https://github.com/can1357/oh-my-pi/pull/21880) | snapcompact-neon-1568 | fix(catalog): give Gemini 4 Neon on Devin 1568px snapcompact frames | snapcompact | P2 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-neon-1568) |
-| [#21882](https://github.com/can1357/oh-my-pi/pull/21882) | snapcompact-deepseek-switch-test | test(coding-agent): pin DeepSeek's text view over a re-render after a model switch | coding-agent | P0 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-deepseek-switch-test) |
+| [#21882](https://github.com/can1357/oh-my-pi/pull/21882) | snapcompact-deepseek-switch-test | test(coding-agent): pin DeepSeek's text view over a re-render after a model switch | coding-agent | P0 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-deepseek-switch-test) |
 | [#21893](https://github.com/can1357/oh-my-pi/pull/21893) | win-wpf-scroll-cap | fix(natives): refuse oversized WPF scrolls before sending input | computer | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-scroll-cap) |
 | [#21900](https://github.com/can1357/oh-my-pi/pull/21900) | win-wpf-click | fix(natives): click WPF buttons behind other windows through their default action | computer |  | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-click) |
 | [#21896](https://github.com/can1357/oh-my-pi/pull/21896) | win-takeover-held-release | fix(natives): remember held input at the Windows takeover deadline | computer | P0 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-takeover-held-release) |

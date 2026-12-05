@@ -112784,8 +112784,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-wpf-click",
    "host": "MacBook-Pro",
    "added": "2026-12-05T19:43:54Z",
-   "updated": "2026-12-05T20:35:17Z",
-   "note": "",
+   "updated": "2026-12-05T20:41:56Z",
+   "note": "dispatch-fence Windows click requests; every click send path marks its boundary (Codex 4813218165 on #21900)",
    "built": [
     {
      "with": "#19531",
