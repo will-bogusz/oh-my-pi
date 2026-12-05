@@ -112783,7 +112783,20 @@
    "host": "MacBook-Pro",
    "added": "2026-12-05T19:51:10Z",
    "updated": "2026-12-05T19:53:07Z",
-   "note": ""
+   "note": "",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-05T19:55:13Z",
+     "reason": "Main, 2026-12-05: drop the prompt hunk and retain the docs line; Rust unchanged",
+     "old": "812910977721f39dbaba91635b49378dffc8fbc5",
+     "new": "4eb3233ee7ffa267afef85b50909cd03afd3427e",
+     "dropped": {
+      "packages/coding-agent/src/prompts/tools/computer.md": [
+       "- `UserIntervened` (macOS, Windows or X11): the user kept typing or clicking until the takeover's admission deadline, so no takeover started; on Windows a held mouse button or modifier can also prevent admission, even if released before the final poll;"
+      ]
+     }
+    }
+   ]
   }
  ],
  "watch": {
