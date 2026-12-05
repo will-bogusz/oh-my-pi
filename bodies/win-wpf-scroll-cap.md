@@ -16,10 +16,10 @@ Related: #19870.
 
 ## Testing
 
-- Both new unit tests passed in an isolated macOS Rust probe using the exact decision functions and rows; removing the cap made both fail. The probe substitutes only UI Automation's enum variants, not scroll behavior, and does not exercise Windows dispatch.
+- macOS decision probe: both tests passed; removing the cap made both fail. This substitutes only UI Automation's enum variants and does not exercise Windows dispatch.
 - The rows cover at/over the cap, 100 lines per notch, both directions, page mode, zero/overflow, and a valid first axis with an oversized second axis. The existing live fixture's scroll-to-end request is scaled to stay within the expanded cap.
-- Linux and Windows clippy/rustfmt passed. Windows test compilation passed with `cargo xwin test -p omp-natives --target x86_64-pc-windows-msvc --no-run`; this compiles, but does not execute, the Windows-only unit rows.
-- Not run: a live Windows scroll; no Windows desktop was used. The unit rows are part of the Windows test target.
+- Both unit tests ran unchanged on `windows-latest`: `expanded_wheel_steps_are_bounded_before_dispatch` and `oversized_second_axis_refuses_the_whole_scroll_plan`, 2/2 passed ([run](https://github.com/will-bogusz/oh-my-pi/actions/runs/47560476577)). Reproduce each with `cargo test -p omp-natives --lib <test-name>`. Linux and Windows clippy/rustfmt also passed.
+- Not run: a live-window scroll; Windows verification exercised the unit target, not a WPF window.
 
 Review first: `wheel_axes` returns the complete bounded plan or an error before `scroll_at_point` starts dispatch. No CHANGELOG entry: this fixes unreleased behavior from #19870.
 
