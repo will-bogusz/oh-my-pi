@@ -123229,12 +123229,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-06T00:55:13.271170Z",
+  "at": "2026-12-06T01:15:18.077730Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 3,
-   "left": 5
+   "used": 6,
+   "left": 2
   },
   "rows": [
    {
@@ -123406,6 +123406,57 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-06T00:44:27Z"
+   },
+   {
+    "id": "iphone-mirror-scroll-distance",
+    "label": "#21923",
+    "number": 21923,
+    "state": "open",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): scroll iPhone Mirroring the whole distance asked for in the background",
+    "action": "keep",
+    "reasons": [],
+    "note": "tests-over: QueueSixtySix, 2026-12-06: 99 vs 95 lines; the +4 are the pre-open reviewer's must-fix that a cancel stops the wheel train after one event (mutant that keeps sending fails only on it); each of the 3 tests reaches its own branch",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-06T00:58:00Z"
+   },
+   {
+    "id": "compaction-no-rewrite",
+    "label": "#21926",
+    "number": 21926,
+    "state": "open",
+    "area": "other",
+    "priority": "P1",
+    "title": "fix(coding-agent): stop rewriting the session file to correct a compaction token count",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-06T01:00:04Z"
+   },
+   {
+    "id": "iphone-mirror-scroll-unprimed",
+    "label": "#21928",
+    "number": 21928,
+    "state": "open",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): keep iPhone Mirroring background scrolls moving after a takeover",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-06T01:02:28Z"
    },
    {
     "id": "x11-xtest-release",
@@ -123581,42 +123632,6 @@
     "created": "2026-12-01T03:30:30Z"
    },
    {
-    "id": "iphone-mirror-scroll-distance",
-    "label": "iphone-mirror-scroll-distance",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): scroll iPhone Mirroring the whole distance asked for in the background",
-    "action": "open",
-    "reasons": [],
-    "note": "tests-over: QueueSixtySix, 2026-12-06: 99 vs 95 lines; the +4 are the pre-open reviewer's must-fix that a cancel stops the wheel train after one event (mutant that keeps sending fails only on it); each of the 3 tests reaches its own branch",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-10-30T21:35:55Z"
-   },
-   {
-    "id": "iphone-mirror-scroll-unprimed",
-    "label": "iphone-mirror-scroll-unprimed",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): keep iPhone Mirroring background scrolls moving after a takeover",
-    "action": "held",
-    "reasons": [
-     "held: Main, 2026-12-06: pre-open gate done by QueueSixtySix, opens only on Main's go after the pre-open line"
-    ],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-11-23T22:14:52Z"
-   },
-   {
     "id": "browser-wait-text-regexp",
     "label": "browser-wait-text-regexp",
     "number": null,
@@ -123700,16 +123715,16 @@
     "title": "fix(computer): wait for the app to finish reacting before the next read or input",
     "action": "wait",
     "reasons": [
+     "conflicts with #21923 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
-     "conflicts with iphone-mirror-scroll-distance in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531",
-     "iphone-mirror-scroll-distance"
+     "#21923",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-10-19T07:26:45Z"
@@ -123744,16 +123759,16 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-18: rework against #19195's new drag logic after it merges (not a mechanical restack; drag_control.rs moved)",
+     "conflicts with #21923 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
-     "conflicts with iphone-mirror-scroll-distance in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax/drag_control.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531",
-     "iphone-mirror-scroll-distance"
+     "#21923",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-14T12:00:22Z"
@@ -123768,16 +123783,16 @@
     "title": "fix(natives): type into a background macOS web page field without a takeover",
     "action": "wait",
     "reasons": [
+     "conflicts with #21923 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
-     "conflicts with iphone-mirror-scroll-distance in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531",
-     "iphone-mirror-scroll-distance"
+     "#21923",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-14T20:50:44Z"
@@ -123977,16 +123992,16 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-18: needs an independent review and a VM row before it can open; no work on it now",
+     "conflicts with #21923 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
-     "conflicts with iphone-mirror-scroll-distance in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531",
-     "iphone-mirror-scroll-distance"
+     "#21923",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-18T18:02:46Z"
@@ -124074,8 +124089,9 @@
      "conflicts with #21896 in docs/tools/computer.md",
      "conflicts with #21893 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
+     "conflicts with #21923 in docs/computer-use.md",
+     "conflicts with #21926 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
-     "conflicts with iphone-mirror-scroll-distance in docs/computer-use.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -124086,8 +124102,9 @@
      "#21896",
      "#21893",
      "#21900",
-     "#19531",
-     "iphone-mirror-scroll-distance"
+     "#21923",
+     "#21926",
+     "#19531"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -124166,8 +124183,8 @@
      "conflicts with #21896 in docs/tools/computer.md",
      "conflicts with #21893 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
+     "conflicts with #21923 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
-     "conflicts with iphone-mirror-scroll-distance in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/cursor.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/capture.rs, crates/natives/src/desktop/macos/cursor.rs, crates/natives/src/desktop/macos/cursor/helper.m, crates/natives/src/desktop/macos/mod.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, docs/settings.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
     "note": "",
@@ -124177,8 +124194,8 @@
      "#21896",
      "#21893",
      "#21900",
-     "#19531",
-     "iphone-mirror-scroll-distance"
+     "#21923",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-11T00:21:12Z"
@@ -124213,6 +124230,7 @@
     "action": "held",
     "reasons": [
      "held: Will, 2026-11-02: account-broker cluster on hold for redesign (Codex flagged codex-auto-reset.ts over 9 rounds on #15128); do not open or advance",
+     "conflicts with #21926 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in packages/ai/src/auth/health.ts, packages/ai/test/auth-storage-model-usage-health.test.ts",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
@@ -124221,6 +124239,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#21926",
      "#19623",
      "#19700"
     ],
@@ -124362,23 +124381,6 @@
     "created": "2026-12-04T00:02:05Z"
    },
    {
-    "id": "compaction-no-rewrite",
-    "label": "compaction-no-rewrite",
-    "number": null,
-    "state": "queued",
-    "area": "other",
-    "priority": null,
-    "title": "fix(coding-agent): stop rewriting the session file to correct a compaction token count",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-05T23:59:42Z"
-   },
-   {
     "id": "computer-open-foreground",
     "label": "computer-open-foreground",
     "number": null,
@@ -124408,8 +124410,8 @@
     "action": "wait",
     "reasons": [
      "needs token-count-policy (queued), wire-delta-count (queued)",
+     "conflicts with #21926 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with compaction-no-rewrite in packages/coding-agent/src/session/agent-session.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts, packages/coding-agent/test/model-registry.test.ts",
      "its need wire-delta-count conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/agent/test/normalize-tools-prune.test.ts, packages/ai/src/providers/anthropic.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/google-gemini-cli.ts, packages/ai/src/providers/google-shared.ts, packages/ai/src/providers/openai-responses.ts, packages/coding-agent/scripts/measure-prompt-tokens.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/context-usage.ts, packages/coding-agent/src/session/context-view.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/test/modes/context-usage.test.ts, packages/coding-agent/test/modes/context-view.test.ts, packages/coding-agent/test/status-line-context-cache.test.ts, packages/tui/src/status-line/component.ts, packages/tui/test/context-usage.test.ts"
@@ -124418,8 +124420,8 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19623",
-     "compaction-no-rewrite"
+     "#21926",
+     "#19623"
     ],
     "needs": [
      "token-count-policy",
@@ -124556,14 +124558,14 @@
     "title": "fix(coding-agent): price a text-only fallback's archive text, not the failed request's frames, in the fit check",
     "action": "wait",
     "reasons": [
-     "conflicts with compaction-no-rewrite in packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with #21926 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/context-fits-model.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "compaction-no-rewrite"
+     "#21926"
     ],
     "needs": [],
     "created": "2026-10-31T21:07:28Z"
@@ -124719,14 +124721,14 @@
     "title": "refactor(agent,ai): count the anchored delta from the reader's transformed wire messages",
     "action": "wait",
     "reasons": [
-     "conflicts with compaction-no-rewrite in packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with #21926 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "compaction-no-rewrite"
+     "#21926"
     ],
     "needs": [],
     "created": "2026-11-03T01:33:54Z"
@@ -124741,16 +124743,16 @@
     "title": "feat(coding-agent): record what triggered each compaction",
     "action": "wait",
     "reasons": [
+     "conflicts with #21926 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19623 in packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with compaction-no-rewrite in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/agent/src/compaction/messages.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-context.ts, packages/coding-agent/src/session/session-entries.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts, packages/tui/src/chat/compaction-summary-message.ts, packages/tui/test/compaction-divider.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19623",
-     "compaction-no-rewrite"
+     "#21926",
+     "#19623"
     ],
     "needs": [],
     "created": "2026-10-20T23:41:41Z"
@@ -124847,14 +124849,14 @@
     "title": "feat(catalog,coding-agent): token-count framing policy in KDL",
     "action": "wait",
     "reasons": [
-     "conflicts with compaction-no-rewrite in packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with #21926 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts, packages/coding-agent/test/model-registry.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "compaction-no-rewrite"
+     "#21926"
     ],
     "needs": [],
     "created": "2026-11-03T01:24:37Z"
