@@ -113678,7 +113678,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-06T13:41:05Z",
+  "checked": "2026-12-06T14:12:01Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113906,15 +113906,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-11-29T13:45:02Z",
-    "kind": "conflict",
-    "label": "#19542",
-    "title": "feat(browser): add waitForFunction to tabs and frames",
-    "files": [
-     "packages/coding-agent/src/prompts/tools/browser.md"
-    ]
-   },
    {
     "at": "2026-11-29T14:16:03Z",
     "kind": "conflict",
