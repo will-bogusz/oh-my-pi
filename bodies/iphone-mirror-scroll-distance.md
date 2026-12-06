@@ -16,7 +16,7 @@ A 300 px or 2,000 px background scroll moved a Safari page on the phone 128 px o
 **Limits.**
 
 - Past 6,000 px some events carry more than 30 px, which the phone was not measured with; the docs say so. More events would hold other sessions' input another 0.5 s per 1,000 px.
-- The first background scroll after a takeover tap was not run on this PR alone. On `main` it moved nothing (0 of 6), and this PR keeps `main`'s takeover primer, so I expect it to drop the same way until a separate fix for that primer lands.
+- The first background scroll after a takeover tap was not run on this PR alone. On `main` it moved nothing (0 of 6), and this PR keeps `main`'s takeover primer, so I expect it to drop the same way until a separate fix for that primer (#21928) lands.
 - Pausing and resuming the mirror connection, and a covered mirror window, were not run.
 
 ## Testing
