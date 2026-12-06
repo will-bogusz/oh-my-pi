@@ -21,7 +21,7 @@ Related: #21923, which makes the same background scrolls move the whole distance
 
 ## Testing
 
-Live on 2026-12-06 at 084ddab6234 (on `main` 8079c28c380; the head since changes only the CHANGELOG line): an iPhone (iOS 18.7) through iPhone Mirroring on macOS 26.1, a Safari page logging `scrollY` and each touch and wheel position. Takeover tap at (0.5w, 0.25h), background scrolls of +300 px at (0.5w, 0.7h):
+Live on 2026-12-06 at 084ddab6234 (on `main` 8079c28c380; the head since changes only the CHANGELOG line and that unit test): an iPhone (iOS 18.7) through iPhone Mirroring on macOS 26.1, a Safari page logging `scrollY` and each touch and wheel position. Takeover tap at (0.5w, 0.25h), background scrolls of +300 px at (0.5w, 0.7h):
 
 | After a takeover tap | `main` 8079c28c380 | This PR |
 |---|---|---|
@@ -32,7 +32,7 @@ Live on 2026-12-06 at 084ddab6234 (on `main` 8079c28c380; the head since changes
 
 The first-scroll row is 9 sequence repetitions plus 10 that stopped after it. Each scroll that moved, moved 128 px on both builds (`main` sends a scroll as one wheel event; #21923 sends the whole distance). Left out: one repetition on this PR that omp refused as `UserIntervened`, and on `main` the repetition where a burst of wheel events the harness did not send reached the mirror, with the three after it.
 
-The existing primer test now checks that a scroll skips every primer check, invokes its scroll action once, returns that action's error and leaves the next tap primed. At this head `cargo test -p omp-natives desktop::` passes on macOS (771) and `rust-check` on macOS and Linux; priming scrolls again fails that test. `bun check` not run (Rust only).
+The existing primer test now checks that a scroll skips every primer check, invokes its scroll action once and leaves the next tap primed. At this head `cargo test -p omp-natives desktop::` passes on macOS (771) and `rust-check` on macOS and Linux; priming scrolls again fails that test. `bun check` not run (Rust only).
 
 ---
 
