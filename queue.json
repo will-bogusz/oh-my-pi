@@ -113679,7 +113679,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-06T22:53:03Z",
+  "checked": "2026-12-06T23:24:01Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113759,12 +113759,6 @@
       "addressed_by": null
      }
     ]
-   },
-   "19195": {
-    "title": "fix(natives): stop macOS background drags reporting moves that did not happen",
-    "merge_commit": "9cd56276be442683e9fa6aeff73591fce756747e",
-    "merged_at": "2026-12-04T23:12:38Z",
-    "findings": []
    },
    "19592": {
     "title": "feat(ai,coding-agent): exchanged omp versions between auth-broker clients and the broker",
@@ -123589,7 +123583,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-06T22:22:42.921097Z",
+  "at": "2026-12-06T23:24:02.411734Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
