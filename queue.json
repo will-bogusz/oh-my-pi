@@ -113575,6 +113575,24 @@
    ],
    "opened": "2026-12-06T01:35:33Z",
    "readied": "2026-12-06T01:35:58Z"
+  },
+  {
+   "id": "x11-mpx-master-first",
+   "branch": "will/x11-mpx-master-first",
+   "title": "fix(natives): stop the first X11 background click or key from crashing Cinnamon",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [],
+   "base": "8079c28c3803d6c5de5378ca884c9d178680f55c",
+   "body": "bodies/x11-mpx-master-first.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/x11-mpx-master-first",
+   "host": "MacBook-Pro",
+   "added": "2026-12-06T04:34:59Z",
+   "updated": "2026-12-06T04:34:59Z",
+   "note": ""
   }
  ],
  "watch": {
