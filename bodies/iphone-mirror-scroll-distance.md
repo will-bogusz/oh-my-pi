@@ -17,11 +17,12 @@ A 300 px or 2,000 px background scroll moved a Safari page on the phone 128 px o
 
 - Past 6,000 px some events carry more than 30 px, which the phone was not measured with; the docs say so. More events would hold other sessions' input another 0.5 s per 1,000 px.
 - The first background scroll after a takeover tap was not run on this PR alone. On `main` it moved nothing (0 of 6), and this PR keeps `main`'s takeover primer, so I expect it to drop the same way until a separate fix for that primer (#21928) lands.
+- The aiming release and the hover now go out together under one target check, before the 60 ms hold; on `main` the hover came after the hold and shared the wheel's check. Each wheel event now has its own check. The live numbers below are with this order.
 - Pausing and resuming the mirror connection, and a covered mirror window, were not run.
 
 ## Testing
 
-Live on 2026-12-06 at 6f81dd212ed (on `main` 8079c28c380; the head since changes only a unit test): an iPhone (iOS 18.7) through iPhone Mirroring on macOS 26.1, a Safari page logging `scrollY`. Three background scrolls each; page pixels moved, median call time:
+Live on 2026-12-06 at 6f81dd212ed (on `main` 8079c28c380; the head since changes a unit test and how the steps are generated, with the same events pinned by the unchanged tests): an iPhone (iOS 18.7) through iPhone Mirroring on macOS 26.1, a Safari page logging `scrollY`. Three background scrolls each; page pixels moved, median call time:
 
 | `dy` | `main` 8079c28c380 | This PR |
 |---|---|---|
