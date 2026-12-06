@@ -125047,5 +125047,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "computer-open-foreground",
+  "token": "1ed242b96fba4663bcc965fc52e97491",
+  "host": "MacBook-Pro",
+  "at": "2026-12-06T01:33:34Z"
  }
 }
