@@ -113015,10 +113015,22 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-05T23:53:28Z",
+  "checked": "2026-12-06T00:24:20Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
+   "compaction-no-rewrite": {
+    "since": "2026-12-06T00:24:20Z",
+    "title": "fix(coding-agent): stop rewriting the session file to correct a compaction token count"
+   },
+   "computer-focused-window": {
+    "since": "2026-12-06T00:24:20Z",
+    "title": "fix(natives): follow the app in front in macOS computer.focusedWindow() and windows()"
+   },
+   "subagent-list-reread": {
+    "since": "2026-12-06T00:24:20Z",
+    "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes"
+   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -113045,13 +113057,6 @@
     "title": "feat(ai,coding-agent): record why a session's OAuth account switched",
     "files": [
      "packages/ai/test/auth-storage-account-reclaim.test.ts"
-    ]
-   },
-   "#19701": {
-    "since": "2026-12-05T11:07:40Z",
-    "title": "feat(ai,coding-agent): let an account policy decide its own saved-reset spending",
-    "files": [
-     "packages/coding-agent/src/session/agent-session.ts"
     ]
    },
    "#21223": {
@@ -114065,6 +114070,24 @@
     "kind": "openable",
     "id": "windows-session-read",
     "title": "perf(coding-agent): load large sessions faster on Windows"
+   },
+   {
+    "at": "2026-12-06T00:24:20Z",
+    "kind": "openable",
+    "id": "compaction-no-rewrite",
+    "title": "fix(coding-agent): stop rewriting the session file to correct a compaction token count"
+   },
+   {
+    "at": "2026-12-06T00:24:20Z",
+    "kind": "openable",
+    "id": "computer-focused-window",
+    "title": "fix(natives): follow the app in front in macOS computer.focusedWindow() and windows()"
+   },
+   {
+    "at": "2026-12-06T00:24:20Z",
+    "kind": "openable",
+    "id": "subagent-list-reread",
+    "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes"
    }
   ]
  },
@@ -122750,8 +122773,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-06T00:13:46.700581Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-06T00:24:21.302504Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -124014,7 +124037,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
