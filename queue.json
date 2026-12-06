@@ -113416,7 +113416,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/computer-open-foreground",
    "host": "MacBook-Pro",
    "added": "2026-12-06T00:11:39Z",
-   "updated": "2026-12-06T01:35:33Z",
+   "updated": "2026-12-06T01:35:59Z",
    "note": "",
    "built": [
     {
@@ -113573,7 +113573,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-06T01:35:33Z"
+   "opened": "2026-12-06T01:35:33Z",
+   "readied": "2026-12-06T01:35:58Z"
   }
  ],
  "watch": {
