@@ -113678,7 +113678,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-06T12:09:15Z",
+  "checked": "2026-12-06T12:39:27Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113714,7 +113714,7 @@
     ]
    }
   },
-  "merged_through": "2026-12-05T10:49:22Z",
+  "merged_through": "2026-12-06T12:12:44Z",
   "unreleased": {},
   "ready": [
    19513,
@@ -113729,17 +113729,11 @@
    21724,
    21880,
    21881,
-   21882,
-   21893,
-   21896,
    21900,
-   21919,
    21921,
-   21922,
    21923,
    21926,
    21928,
-   21929,
    21941
   ],
   "post_merge": {
@@ -113826,22 +113820,10 @@
     "merged_at": "2026-12-05T10:49:22Z",
     "findings": []
    },
-   "21655": {
-    "title": "fix(natives): open an app by name when its display name hides a direction mark",
-    "merge_commit": "f3333e489b1f3854fe731d0a82941aa87812837c",
-    "merged_at": "2026-12-04T12:29:15Z",
-    "findings": []
-   },
    "21657": {
     "title": "fix(coding-agent): return page text from tab.extract when Readability finds no article",
     "merge_commit": "d7afa924f114a6e6dada0bf77f512280a222eb37",
     "merged_at": "2026-12-04T18:00:56Z",
-    "findings": []
-   },
-   "21658": {
-    "title": "fix(coding-agent): accept an options-only tab.extract argument and refuse unknown formats",
-    "merge_commit": "b74ba6bc79a6539690186ccdd9ada09368d91c91",
-    "merged_at": "2026-12-04T12:29:15Z",
     "findings": []
    },
    "21662": {
@@ -113868,22 +113850,10 @@
     "merged_at": "2026-12-05T10:49:22Z",
     "findings": []
    },
-   "21671": {
-    "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal",
-    "merge_commit": "ab2a4cd75df0b4003f30241a27863fa132d46661",
-    "merged_at": "2026-12-04T12:29:15Z",
-    "findings": []
-   },
    "21676": {
     "title": "fix(browser): refuse opening a tab name another agent holds",
     "merge_commit": "72c62af51c80eb2c540f8b31c4206fc92ca413c4",
     "merged_at": "2026-12-05T10:49:22Z",
-    "findings": []
-   },
-   "21677": {
-    "title": "docs(coding-agent): say computer window ids are strings",
-    "merge_commit": "a985deae8f4b562100170507702aba75b8c37089",
-    "merged_at": "2026-12-04T12:29:14Z",
     "findings": []
    },
    "21678": {
@@ -113897,18 +113867,45 @@
     "merge_commit": "74fdbcb0eeae02a7d500a5a0c291c9da305f4849",
     "merged_at": "2026-12-05T10:49:22Z",
     "findings": []
+   },
+   "21882": {
+    "title": "test(coding-agent): pin DeepSeek's text view over a re-render after a model switch",
+    "merge_commit": "80c1af753f4dc6a68aa719e6e5e941e430f1cb93",
+    "merged_at": "2026-12-06T12:12:44Z",
+    "findings": []
+   },
+   "21893": {
+    "title": "fix(natives): refuse oversized WPF scrolls before sending input",
+    "merge_commit": "4a5d2190a15dee5658e28ca04b6062a52e4835d2",
+    "merged_at": "2026-12-06T12:12:43Z",
+    "findings": []
+   },
+   "21896": {
+    "title": "fix(natives): remember held input at the Windows takeover deadline",
+    "merge_commit": "f4a18bdbe69c46fb5f0d1c8fdbbf8a86b3eda598",
+    "merged_at": "2026-12-06T12:12:44Z",
+    "findings": []
+   },
+   "21919": {
+    "title": "fix(natives): follow the app in front in macOS computer.focusedWindow() and windows()",
+    "merge_commit": "06f65bd91633ac5540c2d160e698ccdc40ad788d",
+    "merged_at": "2026-12-06T12:12:44Z",
+    "findings": []
+   },
+   "21922": {
+    "title": "perf(coding-agent): load large sessions faster on Windows",
+    "merge_commit": "aa8342b84358eb976cacfca5b5f2ed9f80a4656b",
+    "merged_at": "2026-12-06T12:12:43Z",
+    "findings": []
+   },
+   "21929": {
+    "title": "fix(natives,coding-agent): report when an app opened in the background came in front of the user's",
+    "merge_commit": "2a01cdbc99acf4aaa899bd8ea21782e8e28bafc0",
+    "merged_at": "2026-12-06T12:12:44Z",
+    "findings": []
    }
   },
   "events": [
-   {
-    "at": "2026-11-29T12:12:35Z",
-    "kind": "conflict",
-    "label": "#19513",
-    "title": "fix(ai,agent): say how far a request body uploaded when any provider's connection drops",
-    "files": [
-     "packages/ai/src/utils/transport-fetch.ts"
-    ]
-   },
    {
     "at": "2026-11-29T13:45:02Z",
     "kind": "conflict",
@@ -114797,6 +114794,96 @@
     "id": "computer-open-foreground",
     "title": "fix(natives,coding-agent): report when an app opened in the background came in front of the user's",
     "why": "opened as #21929"
+   },
+   {
+    "at": "2026-12-06T12:39:27Z",
+    "kind": "merged",
+    "number": 21922,
+    "title": "perf(coding-agent): load large sessions faster on Windows",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-06T12:39:27Z",
+    "kind": "released",
+    "number": 21922,
+    "title": "perf(coding-agent): load large sessions faster on Windows",
+    "tag": "v19.4.6"
+   },
+   {
+    "at": "2026-12-06T12:39:27Z",
+    "kind": "merged",
+    "number": 21893,
+    "title": "fix(natives): refuse oversized WPF scrolls before sending input",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-06T12:39:27Z",
+    "kind": "released",
+    "number": 21893,
+    "title": "fix(natives): refuse oversized WPF scrolls before sending input",
+    "tag": "v19.4.6"
+   },
+   {
+    "at": "2026-12-06T12:39:27Z",
+    "kind": "merged",
+    "number": 21929,
+    "title": "fix(natives,coding-agent): report when an app opened in the background came in front of the user's",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-06T12:39:27Z",
+    "kind": "released",
+    "number": 21929,
+    "title": "fix(natives,coding-agent): report when an app opened in the background came in front of the user's",
+    "tag": "v19.4.6"
+   },
+   {
+    "at": "2026-12-06T12:39:27Z",
+    "kind": "merged",
+    "number": 21919,
+    "title": "fix(natives): follow the app in front in macOS computer.focusedWindow() and windows()",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-06T12:39:27Z",
+    "kind": "released",
+    "number": 21919,
+    "title": "fix(natives): follow the app in front in macOS computer.focusedWindow() and windows()",
+    "tag": "v19.4.6"
+   },
+   {
+    "at": "2026-12-06T12:39:27Z",
+    "kind": "merged",
+    "number": 21896,
+    "title": "fix(natives): remember held input at the Windows takeover deadline",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-06T12:39:27Z",
+    "kind": "released",
+    "number": 21896,
+    "title": "fix(natives): remember held input at the Windows takeover deadline",
+    "tag": "v19.4.6"
+   },
+   {
+    "at": "2026-12-06T12:39:27Z",
+    "kind": "merged",
+    "number": 21882,
+    "title": "test(coding-agent): pin DeepSeek's text view over a re-render after a model switch",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-06T12:39:27Z",
+    "kind": "released",
+    "number": 21882,
+    "title": "test(coding-agent): pin DeepSeek's text view over a re-render after a model switch",
+    "tag": "v19.4.6"
    }
   ]
  },
@@ -123546,7 +123633,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-06T12:09:16.510749Z",
+  "at": "2026-12-06T12:39:28.159637Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -123554,91 +123641,6 @@
    "left": 8
   },
   "rows": [
-   {
-    "id": "win-takeover-held-release",
-    "label": "#21896",
-    "number": 21896,
-    "state": "open",
-    "area": "computer",
-    "priority": "P0",
-    "title": "fix(natives): remember held input at the Windows takeover deadline",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-05T20:09:13Z"
-   },
-   {
-    "id": "computer-focused-window",
-    "label": "#21919",
-    "number": 21919,
-    "state": "open",
-    "area": "computer",
-    "priority": "P0",
-    "title": "fix(natives): follow the app in front in macOS computer.focusedWindow() and windows()",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-06T00:26:22Z"
-   },
-   {
-    "id": "computer-open-foreground",
-    "label": "#21929",
-    "number": 21929,
-    "state": "open",
-    "area": "computer",
-    "priority": "P0",
-    "title": "fix(natives,coding-agent): report when an app opened in the background came in front of the user's",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-06T01:35:32Z"
-   },
-   {
-    "id": "snapcompact-deepseek-switch-test",
-    "label": "#21882",
-    "number": 21882,
-    "state": "open",
-    "area": "coding-agent",
-    "priority": "P0",
-    "title": "test(coding-agent): pin DeepSeek's text view over a re-render after a model switch",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-05T18:39:38Z"
-   },
-   {
-    "id": "windows-session-read",
-    "label": "#21922",
-    "number": 21922,
-    "state": "open",
-    "area": "other",
-    "priority": "P0",
-    "title": "perf(coding-agent): load large sessions faster on Windows",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-06T00:46:04Z"
-   },
    {
     "id": "upload-stall-error-all-providers",
     "label": "#19513",
@@ -123689,23 +123691,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-05T18:19:08Z"
-   },
-   {
-    "id": "win-wpf-scroll-cap",
-    "label": "#21893",
-    "number": 21893,
-    "state": "open",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): refuse oversized WPF scrolls before sending input",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-05T19:43:47Z"
    },
    {
     "id": "win-wpf-click",
@@ -124047,15 +124032,12 @@
     "title": "fix(computer): say window and element filters take text when given a RegExp",
     "action": "wait",
     "reasons": [
-     "conflicts with #21929 in packages/coding-agent/src/tools/computer/worker.ts",
      "conflicts with main in packages/coding-agent/src/tools/computer/worker.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#21929"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-11-11T01:40:14Z"
    },
@@ -124069,7 +124051,6 @@
     "title": "fix(computer): wait for the app to finish reacting before the next read or input",
     "action": "wait",
     "reasons": [
-     "conflicts with #21929 in packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with #21923 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts"
@@ -124078,7 +124059,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21929",
      "#21923",
      "#19531"
     ],
@@ -124115,7 +124095,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-18: rework against #19195's new drag logic after it merges (not a mechanical restack; drag_control.rs moved)",
-     "conflicts with #21929 in packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with #21923 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax/drag_control.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md"
@@ -124124,7 +124103,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21929",
      "#21923",
      "#19531"
     ],
@@ -124277,9 +124255,6 @@
     "title": "fix(natives): expose Windows control state and stale-reference matches",
     "action": "wait",
     "reasons": [
-     "conflicts with #21896 in docs/tools/computer.md",
-     "conflicts with #21929 in docs/tools/computer.md",
-     "conflicts with #21893 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
@@ -124288,9 +124263,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21896",
-     "#21929",
-     "#21893",
      "#21900",
      "#19531"
     ],
@@ -124307,15 +124279,12 @@
     "title": "fix(natives,coding-agent): show a minimized Windows app's window from apps.open instead of launching it again",
     "action": "wait",
     "reasons": [
-     "conflicts with #21929 in packages/coding-agent/src/prompts/tools/computer.md",
-     "conflicts with main in crates/natives/src/desktop/win32/capture.rs, crates/natives/src/desktop/win32/reopen.rs, crates/pi-natives/src/desktop/win32/mod.rs, packages/coding-agent/src/prompts/tools/computer.md"
+     "conflicts with main in crates/natives/src/desktop/applications.rs, crates/natives/src/desktop/win32/capture.rs, crates/natives/src/desktop/win32/reopen.rs, crates/pi-natives/src/desktop/win32/mod.rs, packages/coding-agent/src/prompts/tools/computer.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#21929"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-11-11T09:06:32Z"
    },
@@ -124449,9 +124418,6 @@
     "reasons": [
      "held: Main for InputDiffFix, 2026-11-12: held; the fix round failed two Opus acceptance lines fixed beforehand (Finder steps 1.47x, Automator tokens 1.26x vs main); code branch stays local and unpushed; see note",
      "needs computer-ui-quiet (queued)",
-     "conflicts with #21896 in docs/tools/computer.md",
-     "conflicts with #21929 in docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
-     "conflicts with #21893 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #21923 in docs/computer-use.md",
      "conflicts with #21926 in packages/coding-agent/src/session/session-maintenance.ts",
@@ -124463,9 +124429,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21896",
-     "#21929",
-     "#21893",
      "#21900",
      "#21923",
      "#21926",
@@ -124487,9 +124450,6 @@
     "action": "wait",
     "reasons": [
      "needs computer-ui-quiet (queued)",
-     "conflicts with #21896 in docs/tools/computer.md",
-     "conflicts with #21929 in docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
-     "conflicts with #21893 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
@@ -124499,9 +124459,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21896",
-     "#21929",
-     "#21893",
      "#21900",
      "#19531"
     ],
@@ -124547,9 +124504,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check | Main 2026-11-12: before it opens, the waiting-key-chord case with the cursor actually drawn (20 trials at a 20 s deadline; CursorDemo's cursor-on arm never drew one, and an early run on the combined tree returned 'Cancelled, input may be partial' 11/11, unexplained), on the polished branch will/desktop-cursor-polish.",
-     "conflicts with #21896 in docs/tools/computer.md",
-     "conflicts with #21929 in docs/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
-     "conflicts with #21893 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #21923 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
@@ -124559,9 +124513,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21896",
-     "#21929",
-     "#21893",
      "#21900",
      "#21923",
      "#19531"
@@ -124708,9 +124659,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-12: proposal; opens only after entry A merges and Will has seen the body",
-     "conflicts with #21896 in docs/tools/computer.md",
-     "conflicts with #21929 in docs/tools/computer.md",
-     "conflicts with #21893 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
@@ -124719,9 +124667,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21896",
-     "#21929",
-     "#21893",
      "#21900",
      "#19531"
     ],
@@ -124953,15 +124898,12 @@
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C via win-takeover-settle: needs the \"person input since the takeover started\" veto in its caret loops and a restack on the new restore code (cut C removed activity::check). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "needs win-takeover-settle (queued)",
-     "conflicts with #21893 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs",
      "its need win-takeover-settle conflicts with main in crates/natives/src/desktop/win32/activity.rs, crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/natives/native/index.d.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#21893"
-    ],
+    "blocked_by": [],
     "needs": [
      "win-takeover-settle"
     ],
@@ -124978,9 +124920,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C (f2d071a1915): needs new production code, since the cut removed what it used: it must carry the WM_NULL settle_activation fence and the interruptible bring_forward arrival loop itself, and a \"person input since the takeover started\" veto (on cut C alone only the polled last-input date, pointer moves veto too; activity::check() only with the listener + stop-on-press follow-up). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
-     "conflicts with #21896 in docs/tools/computer.md",
-     "conflicts with #21929 in docs/tools/computer.md",
-     "conflicts with #21893 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
@@ -124989,9 +124928,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21896",
-     "#21929",
-     "#21893",
      "#21900",
      "#19531"
     ],
@@ -125008,9 +124944,6 @@
     "title": "fix(natives): set WPF text boxes, sliders and combo boxes behind other windows",
     "action": "wait",
     "reasons": [
-     "conflicts with #21896 in docs/tools/computer.md",
-     "conflicts with #21929 in docs/tools/computer.md",
-     "conflicts with #21893 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
      "conflicts with #21900 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
@@ -125019,9 +124952,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21896",
-     "#21929",
-     "#21893",
      "#21900",
      "#19531"
     ],
@@ -125183,16 +125113,13 @@
     "action": "wait",
     "reasons": [
      "needs token-count-policy (queued)",
-     "conflicts with #21929 in packages/natives/native/index.d.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts, packages/coding-agent/test/model-registry.test.ts",
      "conflicts with main in crates/natives/data/LICENSE.gemma4, crates/natives/data/gemma4.bin.zst, crates/natives/fixtures/gemma4.json, crates/natives/src/tokens.rs, crates/natives/src/utok/bpe.rs, crates/natives/src/utok/gemma.rs, crates/natives/src/utok/tables.rs, crates/natives/src/utok/tests/gemma.rs, crates/natives/tools/bench-natives.ts, crates/natives/tools/gen-gemma-fixtures.py, crates/natives/tools/pack-gemma.ts, crates/pi-natives/data/README.md, crates/pi-natives/src/utok/mod.rs, docs/models.md, packages/agent/src/tokenizer.ts, packages/agent/test/tokenizer.test.ts, packages/coding-agent/src/config/models-config-schema-bundle.ts, packages/coding-agent/test/config/models-config-validation.test.ts, packages/natives/THIRD-PARTY-NOTICES.txt, packages/natives/native/index.d.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#21929"
-    ],
+    "blocked_by": [],
     "needs": [
      "token-count-policy"
     ],
