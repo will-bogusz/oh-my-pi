@@ -58988,13 +58988,60 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/iphone-mirror-scroll-distance",
    "host": "MacBook-Pro",
    "added": "2026-10-30T21:35:55Z",
-   "updated": "2026-12-06T00:50:46Z",
+   "updated": "2026-12-06T00:54:56Z",
    "note": "QueueSixtySix, 2026-12-06: PhoneRun restacked onto main 8079c28c380 -> 6f81dd212ed (backup/iphone-mirror-scroll-distance-bb608e89a97), pushed to fork 00:50Z; live run 2026-12-06 on this head: +-300/+-2000 exact 12/12 (main 128/127 12/12), combined with unprimed 12/12, page ends 7/7 moved 0; body from PhoneRun draft cut to ~470 words. | QueueFiftyOne, 2026-11-22: restacked onto main da91f6af1d9 (merged #17756) -> bb608e89a97 (fork; backups backup/iphone-mirror-scroll-distance-{842cab069c3,ce57c55f801}). Conflict: report_pointer's Scroll arm, combined = #17756's primed(..) around this entry's paced report_scroll call. CHANGELOG rebuilt (union had pulled released lines). Test trim: dropped the mid-train failed-check case (same before_post()? branch as the user-intervened and order tests) -> 94 test lines (budget 95). rust-check macOS + linux (diff 959fe554fb) + cargo test desktop 738/0; dup-scan fresh, no duplicate. Body v2 stored (Testing labels the 2026-10-30 run on f32a0eda46d, not re-run). HOLD = one live run. RUN RECIPE (Mac on macOS 26 + iPhone Mirroring + Tailscale to the phone; ~15 min build, ~10 min runs; full text ~/tmp/oh-my-pi/iphone-mirror-scroll-distance/RUN.md on the Mac): (1) worktree on fork will/iphone-mirror-scroll-distance: bun install && bun run build:native. (2) fleet restore ~/tmp/adhoc/2026-10-30-iphone-mirror; bun probe/server.ts there; open its page in phone Safari, scroll to mid-page; it logs scroll events + trailing window.scrollY (200 ms after last scroll) to probe/events.jsonl. (3) omp from the worktree (bun run dev), eval: win = await computer.window({app:'iPhone Mirroring'}); screenshot; pick (x,y) on page body. (a) win.scroll(x,y,{dy:300}) x3, {dy:-300} x2, {dy:2000} x2, {dy:-2000} x2, timing each; (b) twice: win.click(x,y,{takeover:true}) on inert text, then at once win.scroll(x,y,{dy:300}). (4) Read each call's scrollY change from events.jsonl. Pass = positive dy scrolls DOWN, every call moves exactly |dy| (300 / 2000), ~0.8 s per 300 px and ~1.9 s per 2000 px, primed scroll exact and ~265 ms slower; anything short, reversed or unmoved fails. (5) On pass: Testing line -> date/head/counts (pr-queue set --body), --unhold, report to Main.",
    "advanced": "2026-11-10T22:13:06Z",
    "tests_over_override": {
     "reason": "QueueSixtySix, 2026-12-06: 99 vs 95 lines; the +4 are the pre-open reviewer's must-fix that a cancel stops the wheel train after one event (mutant that keeps sending fails only on it); each of the 3 tests reaches its own branch",
     "at": "2026-12-06T00:50:46Z"
-   }
+   },
+   "built": [
+    {
+     "with": "#21896",
+     "code": "351c2262f72e6c7bdc34e3ec14f03b7c814c3983",
+     "with_code": "df86afa8ca58a535c843efe4fd10d88845d02577",
+     "tip": "c2a8985e96c451794b1cc0cebdf6765fbb66324f",
+     "with_tip": "079ed65d0c0be4257ad28cb0866e82d31dd0a721",
+     "at": "2026-12-06T00:54:52Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21919",
+     "code": "351c2262f72e6c7bdc34e3ec14f03b7c814c3983",
+     "with_code": "a4e3ee61b9b1b0d12814c5024ca7241fc40c266a",
+     "tip": "c2a8985e96c451794b1cc0cebdf6765fbb66324f",
+     "with_tip": "70979dda168633c9f9cfcadb237d9ed7bfc65f56",
+     "at": "2026-12-06T00:54:56Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21893",
+     "code": "351c2262f72e6c7bdc34e3ec14f03b7c814c3983",
+     "with_code": "5dd4e2a00a0e50837229dbecd355c3fe07b06265",
+     "tip": "c2a8985e96c451794b1cc0cebdf6765fbb66324f",
+     "with_tip": "4a5d2190a15dee5658e28ca04b6062a52e4835d2",
+     "at": "2026-12-06T00:54:56Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21900",
+     "code": "351c2262f72e6c7bdc34e3ec14f03b7c814c3983",
+     "with_code": "b4c6de41a4aafd59c680b7f45ba41485b31ee32c",
+     "tip": "c2a8985e96c451794b1cc0cebdf6765fbb66324f",
+     "with_tip": "831a89215f9f0be3fe02260c3b425bdb87e397da",
+     "at": "2026-12-06T00:54:56Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19531",
+     "code": "351c2262f72e6c7bdc34e3ec14f03b7c814c3983",
+     "with_code": "59e1ceb847f9a90b728c2f308b6d160b43ba1fd2",
+     "tip": "c2a8985e96c451794b1cc0cebdf6765fbb66324f",
+     "with_tip": "0afb0dd37f44f17ff04c1f44f30c5af1aa59c0f8",
+     "at": "2026-12-06T00:54:56Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   },
   {
    "id": "iphone-mirror-not-showing",
