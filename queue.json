@@ -124597,5 +124597,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "windows-session-read",
+  "token": "593ce8b81bbd410886f672eed76a8453",
+  "host": "MacBook-Pro",
+  "at": "2026-12-06T00:45:09Z"
  }
 }
