@@ -123237,7 +123237,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-06T01:15:18.077730Z",
+  "at": "2026-12-06T01:17:03.788827Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -124396,10 +124396,8 @@
     "area": "computer",
     "priority": null,
     "title": "fix(natives,coding-agent): report when an app opened in the background came in front of the user's",
-    "action": "held",
-    "reasons": [
-     "held: Main, 2026-12-05: built and reviewed, not opened. Its one live check has not run: a stand-in app that activates itself on open, apps.open from main and from the branch, lsappinfo front before and after. That takes the front of a real desktop once and there is no isolated macOS machine; opens once it has run (Will's go for one activation on this Mac, or a macOS guest)."
-    ],
+    "action": "open",
+    "reasons": [],
     "note": "",
     "over": [],
     "paired": [],
@@ -124638,6 +124636,7 @@
      "conflicts with #21893 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with computer-open-foreground in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
@@ -124647,7 +124646,8 @@
      "#21896",
      "#21893",
      "#21900",
-     "#19531"
+     "#19531",
+     "computer-open-foreground"
     ],
     "needs": [],
     "created": "2026-11-20T13:55:57Z"
@@ -124666,6 +124666,7 @@
      "conflicts with #21893 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
      "conflicts with #21900 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with computer-open-foreground in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -124675,7 +124676,8 @@
      "#21896",
      "#21893",
      "#21900",
-     "#19531"
+     "#19531",
+     "computer-open-foreground"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"
@@ -124815,7 +124817,7 @@
     "area": "factory-droid",
     "priority": null,
     "title": "feat(catalog): identify Factory Droid requests as droid 1.10.0",
-    "action": "open",
+    "action": "next-hour",
     "reasons": [],
     "note": "",
     "over": [],
@@ -124835,13 +124837,16 @@
     "action": "wait",
     "reasons": [
      "needs token-count-policy (queued)",
+     "conflicts with computer-open-foreground in packages/natives/native/index.d.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts, packages/coding-agent/test/model-registry.test.ts",
      "conflicts with main in crates/natives/data/LICENSE.gemma4, crates/natives/data/gemma4.bin.zst, crates/natives/fixtures/gemma4.json, crates/natives/src/tokens.rs, crates/natives/src/utok/bpe.rs, crates/natives/src/utok/gemma.rs, crates/natives/src/utok/tables.rs, crates/natives/src/utok/tests/gemma.rs, crates/natives/tools/bench-natives.ts, crates/natives/tools/gen-gemma-fixtures.py, crates/natives/tools/pack-gemma.ts, crates/pi-natives/data/README.md, crates/pi-natives/src/utok/mod.rs, docs/models.md, packages/agent/src/tokenizer.ts, packages/agent/test/tokenizer.test.ts, packages/coding-agent/src/config/models-config-schema-bundle.ts, packages/coding-agent/test/config/models-config-validation.test.ts, packages/natives/THIRD-PARTY-NOTICES.txt, packages/natives/native/index.d.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "computer-open-foreground"
+    ],
     "needs": [
      "token-count-policy"
     ],
