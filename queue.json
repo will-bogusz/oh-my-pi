@@ -109363,7 +109363,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/iphone-mirror-scroll-unprimed",
    "host": "MacBook-Pro",
    "added": "2026-11-23T22:14:52Z",
-   "updated": "2026-12-06T01:15:52Z",
+   "updated": "2026-12-06T01:17:51Z",
    "note": "QueueSixtySix, 2026-12-06: PhoneRun restacked onto main 8079c28c380 -> 084ddab6234 (backup/iphone-mirror-scroll-unprimed-3305324c29c), pushed to fork 00:50Z; live run 2026-12-06 on this head: first scroll after takeover 19/19 (main 0/6), second/tap/next 8/9 (one rep, cause not established); combined tree with distance = fbce95c4afe (tree 144d29b0519, = merge-tree of both heads). | One reviewer pass: openai-codex/gpt-6.2-sol, no production-code findings; needs-changes on body only. Addressed every body finding: attribute live data to earlier paced experiment, distinguish action invocation from sent posts, narrow distance claim to unchanged wheel encoding, leave attribution unchecked. No new test needed for evidence-wording corrections; existing seam test already covers corrected routing claims. Built head has not run on a phone; RUN.md and paired addons prepared in MirrorScrollUnprime scratch. Distance branch merges cleanly; combined form keeps its paced train inside this scroll pass-through and leaves the tap primer pending.",
    "built": [
     {
@@ -109376,48 +109376,57 @@
      "host": "MacBook-Pro"
     },
     {
+     "with": "#21923",
+     "code": "2c7d7218dcf365452ac6d45b593e7e5f577aecf3",
+     "with_code": "fcf18a3e9a23ab64d67b64e7e922274bead20b94",
+     "tip": "b2e5ed533ab670e14098585f159a541e3d290686",
+     "with_tip": "c9775c91a4bfcaa14d6f030c63c97d30859904ab",
+     "at": "2026-12-06T01:17:47Z",
+     "host": "MacBook-Pro"
+    },
+    {
      "with": "#21896",
-     "code": "4bae65bb04a405684cd7cc5b4f47d5399261bc5e",
+     "code": "2c7d7218dcf365452ac6d45b593e7e5f577aecf3",
      "with_code": "df86afa8ca58a535c843efe4fd10d88845d02577",
-     "tip": "e016b7797eb68692825d3fe57aa45726b9d6a98d",
+     "tip": "b2e5ed533ab670e14098585f159a541e3d290686",
      "with_tip": "079ed65d0c0be4257ad28cb0866e82d31dd0a721",
-     "at": "2026-12-06T01:11:20Z",
+     "at": "2026-12-06T01:17:51Z",
      "host": "MacBook-Pro"
     },
     {
      "with": "#21919",
-     "code": "4bae65bb04a405684cd7cc5b4f47d5399261bc5e",
+     "code": "2c7d7218dcf365452ac6d45b593e7e5f577aecf3",
      "with_code": "a4e3ee61b9b1b0d12814c5024ca7241fc40c266a",
-     "tip": "e016b7797eb68692825d3fe57aa45726b9d6a98d",
+     "tip": "b2e5ed533ab670e14098585f159a541e3d290686",
      "with_tip": "70979dda168633c9f9cfcadb237d9ed7bfc65f56",
-     "at": "2026-12-06T01:11:24Z",
+     "at": "2026-12-06T01:17:51Z",
      "host": "MacBook-Pro"
     },
     {
      "with": "#21893",
-     "code": "4bae65bb04a405684cd7cc5b4f47d5399261bc5e",
+     "code": "2c7d7218dcf365452ac6d45b593e7e5f577aecf3",
      "with_code": "5dd4e2a00a0e50837229dbecd355c3fe07b06265",
-     "tip": "e016b7797eb68692825d3fe57aa45726b9d6a98d",
+     "tip": "b2e5ed533ab670e14098585f159a541e3d290686",
      "with_tip": "4a5d2190a15dee5658e28ca04b6062a52e4835d2",
-     "at": "2026-12-06T01:11:24Z",
+     "at": "2026-12-06T01:17:51Z",
      "host": "MacBook-Pro"
     },
     {
      "with": "#21900",
-     "code": "4bae65bb04a405684cd7cc5b4f47d5399261bc5e",
+     "code": "2c7d7218dcf365452ac6d45b593e7e5f577aecf3",
      "with_code": "b4c6de41a4aafd59c680b7f45ba41485b31ee32c",
-     "tip": "e016b7797eb68692825d3fe57aa45726b9d6a98d",
+     "tip": "b2e5ed533ab670e14098585f159a541e3d290686",
      "with_tip": "831a89215f9f0be3fe02260c3b425bdb87e397da",
-     "at": "2026-12-06T01:11:25Z",
+     "at": "2026-12-06T01:17:51Z",
      "host": "MacBook-Pro"
     },
     {
      "with": "#19531",
-     "code": "4bae65bb04a405684cd7cc5b4f47d5399261bc5e",
+     "code": "2c7d7218dcf365452ac6d45b593e7e5f577aecf3",
      "with_code": "59e1ceb847f9a90b728c2f308b6d160b43ba1fd2",
-     "tip": "e016b7797eb68692825d3fe57aa45726b9d6a98d",
+     "tip": "b2e5ed533ab670e14098585f159a541e3d290686",
      "with_tip": "0afb0dd37f44f17ff04c1f44f30c5af1aa59c0f8",
-     "at": "2026-12-06T01:11:25Z",
+     "at": "2026-12-06T01:17:51Z",
      "host": "MacBook-Pro"
     }
    ],
