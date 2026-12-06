@@ -112985,13 +112985,13 @@
    "needs": [],
    "base": "8079c28c3803d6c5de5378ca884c9d178680f55c",
    "body": "bodies/computer-focused-window.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 21919,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/computer-focused-window",
    "host": "MacBook-Pro",
    "added": "2026-12-06T00:02:43Z",
-   "updated": "2026-12-06T00:25:29Z",
+   "updated": "2026-12-06T00:26:23Z",
    "note": "",
    "built": [
     {
@@ -113030,7 +113030,8 @@
      "at": "2026-12-06T00:25:29Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-06T00:26:23Z"
   },
   {
    "id": "computer-open-foreground",

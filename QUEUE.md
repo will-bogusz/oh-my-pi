@@ -1,12 +1,12 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-06 00:25Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-06 00:26Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-06 00:24Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 6, conflict-held 19, stacked 9, held 23, parked 1, open PRs 16; merged 452, closed 51
+**Counts:** openable now 5, conflict-held 19, stacked 9, held 23, parked 1, open PRs 17; merged 452, closed 51
 
-## Openable now (6)
+## Openable now (5)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
@@ -15,7 +15,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-06
 | windows-session-read | perf(coding-agent): load large sessions faster on Windows | other |  | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/windows-session-read) |
 | compaction-no-rewrite | fix(coding-agent): stop rewriting the session file to correct a compaction token count | other |  | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/compaction-no-rewrite) |
 | subagent-list-reread | fix(coding-agent): stop re-reading the whole session file after each subagent finishes | other |  | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/subagent-list-reread) |
-| computer-focused-window | fix(natives): follow the app in front in macOS computer.focusedWindow() and windows() | computer |  | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-focused-window) |
 
 ## Conflict-held (19)
 
@@ -89,7 +88,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-06
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 18d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (16)
+## Open PRs (17)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -107,5 +106,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-06
 | [#21880](https://github.com/can1357/oh-my-pi/pull/21880) | snapcompact-neon-1568 | fix(catalog): give Gemini 4 Neon on Devin 1568px snapcompact frames | snapcompact | P2 | 6h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-neon-1568) |
 | [#21882](https://github.com/can1357/oh-my-pi/pull/21882) | snapcompact-deepseek-switch-test | test(coding-agent): pin DeepSeek's text view over a re-render after a model switch | coding-agent | P0 | 5h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-deepseek-switch-test) |
 | [#21893](https://github.com/can1357/oh-my-pi/pull/21893) | win-wpf-scroll-cap | fix(natives): refuse oversized WPF scrolls before sending input | computer | P1 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-scroll-cap) |
-| [#21900](https://github.com/can1357/oh-my-pi/pull/21900) | win-wpf-click | fix(natives): click WPF buttons behind other windows through their default action | computer | P1 | 3h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-click) |
+| [#21900](https://github.com/can1357/oh-my-pi/pull/21900) | win-wpf-click | fix(natives): click WPF buttons behind other windows through their default action | computer | P1 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-click) |
 | [#21896](https://github.com/can1357/oh-my-pi/pull/21896) | win-takeover-held-release | fix(natives): remember held input at the Windows takeover deadline | computer | P0 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-takeover-held-release) |
+| [#21919](https://github.com/can1357/oh-my-pi/pull/21919) | computer-focused-window | fix(natives): follow the app in front in macOS computer.focusedWindow() and windows() | computer |  | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-focused-window) |
