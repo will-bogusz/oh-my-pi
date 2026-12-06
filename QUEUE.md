@@ -1,18 +1,19 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-06 00:01Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-06 00:02Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-05 23:59Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 3, conflict-held 20, stacked 9, held 22, parked 1, open PRs 16, queued since the last plan 1; merged 452, closed 51
+**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-06 00:02Z on MacBook-Pro; groups below are from it, states from the manifest)
+**Counts:** openable now 4, conflict-held 20, stacked 9, held 22, parked 1, open PRs 16; merged 452, closed 51
 
-## Openable now (3)
+## Openable now (4)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | factory-droid-1100-pin | feat(catalog): identify Factory Droid requests as droid 1.10.0 | factory-droid |  | 22d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-1100-pin) |
 | devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog |  | 5d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
 | windows-session-read | perf(coding-agent): load large sessions faster on Windows | other |  | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/windows-session-read) |
+| subagent-list-reread | fix(coding-agent): stop re-reading the whole session file after each subagent finishes | other |  | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/subagent-list-reread) |
 
 ## Conflict-held (20)
 
@@ -74,7 +75,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-06
 | iphone-mirror-scroll-unprimed | fix(natives): restore iPhone Mirroring scrolling after takeover taps | computer | P1 | 12d | Main, 2026-11-23: live run owed | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/iphone-mirror-scroll-unprimed) |
 | gateway-client-budgets | feat(ai,coding-agent): cap auth-gateway client spend with budgets | auth-gateway | P2 | 4d | Main for Will, 2026-11-30: superseded by the client reserve PR; dollars cannot meter unpriced routes | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-client-budgets) |
 | playwright-chain-selector | fix(coding-agent): refuse Playwright >> chains and css= selectors by name | browser |  | 2d | Main, 2026-12-03: built and reviewed, not opened. Model replay (Haiku 5.5 12/arm, GPT-6.1 Sol 11/arm, next cell after the failed chain selector, run live): intended element reached 12/12 vs 12/12 (Haiku) and 10/11 vs 11/11 (Sol), cells 12 vs 14 and 15 vs 11: neutral, the models point opposite ways. Will's bar for this round is a measured net improvement; the raw error already gets fixed in one cell. Data: ~/tmp/oh-my-pi/playwright-chain-selector/replay/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/playwright-chain-selector) |
-| browser-missing-member-hints | fix(browser): named what to use when browser code calls a method tabs or pages lack | browser |  | 1d | Main, 2026-12-03: built and reviewed, not opened. Model replay (Haiku 5.5 + GPT-6.1 Sol, next cell after the failed call, run live) recovered 39/40 on main and 40/40 on the branch: at ceiling, no measured gain, and optional-chained calls (tab.snapshot?.()) now throw instead of falling through. Will's bar for this round is a measured net improvement; reopen only with a case where main's bare TypeError costs more than one cell. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-missing-member-hints) |
+| browser-missing-member-hints | fix(browser): named what to use when browser code calls a method tabs or pages lack | browser |  | 2d | Main, 2026-12-03: built and reviewed, not opened. Model replay (Haiku 5.5 + GPT-6.1 Sol, next cell after the failed call, run live) recovered 39/40 on main and 40/40 on the branch: at ceiling, no measured gain, and optional-chained calls (tab.snapshot?.()) now throw instead of falling through. Will's bar for this round is a measured net improvement; reopen only with a case where main's bare TypeError costs more than one cell. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-missing-member-hints) |
 | webkit-action-refusal-reasons | fix(coding-agent): said why WebKit and Tern refused a browser action | browser |  | 1d | Main, 2026-12-04: built and reviewed, not opened. Harness A/B on stock Haiku (16 paired runs, omp's WebKit): pass 16/16 both arms, cells +0.31 [-0.94, 1.63], tool errors +0.44 [-0.31, 1.25]: neutral; a refusal comes up in about a third of runs and saves a cell at best. Side finding: naming a cover as a cookie banner made Haiku decline to click it (3/4 vs 1/4). Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/webkit-action-refusal-reasons/ab/runs/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/webkit-action-refusal-reasons) |
 | selector-miss-names-page | fix(browser): name the page in errors for a selector that matches nothing | browser |  | 1d | Main, 2026-12-04: built and reviewed, not opened. Harness A/B, three wrong-page shapes on omp's WebKit: Haiku 27 paired runs pass 27/27 vs 26/27, cells -0.48 [-1.04, 0.07], wall +0.9 s [-16.0, 17.4]; Sol 9 pairs 0.00 [-0.33, 0.33]: no measurable change (the model looks at the page after a miss on both arms). Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-miss-names-page/harness/runs/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/selector-miss-names-page) |
 | selector-count-busy-page | fix(browser): say the page did not answer when a timed-out action's match count gets no reply | browser |  | 1d | Main, 2026-12-04: built and reviewed, not opened. Harness A/B on a page with a busy main thread (Chromium): Haiku 9 paired runs, 9/9 pass both arms, cells -0.11 [-0.33, 0.00], no evaluate/clickAt fallback on either arm; Sol leg lost to Codex capacity. No measurable change. Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-count-busy-page/harness/runs/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/selector-count-busy-page) |
@@ -106,9 +107,3 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-06
 | [#21893](https://github.com/can1357/oh-my-pi/pull/21893) | win-wpf-scroll-cap | fix(natives): refuse oversized WPF scrolls before sending input | computer | P1 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-scroll-cap) |
 | [#21900](https://github.com/can1357/oh-my-pi/pull/21900) | win-wpf-click | fix(natives): click WPF buttons behind other windows through their default action | computer | P1 | 3h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-click) |
 | [#21896](https://github.com/can1357/oh-my-pi/pull/21896) | win-takeover-held-release | fix(natives): remember held input at the Windows takeover deadline | computer | P0 | 3h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-takeover-held-release) |
-
-## Queued since the last plan (1)
-
-| id | title | area | priority | age | branch |
-|---|---|---|---|---|---|
-| subagent-list-reread | fix(coding-agent): stop re-reading the whole session file after each subagent finishes | other |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/subagent-list-reread) |
