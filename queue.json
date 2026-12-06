@@ -112930,13 +112930,13 @@
    "needs": [],
    "base": "8079c28c3803d6c5de5378ca884c9d178680f55c",
    "body": "bodies/windows-session-read.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 21922,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/windows-session-read",
    "host": "MacBook-Pro",
    "added": "2026-12-05T23:48:08Z",
-   "updated": "2026-12-06T00:43:29Z",
+   "updated": "2026-12-06T00:46:05Z",
    "note": "",
    "built": [
     {
@@ -113011,7 +113011,8 @@
      "at": "2026-12-06T00:43:25Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-06T00:46:05Z"
   },
   {
    "id": "compaction-no-rewrite",
