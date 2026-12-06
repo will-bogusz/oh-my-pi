@@ -122665,8 +122665,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-05T23:53:28.822959Z",
-  "host": "goliath",
+  "at": "2026-12-05T23:59:53.684946Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -123741,6 +123741,27 @@
     "created": "2026-12-04T00:02:05Z"
    },
    {
+    "id": "compaction-no-rewrite",
+    "label": "compaction-no-rewrite",
+    "number": null,
+    "state": "queued",
+    "area": "other",
+    "priority": null,
+    "title": "fix(coding-agent): stop rewriting the session file to correct a compaction token count",
+    "action": "wait",
+    "reasons": [
+     "conflicts with #19701 in packages/coding-agent/src/session/agent-session.ts"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [
+     "#19701"
+    ],
+    "needs": [],
+    "created": "2026-12-05T23:59:42Z"
+   },
+   {
     "id": "encoded-prefix-count",
     "label": "encoded-prefix-count",
     "number": null,
@@ -123880,7 +123901,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
