@@ -113135,7 +113135,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/subagent-list-reread",
    "host": "MacBook-Pro",
    "added": "2026-12-06T00:01:48Z",
-   "updated": "2026-12-06T00:44:54Z",
+   "updated": "2026-12-06T00:53:00Z",
    "note": "",
    "built": [
     {
@@ -113212,7 +113212,8 @@
     }
    ],
    "opened": "2026-12-06T00:44:28Z",
-   "readied": "2026-12-06T00:44:54Z"
+   "readied": "2026-12-06T00:44:54Z",
+   "advanced": "2026-12-06T00:53:00Z"
   },
   {
    "id": "computer-focused-window",
