@@ -113678,7 +113678,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-06T14:12:01Z",
+  "checked": "2026-12-06T14:42:32Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113906,44 +113906,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-11-29T14:16:03Z",
-    "kind": "conflict",
-    "label": "#19633",
-    "title": "feat(browser): settle the preceding action before reads too",
-    "files": [
-     "packages/coding-agent/src/tools/browser/frames.ts",
-     "packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts"
-    ]
-   },
-   {
-    "at": "2026-11-29T14:16:03Z",
-    "kind": "conflict",
-    "label": "#19195",
-    "title": "fix(natives): stop macOS background drags reporting moves that did not happen",
-    "files": [
-     "packages/coding-agent/src/tools/computer/worker.ts",
-     "packages/coding-agent/test/tools/computer.test.ts"
-    ]
-   },
-   {
-    "at": "2026-11-29T14:16:03Z",
-    "kind": "conflict",
-    "label": "#19618",
-    "title": "fix(natives): report the Wayland display count as unknown before the first capture",
-    "files": [
-     "packages/natives/test/desktop.test.ts"
-    ]
-   },
-   {
-    "at": "2026-11-29T14:16:03Z",
-    "kind": "conflict",
-    "label": "#19592",
-    "title": "feat(ai,coding-agent): exchanged omp versions between auth-broker clients and the broker",
-    "files": [
-     "packages/ai/test/auth-broker-wire.test.ts"
-    ]
-   },
    {
     "at": "2026-11-30T20:52:38Z",
     "kind": "openable",
@@ -123624,7 +123586,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-06T13:41:05.705918Z",
+  "at": "2026-12-06T14:42:32.777957Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
