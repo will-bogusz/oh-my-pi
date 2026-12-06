@@ -15,13 +15,13 @@ A 300 px or 2,000 px background scroll moved a Safari page on the phone 128 px o
 
 **Limits.**
 
-- Past 6,000 px some events carry more than 30 px, unmeasured on the phone; the docs say so. More events would hold other sessions' input another 0.5 s per 1,000 px, for scrolls past six phone screens.
+- Past 6,000 px some events carry more than 30 px, which the phone was not measured with; the docs say so. More events would hold other sessions' input another 0.5 s per 1,000 px.
 - The first background scroll after a takeover tap was not run on this PR alone. On `main` it moved nothing (0 of 6), and this PR keeps `main`'s takeover primer, so I expect it to drop the same way until a separate fix for that primer lands.
 - Pausing and resuming the mirror connection, and a covered mirror window, were not run.
 
 ## Testing
 
-Live on 2026-12-06, this head (6f81dd212ed, on `main` 8079c28c380): an iPhone (iOS 18.7) through iPhone Mirroring on macOS 26.1, a Safari page logging `scrollY`. Background scrolls, three of each; page pixels moved, median call time:
+Live on 2026-12-06 at 6f81dd212ed (on `main` 8079c28c380; the head since changes only a unit test): an iPhone (iOS 18.7) through iPhone Mirroring on macOS 26.1, a Safari page logging `scrollY`. Three background scrolls each; page pixels moved, median call time:
 
 | `dy` | `main` 8079c28c380 | This PR |
 |---|---|---|
@@ -30,9 +30,9 @@ Live on 2026-12-06, this head (6f81dd212ed, on `main` 8079c28c380): an iPhone (i
 | −300 | −127 ×3 | −300 ×3 (0.82 s) |
 | −2,000 | −127 ×3 | −2,000 ×3 (1.88 s) |
 
-The same 12 of 12 with the unprimed-scroll fix merged on top. On that build, five `dy: −300` scrolls at the page's top and two `+300` at its bottom moved nothing and returned normally.
+The same 12 of 12 with the unprimed-scroll fix merged on top (fbce95c4afe). On that build, five `dy: −300` scrolls at the page's top and two `+300` at its bottom moved nothing and returned normally.
 
-Unit tests pin the train (check, aim, 60 ms hold, then checked 30 px steps 16 ms apart), a cancel between steps, 6,000 and 6,001 px summing exactly, and a zero scroll aiming nothing. `cargo test -p omp-natives desktop::` and `rust-check` on macOS and Linux pass on this head.
+Unit tests pin the events sent (aim once, then checked 30 px steps 16 ms apart), a cancel between steps stopping the train, 6,000 and 6,001 px summing exactly, and a zero scroll aiming nothing. At this head `cargo test -p omp-natives desktop::` passes on macOS (773) and `rust-check` on macOS and Linux; a train that keeps sending after a cancel fails the cancel test. `bun check` not run (Rust and docs only).
 
 ---
 
