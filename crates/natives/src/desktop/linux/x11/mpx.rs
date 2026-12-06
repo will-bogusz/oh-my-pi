@@ -38,7 +38,7 @@ use x11rb::{
 		xinput::{
 			self, ConnectionExt as _, Device, DeviceType, EventMode, HierarchyChange,
 			HierarchyChangeData, HierarchyChangeDataAddMaster, HierarchyChangeDataAttachSlave,
-			XIChangePropertyAux, XIDeviceInfo, XIEventMask, XIGetPropertyItems,
+			HierarchyMask, XIChangePropertyAux, XIDeviceInfo, XIEventMask, XIGetPropertyItems,
 		},
 		xkb::{self, ConnectionExt as _},
 		xproto::{Atom, AtomEnum, ConnectionExt as _, ModMask, PropMode, Window},
@@ -256,6 +256,9 @@ impl Mpx {
 		// Prove hotplug before touching the hierarchy: a pair once added stays,
 		// so a server that never binds the slave must not get one.
 		let pointer_name = format!("{name} uinput pointer");
+		// Hierarchy events from before the probe is plugged, so the replug
+		// below sees the probe removed even when it came back.
+		select_raw(&conn, root, Device::ALL.into(), XIEventMask::HIERARCHY)?;
 		let mut pointer = UInputDevice::pointer(&pointer_name)?;
 		let mut pointer_slave =
 			wait_for_slave(&conn, &pointer_name, DeviceType::SLAVE_POINTER, None)?;
@@ -279,15 +282,24 @@ impl Mpx {
 		} else {
 			UInputDevice::pointer(&pointer_name).and_then(|fresh| {
 				probe = Some(std::mem::replace(&mut pointer, fresh));
-				pointer_slave = wait_for_slave(
+				let slave = wait_for_slave(
 					&conn,
 					&pointer_name,
 					DeviceType::SLAVE_POINTER,
 					Some(pointer_slave),
 				)?;
+				// A udev `change` removes and re-adds the probe, maybe under a
+				// freed id the fresh pointer was to get. The query's reply
+				// follows every event sent before it, so a removal that let the
+				// probe be picked is queued by now.
+				if removed(&conn, pointer_slave)? {
+					return Err(never_bound(&pointer_name));
+				}
+				pointer_slave = slave;
 				Ok(())
 			})
 		}
+		.and_then(|()| select_raw(&conn, root, Device::ALL.into(), 0u32.into()))
 		.and_then(|()| attach(&conn, pointer_slave, master_pointer))
 		.and_then(|()| {
 			select_raw(
@@ -1267,13 +1279,34 @@ fn wait_for_slave(
 			return Ok(id);
 		}
 		if Instant::now() >= deadline {
-			return Err(DesktopError::input_failed(format!(
-				"uinput device '{name}' never became an X input slave (no udev/libinput hotplug on \
-				 this server)"
-			)));
+			return Err(never_bound(name));
 		}
 		control::wait(Duration::from_millis(50))?;
 	}
+}
+
+fn never_bound(name: &str) -> DesktopError {
+	DesktopError::input_failed(format!(
+		"uinput device '{name}' never became an X input slave (no udev/libinput hotplug on this \
+		 server)"
+	))
+}
+
+/// Drains the queued events, reporting whether a hierarchy event disabled or
+/// removed `device`.
+fn removed(conn: &RustConnection, device: u16) -> CoreResult<bool> {
+	let mut removed = false;
+	while let Some(event) = conn.poll_for_event().map_err(mpx_failed)? {
+		if let Event::XinputHierarchy(event) = event {
+			removed |= event.infos.iter().any(|info| {
+				info.deviceid == device
+					&& info
+						.flags
+						.intersects(HierarchyMask::SLAVE_REMOVED | HierarchyMask::DEVICE_DISABLED)
+			});
+		}
+	}
+	Ok(removed)
 }
 
 fn attach(conn: &RustConnection, slave: u16, master: u16) -> CoreResult<()> {
