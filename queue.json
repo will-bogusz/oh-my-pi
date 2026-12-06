@@ -112930,7 +112930,7 @@
    "branch": "will/windows-session-read",
    "title": "perf(coding-agent): load large sessions faster on Windows",
    "area": "other",
-   "priority": null,
+   "priority": "P0",
    "needs": [],
    "base": "8079c28c3803d6c5de5378ca884c9d178680f55c",
    "body": "bodies/windows-session-read.md",
@@ -112940,7 +112940,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/windows-session-read",
    "host": "MacBook-Pro",
    "added": "2026-12-05T23:48:08Z",
-   "updated": "2026-12-06T00:46:30Z",
+   "updated": "2026-12-06T00:54:46Z",
    "note": "",
    "built": [
     {
@@ -113125,7 +113125,7 @@
    "branch": "will/subagent-list-reread",
    "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes",
    "area": "other",
-   "priority": null,
+   "priority": "P1",
    "needs": [],
    "base": "8079c28c3803d6c5de5378ca884c9d178680f55c",
    "body": "bodies/subagent-list-reread.md",
@@ -113135,7 +113135,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/subagent-list-reread",
    "host": "MacBook-Pro",
    "added": "2026-12-06T00:01:48Z",
-   "updated": "2026-12-06T00:53:00Z",
+   "updated": "2026-12-06T00:54:46Z",
    "note": "",
    "built": [
     {

@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-06 00:53Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-06 00:54Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 1 of 8 ready events used in the hour before the last plan, 7 left (plan of 2026-12-06 00:31Z on MacBook-Pro; groups below are from it, states from the manifest)
@@ -105,8 +105,8 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-06
 | [#21893](https://github.com/can1357/oh-my-pi/pull/21893) | win-wpf-scroll-cap | fix(natives): refuse oversized WPF scrolls before sending input | computer | P1 | 5h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-scroll-cap) |
 | [#21900](https://github.com/can1357/oh-my-pi/pull/21900) | win-wpf-click | fix(natives): click WPF buttons behind other windows through their default action | computer | P1 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-click) |
 | [#21896](https://github.com/can1357/oh-my-pi/pull/21896) | win-takeover-held-release | fix(natives): remember held input at the Windows takeover deadline | computer | P0 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-takeover-held-release) |
-| [#21922](https://github.com/can1357/oh-my-pi/pull/21922) | windows-session-read | perf(coding-agent): load large sessions faster on Windows | other |  | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/windows-session-read) |
-| [#21921](https://github.com/can1357/oh-my-pi/pull/21921) | subagent-list-reread | fix(coding-agent): stop re-reading the whole session file after each subagent finishes | other |  | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/subagent-list-reread) |
+| [#21922](https://github.com/can1357/oh-my-pi/pull/21922) | windows-session-read | perf(coding-agent): load large sessions faster on Windows | other | P0 | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/windows-session-read) |
+| [#21921](https://github.com/can1357/oh-my-pi/pull/21921) | subagent-list-reread | fix(coding-agent): stop re-reading the whole session file after each subagent finishes | other | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/subagent-list-reread) |
 | [#21919](https://github.com/can1357/oh-my-pi/pull/21919) | computer-focused-window | fix(natives): follow the app in front in macOS computer.focusedWindow() and windows() | computer | P0 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-focused-window) |
 
 ## Queued since the last plan (1)
