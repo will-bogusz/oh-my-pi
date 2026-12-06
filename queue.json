@@ -112991,8 +112991,46 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/computer-focused-window",
    "host": "MacBook-Pro",
    "added": "2026-12-06T00:02:43Z",
-   "updated": "2026-12-06T00:02:43Z",
-   "note": ""
+   "updated": "2026-12-06T00:25:29Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#21896",
+     "code": "a4e3ee61b9b1b0d12814c5024ca7241fc40c266a",
+     "with_code": "df86afa8ca58a535c843efe4fd10d88845d02577",
+     "tip": "48a7b226f0fbda555c3c23943aade02c94d92cbf",
+     "with_tip": "079ed65d0c0be4257ad28cb0866e82d31dd0a721",
+     "at": "2026-12-06T00:25:25Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21893",
+     "code": "a4e3ee61b9b1b0d12814c5024ca7241fc40c266a",
+     "with_code": "5dd4e2a00a0e50837229dbecd355c3fe07b06265",
+     "tip": "48a7b226f0fbda555c3c23943aade02c94d92cbf",
+     "with_tip": "4a5d2190a15dee5658e28ca04b6062a52e4835d2",
+     "at": "2026-12-06T00:25:29Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21900",
+     "code": "a4e3ee61b9b1b0d12814c5024ca7241fc40c266a",
+     "with_code": "b4c6de41a4aafd59c680b7f45ba41485b31ee32c",
+     "tip": "48a7b226f0fbda555c3c23943aade02c94d92cbf",
+     "with_tip": "831a89215f9f0be3fe02260c3b425bdb87e397da",
+     "at": "2026-12-06T00:25:29Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19531",
+     "code": "a4e3ee61b9b1b0d12814c5024ca7241fc40c266a",
+     "with_code": "59e1ceb847f9a90b728c2f308b6d160b43ba1fd2",
+     "tip": "48a7b226f0fbda555c3c23943aade02c94d92cbf",
+     "with_tip": "24a059680ce26f97b8e3d5e34de5d712d98dbc8d",
+     "at": "2026-12-06T00:25:29Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   },
   {
    "id": "computer-open-foreground",
