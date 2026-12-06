@@ -255,13 +255,13 @@ impl Mpx {
 		let before_probe = query_devices(&conn)?;
 		// Prove hotplug before touching the hierarchy: a pair once added stays,
 		// so a server that never binds the slave must not get one.
-		let pointer_name = format!("{name} uinput pointer");
+		let pointer_name = format!("{name}{}", pointer_suffix(true));
+		let probe_name = format!("{name}{}", pointer_suffix(false));
 		// Hierarchy events from before the probe is plugged, so the replug
 		// below sees the probe removed even when it came back.
 		select_raw(&conn, root, Device::ALL.into(), XIEventMask::HIERARCHY)?;
-		let mut pointer = UInputDevice::pointer(&pointer_name)?;
-		let mut pointer_slave =
-			wait_for_slave(&conn, &pointer_name, DeviceType::SLAVE_POINTER, None)?;
+		let mut pointer = UInputDevice::pointer(&probe_name)?;
+		let mut pointer_slave = wait_for_slave(&conn, &probe_name, DeviceType::SLAVE_POINTER)?;
 		let (master_pointer, master_keyboard) =
 			claim_pair(&conn, holder, &name, owner.as_ref(), root, park)?;
 		// muffin and GDK look up the master of a slave when they process the
@@ -281,20 +281,14 @@ impl Mpx {
 			Ok(())
 		} else {
 			UInputDevice::pointer(&pointer_name).and_then(|fresh| {
-				probe = Some(std::mem::replace(&mut pointer, fresh));
-				let slave = wait_for_slave(
-					&conn,
-					&pointer_name,
-					DeviceType::SLAVE_POINTER,
-					Some(pointer_slave),
-				)?;
-				// A udev `change` removes and re-adds the probe, maybe under a
-				// freed id the fresh pointer was to get. The query's reply
-				// follows every event sent before it, so a removal that let the
-				// probe be picked is queued by now.
+				let slave = wait_for_slave(&conn, &pointer_name, DeviceType::SLAVE_POINTER)?;
+				// A udev `change` removes and re-adds the probe, and the fresh
+				// pointer may take its freed id. The query's reply follows every
+				// event sent before it, so such a removal is queued by now.
 				if removed(&conn, pointer_slave)? {
 					return Err(never_bound(&pointer_name));
 				}
+				probe = Some(std::mem::replace(&mut pointer, fresh));
 				pointer_slave = slave;
 				Ok(())
 			})
@@ -312,11 +306,16 @@ impl Mpx {
 			)
 		});
 		if let Err(error) = attached {
+			let slave_name = if probe.is_some() {
+				&pointer_name
+			} else {
+				&probe_name
+			};
 			pointer.destroy();
 			drop(probe);
 			release_pair(&conn, holder, root, park, master_pointer, master_keyboard, &[(
 				pointer_slave,
-				&pointer_name,
+				slave_name,
 			)]);
 			return Err(error);
 		}
@@ -855,7 +854,7 @@ impl Mpx {
 			pointer.then_some(Route {
 				slave:  self.pointer_slave,
 				master: self.master_pointer,
-				suffix: " uinput pointer",
+				suffix: pointer_suffix(self.probe.is_some()),
 				device: "pointer",
 			}),
 			self.keyboard.as_ref().map(|keyboard| Route {
@@ -1012,7 +1011,7 @@ impl Mpx {
 	fn create_keyboard(&self) -> CoreResult<VirtualKeyboard> {
 		let device_name = format!("{} uinput keyboard", self.name);
 		let device = UInputDevice::keyboard(&device_name)?;
-		let slave = wait_for_slave(&self.conn, &device_name, DeviceType::SLAVE_KEYBOARD, None)?;
+		let slave = wait_for_slave(&self.conn, &device_name, DeviceType::SLAVE_KEYBOARD)?;
 		attach(&self.conn, slave, self.master_keyboard)?;
 		select_raw(
 			&self.conn,
@@ -1123,7 +1122,7 @@ impl Drop for Mpx {
 		// park and free the pair only once the server has dropped them, so a late
 		// motion or release never lands at the park corner or under the next
 		// holder.
-		let pointer_name = format!("{} uinput pointer", self.name);
+		let pointer_name = format!("{}{}", self.name, pointer_suffix(self.probe.is_some()));
 		let keyboard_name = format!("{} uinput keyboard", self.name);
 		let mut slaves = vec![(self.pointer_slave, pointer_name.as_str())];
 		if let Some(mut keyboard) = self.keyboard.take() {
@@ -1256,14 +1255,19 @@ fn find_masters(conn: &RustConnection, name: &str) -> CoreResult<(u16, u16)> {
 	}
 }
 
+/// The uinput pointer's name suffix: the probe's, or the pointer replugged
+/// after it, so the two never share a name.
+const fn pointer_suffix(replugged: bool) -> &'static str {
+	if replugged {
+		" uinput pointer"
+	} else {
+		" uinput probe"
+	}
+}
+
 /// Polls until the server hot-added the uinput device `name` as a slave
-/// (attached to the core master, or floating), other than `other`.
-fn wait_for_slave(
-	conn: &RustConnection,
-	name: &str,
-	type_: DeviceType,
-	other: Option<u16>,
-) -> CoreResult<u16> {
+/// (attached to the core master, or floating).
+fn wait_for_slave(conn: &RustConnection, name: &str, type_: DeviceType) -> CoreResult<u16> {
 	let deadline = Instant::now() + SLAVE_BIND_TIMEOUT;
 	loop {
 		control::check()?;
@@ -1272,7 +1276,6 @@ fn wait_for_slave(
 			.find(|info| {
 				info.name == name.as_bytes()
 					&& (info.type_ == type_ || info.type_ == DeviceType::FLOATING_SLAVE)
-					&& Some(info.deviceid) != other
 			})
 			.map(|info| info.deviceid)
 		{
