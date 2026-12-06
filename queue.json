@@ -113679,7 +113679,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-06T17:16:25Z",
+  "checked": "2026-12-06T18:17:32Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113826,28 +113826,10 @@
     "merged_at": "2026-12-05T10:49:22Z",
     "findings": []
    },
-   "21657": {
-    "title": "fix(coding-agent): return page text from tab.extract when Readability finds no article",
-    "merge_commit": "d7afa924f114a6e6dada0bf77f512280a222eb37",
-    "merged_at": "2026-12-04T18:00:56Z",
-    "findings": []
-   },
    "21662": {
     "title": "fix(browser): refuse an unparseable selector at once when a wait is given a timeout",
     "merge_commit": "35be9ce67fbe50a824d9e5937936ccf3bab64a6d",
     "merged_at": "2026-12-05T10:49:22Z",
-    "findings": []
-   },
-   "21663": {
-    "title": "fix(coding-agent): say why no browser relay was found",
-    "merge_commit": "7c70cfe2bb2f6fbb0b0b54baed1ff0ad989e6180",
-    "merged_at": "2026-12-04T18:00:57Z",
-    "findings": []
-   },
-   "21666": {
-    "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text",
-    "merge_commit": "cab2620372dd52a779cba27b4e71c3b4bf285a22",
-    "merged_at": "2026-12-04T18:00:56Z",
     "findings": []
    },
    "21667": {
@@ -123606,7 +123588,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-06T17:16:25.645408Z",
+  "at": "2026-12-06T18:17:33.602341Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
