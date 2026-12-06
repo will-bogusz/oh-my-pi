@@ -112826,13 +112826,13 @@
    "needs": [],
    "base": "5cab7d8349cc936c05a24c1882da55c96b9fee80",
    "body": "bodies/snapcompact-deepseek-switch-test.md",
-   "state": "open",
+   "state": "merged",
    "pr": 21882,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-deepseek-switch-test",
    "host": "MacBook-Pro",
    "added": "2026-12-05T18:35:08Z",
-   "updated": "2026-12-05T18:46:59Z",
+   "updated": "2026-12-06T12:39:23Z",
    "note": "StackRework, 2026-12-05: opened #21882 (test only, P3) from Main's ds-main change. Controls: re-render tried before the text view fails the Claude row only (6 images vs 1; main's old test passes); text branch reverted fails both; reviewer's control C (same-shape shortcut) fails the GPT row only. Reviewer (Sol) ready, stamped. roboomp P0 green light; its nit (assert each row's shape premise) fixed in ae765cd6295. Codex clean on the first head. Merged trees with #21724/#21881/#21675/#19633 built.",
    "built": [
     {
@@ -112874,7 +112874,8 @@
    ],
    "opened": "2026-12-05T18:39:40Z",
    "readied": "2026-12-05T18:40:00Z",
-   "advanced": "2026-12-05T18:43:58Z"
+   "advanced": "2026-12-05T18:43:58Z",
+   "merged_by": "pr"
   },
   {
    "id": "win-wpf-scroll-cap",
@@ -112885,13 +112886,13 @@
    "needs": [],
    "base": "0c829830874b67f7e2a7759126e42890ca4d44c3",
    "body": "bodies/win-wpf-scroll-cap.md",
-   "state": "open",
+   "state": "merged",
    "pr": 21893,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-wpf-scroll-cap",
    "host": "MacBook-Pro",
    "added": "2026-12-05T18:53:40Z",
-   "updated": "2026-12-05T20:12:28Z",
+   "updated": "2026-12-06T12:39:23Z",
    "note": "",
    "built": [
     {
@@ -112925,7 +112926,8 @@
      }
     }
    ],
-   "advanced": "2026-12-05T20:12:28Z"
+   "advanced": "2026-12-05T20:12:28Z",
+   "merged_by": "pr"
   },
   {
    "id": "computer-guide-first-reply",
@@ -113005,13 +113007,13 @@
    "needs": [],
    "base": "0c829830874b67f7e2a7759126e42890ca4d44c3",
    "body": "bodies/win-takeover-held-release.md",
-   "state": "open",
+   "state": "merged",
    "pr": 21896,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-takeover-held-release",
    "host": "MacBook-Pro",
    "added": "2026-12-05T19:51:10Z",
-   "updated": "2026-12-05T20:47:55Z",
+   "updated": "2026-12-06T12:39:23Z",
    "note": "",
    "line_loss_overrides": [
     {
@@ -113048,7 +113050,8 @@
     }
    ],
    "opened": "2026-12-05T20:09:14Z",
-   "readied": "2026-12-05T20:09:37Z"
+   "readied": "2026-12-05T20:09:37Z",
+   "merged_by": "pr"
   },
   {
    "id": "windows-session-read",
@@ -113059,13 +113062,13 @@
    "needs": [],
    "base": "8079c28c3803d6c5de5378ca884c9d178680f55c",
    "body": "bodies/windows-session-read.md",
-   "state": "open",
+   "state": "merged",
    "pr": 21922,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/windows-session-read",
    "host": "MacBook-Pro",
    "added": "2026-12-05T23:48:08Z",
-   "updated": "2026-12-06T00:54:46Z",
+   "updated": "2026-12-06T12:39:23Z",
    "note": "",
    "built": [
     {
@@ -113142,7 +113145,8 @@
     }
    ],
    "opened": "2026-12-06T00:46:05Z",
-   "readied": "2026-12-06T00:46:30Z"
+   "readied": "2026-12-06T00:46:30Z",
+   "merged_by": "pr"
   },
   {
    "id": "compaction-no-rewrite",
@@ -113352,13 +113356,13 @@
    "needs": [],
    "base": "8079c28c3803d6c5de5378ca884c9d178680f55c",
    "body": "bodies/computer-focused-window.md",
-   "state": "open",
+   "state": "merged",
    "pr": 21919,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/computer-focused-window",
    "host": "MacBook-Pro",
    "added": "2026-12-06T00:02:43Z",
-   "updated": "2026-12-06T00:30:56Z",
+   "updated": "2026-12-06T12:39:23Z",
    "note": "",
    "built": [
     {
@@ -113399,7 +113403,8 @@
     }
    ],
    "opened": "2026-12-06T00:26:23Z",
-   "readied": "2026-12-06T00:26:46Z"
+   "readied": "2026-12-06T00:26:46Z",
+   "merged_by": "pr"
   },
   {
    "id": "computer-open-foreground",
@@ -113410,13 +113415,13 @@
    "needs": [],
    "base": "8079c28c3803d6c5de5378ca884c9d178680f55c",
    "body": "bodies/computer-open-foreground.md",
-   "state": "open",
+   "state": "merged",
    "pr": 21929,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/computer-open-foreground",
    "host": "MacBook-Pro",
    "added": "2026-12-06T00:11:39Z",
-   "updated": "2026-12-06T01:56:01Z",
+   "updated": "2026-12-06T12:39:23Z",
    "note": "",
    "built": [
     {
@@ -113574,7 +113579,8 @@
     }
    ],
    "opened": "2026-12-06T01:35:33Z",
-   "readied": "2026-12-06T01:35:58Z"
+   "readied": "2026-12-06T01:35:58Z",
+   "merged_by": "pr"
   },
   {
    "id": "x11-mpx-master-first",
