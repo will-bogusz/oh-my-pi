@@ -113578,14 +113578,10 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-06T01:25:34Z",
+  "checked": "2026-12-06T01:56:05Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
-   "computer-open-foreground": {
-    "since": "2026-12-06T01:25:34Z",
-    "title": "fix(natives,coding-agent): report when an app opened in the background came in front of the user's"
-   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -113642,7 +113638,8 @@
    21922,
    21923,
    21926,
-   21928
+   21928,
+   21929
   ],
   "post_merge": {
    "18632": {
@@ -114692,6 +114689,13 @@
     "id": "compaction-no-rewrite",
     "title": "fix(coding-agent): stop rewriting the session file to correct a compaction token count",
     "why": "opened as #21926"
+   },
+   {
+    "at": "2026-12-06T01:56:05Z",
+    "kind": "unopenable",
+    "id": "computer-open-foreground",
+    "title": "fix(natives,coding-agent): report when an app opened in the background came in front of the user's",
+    "why": "opened as #21929"
    }
   ]
  },
@@ -123420,12 +123424,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-06T01:25:35.277423Z",
+  "at": "2026-12-06T01:56:05.714904Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 6,
-   "left": 2
+   "used": 4,
+   "left": 4
   },
   "rows": [
    {
@@ -123461,6 +123465,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-06T00:26:22Z"
+   },
+   {
+    "id": "computer-open-foreground",
+    "label": "#21929",
+    "number": 21929,
+    "state": "open",
+    "area": "computer",
+    "priority": "P0",
+    "title": "fix(natives,coding-agent): report when an app opened in the background came in front of the user's",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-06T01:35:32Z"
    },
    {
     "id": "snapcompact-deepseek-switch-test",
@@ -123887,12 +123908,15 @@
     "title": "fix(computer): say window and element filters take text when given a RegExp",
     "action": "wait",
     "reasons": [
+     "conflicts with #21929 in packages/coding-agent/src/tools/computer/worker.ts",
      "conflicts with main in packages/coding-agent/src/tools/computer/worker.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "#21929"
+    ],
     "needs": [],
     "created": "2026-11-11T01:40:14Z"
    },
@@ -123906,6 +123930,7 @@
     "title": "fix(computer): wait for the app to finish reacting before the next read or input",
     "action": "wait",
     "reasons": [
+     "conflicts with #21929 in packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with #21923 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts"
@@ -123914,6 +123939,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#21929",
      "#21923",
      "#19531"
     ],
@@ -123950,6 +123976,7 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-18: rework against #19195's new drag logic after it merges (not a mechanical restack; drag_control.rs moved)",
+     "conflicts with #21929 in packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with #21923 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax/drag_control.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md"
@@ -123958,6 +123985,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#21929",
      "#21923",
      "#19531"
     ],
@@ -124111,6 +124139,7 @@
     "action": "wait",
     "reasons": [
      "conflicts with #21896 in docs/tools/computer.md",
+     "conflicts with #21929 in docs/tools/computer.md",
      "conflicts with #21893 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
@@ -124121,6 +124150,7 @@
     "paired": [],
     "blocked_by": [
      "#21896",
+     "#21929",
      "#21893",
      "#21900",
      "#19531"
@@ -124138,12 +124168,15 @@
     "title": "fix(natives,coding-agent): show a minimized Windows app's window from apps.open instead of launching it again",
     "action": "wait",
     "reasons": [
+     "conflicts with #21929 in packages/coding-agent/src/prompts/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/capture.rs, crates/natives/src/desktop/win32/reopen.rs, crates/pi-natives/src/desktop/win32/mod.rs, packages/coding-agent/src/prompts/tools/computer.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "#21929"
+    ],
     "needs": [],
     "created": "2026-11-11T09:06:32Z"
    },
@@ -124278,6 +124311,7 @@
      "held: Main for InputDiffFix, 2026-11-12: held; the fix round failed two Opus acceptance lines fixed beforehand (Finder steps 1.47x, Automator tokens 1.26x vs main); code branch stays local and unpushed; see note",
      "needs computer-ui-quiet (queued)",
      "conflicts with #21896 in docs/tools/computer.md",
+     "conflicts with #21929 in docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with #21893 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #21923 in docs/computer-use.md",
@@ -124291,6 +124325,7 @@
     "paired": [],
     "blocked_by": [
      "#21896",
+     "#21929",
      "#21893",
      "#21900",
      "#21923",
@@ -124314,6 +124349,7 @@
     "reasons": [
      "needs computer-ui-quiet (queued)",
      "conflicts with #21896 in docs/tools/computer.md",
+     "conflicts with #21929 in docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with #21893 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
@@ -124325,6 +124361,7 @@
     "paired": [],
     "blocked_by": [
      "#21896",
+     "#21929",
      "#21893",
      "#21900",
      "#19531"
@@ -124372,6 +124409,7 @@
     "reasons": [
      "held: Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check | Main 2026-11-12: before it opens, the waiting-key-chord case with the cursor actually drawn (20 trials at a 20 s deadline; CursorDemo's cursor-on arm never drew one, and an early run on the combined tree returned 'Cancelled, input may be partial' 11/11, unexplained), on the polished branch will/desktop-cursor-polish.",
      "conflicts with #21896 in docs/tools/computer.md",
+     "conflicts with #21929 in docs/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with #21893 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #21923 in docs/computer-use.md",
@@ -124383,6 +124421,7 @@
     "paired": [],
     "blocked_by": [
      "#21896",
+     "#21929",
      "#21893",
      "#21900",
      "#21923",
@@ -124531,6 +124570,7 @@
     "reasons": [
      "held: Main, 2026-11-12: proposal; opens only after entry A merges and Will has seen the body",
      "conflicts with #21896 in docs/tools/computer.md",
+     "conflicts with #21929 in docs/tools/computer.md",
      "conflicts with #21893 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
@@ -124541,6 +124581,7 @@
     "paired": [],
     "blocked_by": [
      "#21896",
+     "#21929",
      "#21893",
      "#21900",
      "#19531"
@@ -124570,23 +124611,6 @@
     ],
     "needs": [],
     "created": "2026-12-04T00:02:05Z"
-   },
-   {
-    "id": "computer-open-foreground",
-    "label": "computer-open-foreground",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": null,
-    "title": "fix(natives,coding-agent): report when an app opened in the background came in front of the user's",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-06T00:11:39Z"
    },
    {
     "id": "encoded-prefix-count",
@@ -124816,10 +124840,10 @@
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C (f2d071a1915): needs new production code, since the cut removed what it used: it must carry the WM_NULL settle_activation fence and the interruptible bring_forward arrival loop itself, and a \"person input since the takeover started\" veto (on cut C alone only the polled last-input date, pointer moves veto too; activity::check() only with the listener + stop-on-press follow-up). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "conflicts with #21896 in docs/tools/computer.md",
+     "conflicts with #21929 in docs/tools/computer.md",
      "conflicts with #21893 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with computer-open-foreground in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
@@ -124827,10 +124851,10 @@
     "paired": [],
     "blocked_by": [
      "#21896",
+     "#21929",
      "#21893",
      "#21900",
-     "#19531",
-     "computer-open-foreground"
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-20T13:55:57Z"
@@ -124846,10 +124870,10 @@
     "action": "wait",
     "reasons": [
      "conflicts with #21896 in docs/tools/computer.md",
+     "conflicts with #21929 in docs/tools/computer.md",
      "conflicts with #21893 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
      "conflicts with #21900 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with computer-open-foreground in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -124857,10 +124881,10 @@
     "paired": [],
     "blocked_by": [
      "#21896",
+     "#21929",
      "#21893",
      "#21900",
-     "#19531",
-     "computer-open-foreground"
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"
@@ -125000,7 +125024,7 @@
     "area": "factory-droid",
     "priority": null,
     "title": "feat(catalog): identify Factory Droid requests as droid 1.10.0",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
@@ -125020,7 +125044,7 @@
     "action": "wait",
     "reasons": [
      "needs token-count-policy (queued)",
-     "conflicts with computer-open-foreground in packages/natives/native/index.d.ts",
+     "conflicts with #21929 in packages/natives/native/index.d.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts, packages/coding-agent/test/model-registry.test.ts",
      "conflicts with main in crates/natives/data/LICENSE.gemma4, crates/natives/data/gemma4.bin.zst, crates/natives/fixtures/gemma4.json, crates/natives/src/tokens.rs, crates/natives/src/utok/bpe.rs, crates/natives/src/utok/gemma.rs, crates/natives/src/utok/tables.rs, crates/natives/src/utok/tests/gemma.rs, crates/natives/tools/bench-natives.ts, crates/natives/tools/gen-gemma-fixtures.py, crates/natives/tools/pack-gemma.ts, crates/pi-natives/data/README.md, crates/pi-natives/src/utok/mod.rs, docs/models.md, packages/agent/src/tokenizer.ts, packages/agent/test/tokenizer.test.ts, packages/coding-agent/src/config/models-config-schema-bundle.ts, packages/coding-agent/test/config/models-config-validation.test.ts, packages/natives/THIRD-PARTY-NOTICES.txt, packages/natives/native/index.d.ts"
     ],
@@ -125028,7 +125052,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "computer-open-foreground"
+     "#21929"
     ],
     "needs": [
      "token-count-policy"
