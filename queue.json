@@ -103878,6 +103878,19 @@
        "\t\t\t\t...resetExpiryOptions({ \"claudeResets.autoRedeemWeekly\": \"yes\" }),"
       ]
      }
+    },
+    {
+     "at": "2026-12-06T00:07:02Z",
+     "reason": "QueueOpener, 2026-12-05: the 3 calls now pass main's new trigger argument (\"blocked\"/\"sweep\") beside our consent; same calls, rebased onto main's #redeemConsentedResets signature",
+     "old": "b4a4021898d5a94fdb49bd422d41491b0714d427",
+     "new": "c0498c13b2eade42bd47d9ed7e23fc0573746454",
+     "dropped": {
+      "packages/coding-agent/src/session/agent-session.ts": [
+       "\t\t\tconst executed = await this.#redeemConsentedResets(provider, plan.actions, coordinator, consent);",
+       "\t\t\t\t\tawait this.#redeemConsentedResets(\"openai-codex\", plan.actions, coordinator, consent);",
+       "\t\t\t\t\t\t\tawait this.#redeemConsentedResets(\"anthropic\", plan.actions, coordinator, consent);"
+      ]
+     }
     }
    ],
    "advanced": "2026-12-06T00:05:31Z",
