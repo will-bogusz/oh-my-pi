@@ -112936,7 +112936,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/windows-session-read",
    "host": "MacBook-Pro",
    "added": "2026-12-05T23:48:08Z",
-   "updated": "2026-12-06T00:46:05Z",
+   "updated": "2026-12-06T00:46:30Z",
    "note": "",
    "built": [
     {
@@ -113012,7 +113012,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-06T00:46:05Z"
+   "opened": "2026-12-06T00:46:05Z",
+   "readied": "2026-12-06T00:46:30Z"
   },
   {
    "id": "compaction-no-rewrite",
