@@ -113040,13 +113040,13 @@
    "needs": [],
    "base": "8079c28c3803d6c5de5378ca884c9d178680f55c",
    "body": "bodies/subagent-list-reread.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 21921,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/subagent-list-reread",
    "host": "MacBook-Pro",
    "added": "2026-12-06T00:01:48Z",
-   "updated": "2026-12-06T00:43:18Z",
+   "updated": "2026-12-06T00:44:28Z",
    "note": "",
    "built": [
     {
@@ -113121,7 +113121,8 @@
      "at": "2026-12-06T00:43:09Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-06T00:44:28Z"
   },
   {
    "id": "computer-focused-window",
