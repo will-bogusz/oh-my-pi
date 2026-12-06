@@ -122813,12 +122813,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-06T00:24:21.302504Z",
-  "host": "goliath",
+  "at": "2026-12-06T00:31:00.955493Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 0,
-   "left": 8
+   "used": 1,
+   "left": 7
   },
   "rows": [
    {
@@ -122837,6 +122837,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-05T20:09:13Z"
+   },
+   {
+    "id": "computer-focused-window",
+    "label": "#21919",
+    "number": 21919,
+    "state": "open",
+    "area": "computer",
+    "priority": "P0",
+    "title": "fix(natives): follow the app in front in macOS computer.focusedWindow() and windows()",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-06T00:26:22Z"
    },
    {
     "id": "snapcompact-deepseek-switch-test",
@@ -123902,23 +123919,6 @@
     "created": "2026-12-05T23:59:42Z"
    },
    {
-    "id": "computer-focused-window",
-    "label": "computer-focused-window",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": null,
-    "title": "fix(natives): follow the app in front in macOS computer.focusedWindow() and windows()",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-06T00:02:43Z"
-   },
-   {
     "id": "computer-open-foreground",
     "label": "computer-open-foreground",
     "number": null,
@@ -124077,7 +124077,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
