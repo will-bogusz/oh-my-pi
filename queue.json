@@ -113397,29 +113397,21 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-06T00:24:20Z",
+  "checked": "2026-12-06T00:54:50Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
+   "iphone-mirror-scroll-distance": {
+    "since": "2026-12-06T00:54:50Z",
+    "title": "fix(natives): scroll iPhone Mirroring the whole distance asked for in the background"
+   },
    "compaction-no-rewrite": {
     "since": "2026-12-06T00:24:20Z",
     "title": "fix(coding-agent): stop rewriting the session file to correct a compaction token count"
    },
-   "computer-focused-window": {
-    "since": "2026-12-06T00:24:20Z",
-    "title": "fix(natives): follow the app in front in macOS computer.focusedWindow() and windows()"
-   },
-   "subagent-list-reread": {
-    "since": "2026-12-06T00:24:20Z",
-    "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes"
-   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
-   },
-   "windows-session-read": {
-    "since": "2026-12-05T23:53:28Z",
-    "title": "perf(coding-agent): load large sessions faster on Windows"
    },
    "factory-droid-1100-pin": {
     "since": "2026-11-17T00:39:57Z",
@@ -113467,7 +113459,10 @@
    21882,
    21893,
    21896,
-   21900
+   21900,
+   21919,
+   21921,
+   21922
   ],
   "post_merge": {
    "18632": {
@@ -114470,6 +114465,33 @@
     "kind": "openable",
     "id": "subagent-list-reread",
     "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes"
+   },
+   {
+    "at": "2026-12-06T00:54:50Z",
+    "kind": "openable",
+    "id": "iphone-mirror-scroll-distance",
+    "title": "fix(natives): scroll iPhone Mirroring the whole distance asked for in the background"
+   },
+   {
+    "at": "2026-12-06T00:54:50Z",
+    "kind": "unopenable",
+    "id": "computer-focused-window",
+    "title": "fix(natives): follow the app in front in macOS computer.focusedWindow() and windows()",
+    "why": "opened as #21919"
+   },
+   {
+    "at": "2026-12-06T00:54:50Z",
+    "kind": "unopenable",
+    "id": "subagent-list-reread",
+    "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes",
+    "why": "opened as #21921"
+   },
+   {
+    "at": "2026-12-06T00:54:50Z",
+    "kind": "unopenable",
+    "id": "windows-session-read",
+    "title": "perf(coding-agent): load large sessions faster on Windows",
+    "why": "opened as #21922"
    }
   ]
  },
@@ -123167,12 +123189,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-06T00:31:00.955493Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-06T00:54:50.885945Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 1,
-   "left": 7
+   "used": 3,
+   "left": 5
   },
   "rows": [
    {
@@ -123225,6 +123247,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-05T18:39:38Z"
+   },
+   {
+    "id": "windows-session-read",
+    "label": "#21922",
+    "number": 21922,
+    "state": "open",
+    "area": "other",
+    "priority": "P0",
+    "title": "perf(coding-agent): load large sessions faster on Windows",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-06T00:46:04Z"
    },
    {
     "id": "upload-stall-error-all-providers",
@@ -123310,6 +123349,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-05T20:26:10Z"
+   },
+   {
+    "id": "subagent-list-reread",
+    "label": "#21921",
+    "number": 21921,
+    "state": "open",
+    "area": "other",
+    "priority": "P1",
+    "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-06T00:44:27Z"
    },
    {
     "id": "x11-xtest-release",
@@ -123492,11 +123548,9 @@
     "area": "computer",
     "priority": "P1",
     "title": "fix(natives): scroll iPhone Mirroring the whole distance asked for in the background",
-    "action": "held",
-    "reasons": [
-     "held: needs one live iPhone Mirroring run on the restacked head (scroll both directions, distance vs the table; first scroll after a takeover activation); Main, 2026-11-22"
-    ],
-    "note": "",
+    "action": "open",
+    "reasons": [],
+    "note": "tests-over: QueueSixtySix, 2026-12-06: 99 vs 95 lines; the +4 are the pre-open reviewer's must-fix that a cancel stops the wheel train after one event (mutant that keeps sending fails only on it); each of the 3 tests reaches its own branch",
     "over": [],
     "paired": [],
     "blocked_by": [],
@@ -123510,10 +123564,10 @@
     "state": "queued",
     "area": "computer",
     "priority": "P1",
-    "title": "fix(natives): restore iPhone Mirroring scrolling after takeover taps",
+    "title": "fix(natives): keep iPhone Mirroring background scrolls moving after a takeover",
     "action": "held",
     "reasons": [
-     "held: Main, 2026-11-23: live run owed"
+     "held: Main, 2026-12-06: pre-open gate done by QueueSixtySix, opens only on Main's go after the pre-open line"
     ],
     "note": "",
     "over": [],
@@ -123607,13 +123661,15 @@
     "action": "wait",
     "reasons": [
      "conflicts with #19531 in docs/computer-use.md",
+     "conflicts with iphone-mirror-scroll-distance in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531"
+     "#19531",
+     "iphone-mirror-scroll-distance"
     ],
     "needs": [],
     "created": "2026-10-19T07:26:45Z"
@@ -123649,13 +123705,15 @@
     "reasons": [
      "held: Main, 2026-11-18: rework against #19195's new drag logic after it merges (not a mechanical restack; drag_control.rs moved)",
      "conflicts with #19531 in docs/computer-use.md",
+     "conflicts with iphone-mirror-scroll-distance in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax/drag_control.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531"
+     "#19531",
+     "iphone-mirror-scroll-distance"
     ],
     "needs": [],
     "created": "2026-11-14T12:00:22Z"
@@ -123671,13 +123729,15 @@
     "action": "wait",
     "reasons": [
      "conflicts with #19531 in docs/computer-use.md",
+     "conflicts with iphone-mirror-scroll-distance in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531"
+     "#19531",
+     "iphone-mirror-scroll-distance"
     ],
     "needs": [],
     "created": "2026-11-14T20:50:44Z"
@@ -123878,13 +123938,15 @@
     "reasons": [
      "held: Main, 2026-11-18: needs an independent review and a VM row before it can open; no work on it now",
      "conflicts with #19531 in docs/computer-use.md",
+     "conflicts with iphone-mirror-scroll-distance in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531"
+     "#19531",
+     "iphone-mirror-scroll-distance"
     ],
     "needs": [],
     "created": "2026-11-18T18:02:46Z"
@@ -123973,6 +124035,7 @@
      "conflicts with #21893 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
+     "conflicts with iphone-mirror-scroll-distance in docs/computer-use.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -123983,7 +124046,8 @@
      "#21896",
      "#21893",
      "#21900",
-     "#19531"
+     "#19531",
+     "iphone-mirror-scroll-distance"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -124063,6 +124127,7 @@
      "conflicts with #21893 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
+     "conflicts with iphone-mirror-scroll-distance in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/cursor.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/capture.rs, crates/natives/src/desktop/macos/cursor.rs, crates/natives/src/desktop/macos/cursor/helper.m, crates/natives/src/desktop/macos/mod.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, docs/settings.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
     "note": "",
@@ -124072,7 +124137,8 @@
      "#21896",
      "#21893",
      "#21900",
-     "#19531"
+     "#19531",
+     "iphone-mirror-scroll-distance"
     ],
     "needs": [],
     "created": "2026-11-11T00:21:12Z"
@@ -124431,7 +124497,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
@@ -124439,23 +124505,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-11-13T02:56:27Z"
-   },
-   {
-    "id": "subagent-list-reread",
-    "label": "subagent-list-reread",
-    "number": null,
-    "state": "queued",
-    "area": "other",
-    "priority": null,
-    "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-06T00:01:48Z"
    },
    {
     "id": "text-reader-usage-shift",
@@ -124619,23 +124668,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-11-30T21:19:07Z"
-   },
-   {
-    "id": "windows-session-read",
-    "label": "windows-session-read",
-    "number": null,
-    "state": "queued",
-    "area": "other",
-    "priority": null,
-    "title": "perf(coding-agent): load large sessions faster on Windows",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-05T23:48:08Z"
    },
    {
     "id": "wire-delta-count",
