@@ -113421,17 +113421,13 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-06T00:54:50Z",
+  "checked": "2026-12-06T01:25:34Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
-   "iphone-mirror-scroll-distance": {
-    "since": "2026-12-06T00:54:50Z",
-    "title": "fix(natives): scroll iPhone Mirroring the whole distance asked for in the background"
-   },
-   "compaction-no-rewrite": {
-    "since": "2026-12-06T00:24:20Z",
-    "title": "fix(coding-agent): stop rewriting the session file to correct a compaction token count"
+   "computer-open-foreground": {
+    "since": "2026-12-06T01:25:34Z",
+    "title": "fix(natives,coding-agent): report when an app opened in the background came in front of the user's"
    },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
@@ -113486,7 +113482,10 @@
    21900,
    21919,
    21921,
-   21922
+   21922,
+   21923,
+   21926,
+   21928
   ],
   "post_merge": {
    "18632": {
@@ -113500,7 +113499,7 @@
       "path": "packages/coding-agent/src/tools/browser/tern/page-kit.ts",
       "end": 587,
       "url": "https://github.com/can1357/oh-my-pi/pull/18632#pullrequestreview-5833713075",
-      "addressed_by": 18658
+      "addressed_by": null
      },
      {
       "bot": "chatgpt-codex-connector",
@@ -113508,7 +113507,7 @@
       "path": "packages/coding-agent/src/tools/browser/query-handlers.ts",
       "end": 709,
       "url": "https://github.com/can1357/oh-my-pi/pull/18632#pullrequestreview-5833713075",
-      "addressed_by": 18658
+      "addressed_by": null
      }
     ]
    },
@@ -114516,6 +114515,26 @@
     "id": "windows-session-read",
     "title": "perf(coding-agent): load large sessions faster on Windows",
     "why": "opened as #21922"
+   },
+   {
+    "at": "2026-12-06T01:25:34Z",
+    "kind": "openable",
+    "id": "computer-open-foreground",
+    "title": "fix(natives,coding-agent): report when an app opened in the background came in front of the user's"
+   },
+   {
+    "at": "2026-12-06T01:25:34Z",
+    "kind": "unopenable",
+    "id": "iphone-mirror-scroll-distance",
+    "title": "fix(natives): scroll iPhone Mirroring the whole distance asked for in the background",
+    "why": "opened as #21923"
+   },
+   {
+    "at": "2026-12-06T01:25:34Z",
+    "kind": "unopenable",
+    "id": "compaction-no-rewrite",
+    "title": "fix(coding-agent): stop rewriting the session file to correct a compaction token count",
+    "why": "opened as #21926"
    }
   ]
  },
@@ -123237,8 +123256,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-06T01:17:03.788827Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-06T01:25:35.277423Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 6,
@@ -124545,7 +124564,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
