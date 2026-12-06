@@ -124687,5 +124687,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "compaction-no-rewrite",
+  "token": "f57a02fc3b074064aad42ff3e1dd3885",
+  "host": "MacBook-Pro",
+  "at": "2026-12-06T00:50:42Z"
  }
 }
