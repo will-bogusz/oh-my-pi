@@ -123449,7 +123449,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-06T04:30:07.416306Z",
+  "at": "2026-12-06T04:35:24.943331Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -123867,6 +123867,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-01T03:30:30Z"
+   },
+   {
+    "id": "x11-mpx-master-first",
+    "label": "x11-mpx-master-first",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): stop the first X11 background click or key from crashing Cinnamon",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-06T04:34:59Z"
    },
    {
     "id": "browser-wait-text-regexp",
