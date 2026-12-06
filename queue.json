@@ -112991,7 +112991,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/computer-focused-window",
    "host": "MacBook-Pro",
    "added": "2026-12-06T00:02:43Z",
-   "updated": "2026-12-06T00:26:23Z",
+   "updated": "2026-12-06T00:26:46Z",
    "note": "",
    "built": [
     {
@@ -113031,7 +113031,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-06T00:26:23Z"
+   "opened": "2026-12-06T00:26:23Z",
+   "readied": "2026-12-06T00:26:46Z"
   },
   {
    "id": "computer-open-foreground",
