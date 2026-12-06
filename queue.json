@@ -113406,7 +113406,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/computer-open-foreground",
    "host": "MacBook-Pro",
    "added": "2026-12-06T00:11:39Z",
-   "updated": "2026-12-06T00:13:35Z",
+   "updated": "2026-12-06T01:15:06Z",
    "note": "",
    "hold": "Main, 2026-12-05: built and reviewed, not opened. Its one live check has not run: a stand-in app that activates itself on open, apps.open from main and from the branch, lsappinfo front before and after. That takes the front of a real desktop once and there is no isolated macOS machine; opens once it has run (Will's go for one activation on this Mac, or a macOS guest)."
   }
