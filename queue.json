@@ -109293,7 +109293,7 @@
   {
    "id": "iphone-mirror-scroll-unprimed",
    "branch": "will/iphone-mirror-scroll-unprimed",
-   "title": "fix(natives): restore iPhone Mirroring scrolling after takeover taps",
+   "title": "fix(natives): keep iPhone Mirroring background scrolls moving after a takeover",
    "area": "computer",
    "priority": "P1",
    "needs": [],
@@ -109305,7 +109305,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/iphone-mirror-scroll-unprimed",
    "host": "MacBook-Pro",
    "added": "2026-11-23T22:14:52Z",
-   "updated": "2026-12-06T00:38:07Z",
+   "updated": "2026-12-06T00:50:50Z",
    "note": "QueueSixtySix, 2026-12-06: PhoneRun restacked onto main 8079c28c380 -> 084ddab6234 (backup/iphone-mirror-scroll-unprimed-3305324c29c), pushed to fork 00:50Z; live run 2026-12-06 on this head: first scroll after takeover 19/19 (main 0/6), second/tap/next 8/9 (one rep, cause not established); combined tree with distance = fbce95c4afe (tree 144d29b0519, = merge-tree of both heads). | One reviewer pass: openai-codex/gpt-6.2-sol, no production-code findings; needs-changes on body only. Addressed every body finding: attribute live data to earlier paced experiment, distinguish action invocation from sent posts, narrow distance claim to unchanged wheel encoding, leave attribution unchecked. No new test needed for evidence-wording corrections; existing seam test already covers corrected routing claims. Built head has not run on a phone; RUN.md and paired addons prepared in MirrorScrollUnprime scratch. Distance branch merges cleanly; combined form keeps its paced train inside this scroll pass-through and leaves the tap primer pending.",
    "hold": "Main, 2026-12-06: pre-open gate done by QueueSixtySix, opens only on Main's go after the pre-open line"
   },
