@@ -113672,7 +113672,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-06T03:59:00Z",
+  "checked": "2026-12-06T05:00:37Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113733,7 +113733,8 @@
    21923,
    21926,
    21928,
-   21929
+   21929,
+   21941
   ],
   "post_merge": {
    "18632": {
@@ -123532,12 +123533,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-06T04:35:24.943331Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-06T05:00:37.661663Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 0,
-   "left": 8
+   "used": 1,
+   "left": 7
   },
   "rows": [
    {
@@ -123779,6 +123780,23 @@
     "created": "2026-12-06T01:02:28Z"
    },
    {
+    "id": "x11-mpx-master-first",
+    "label": "#21941",
+    "number": 21941,
+    "state": "open",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): stop the first X11 background click or key from crashing Cinnamon",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-06T04:41:30Z"
+   },
+   {
     "id": "x11-xtest-release",
     "label": "#19531",
     "number": 19531,
@@ -123950,23 +123968,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-01T03:30:30Z"
-   },
-   {
-    "id": "x11-mpx-master-first",
-    "label": "x11-mpx-master-first",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): stop the first X11 background click or key from crashing Cinnamon",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-06T04:34:59Z"
    },
    {
     "id": "browser-wait-text-regexp",
@@ -124877,7 +124878,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
