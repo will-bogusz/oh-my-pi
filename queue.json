@@ -113138,7 +113138,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/compaction-no-rewrite",
    "host": "MacBook-Pro",
    "added": "2026-12-05T23:59:42Z",
-   "updated": "2026-12-06T01:00:05Z",
+   "updated": "2026-12-06T01:00:43Z",
    "note": "test fix 47a77b010a: harness gets the anthropic test key; auto-compaction skipped with no credentialed model on hosts without one (goliath hang)",
    "built": [
     {
@@ -113223,7 +113223,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-06T01:00:05Z"
+   "opened": "2026-12-06T01:00:05Z",
+   "readied": "2026-12-06T01:00:43Z"
   },
   {
    "id": "subagent-list-reread",
