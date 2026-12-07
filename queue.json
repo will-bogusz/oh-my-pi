@@ -113682,7 +113682,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-07T00:25:33Z",
+  "checked": "2026-12-07T00:56:06Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113718,8 +113718,24 @@
     ]
    }
   },
-  "merged_through": "2026-12-06T17:10:03Z",
-  "unreleased": {},
+  "merged_through": "2026-12-07T00:38:15Z",
+  "unreleased": {
+   "21941": {
+    "title": "fix(natives): stop the first X11 background click or key from crashing Cinnamon",
+    "merge_commit": "cf54370f804abf119f5a7e8b17f19248c6c7fd2b",
+    "merged_at": "2026-12-07T00:38:15Z"
+   },
+   "21928": {
+    "title": "fix(natives): keep iPhone Mirroring background scrolls moving after a takeover",
+    "merge_commit": "0e7cb6ea396e72bc1db04937c8a5d9d8aa15b9c3",
+    "merged_at": "2026-12-07T00:38:15Z"
+   },
+   "21923": {
+    "title": "fix(natives): scroll iPhone Mirroring the whole distance asked for in the background",
+    "merge_commit": "08d45b95b405f057164f095297742edd798fa03f",
+    "merged_at": "2026-12-07T00:38:15Z"
+   }
+  },
   "ready": [
    19513,
    19531,
@@ -113734,10 +113750,7 @@
    21880,
    21881,
    21900,
-   21921,
-   21923,
-   21928,
-   21941
+   21921
   ],
   "post_merge": {
    "18632": {
@@ -113877,16 +113890,34 @@
     "merged_at": "2026-12-06T12:12:43Z",
     "findings": []
    },
+   "21923": {
+    "title": "fix(natives): scroll iPhone Mirroring the whole distance asked for in the background",
+    "merge_commit": "08d45b95b405f057164f095297742edd798fa03f",
+    "merged_at": "2026-12-07T00:38:15Z",
+    "findings": []
+   },
    "21926": {
     "title": "fix(coding-agent): stop rewriting the session file to correct a compaction token count",
     "merge_commit": "5b1a3b4bdde701f383ef8f56fb3536acd7216457",
     "merged_at": "2026-12-06T17:10:03Z",
     "findings": []
    },
+   "21928": {
+    "title": "fix(natives): keep iPhone Mirroring background scrolls moving after a takeover",
+    "merge_commit": "0e7cb6ea396e72bc1db04937c8a5d9d8aa15b9c3",
+    "merged_at": "2026-12-07T00:38:15Z",
+    "findings": []
+   },
    "21929": {
     "title": "fix(natives,coding-agent): report when an app opened in the background came in front of the user's",
     "merge_commit": "2a01cdbc99acf4aaa899bd8ea21782e8e28bafc0",
     "merged_at": "2026-12-06T12:12:44Z",
+    "findings": []
+   },
+   "21941": {
+    "title": "fix(natives): stop the first X11 background click or key from crashing Cinnamon",
+    "merge_commit": "cf54370f804abf119f5a7e8b17f19248c6c7fd2b",
+    "merged_at": "2026-12-07T00:38:15Z",
     "findings": []
    }
   },
@@ -114837,6 +114868,30 @@
     "number": 21926,
     "title": "fix(coding-agent): stop rewriting the session file to correct a compaction token count",
     "tag": "v19.4.7"
+   },
+   {
+    "at": "2026-12-07T00:56:06Z",
+    "kind": "merged",
+    "number": 21941,
+    "title": "fix(natives): stop the first X11 background click or key from crashing Cinnamon",
+    "merged_by": "can1357",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-07T00:56:06Z",
+    "kind": "merged",
+    "number": 21928,
+    "title": "fix(natives): keep iPhone Mirroring background scrolls moving after a takeover",
+    "merged_by": "can1357",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-07T00:56:06Z",
+    "kind": "merged",
+    "number": 21923,
+    "title": "fix(natives): scroll iPhone Mirroring the whole distance asked for in the background",
+    "merged_by": "can1357",
+    "maintainer_commits": 0
    }
   ]
  },
@@ -123586,7 +123641,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-07T00:25:34.291682Z",
+  "at": "2026-12-07T00:56:06.694410Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -123678,57 +123733,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-06T00:44:27Z"
-   },
-   {
-    "id": "iphone-mirror-scroll-distance",
-    "label": "#21923",
-    "number": 21923,
-    "state": "open",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): scroll iPhone Mirroring the whole distance asked for in the background",
-    "action": "keep",
-    "reasons": [],
-    "note": "tests-over: QueueSixtySix, 2026-12-06: 99 vs 95 lines; the +4 are the pre-open reviewer's must-fix that a cancel stops the wheel train after one event (mutant that keeps sending fails only on it); each of the 3 tests reaches its own branch",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-06T00:58:00Z"
-   },
-   {
-    "id": "iphone-mirror-scroll-unprimed",
-    "label": "#21928",
-    "number": 21928,
-    "state": "open",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): keep iPhone Mirroring background scrolls moving after a takeover",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-06T01:02:28Z"
-   },
-   {
-    "id": "x11-mpx-master-first",
-    "label": "#21941",
-    "number": 21941,
-    "state": "open",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): stop the first X11 background click or key from crashing Cinnamon",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-06T04:41:30Z"
    },
    {
     "id": "x11-xtest-release",
@@ -123987,7 +123991,6 @@
     "title": "fix(computer): wait for the app to finish reacting before the next read or input",
     "action": "wait",
     "reasons": [
-     "conflicts with #21923 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
@@ -123995,7 +123998,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21923",
      "#19531"
     ],
     "needs": [],
@@ -124031,7 +124033,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-18: rework against #19195's new drag logic after it merges (not a mechanical restack; drag_control.rs moved)",
-     "conflicts with #21923 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax/drag_control.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md"
     ],
@@ -124039,7 +124040,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21923",
      "#19531"
     ],
     "needs": [],
@@ -124055,7 +124055,6 @@
     "title": "fix(natives): type into a background macOS web page field without a takeover",
     "action": "wait",
     "reasons": [
-     "conflicts with #21923 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
@@ -124063,7 +124062,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21923",
      "#19531"
     ],
     "needs": [],
@@ -124260,7 +124258,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-18: needs an independent review and a VM row before it can open; no work on it now",
-     "conflicts with #21923 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
@@ -124268,7 +124265,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21923",
      "#19531"
     ],
     "needs": [],
@@ -124355,7 +124351,6 @@
      "held: Main for InputDiffFix, 2026-11-12: held; the fix round failed two Opus acceptance lines fixed beforehand (Finder steps 1.47x, Automator tokens 1.26x vs main); code branch stays local and unpushed; see note",
      "needs computer-ui-quiet (queued)",
      "conflicts with #21900 in docs/tools/computer.md",
-     "conflicts with #21923 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
@@ -124365,7 +124360,6 @@
     "paired": [],
     "blocked_by": [
      "#21900",
-     "#21923",
      "#19531"
     ],
     "needs": [
@@ -124439,7 +124433,6 @@
     "reasons": [
      "held: Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check | Main 2026-11-12: before it opens, the waiting-key-chord case with the cursor actually drawn (20 trials at a 20 s deadline; CursorDemo's cursor-on arm never drew one, and an early run on the combined tree returned 'Cancelled, input may be partial' 11/11, unexplained), on the polished branch will/desktop-cursor-polish.",
      "conflicts with #21900 in docs/tools/computer.md",
-     "conflicts with #21923 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/cursor.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/capture.rs, crates/natives/src/desktop/macos/cursor.rs, crates/natives/src/desktop/macos/cursor/helper.m, crates/natives/src/desktop/macos/mod.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, docs/settings.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
@@ -124448,7 +124441,6 @@
     "paired": [],
     "blocked_by": [
      "#21900",
-     "#21923",
      "#19531"
     ],
     "needs": [],
@@ -124640,9 +124632,9 @@
     "reasons": [
      "needs token-count-policy (queued), wire-delta-count (queued)",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
-     "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts, packages/coding-agent/test/model-registry.test.ts",
+     "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
      "its need wire-delta-count conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts",
-     "conflicts with main in packages/agent/test/normalize-tools-prune.test.ts, packages/ai/src/providers/anthropic.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/google-gemini-cli.ts, packages/ai/src/providers/google-shared.ts, packages/ai/src/providers/openai-responses.ts, packages/coding-agent/scripts/measure-prompt-tokens.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/context-usage.ts, packages/coding-agent/src/session/context-view.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/test/modes/context-usage.test.ts, packages/coding-agent/test/modes/context-view.test.ts, packages/coding-agent/test/status-line-context-cache.test.ts, packages/tui/src/status-line/component.ts, packages/tui/test/context-usage.test.ts"
+     "conflicts with main in packages/agent/test/normalize-tools-prune.test.ts, packages/ai/src/providers/amazon-bedrock.ts, packages/ai/src/providers/anthropic.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/google-gemini-cli.ts, packages/ai/src/providers/google-shared.ts, packages/ai/src/providers/openai-responses.ts, packages/coding-agent/scripts/measure-prompt-tokens.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/context-usage.ts, packages/coding-agent/src/session/context-view.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/test/modes/context-usage.test.ts, packages/coding-agent/test/modes/context-view.test.ts, packages/coding-agent/test/status-line-context-cache.test.ts, packages/tui/src/status-line/component.ts, packages/tui/test/context-usage.test.ts"
     ],
     "note": "",
     "over": [],
@@ -125035,7 +125027,7 @@
     "action": "wait",
     "reasons": [
      "needs token-count-policy (queued)",
-     "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts, packages/coding-agent/test/model-registry.test.ts",
+     "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
      "conflicts with main in crates/natives/data/LICENSE.gemma4, crates/natives/data/gemma4.bin.zst, crates/natives/fixtures/gemma4.json, crates/natives/src/tokens.rs, crates/natives/src/utok/bpe.rs, crates/natives/src/utok/gemma.rs, crates/natives/src/utok/tables.rs, crates/natives/src/utok/tests/gemma.rs, crates/natives/tools/bench-natives.ts, crates/natives/tools/gen-gemma-fixtures.py, crates/natives/tools/pack-gemma.ts, crates/pi-natives/data/README.md, crates/pi-natives/src/utok/mod.rs, docs/models.md, packages/agent/src/tokenizer.ts, packages/agent/test/tokenizer.test.ts, packages/coding-agent/src/config/models-config-schema-bundle.ts, packages/coding-agent/test/config/models-config-validation.test.ts, packages/natives/THIRD-PARTY-NOTICES.txt, packages/natives/native/index.d.ts"
     ],
     "note": "",
@@ -125057,7 +125049,7 @@
     "title": "feat(catalog,coding-agent): token-count framing policy in KDL",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts, packages/coding-agent/test/model-registry.test.ts"
+     "conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts"
     ],
     "note": "",
     "over": [],
