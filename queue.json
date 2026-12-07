@@ -113682,7 +113682,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-07T10:37:11Z",
+  "checked": "2026-12-07T11:07:35Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113759,90 +113759,6 @@
       "addressed_by": null
      }
     ]
-   },
-   "19592": {
-    "title": "feat(ai,coding-agent): exchanged omp versions between auth-broker clients and the broker",
-    "merge_commit": "b249279f14d36c651f833a2f2e86c85a78138f95",
-    "merged_at": "2026-12-05T10:49:22Z",
-    "findings": []
-   },
-   "19615": {
-    "title": "fix(natives): keep the Wayland ScreenCast stream open between screenshots on Hyprland and wlroots",
-    "merge_commit": "afc08890faf4dc8580afeb121a16e03ebf7280ac",
-    "merged_at": "2026-12-05T10:49:22Z",
-    "findings": []
-   },
-   "19618": {
-    "title": "fix(natives): report the Wayland display count as unknown before the first capture",
-    "merge_commit": "bbc8fc462debae963426cbfdd9cd684f35190777",
-    "merged_at": "2026-12-05T10:49:22Z",
-    "findings": []
-   },
-   "19620": {
-    "title": "fix(snapcompact,coding-agent): re-render a snapcompact archive in the frame shape of the model reading it",
-    "merge_commit": "4e950d001d93fa2e731aa9b81cd44349184feec2",
-    "merged_at": "2026-12-05T10:49:22Z",
-    "findings": []
-   },
-   "19626": {
-    "title": "feat(coding-agent): log every saved-reset spend attempt at info",
-    "merge_commit": "92a1b67800c94011fef58650e4ae58052c71fbea",
-    "merged_at": "2026-12-05T10:49:22Z",
-    "findings": []
-   },
-   "19870": {
-    "title": "fix(natives): scroll WPF windows through UI Automation and report a scroll that moved nothing",
-    "merge_commit": "25eae0ea20f5a1dc2c19add2f5b62ad7cc6b26a8",
-    "merged_at": "2026-12-05T10:49:22Z",
-    "findings": []
-   },
-   "20019": {
-    "title": "fix(natives): wait for the user to pause before a Windows takeover",
-    "merge_commit": "73aff7bbaa10cabf57e79127035bda6896e70cf7",
-    "merged_at": "2026-12-05T10:49:22Z",
-    "findings": []
-   },
-   "20178": {
-    "title": "fix(natives): set WPF sliders and combo boxes through RangeValue and SelectionItem",
-    "merge_commit": "b8f17c3fc158fa1a250abb8ec5fcadc42b2e3aa5",
-    "merged_at": "2026-12-05T10:49:22Z",
-    "findings": []
-   },
-   "20179": {
-    "title": "fix(natives): press WPF controls behind other windows through their default action",
-    "merge_commit": "87bf7a963a58a80503cf5ca46a3f4c5020e42299",
-    "merged_at": "2026-12-05T10:49:22Z",
-    "findings": []
-   },
-   "21662": {
-    "title": "fix(browser): refuse an unparseable selector at once when a wait is given a timeout",
-    "merge_commit": "35be9ce67fbe50a824d9e5937936ccf3bab64a6d",
-    "merged_at": "2026-12-05T10:49:22Z",
-    "findings": []
-   },
-   "21667": {
-    "title": "fix(coding-agent): send the macOS secure-input note in full once per holder, then one line per computer run",
-    "merge_commit": "7a6da64b28ba629df03cd4777c3b203a545c4ea7",
-    "merged_at": "2026-12-05T10:49:22Z",
-    "findings": []
-   },
-   "21676": {
-    "title": "fix(browser): refuse opening a tab name another agent holds",
-    "merge_commit": "72c62af51c80eb2c540f8b31c4206fc92ca413c4",
-    "merged_at": "2026-12-05T10:49:22Z",
-    "findings": []
-   },
-   "21678": {
-    "title": "fix(coding-agent): show a cell's log() lines in eval results",
-    "merge_commit": "a67a29ee7453340c5ba8ba2536ff71446496af28",
-    "merged_at": "2026-12-05T10:49:22Z",
-    "findings": []
-   },
-   "21795": {
-    "title": "fix(coding-agent): list the page's frames when tab.frame() finds none",
-    "merge_commit": "74fdbcb0eeae02a7d500a5a0c291c9da305f4849",
-    "merged_at": "2026-12-05T10:49:22Z",
-    "findings": []
    },
    "21882": {
     "title": "test(coding-agent): pin DeepSeek's text view over a re-render after a model switch",
@@ -123646,7 +123562,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-07T10:06:15.725868Z",
+  "at": "2026-12-07T11:07:36.605845Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
