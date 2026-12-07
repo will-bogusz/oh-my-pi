@@ -58982,13 +58982,13 @@
    "needs": [],
    "base": "8079c28c3803d6c5de5378ca884c9d178680f55c",
    "body": "bodies/iphone-mirror-scroll-distance.md",
-   "state": "open",
+   "state": "merged",
    "pr": 21923,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/iphone-mirror-scroll-distance",
    "host": "MacBook-Pro",
    "added": "2026-10-30T21:35:55Z",
-   "updated": "2026-12-06T01:11:15Z",
+   "updated": "2026-12-07T00:56:02Z",
    "note": "QueueSixtySix, 2026-12-06: PhoneRun restacked onto main 8079c28c380 -> 6f81dd212ed (backup/iphone-mirror-scroll-distance-bb608e89a97), pushed to fork 00:50Z; live run 2026-12-06 on this head: +-300/+-2000 exact 12/12 (main 128/127 12/12), combined with unprimed 12/12, page ends 7/7 moved 0; body from PhoneRun draft cut to ~470 words. | QueueFiftyOne, 2026-11-22: restacked onto main da91f6af1d9 (merged #17756) -> bb608e89a97 (fork; backups backup/iphone-mirror-scroll-distance-{842cab069c3,ce57c55f801}). Conflict: report_pointer's Scroll arm, combined = #17756's primed(..) around this entry's paced report_scroll call. CHANGELOG rebuilt (union had pulled released lines). Test trim: dropped the mid-train failed-check case (same before_post()? branch as the user-intervened and order tests) -> 94 test lines (budget 95). rust-check macOS + linux (diff 959fe554fb) + cargo test desktop 738/0; dup-scan fresh, no duplicate. Body v2 stored (Testing labels the 2026-10-30 run on f32a0eda46d, not re-run). HOLD = one live run. RUN RECIPE (Mac on macOS 26 + iPhone Mirroring + Tailscale to the phone; ~15 min build, ~10 min runs; full text ~/tmp/oh-my-pi/iphone-mirror-scroll-distance/RUN.md on the Mac): (1) worktree on fork will/iphone-mirror-scroll-distance: bun install && bun run build:native. (2) fleet restore ~/tmp/adhoc/2026-10-30-iphone-mirror; bun probe/server.ts there; open its page in phone Safari, scroll to mid-page; it logs scroll events + trailing window.scrollY (200 ms after last scroll) to probe/events.jsonl. (3) omp from the worktree (bun run dev), eval: win = await computer.window({app:'iPhone Mirroring'}); screenshot; pick (x,y) on page body. (a) win.scroll(x,y,{dy:300}) x3, {dy:-300} x2, {dy:2000} x2, {dy:-2000} x2, timing each; (b) twice: win.click(x,y,{takeover:true}) on inert text, then at once win.scroll(x,y,{dy:300}). (4) Read each call's scrollY change from events.jsonl. Pass = positive dy scrolls DOWN, every call moves exactly |dy| (300 / 2000), ~0.8 s per 300 px and ~1.9 s per 2000 px, primed scroll exact and ~265 ms slower; anything short, reversed or unmoved fails. (5) On pass: Testing line -> date/head/counts (pr-queue set --body), --unhold, report to Main.",
    "advanced": "2026-12-06T01:08:09Z",
    "tests_over_override": {
@@ -59052,7 +59052,8 @@
     }
    ],
    "opened": "2026-12-06T00:58:01Z",
-   "readied": "2026-12-06T00:58:24Z"
+   "readied": "2026-12-06T00:58:24Z",
+   "merged_by": "pr"
   },
   {
    "id": "iphone-mirror-not-showing",
@@ -109357,13 +109358,13 @@
    "needs": [],
    "base": "8079c28c3803d6c5de5378ca884c9d178680f55c",
    "body": "bodies/iphone-mirror-scroll-unprimed.md",
-   "state": "open",
+   "state": "merged",
    "pr": 21928,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/iphone-mirror-scroll-unprimed",
    "host": "MacBook-Pro",
    "added": "2026-11-23T22:14:52Z",
-   "updated": "2026-12-06T01:17:51Z",
+   "updated": "2026-12-07T00:56:02Z",
    "note": "QueueSixtySix, 2026-12-06: PhoneRun restacked onto main 8079c28c380 -> 084ddab6234 (backup/iphone-mirror-scroll-unprimed-3305324c29c), pushed to fork 00:50Z; live run 2026-12-06 on this head: first scroll after takeover 19/19 (main 0/6), second/tap/next 8/9 (one rep, cause not established); combined tree with distance = fbce95c4afe (tree 144d29b0519, = merge-tree of both heads). | One reviewer pass: openai-codex/gpt-6.2-sol, no production-code findings; needs-changes on body only. Addressed every body finding: attribute live data to earlier paced experiment, distinguish action invocation from sent posts, narrow distance claim to unchanged wheel encoding, leave attribution unchecked. No new test needed for evidence-wording corrections; existing seam test already covers corrected routing claims. Built head has not run on a phone; RUN.md and paired addons prepared in MirrorScrollUnprime scratch. Distance branch merges cleanly; combined form keeps its paced train inside this scroll pass-through and leaves the tap primer pending.",
    "built": [
     {
@@ -109432,7 +109433,8 @@
    ],
    "opened": "2026-12-06T01:02:32Z",
    "readied": "2026-12-06T01:02:56Z",
-   "advanced": "2026-12-06T01:15:38Z"
+   "advanced": "2026-12-06T01:15:38Z",
+   "merged_by": "pr"
   },
   {
    "id": "shell-windows-env-cwd-test",
@@ -113592,13 +113594,13 @@
    "needs": [],
    "base": "8079c28c3803d6c5de5378ca884c9d178680f55c",
    "body": "bodies/x11-mpx-master-first.md",
-   "state": "open",
+   "state": "merged",
    "pr": 21941,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/x11-mpx-master-first",
    "host": "MacBook-Pro",
    "added": "2026-12-06T04:34:59Z",
-   "updated": "2026-12-06T04:41:54Z",
+   "updated": "2026-12-07T00:56:02Z",
    "note": "QueueSixtySeven 2026-12-06T04:39Z: pre-open gates at 1642e931e0c: dup-scan clean (no Cinnamon/muffin/MPX crash dup; #19531 #15945 unrelated); precheck clean (NOTEs only); tests within budget; rust-check Linux recorded (linux/ single-platform path: Linux only, no macOS build per queue.md Building off the Mac); merged tree goliath 5deb5dacd85 (main 8079c28c380 + this + #21896 #21919 #21929 #21893 #21900 #21923 #21928 #19531) cargo build ok, cargo test -p omp-natives --lib 847/0 (57 ignored); rank-forecast p1 2/3 (p0 1/3); final-head review QueueSixtySeven.MpxFinalReview (gpt-6.1-sol) ready with body 5fc51d62f700 after 3 body fixes (Openbox keys InputFailed, reused-pair clause, branch-only landing).",
    "built": [
     {
@@ -113675,7 +113677,8 @@
     }
    ],
    "opened": "2026-12-06T04:41:31Z",
-   "readied": "2026-12-06T04:41:54Z"
+   "readied": "2026-12-06T04:41:54Z",
+   "merged_by": "pr"
   }
  ],
  "watch": {
