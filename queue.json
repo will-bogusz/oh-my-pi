@@ -113682,7 +113682,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-07T21:18:54Z",
+  "checked": "2026-12-07T21:50:03Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113822,13 +113822,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-11-30T21:23:28Z",
-    "kind": "unopenable",
-    "id": "devin-swe-2-1-price",
-    "title": "fix(catalog): price Devin SWE-2.1 at its published token rate",
-    "why": "opened as #21190"
-   },
    {
     "at": "2026-12-01T11:09:42Z",
     "kind": "merged",
