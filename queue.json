@@ -113682,7 +113682,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-08T11:34:04Z",
+  "checked": "2026-12-08T12:34:45Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113760,36 +113760,6 @@
      }
     ]
    },
-   "21882": {
-    "title": "test(coding-agent): pin DeepSeek's text view over a re-render after a model switch",
-    "merge_commit": "80c1af753f4dc6a68aa719e6e5e941e430f1cb93",
-    "merged_at": "2026-12-06T12:12:44Z",
-    "findings": []
-   },
-   "21893": {
-    "title": "fix(natives): refuse oversized WPF scrolls before sending input",
-    "merge_commit": "4a5d2190a15dee5658e28ca04b6062a52e4835d2",
-    "merged_at": "2026-12-06T12:12:43Z",
-    "findings": []
-   },
-   "21896": {
-    "title": "fix(natives): remember held input at the Windows takeover deadline",
-    "merge_commit": "f4a18bdbe69c46fb5f0d1c8fdbbf8a86b3eda598",
-    "merged_at": "2026-12-06T12:12:44Z",
-    "findings": []
-   },
-   "21919": {
-    "title": "fix(natives): follow the app in front in macOS computer.focusedWindow() and windows()",
-    "merge_commit": "06f65bd91633ac5540c2d160e698ccdc40ad788d",
-    "merged_at": "2026-12-06T12:12:44Z",
-    "findings": []
-   },
-   "21922": {
-    "title": "perf(coding-agent): load large sessions faster on Windows",
-    "merge_commit": "aa8342b84358eb976cacfca5b5f2ed9f80a4656b",
-    "merged_at": "2026-12-06T12:12:43Z",
-    "findings": []
-   },
    "21923": {
     "title": "fix(natives): scroll iPhone Mirroring the whole distance asked for in the background",
     "merge_commit": "08d45b95b405f057164f095297742edd798fa03f",
@@ -113806,12 +113776,6 @@
     "title": "fix(natives): keep iPhone Mirroring background scrolls moving after a takeover",
     "merge_commit": "0e7cb6ea396e72bc1db04937c8a5d9d8aa15b9c3",
     "merged_at": "2026-12-07T00:38:15Z",
-    "findings": []
-   },
-   "21929": {
-    "title": "fix(natives,coding-agent): report when an app opened in the background came in front of the user's",
-    "merge_commit": "2a01cdbc99acf4aaa899bd8ea21782e8e28bafc0",
-    "merged_at": "2026-12-06T12:12:44Z",
     "findings": []
    },
    "21941": {
@@ -123535,7 +123499,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-08T11:34:05.565296Z",
+  "at": "2026-12-08T12:34:46.360158Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
