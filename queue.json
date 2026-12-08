@@ -108934,8 +108934,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/devin-gemini-image-count-80",
    "host": "MacBook-Pro",
    "added": "2026-11-20T22:18:48Z",
-   "updated": "2026-12-08T18:29:47Z",
-   "note": "StackRework, 2026-12-05: #21881 open. roboomp P1 should-fix (class-wide 80 covers unmeasured Gemini lines) fixed in 56204cec3d3: rule names Carbon/Hydrogen/Neon + effort uids only, Flash row at 60; stale provider comment fixed; maintainer call answered top-level. Reviewer (Sol) delta ready, stamped. Auth-reroute finding declined by design per Main 12-05 (same as 11-21): budgets already follow the configured base URL so a reroute gets 60 today; the alternative changes pi-ai's budget-host choice for a case we cannot exercise; exposure bounded (12 MB byte budget binds at 70 pages). Offer it as a follow-up if a maintainer asks.",
+   "updated": "2026-12-08T18:30:28Z",
+   "note": "StackRework, 2026-12-08: rebased onto 9fb37e220c7 (v19.4.9) after a real rules.json + CHANGELOG conflict; head b0d2ae67d14, MERGEABLE. Neither old head was in main or any origin branch. rules.json from main + gen:compat; CHANGELOG entry under Unreleased ### Changed. Tests 2,104 pass; rule reverted fails 2, class-wide 80 fails the Gemini Flash row. Pair with #21880 rebuilt and recorded. Earlier decisions stand: roboomp P1 narrowed (12-05); auth-reroute declined by design per Main (12-05, same as 11-21).",
    "kind": "fix",
    "built": [
     {
