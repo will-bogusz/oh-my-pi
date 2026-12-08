@@ -113682,7 +113682,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-08T11:03:33Z",
+  "checked": "2026-12-08T11:34:04Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113822,20 +113822,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-01T11:09:42Z",
-    "kind": "merged",
-    "number": 21190,
-    "title": "fix(catalog): price Devin SWE-2.1 at its published token rate",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-01T11:09:42Z",
-    "kind": "openable",
-    "id": "devin-flash-promo-card-drop",
-    "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
-   },
    {
     "at": "2026-12-01T18:18:41Z",
     "kind": "released",
@@ -123549,7 +123535,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-08T10:33:13.308246Z",
+  "at": "2026-12-08T11:34:05.565296Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
