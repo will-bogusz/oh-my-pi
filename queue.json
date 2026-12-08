@@ -113682,7 +113682,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-08T16:39:10Z",
+  "checked": "2026-12-08T17:10:04Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113764,12 +113764,6 @@
     "title": "fix(natives): scroll iPhone Mirroring the whole distance asked for in the background",
     "merge_commit": "08d45b95b405f057164f095297742edd798fa03f",
     "merged_at": "2026-12-07T00:38:15Z",
-    "findings": []
-   },
-   "21926": {
-    "title": "fix(coding-agent): stop rewriting the session file to correct a compaction token count",
-    "merge_commit": "5b1a3b4bdde701f383ef8f56fb3536acd7216457",
-    "merged_at": "2026-12-06T17:10:03Z",
     "findings": []
    },
    "21928": {
