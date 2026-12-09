@@ -123591,8 +123591,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-09T22:14:45.385515Z",
-  "host": "goliath",
+  "at": "2026-12-09T23:05:48.059763Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -123897,6 +123897,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-01T03:30:30Z"
+   },
+   {
+    "id": "google-ai-ultra-image-budgets",
+    "label": "google-ai-ultra-image-budgets",
+    "number": null,
+    "state": "queued",
+    "area": "catalog",
+    "priority": "P1",
+    "title": "fix(catalog): set Google AI Ultra image budgets and verified image tokenization",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-09T23:05:39Z"
    },
    {
     "id": "browser-wait-text-regexp",
@@ -124756,7 +124773,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
