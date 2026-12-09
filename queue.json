@@ -113683,7 +113683,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-09T10:01:03Z",
+  "checked": "2026-12-09T11:02:03Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113739,6 +113739,13 @@
     "files": [
      "packages/catalog/src/compat/rules/providers/devin.kdl",
      "packages/snapcompact/test/snapcompact.test.ts"
+    ]
+   },
+   "#21921": {
+    "since": "2026-12-09T11:02:03Z",
+    "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes",
+    "files": [
+     "packages/coding-agent/src/registry/persisted-scan.ts"
     ]
    }
   },
@@ -114770,6 +114777,15 @@
     "files": [
      "packages/catalog/src/compat/rules/providers/devin.kdl",
      "packages/snapcompact/test/snapcompact.test.ts"
+    ]
+   },
+   {
+    "at": "2026-12-09T11:02:03Z",
+    "kind": "conflict",
+    "label": "#21921",
+    "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes",
+    "files": [
+     "packages/coding-agent/src/registry/persisted-scan.ts"
     ]
    }
   ]
@@ -123520,7 +123536,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-09T10:31:13.141967Z",
+  "at": "2026-12-09T11:02:04.744871Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -123604,8 +123620,10 @@
     "area": "other",
     "priority": "P1",
     "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes",
-    "action": "keep",
-    "reasons": [],
+    "action": "rebase",
+    "reasons": [
+     "conflicts with main in packages/coding-agent/src/registry/persisted-scan.ts"
+    ],
     "note": "",
     "over": [],
     "paired": [],
