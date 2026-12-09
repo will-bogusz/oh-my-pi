@@ -125127,5 +125127,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "google-ai-ultra-image-budgets",
+  "token": "a60f22a5262c43dda4cb76a2f7806d34",
+  "host": "MacBook-Pro",
+  "at": "2026-12-09T23:09:05Z"
  }
 }
