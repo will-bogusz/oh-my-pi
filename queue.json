@@ -124976,5 +124976,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "wpf-mixed-axis-fallback",
+  "token": "468b0a4c0f4d424d9129c52847a544de",
+  "host": "MacBook-Pro",
+  "at": "2026-12-09T20:31:19Z"
  }
 }
