@@ -35,13 +35,14 @@ Limits: streamed-body redirects stop at 20; a 303's GET leg uses Bun's own redir
 
 - `packages/ai/test/transport-fetch-upload-error.test.ts`: a server drops after 256 KiB or all of a 32 MB body; both upload states stay retriable via `transportFetch` and `AnthropicMessagesClient`. A 64 KB body keeps Bun's error; 307 reuploads, marked redirected; cross-origin 303 drops credentials and becomes GET; 300 is returned. On v19.3.0 (`828ffec8b12`), each failed with its change reverted. On ed5c9c16b8d, combined-tree upload-error tests: 9 passing.
 - `packages/agent/test/remote-compaction.test.ts`: the new error is retried; failed without that change on v19.3.0 (`828ffec8b12`). On ed5c9c16b8d, combined-tree remote-compaction tests: 108→109 passing.
-- `stream()` per provider in the table against a local TLS server, retries included (measured before v19.4.0): the messages above, with `main`'s `errorId` and attempt counts (OpenAI Responses 6, Completions 12, Codex 6, Codex websocket then SSE 7, xAI 6, Gemini 1, Factory Droid 6, Anthropic-compatible 11, Anthropic over `http://` 11). The checked `bun check` below records the v19.3.0 (`828ffec8b12`) result.
+- `stream()` per provider in the table against a local TLS server, retries included (measured before v19.4.0): the messages above, with `main`'s `errorId` and attempt counts (OpenAI Responses 6, Completions 12, Codex 6, Codex websocket then SSE 7, xAI 6, Gemini 1 (2 since v19.4.9), Factory Droid 6, Anthropic-compatible 11, Anthropic over `http://` 11). The checked `bun check` below records the v19.3.0 (`828ffec8b12`) result.
 
 ---
 
 - [x] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
+
 
 
 
