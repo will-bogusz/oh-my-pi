@@ -111840,8 +111840,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/webkit-action-refusal-reasons",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:07:09Z",
-   "updated": "2026-12-04T01:28:46Z",
-   "note": "",
+   "updated": "2026-12-09T18:36:01Z",
+   "note": "Q68, 2026-12-09, restack onto 85abf8eae0 (v19.4.9+): new conflicts tern/page-kit.ts, tern/tern-tab.ts, browser-interactions.test.ts, browser-tern-dom.test.ts (22daebdb293 hardened the webkit tab, 89fbe67ea25); re-check its purpose against 22daebdb293 before restacking.",
    "hold": "Main, 2026-12-04: built and reviewed, not opened. Harness A/B on stock Haiku (16 paired runs, omp's WebKit): pass 16/16 both arms, cells +0.31 [-0.94, 1.63], tool errors +0.44 [-0.31, 1.25]: neutral; a refusal comes up in about a third of runs and saves a cell at best. Side finding: naming a cover as a cookie banner made Haiku decline to click it (3/4 vs 1/4). Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/webkit-action-refusal-reasons/ab/runs/"
   },
   {
