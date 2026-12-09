@@ -113683,7 +113683,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-09T13:34:04Z",
+  "checked": "2026-12-09T14:05:03Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113796,24 +113796,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-02T13:40:44Z",
-    "kind": "conflict",
-    "label": "#19700",
-    "title": "feat(ai): reserve per usage limit in account policies",
-    "files": [
-     "docs/auth-broker-gateway.md"
-    ]
-   },
-   {
-    "at": "2026-12-02T13:40:44Z",
-    "kind": "conflict",
-    "label": "#19623",
-    "title": "feat(ai,coding-agent): record why a session's OAuth account switched",
-    "files": [
-     "packages/ai/test/auth-storage-account-reclaim.test.ts"
-    ]
-   },
    {
     "at": "2026-12-02T18:16:52Z",
     "kind": "conflict",
