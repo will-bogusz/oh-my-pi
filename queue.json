@@ -113679,7 +113679,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-09T18:40:29Z",
+  "checked": "2026-12-09T19:41:14Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -123490,7 +123490,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-09T18:40:30.187524Z",
+  "at": "2026-12-09T19:41:15.023302Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -123773,8 +123773,7 @@
     "title": "fix(browser): accept a RegExp in waitForText, as waitForUrl does",
     "action": "held",
     "reasons": [
-     "held: Main, 2026-12-03: four review rounds in a row found out-of-scope changes (legacy page.waitForFunction path, page/locator selector hints, backend internals reachable from tab.run, then frame-chain not-supported label + shared prompt advice sending Tern/cmux to an unsupported call); parked instead of a fifth patch; rebuild from main as a fresh small Chromium-only diff is Main's call (parked with #19542)",
-     "needs #19542 (closed)",
+     "held: Main, 2026-12-09: keep; un-bundled from the dropped page-read rebuild (browser-wait-predicate); rebuild alone from main later in the small shape, not now",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts, packages/coding-agent/src/tools/browser/queries.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/page-kit.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-queries.test.ts"
@@ -123786,9 +123785,7 @@
      "#21661",
      "#19633"
     ],
-    "needs": [
-     "browser-wait-predicate"
-    ],
+    "needs": [],
     "created": "2026-11-10T16:35:28Z"
    },
    {
@@ -123801,11 +123798,9 @@
     "title": "fix(browser): let a scoped waitForText match only text the page renders",
     "action": "held",
     "reasons": [
-     "held: Main, 2026-12-03: four review rounds in a row found out-of-scope changes (legacy page.waitForFunction path, page/locator selector hints, backend internals reachable from tab.run, then frame-chain not-supported label + shared prompt advice sending Tern/cmux to an unsupported call); parked instead of a fifth patch; rebuild from main as a fresh small Chromium-only diff is Main's call (parked with #19542)",
-     "needs browser-wait-text-regexp (queued)",
+     "held: Main, 2026-12-09: keep; un-bundled from the dropped page-read rebuild (browser-wait-predicate); rebuild alone from main later in the small shape, not now",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md",
-     "its need browser-wait-text-regexp conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/aria/aria-snapshot.ts, packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/queries.ts, packages/coding-agent/src/tools/browser/tab-call.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/page-kit.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts, packages/coding-agent/test/tools/browser-observe.test.ts, packages/coding-agent/test/tools/browser-queries.test.ts, packages/coding-agent/test/tools/browser-tab-timeouts.test.ts, packages/coding-agent/test/tools/browser-tern-tab.test.ts",
-     "conflicts with main in packages/coding-agent/test/tools/browser-cmux-page-text.test.ts"
+     "conflicts with main in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/queries.ts, packages/coding-agent/test/tools/browser-cmux-page-text.test.ts, packages/coding-agent/test/tools/browser-queries.test.ts"
     ],
     "note": "",
     "over": [],
@@ -123813,9 +123808,7 @@
     "blocked_by": [
      "#21661"
     ],
-    "needs": [
-     "browser-wait-text-regexp"
-    ],
+    "needs": [],
     "created": "2026-11-10T16:51:21Z"
    },
    {
@@ -124596,12 +124589,15 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-12-04: built and reviewed, not opened. Harness A/B, three wrong-page shapes on omp's WebKit: Haiku 27 paired runs pass 27/27 vs 26/27, cells -0.48 [-1.04, 0.07], wall +0.9 s [-16.0, 17.4]; Sol 9 pairs 0.00 [-0.33, 0.33]: no measurable change (the model looks at the page after a miss on both arms). Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-miss-names-page/harness/runs/",
+     "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "#19633"
+    ],
     "needs": [],
     "created": "2026-12-04T01:20:38Z"
    },
