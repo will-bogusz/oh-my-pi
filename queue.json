@@ -113781,7 +113781,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/google-ai-ultra-image-budgets",
    "host": "MacBook-Pro",
    "added": "2026-12-09T23:05:39Z",
-   "updated": "2026-12-09T23:09:52Z",
+   "updated": "2026-12-09T23:10:18Z",
    "note": "",
    "built": [
     {
@@ -113821,7 +113821,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-09T23:09:52Z"
+   "opened": "2026-12-09T23:09:52Z",
+   "readied": "2026-12-09T23:10:18Z"
   }
  ],
  "watch": {
