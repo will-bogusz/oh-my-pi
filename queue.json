@@ -114793,13 +114793,6 @@
     "host": "goliath"
    }
   },
-  "388a0ff197a3ce1aa93b3cb4748fe9e316810e43": {
-   "macos": {
-    "sha": "ae6fa172915dccf22f3483f81f5c4bdb3d5e0337",
-    "at": "2026-11-09T20:01:15Z",
-    "host": "MacBook-Pro"
-   }
-  },
   "2705d02e9c322ff55cf438f19ae03100792d2a37": {
    "linux": {
     "sha": "38e580872268f097066d045bc1f28128d00a18d4",
@@ -123523,8 +123516,8 @@
   },
   "16f2b583847d8be584455747fa7d87b1a3484f6f": {
    "windows": {
-    "sha": "8c0eb399101689ff9a8c79e8bf285a0021b905f0",
-    "at": "2026-12-09T19:59:57Z",
+    "sha": "2f966d3c2dbd8a7ec7d753fae072995494603e0a",
+    "at": "2026-12-09T20:19:40Z",
     "host": "goliath"
    },
    "linux": {
