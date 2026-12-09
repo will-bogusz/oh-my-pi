@@ -113716,6 +113716,24 @@
    ],
    "opened": "2026-12-09T20:40:31Z",
    "readied": "2026-12-09T20:40:55Z"
+  },
+  {
+   "id": "x11-mpx-pointer-identity",
+   "branch": "will/x11-mpx-pointer-identity",
+   "title": "fix(natives): name the X11 routed pointer apart from the hotplug probe",
+   "area": "computer",
+   "priority": "P0",
+   "needs": [],
+   "base": "dfb9b86c008122b846901ab74537de967b479d7e",
+   "body": "bodies/x11-mpx-pointer-identity.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/x11-mpx-pointer-identity",
+   "host": "MacBook-Pro",
+   "added": "2026-12-09T20:47:12Z",
+   "updated": "2026-12-09T20:47:12Z",
+   "note": ""
   }
  ],
  "watch": {
