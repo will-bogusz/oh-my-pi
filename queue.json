@@ -113684,7 +113684,7 @@
    "area": "computer",
    "priority": null,
    "needs": [],
-   "base": "85abf8eae02c66cc0ff6dc426ed8a11fd5cba25c",
+   "base": "dfb9b86c008122b846901ab74537de967b479d7e",
    "body": "bodies/wpf-mixed-axis-fallback.md",
    "state": "queued",
    "pr": null,
@@ -113692,7 +113692,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/wpf-mixed-axis-fallback",
    "host": "MacBook-Pro",
    "added": "2026-12-09T19:42:22Z",
-   "updated": "2026-12-09T20:31:14Z",
+   "updated": "2026-12-09T20:32:16Z",
    "note": "Follow-up (one line, not in this PR): count a requested axis with a 0 wheel setting as unserved (`unserved |= notches != 0;` in scroll_at_point's per_notch == 0 branch), matching main's all-zero fallback; dropped here because no existing seam lets a test fail without it (wheel_setting reads SPI directly; only a live test changing the session wheel setting could reach it)."
   }
  ],
