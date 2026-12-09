@@ -113781,8 +113781,46 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/google-ai-ultra-image-budgets",
    "host": "MacBook-Pro",
    "added": "2026-12-09T23:05:39Z",
-   "updated": "2026-12-09T23:05:39Z",
-   "note": ""
+   "updated": "2026-12-09T23:09:00Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#21724",
+     "code": "cc1abbc774440fc71be3dd89ba1cd8997d309df7",
+     "with_code": "c308284f6de4fc24aeef9f44b83a13c1900ece87",
+     "tip": "dd02a6d1cb60ab3a8f0411533e84ca807acfd52b",
+     "with_tip": "3d7c8bdc716beb1ed6f0135f565b07b7f4c81188",
+     "at": "2026-12-09T23:08:56Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21881",
+     "code": "cc1abbc774440fc71be3dd89ba1cd8997d309df7",
+     "with_code": "b12a45c4155658adc8c678f3407305877e23c97b",
+     "tip": "dd02a6d1cb60ab3a8f0411533e84ca807acfd52b",
+     "with_tip": "b0d2ae67d14f5795a45841f6aa9d115fd2815d02",
+     "at": "2026-12-09T23:09:00Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21675",
+     "code": "cc1abbc774440fc71be3dd89ba1cd8997d309df7",
+     "with_code": "174e0c9eaad6404026ff9de17dbc867aa4976e85",
+     "tip": "dd02a6d1cb60ab3a8f0411533e84ca807acfd52b",
+     "with_tip": "dc7fb60f8a1b9b00dbccdcf535e2adff990aa3e4",
+     "at": "2026-12-09T23:09:00Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19633",
+     "code": "cc1abbc774440fc71be3dd89ba1cd8997d309df7",
+     "with_code": "5ee2f781610beefb3e401193acb251ed7b2e1173",
+     "tip": "dd02a6d1cb60ab3a8f0411533e84ca807acfd52b",
+     "with_tip": "ada34beffe64d1aaf32a1891d8691a6fce7edaeb",
+     "at": "2026-12-09T23:09:00Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   }
  ],
  "watch": {
