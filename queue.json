@@ -113824,6 +113824,24 @@
    "opened": "2026-12-09T23:09:52Z",
    "readied": "2026-12-09T23:10:18Z",
    "advanced": "2026-12-09T23:14:34Z"
+  },
+  {
+   "id": "snapcompact-unicode-cmap",
+   "branch": "will/snapcompact-unicode-cmap",
+   "title": "fix(natives): look up snapcompact glyphs from Unicode cmap subtables only",
+   "area": "other",
+   "priority": "P1",
+   "needs": [],
+   "base": "24b3ba19ef3464ec8b2f51427357a583cbccea3a",
+   "body": "bodies/snapcompact-unicode-cmap.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-unicode-cmap",
+   "host": "MacBook-Pro",
+   "added": "2026-12-09T23:38:08Z",
+   "updated": "2026-12-09T23:38:08Z",
+   "note": ""
   }
  ],
  "watch": {
