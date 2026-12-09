@@ -113726,13 +113726,13 @@
    "needs": [],
    "base": "dfb9b86c008122b846901ab74537de967b479d7e",
    "body": "bodies/x11-mpx-pointer-identity.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 22379,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/x11-mpx-pointer-identity",
    "host": "MacBook-Pro",
    "added": "2026-12-09T20:47:12Z",
-   "updated": "2026-12-09T20:51:42Z",
+   "updated": "2026-12-09T20:55:59Z",
    "note": "",
    "built": [
     {
@@ -113762,7 +113762,8 @@
      "at": "2026-12-09T20:51:41Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-09T20:55:59Z"
   }
  ],
  "watch": {
