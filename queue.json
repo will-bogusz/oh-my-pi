@@ -113676,6 +113676,24 @@
    "opened": "2026-12-06T04:41:31Z",
    "readied": "2026-12-06T04:41:54Z",
    "merged_by": "pr"
+  },
+  {
+   "id": "wpf-mixed-axis-fallback",
+   "branch": "will/wpf-mixed-axis-fallback",
+   "title": "fix(natives): leave a mixed WPF scroll with an unserved axis to the real wheel",
+   "area": "computer",
+   "priority": null,
+   "needs": [],
+   "base": "85abf8eae02c66cc0ff6dc426ed8a11fd5cba25c",
+   "body": "bodies/wpf-mixed-axis-fallback.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/wpf-mixed-axis-fallback",
+   "host": "MacBook-Pro",
+   "added": "2026-12-09T19:42:22Z",
+   "updated": "2026-12-09T19:42:22Z",
+   "note": ""
   }
  ],
  "watch": {
