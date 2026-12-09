@@ -113732,8 +113732,37 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/x11-mpx-pointer-identity",
    "host": "MacBook-Pro",
    "added": "2026-12-09T20:47:12Z",
-   "updated": "2026-12-09T20:47:12Z",
-   "note": ""
+   "updated": "2026-12-09T20:51:42Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#21900",
+     "code": "85750436426a64c5c997826446cf808faa16e037",
+     "with_code": "b4c6de41a4aafd59c680b7f45ba41485b31ee32c",
+     "tip": "4f183935946b4071ed380220a12b490aafed6649",
+     "with_tip": "410daa080ef2c09fabffd5028a65de7b03e9fb3f",
+     "at": "2026-12-09T20:51:39Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#22377",
+     "code": "85750436426a64c5c997826446cf808faa16e037",
+     "with_code": "5bb84e2dad20a142133017ac3377c6be84c89159",
+     "tip": "4f183935946b4071ed380220a12b490aafed6649",
+     "with_tip": "dea6cd5c71953a911776f0dcbe20344010e286b9",
+     "at": "2026-12-09T20:51:41Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19531",
+     "code": "85750436426a64c5c997826446cf808faa16e037",
+     "with_code": "59e1ceb847f9a90b728c2f308b6d160b43ba1fd2",
+     "tip": "4f183935946b4071ed380220a12b490aafed6649",
+     "with_tip": "f2e1aa8e4b87e2c4b5679cc004f808eb7af0e78f",
+     "at": "2026-12-09T20:51:41Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   }
  ],
  "watch": {
