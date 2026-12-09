@@ -113683,7 +113683,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-09T13:03:42Z",
+  "checked": "2026-12-09T13:34:04Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113708,7 +113708,10 @@
     "since": "2026-12-02T13:40:44Z",
     "title": "feat(ai,coding-agent): record why a session's OAuth account switched",
     "files": [
-     "packages/ai/test/auth-storage-account-reclaim.test.ts"
+     "packages/ai/test/auth-storage-account-reclaim.test.ts",
+     "packages/coding-agent/src/modes/rpc/wire/rpc-wire.generated.ts",
+     "sdk/python/omp-rpc/src/omp_rpc/_wire.py",
+     "sdk/rust/omp-rpc/src/wire.rs"
     ]
    },
    "#19701": {
@@ -123536,7 +123539,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-09T13:03:43.424538Z",
+  "at": "2026-12-09T13:34:05.476911Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -123713,7 +123716,7 @@
     "title": "feat(ai,coding-agent): record why a session's OAuth account switched",
     "action": "rebase",
     "reasons": [
-     "conflicts with main in packages/ai/test/auth-storage-account-reclaim.test.ts"
+     "conflicts with main in packages/ai/test/auth-storage-account-reclaim.test.ts, packages/coding-agent/src/modes/rpc/wire/rpc-wire.generated.ts, sdk/python/omp-rpc/src/omp_rpc/_wire.py, sdk/rust/omp-rpc/src/wire.rs"
     ],
     "note": "accepted pair with #21223: Main, 2026-11-30: #19623 only records why a session's account switched, beside the restriction this PR extends; combined form keeps both; whichever merges second rebases",
     "over": [],
