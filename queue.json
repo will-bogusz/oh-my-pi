@@ -76739,8 +76739,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-action-outcome",
    "host": "MacBook-Pro",
    "added": "2026-11-10T19:19:48Z",
-   "updated": "2026-11-17T03:27:39Z",
-   "note": "",
+   "updated": "2026-12-09T18:36:05Z",
+   "note": "Q68, 2026-12-09, restack onto 85abf8eae0 (v19.4.9+): new conflict prompts/tools/browser.md (cf08d309a51 condensed the browser prompt; 89fbe67ea25, 22daebdb293).",
    "advanced": "2026-11-17T03:27:39Z",
    "kind": "proposal",
    "line_loss_overrides": [
