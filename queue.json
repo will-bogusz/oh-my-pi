@@ -70855,7 +70855,7 @@
    "needs": [
     "#18624"
    ],
-   "base": "8079c28c3803d6c5de5378ca884c9d178680f55c",
+   "base": "85abf8eae02c66cc0ff6dc426ed8a11fd5cba25c",
    "body": "bodies/upload-stall-error-all-providers.md",
    "state": "open",
    "pr": 19513,
@@ -70863,9 +70863,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/upload-stall-error-all-providers",
    "host": "MacBook-Pro",
    "added": "2026-11-09T18:20:14Z",
-   "updated": "2026-12-06T00:32:47Z",
+   "updated": "2026-12-09T18:26:45Z",
    "note": "",
-   "advanced": "2026-12-06T00:32:47Z",
+   "advanced": "2026-12-09T18:26:45Z",
    "line_loss_overrides": [
     {
      "at": "2026-11-17T02:53:49Z",
@@ -75426,7 +75426,7 @@
    "needs": [
     "observe-settle"
    ],
-   "base": "0c829830874b67f7e2a7759126e42890ca4d44c3",
+   "base": "85abf8eae02c66cc0ff6dc426ed8a11fd5cba25c",
    "body": "bodies/settle-reads.md",
    "state": "open",
    "pr": 19633,
@@ -75434,7 +75434,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-settle-reads",
    "host": "MacBook-Pro",
    "added": "2026-11-10T18:56:55Z",
-   "updated": "2026-12-05T20:26:26Z",
+   "updated": "2026-12-09T18:26:45Z",
    "note": "",
    "kind": "proposal",
    "built": [
@@ -75821,7 +75821,7 @@
      "host": "MacBook-Pro"
     }
    ],
-   "advanced": "2026-12-05T20:26:26Z",
+   "advanced": "2026-12-09T18:26:45Z",
    "line_loss_overrides": [
     {
      "at": "2026-11-17T23:37:48Z",
@@ -81223,7 +81223,7 @@
    "area": "computer",
    "priority": "P2",
    "needs": [],
-   "base": "8079c28c3803d6c5de5378ca884c9d178680f55c",
+   "base": "85abf8eae02c66cc0ff6dc426ed8a11fd5cba25c",
    "body": "bodies/x11-xtest-release.md",
    "state": "open",
    "pr": 19531,
@@ -81231,7 +81231,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/x11-xtest-release",
    "host": "MacBook-Pro",
    "added": "2026-11-11T02:31:05Z",
-   "updated": "2026-12-06T00:33:20Z",
+   "updated": "2026-12-09T18:26:45Z",
    "note": "",
    "rebases_after": [
     18222,
@@ -81326,7 +81326,7 @@
    ],
    "opened": "2026-11-17T06:33:00Z",
    "readied": "2026-11-17T06:33:25Z",
-   "advanced": "2026-12-06T00:33:20Z",
+   "advanced": "2026-12-09T18:26:45Z",
    "line_loss_overrides": [
     {
      "at": "2026-11-18T16:21:12Z",
@@ -112958,7 +112958,7 @@
    "area": "computer",
    "priority": "P1",
    "needs": [],
-   "base": "0c829830874b67f7e2a7759126e42890ca4d44c3",
+   "base": "85abf8eae02c66cc0ff6dc426ed8a11fd5cba25c",
    "body": "bodies/win-wpf-click.md",
    "state": "open",
    "pr": 21900,
@@ -112966,7 +112966,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-wpf-click",
    "host": "MacBook-Pro",
    "added": "2026-12-05T19:43:54Z",
-   "updated": "2026-12-05T21:01:38Z",
+   "updated": "2026-12-09T18:26:45Z",
    "note": "dispatch-fence Windows click requests; every click send path marks its boundary (Codex 4813218165 on #21900)",
    "built": [
     {
@@ -112999,7 +112999,7 @@
    ],
    "opened": "2026-12-05T20:26:11Z",
    "readied": "2026-12-05T20:26:38Z",
-   "advanced": "2026-12-05T21:01:38Z"
+   "advanced": "2026-12-09T18:26:45Z"
   },
   {
    "id": "win-takeover-held-release",
