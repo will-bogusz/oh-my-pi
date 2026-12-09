@@ -70855,7 +70855,7 @@
    "needs": [
     "#18624"
    ],
-   "base": "85abf8eae02c66cc0ff6dc426ed8a11fd5cba25c",
+   "base": "ef465a626f142ab7c31f812dae4a510193e31a6c",
    "body": "bodies/upload-stall-error-all-providers.md",
    "state": "open",
    "pr": 19513,
@@ -70863,9 +70863,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/upload-stall-error-all-providers",
    "host": "MacBook-Pro",
    "added": "2026-11-09T18:20:14Z",
-   "updated": "2026-12-09T19:18:38Z",
+   "updated": "2026-12-09T21:00:43Z",
    "note": "",
-   "advanced": "2026-12-09T19:17:30Z",
+   "advanced": "2026-12-09T21:00:43Z",
    "line_loss_overrides": [
     {
      "at": "2026-11-17T02:53:49Z",
