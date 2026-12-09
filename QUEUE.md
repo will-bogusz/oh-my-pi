@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-09 22:46Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-09 23:05Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-09 22:14Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 19, stacked 9, held 20, parked 1, open PRs 16; merged 462, closed 51
+**Counts:** openable now 2, conflict-held 19, stacked 9, held 20, parked 1, open PRs 16, queued since the last plan 1; merged 462, closed 51
 
 ## Openable now (2)
 
@@ -101,4 +101,10 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-09
 | [#21900](https://github.com/can1357/oh-my-pi/pull/21900) | win-wpf-click | fix(natives): click WPF buttons behind other windows through their default action | computer | P1 | 4d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-click) |
 | [#21921](https://github.com/can1357/oh-my-pi/pull/21921) | subagent-list-reread | fix(coding-agent): stop re-reading the whole session file after each subagent finishes | other | P1 | 3d | rebase | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/subagent-list-reread) |
 | [#22377](https://github.com/can1357/oh-my-pi/pull/22377) | wpf-mixed-axis-fallback | fix(natives): leave a mixed WPF scroll with an unserved axis to the real wheel | computer | P1 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wpf-mixed-axis-fallback) |
-| [#22379](https://github.com/can1357/oh-my-pi/pull/22379) | x11-mpx-pointer-identity | fix(natives): name the X11 routed pointer apart from the hotplug probe | computer | P0 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/x11-mpx-pointer-identity) |
+| [#22379](https://github.com/can1357/oh-my-pi/pull/22379) | x11-mpx-pointer-identity | fix(natives): name the X11 routed pointer apart from the hotplug probe | computer | P0 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/x11-mpx-pointer-identity) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| google-ai-ultra-image-budgets | fix(catalog): set Google AI Ultra image budgets and verified image tokenization | catalog | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/google-ai-ultra-image-budgets) |

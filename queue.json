@@ -113765,6 +113765,24 @@
    ],
    "opened": "2026-12-09T20:55:59Z",
    "readied": "2026-12-09T20:56:21Z"
+  },
+  {
+   "id": "google-ai-ultra-image-budgets",
+   "branch": "will/google-ai-ultra-image-budgets",
+   "title": "fix(catalog): set Google AI Ultra image budgets and verified image tokenization",
+   "area": "catalog",
+   "priority": "P1",
+   "needs": [],
+   "base": "33a6c0212d96a09dcc0222e042cd7ade926d92ea",
+   "body": "bodies/google-ai-ultra-image-budgets.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/google-ai-ultra-image-budgets",
+   "host": "MacBook-Pro",
+   "added": "2026-12-09T23:05:39Z",
+   "updated": "2026-12-09T23:05:39Z",
+   "note": ""
   }
  ],
  "watch": {
