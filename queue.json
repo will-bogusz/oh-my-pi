@@ -113683,7 +113683,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-09T18:10:04Z",
+  "checked": "2026-12-09T18:40:29Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113796,33 +113796,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-02T18:16:52Z",
-    "kind": "conflict",
-    "label": "#20177",
-    "title": "fix(natives): press items of the open WPF context menu of the window in front",
-    "files": [
-     "crates/natives/src/desktop/win32/window.rs"
-    ]
-   },
-   {
-    "at": "2026-12-02T18:16:52Z",
-    "kind": "conflict",
-    "label": "#20178",
-    "title": "fix(natives): set WPF sliders and combo boxes through RangeValue and SelectionItem",
-    "files": [
-     "crates/natives/src/desktop/win32/ax.rs"
-    ]
-   },
-   {
-    "at": "2026-12-02T18:16:52Z",
-    "kind": "conflict",
-    "label": "#20179",
-    "title": "fix(natives): press WPF controls behind other windows through their default action",
-    "files": [
-     "crates/natives/src/desktop/win32/ax.rs"
-    ]
-   },
    {
     "at": "2026-12-02T21:51:17Z",
     "kind": "openable",
@@ -123521,8 +123494,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-09T18:20:24.146512Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-09T18:40:30.187524Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -124646,7 +124619,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
