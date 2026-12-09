@@ -113692,8 +113692,28 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/wpf-mixed-axis-fallback",
    "host": "MacBook-Pro",
    "added": "2026-12-09T19:42:22Z",
-   "updated": "2026-12-09T20:32:16Z",
-   "note": "Follow-up (one line, not in this PR): count a requested axis with a 0 wheel setting as unserved (`unserved |= notches != 0;` in scroll_at_point's per_notch == 0 branch), matching main's all-zero fallback; dropped here because no existing seam lets a test fail without it (wheel_setting reads SPI directly; only a live test changing the session wheel setting could reach it)."
+   "updated": "2026-12-09T20:39:37Z",
+   "note": "Follow-up (one line, not in this PR): count a requested axis with a 0 wheel setting as unserved (`unserved |= notches != 0;` in scroll_at_point's per_notch == 0 branch), matching main's all-zero fallback; dropped here because no existing seam lets a test fail without it (wheel_setting reads SPI directly; only a live test changing the session wheel setting could reach it).",
+   "built": [
+    {
+     "with": "#21900",
+     "code": "5bb84e2dad20a142133017ac3377c6be84c89159",
+     "with_code": "b4c6de41a4aafd59c680b7f45ba41485b31ee32c",
+     "tip": "2f966d3c2dbd8a7ec7d753fae072995494603e0a",
+     "with_tip": "410daa080ef2c09fabffd5028a65de7b03e9fb3f",
+     "at": "2026-12-09T20:39:33Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19531",
+     "code": "5bb84e2dad20a142133017ac3377c6be84c89159",
+     "with_code": "59e1ceb847f9a90b728c2f308b6d160b43ba1fd2",
+     "tip": "2f966d3c2dbd8a7ec7d753fae072995494603e0a",
+     "with_tip": "f2e1aa8e4b87e2c4b5679cc004f808eb7af0e78f",
+     "at": "2026-12-09T20:39:36Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   }
  ],
  "watch": {
