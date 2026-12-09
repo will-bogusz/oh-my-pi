@@ -113719,7 +113719,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-09T19:41:14Z",
+  "checked": "2026-12-09T20:42:55Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113804,7 +113804,8 @@
    21880,
    21881,
    21900,
-   21921
+   21921,
+   22377
   ],
   "post_merge": {
    "18632": {
@@ -123549,12 +123550,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-09T20:32:21.358080Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-09T20:42:56.172939Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 0,
-   "left": 8
+   "used": 1,
+   "left": 7
   },
   "rows": [
    {
@@ -123643,6 +123644,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-06T00:44:27Z"
+   },
+   {
+    "id": "wpf-mixed-axis-fallback",
+    "label": "#22377",
+    "number": 22377,
+    "state": "open",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): leave a mixed WPF scroll with an unserved axis to the real wheel",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-09T20:40:29Z"
    },
    {
     "id": "x11-xtest-release",
@@ -124098,6 +124116,7 @@
     "action": "wait",
     "reasons": [
      "conflicts with #21900 in docs/tools/computer.md",
+     "conflicts with #22377 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
@@ -124106,6 +124125,7 @@
     "paired": [],
     "blocked_by": [
      "#21900",
+     "#22377",
      "#19531"
     ],
     "needs": [],
@@ -124259,6 +124279,7 @@
      "held: Main for InputDiffFix, 2026-11-12: held; the fix round failed two Opus acceptance lines fixed beforehand (Finder steps 1.47x, Automator tokens 1.26x vs main); code branch stays local and unpushed; see note",
      "needs computer-ui-quiet (queued)",
      "conflicts with #21900 in docs/tools/computer.md",
+     "conflicts with #22377 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
@@ -124268,6 +124289,7 @@
     "paired": [],
     "blocked_by": [
      "#21900",
+     "#22377",
      "#19531"
     ],
     "needs": [
@@ -124287,6 +124309,7 @@
     "reasons": [
      "needs computer-ui-quiet (queued)",
      "conflicts with #21900 in docs/tools/computer.md",
+     "conflicts with #22377 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/natives/src/desktop/mod.rs, docs/tools/computer.md"
@@ -124296,6 +124319,7 @@
     "paired": [],
     "blocked_by": [
      "#21900",
+     "#22377",
      "#19531"
     ],
     "needs": [
@@ -124341,6 +124365,7 @@
     "reasons": [
      "held: Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check | Main 2026-11-12: before it opens, the waiting-key-chord case with the cursor actually drawn (20 trials at a 20 s deadline; CursorDemo's cursor-on arm never drew one, and an early run on the combined tree returned 'Cancelled, input may be partial' 11/11, unexplained), on the polished branch will/desktop-cursor-polish.",
      "conflicts with #21900 in docs/tools/computer.md",
+     "conflicts with #22377 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/cursor.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/capture.rs, crates/natives/src/desktop/macos/cursor.rs, crates/natives/src/desktop/macos/cursor/helper.m, crates/natives/src/desktop/macos/mod.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, docs/settings.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
@@ -124349,6 +124374,7 @@
     "paired": [],
     "blocked_by": [
      "#21900",
+     "#22377",
      "#19531"
     ],
     "needs": [],
@@ -124492,6 +124518,7 @@
     "reasons": [
      "held: Main, 2026-11-12: proposal; opens only after entry A merges and Will has seen the body",
      "conflicts with #21900 in docs/tools/computer.md",
+     "conflicts with #22377 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
@@ -124500,6 +124527,7 @@
     "paired": [],
     "blocked_by": [
      "#21900",
+     "#22377",
      "#19531"
     ],
     "needs": [],
@@ -124670,7 +124698,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
@@ -124730,12 +124758,15 @@
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C via win-takeover-settle: needs the \"person input since the takeover started\" veto in its caret loops and a restack on the new restore code (cut C removed activity::check). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "needs win-takeover-settle (queued)",
+     "conflicts with #22377 in crates/natives/src/desktop/win32/mod.rs",
      "its need win-takeover-settle conflicts with main in crates/natives/src/desktop/win32/activity.rs, crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/natives/native/index.d.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "#22377"
+    ],
     "needs": [
      "win-takeover-settle"
     ],
@@ -124753,6 +124784,7 @@
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C (f2d071a1915): needs new production code, since the cut removed what it used: it must carry the WM_NULL settle_activation fence and the interruptible bring_forward arrival loop itself, and a \"person input since the takeover started\" veto (on cut C alone only the polled last-input date, pointer moves veto too; activity::check() only with the listener + stop-on-press follow-up). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "conflicts with #21900 in docs/tools/computer.md",
+     "conflicts with #22377 in crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
@@ -124761,6 +124793,7 @@
     "paired": [],
     "blocked_by": [
      "#21900",
+     "#22377",
      "#19531"
     ],
     "needs": [],
@@ -124777,6 +124810,7 @@
     "action": "wait",
     "reasons": [
      "conflicts with #21900 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
+     "conflicts with #22377 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
@@ -124785,27 +124819,11 @@
     "paired": [],
     "blocked_by": [
      "#21900",
+     "#22377",
      "#19531"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"
-   },
-   {
-    "id": "wpf-mixed-axis-fallback",
-    "label": "wpf-mixed-axis-fallback",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": null,
-    "title": "fix(natives): leave a mixed WPF scroll with an unserved axis to the real wheel",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-09T19:42:22Z"
    },
    {
     "id": "browser-doc-return-shapes",
