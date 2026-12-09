@@ -81219,7 +81219,7 @@
    "area": "computer",
    "priority": "P2",
    "needs": [],
-   "base": "85abf8eae02c66cc0ff6dc426ed8a11fd5cba25c",
+   "base": "ef465a626f142ab7c31f812dae4a510193e31a6c",
    "body": "bodies/x11-xtest-release.md",
    "state": "open",
    "pr": 19531,
@@ -81227,7 +81227,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/x11-xtest-release",
    "host": "MacBook-Pro",
    "added": "2026-11-11T02:31:05Z",
-   "updated": "2026-12-09T19:16:36Z",
+   "updated": "2026-12-09T21:00:08Z",
    "note": "",
    "rebases_after": [
     18222,
@@ -81322,7 +81322,7 @@
    ],
    "opened": "2026-11-17T06:33:00Z",
    "readied": "2026-11-17T06:33:25Z",
-   "advanced": "2026-12-09T19:16:36Z",
+   "advanced": "2026-12-09T21:00:08Z",
    "line_loss_overrides": [
     {
      "at": "2026-11-18T16:21:12Z",
