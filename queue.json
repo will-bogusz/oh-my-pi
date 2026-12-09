@@ -73331,8 +73331,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-text-regexp",
    "host": "MacBook-Pro",
    "added": "2026-11-10T16:35:28Z",
-   "updated": "2026-12-03T16:11:03Z",
-   "note": "QF54, 2026-11-25, restack onto v19.2.0+ (b7fed994075/43215265750): new conflicts aria-snapshot.ts, queries.ts, tern-tab.ts = the ToolError import line (77848964343 moved ToolError: '@oh-my-pi/pi-tui/tools/tool-errors' -> coding-agent src/tools/tool-errors.ts ('../tool-errors')); restack onto #19542's merge, whose combined form (main's path + our imports) carries it.",
+   "updated": "2026-12-09T18:35:48Z",
+   "note": "QF54, 2026-11-25, restack onto v19.2.0+ (b7fed994075/43215265750): new conflicts aria-snapshot.ts, queries.ts, tern-tab.ts = the ToolError import line (77848964343 moved ToolError: '@oh-my-pi/pi-tui/tools/tool-errors' -> coding-agent src/tools/tool-errors.ts ('../tool-errors')); restack onto #19542's merge, whose combined form (main's path + our imports) carries it.\nQ68, 2026-12-09, restack onto 85abf8eae0 (v19.4.9+): likely superseded: can1357's 89fbe67ea25 (12-09, unreleased) makes tab.waitForText accept a RegExp tested against the rendered text of the page or of `selector`; find what gap is left before any rebuild. New conflict tern/page-kit.ts (22daebdb293).",
    "hold": "Main, 2026-12-03: four review rounds in a row found out-of-scope changes (legacy page.waitForFunction path, page/locator selector hints, backend internals reachable from tab.run, then frame-chain not-supported label + shared prompt advice sending Tern/cmux to an unsupported call); parked instead of a fifth patch; rebuild from main as a fresh small Chromium-only diff is Main's call (parked with #19542)"
   },
   {
