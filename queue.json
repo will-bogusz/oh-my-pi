@@ -123568,8 +123568,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-09T20:42:56.172939Z",
-  "host": "goliath",
+  "at": "2026-12-09T20:47:25.043160Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 1,
@@ -123857,6 +123857,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-01T03:30:30Z"
+   },
+   {
+    "id": "x11-mpx-pointer-identity",
+    "label": "x11-mpx-pointer-identity",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P0",
+    "title": "fix(natives): name the X11 routed pointer apart from the hotplug probe",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-09T20:47:12Z"
    },
    {
     "id": "browser-wait-text-regexp",
@@ -124716,7 +124733,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
