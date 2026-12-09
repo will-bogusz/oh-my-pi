@@ -113768,7 +113768,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-09T21:13:56Z",
+  "checked": "2026-12-09T22:14:44Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113883,12 +113883,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-02T21:51:17Z",
-    "kind": "openable",
-    "id": "retry-hint-hours-minutes",
-    "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes"
-   },
    {
     "at": "2026-12-02T22:22:12Z",
     "kind": "unopenable",
@@ -123586,12 +123580,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-09T21:43:54.840440Z",
+  "at": "2026-12-09T22:14:45.385515Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 1,
-   "left": 7
+   "used": 0,
+   "left": 8
   },
   "rows": [
    {
