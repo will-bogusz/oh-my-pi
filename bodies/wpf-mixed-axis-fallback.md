@@ -14,7 +14,7 @@ I made a WPF scroll with both `dx` and `dy` go to the real wheel when one axis h
 
 The scroll loop now notes a requested axis with no container, and `finish` refuses that case with its own `BackgroundUnavailable` reason. Once a step was sent nothing changes: rerunning the whole scroll as a real wheel would repeat the axis that already moved.
 
-Limits: an axis whose Windows wheel setting is 0 is still skipped as on `main`, so a mixed scroll whose other axis is at its end still throws `InputFailed`; this change covers only the missing-container case. At the end of a plain vertical list with no horizontal container, a mixed scroll now takes over for a real wheel that may move nothing, where `main` answered `InputFailed`. A mixed scroll whose first axis moves a hosted non-WPF child under the point is still searched only through UI Automation on its second axis.
+Limits: a mixed request whose other requested axis has a wheel setting of 0 still reports already at the end, although `main` sends the all-zero request to the fallback. At the end of a plain vertical list with no horizontal container, a mixed scroll now takes over for a real wheel that may move nothing, where `main` answered `InputFailed`. A mixed scroll whose first axis moves a hosted non-WPF child under the point is still searched only through UI Automation on its second axis.
 
 Related: #19870, #21893.
 
