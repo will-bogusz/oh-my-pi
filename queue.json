@@ -113768,7 +113768,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-09T22:14:44Z",
+  "checked": "2026-12-09T22:45:44Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113883,13 +113883,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-02T22:22:12Z",
-    "kind": "unopenable",
-    "id": "retry-hint-hours-minutes",
-    "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes",
-    "why": "opened as #21471"
-   },
    {
     "at": "2026-12-03T01:56:44Z",
     "kind": "conflict",
