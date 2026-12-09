@@ -113840,8 +113840,46 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-unicode-cmap",
    "host": "MacBook-Pro",
    "added": "2026-12-09T23:38:08Z",
-   "updated": "2026-12-09T23:38:08Z",
-   "note": ""
+   "updated": "2026-12-09T23:42:10Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#22379",
+     "code": "6fe8dd56fbc554070a6ba7e17c94b5500015210b",
+     "with_code": "85750436426a64c5c997826446cf808faa16e037",
+     "tip": "1921943c23de11fea3658401478c96ce42982a44",
+     "with_tip": "9082caa03448d4bdba5c25b6d483574d730d76ab",
+     "at": "2026-12-09T23:42:06Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21900",
+     "code": "6fe8dd56fbc554070a6ba7e17c94b5500015210b",
+     "with_code": "b4c6de41a4aafd59c680b7f45ba41485b31ee32c",
+     "tip": "1921943c23de11fea3658401478c96ce42982a44",
+     "with_tip": "4f892fd71c55ea86de749d9012eafe7ed9594360",
+     "at": "2026-12-09T23:42:09Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#22377",
+     "code": "6fe8dd56fbc554070a6ba7e17c94b5500015210b",
+     "with_code": "5bb84e2dad20a142133017ac3377c6be84c89159",
+     "tip": "1921943c23de11fea3658401478c96ce42982a44",
+     "with_tip": "dea6cd5c71953a911776f0dcbe20344010e286b9",
+     "at": "2026-12-09T23:42:09Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19531",
+     "code": "6fe8dd56fbc554070a6ba7e17c94b5500015210b",
+     "with_code": "59e1ceb847f9a90b728c2f308b6d160b43ba1fd2",
+     "tip": "1921943c23de11fea3658401478c96ce42982a44",
+     "with_tip": "666b2c65d8726ecc6aa305b5e808f6539f4f39ea",
+     "at": "2026-12-09T23:42:09Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   }
  ],
  "watch": {
