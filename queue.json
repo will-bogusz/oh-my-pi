@@ -113768,7 +113768,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-09T20:42:55Z",
+  "checked": "2026-12-09T21:13:56Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -113854,7 +113854,8 @@
    21881,
    21900,
    21921,
-   22377
+   22377,
+   22379
   ],
   "post_merge": {
    "18632": {
@@ -123585,14 +123586,31 @@
   }
  },
  "plan": {
-  "at": "2026-12-09T20:47:25.043160Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-09T21:13:56.704804Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 1,
-   "left": 7
+   "used": 2,
+   "left": 6
   },
   "rows": [
+   {
+    "id": "x11-mpx-pointer-identity",
+    "label": "#22379",
+    "number": 22379,
+    "state": "open",
+    "area": "computer",
+    "priority": "P0",
+    "title": "fix(natives): name the X11 routed pointer apart from the hotplug probe",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-09T20:55:58Z"
+   },
    {
     "id": "upload-stall-error-all-providers",
     "label": "#19513",
@@ -123874,23 +123892,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-01T03:30:30Z"
-   },
-   {
-    "id": "x11-mpx-pointer-identity",
-    "label": "x11-mpx-pointer-identity",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": "P0",
-    "title": "fix(natives): name the X11 routed pointer apart from the hotplug probe",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-09T20:47:12Z"
    },
    {
     "id": "browser-wait-text-regexp",
@@ -124750,7 +124751,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
