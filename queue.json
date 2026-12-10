@@ -113882,6 +113882,24 @@
    ],
    "opened": "2026-12-09T23:42:59Z",
    "readied": "2026-12-09T23:43:20Z"
+  },
+  {
+   "id": "gemini-flash-lite-text-archive",
+   "branch": "will/gemini-flash-lite-text-archive",
+   "title": "fix(catalog): give Gemini 3.5 Flash-Lite its snapcompact archive as text",
+   "area": "catalog",
+   "priority": "P1",
+   "needs": [],
+   "base": "925afcc8399fe7db2284d2ce112f32222ffee0e3",
+   "body": "bodies/gemini-flash-lite-text-archive.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gemini-flash-lite-text-archive",
+   "host": "MacBook-Pro",
+   "added": "2026-12-10T00:53:37Z",
+   "updated": "2026-12-10T00:53:37Z",
+   "note": ""
   }
  ],
  "watch": {

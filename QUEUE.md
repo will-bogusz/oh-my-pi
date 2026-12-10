@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-10 00:48Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-10 00:53Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-10 00:47Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 19, stacked 9, held 20, parked 1, open PRs 18; merged 462, closed 51
+**Counts:** openable now 2, conflict-held 19, stacked 9, held 20, parked 1, open PRs 18, queued since the last plan 1; merged 462, closed 51
 
 ## Openable now (2)
 
@@ -104,3 +104,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-10
 | [#22379](https://github.com/can1357/oh-my-pi/pull/22379) | x11-mpx-pointer-identity | fix(natives): name the X11 routed pointer apart from the hotplug probe | computer | P0 | 3h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/x11-mpx-pointer-identity) |
 | [#22388](https://github.com/can1357/oh-my-pi/pull/22388) | google-ai-ultra-image-budgets | fix(catalog): set Google AI Ultra image budgets and verified image tokenization | catalog | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/google-ai-ultra-image-budgets) |
 | [#22390](https://github.com/can1357/oh-my-pi/pull/22390) | snapcompact-unicode-cmap | fix(natives): look up snapcompact glyphs from Unicode cmap subtables only | other | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-unicode-cmap) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| gemini-flash-lite-text-archive | fix(catalog): give Gemini 3.5 Flash-Lite its snapcompact archive as text | catalog | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gemini-flash-lite-text-archive) |
