@@ -114001,7 +114001,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gemini-flash-lite-text-archive",
    "host": "MacBook-Pro",
    "added": "2026-12-10T00:53:37Z",
-   "updated": "2026-12-10T01:02:50Z",
+   "updated": "2026-12-10T01:03:13Z",
    "note": "",
    "built": [
     {
@@ -114095,7 +114095,8 @@
      "tree": "dd0c1f2dfa40007318f657db0c65139bfe33afaf"
     }
    ],
-   "opened": "2026-12-10T01:02:50Z"
+   "opened": "2026-12-10T01:02:50Z",
+   "readied": "2026-12-10T01:03:13Z"
   },
   {
    "id": "gemini-4-carbon-image-reads",
