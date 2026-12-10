@@ -114398,7 +114398,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-10T05:22:55Z",
+  "checked": "2026-12-10T05:53:12Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -114479,7 +114479,9 @@
    22379,
    22388,
    22390,
-   22400
+   22399,
+   22400,
+   22401
   ],
   "post_merge": {
    "18632": {
@@ -124199,8 +124201,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-10T05:24:25.236259Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-10T05:53:13.528328Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 2,
@@ -125455,7 +125457,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
