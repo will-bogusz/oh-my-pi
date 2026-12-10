@@ -114248,6 +114248,17 @@
        "\t\texpect(prefixedNeon.messages[1]).toBe(context.messages[1]);"
       ]
      }
+    },
+    {
+     "at": "2026-12-10T05:31:17Z",
+     "reason": "Expanded single-line return to also exclude getProviderHooks().stream and getCustomApi() per final-head review",
+     "old": "6a73846ba162d9c3d261ff8b4abfc8ddedcc87a2",
+     "new": "f5a65773980968ff0240562641e9a817389efd40",
+     "dropped": {
+      "packages/snapcompact/src/snapcompact.ts": [
+       "\t\treturn !model.transport && isCatalogEndpointUrl(model, model.baseUrl);"
+      ]
+     }
     }
    ],
    "advanced": "2026-12-10T05:21:48Z"
