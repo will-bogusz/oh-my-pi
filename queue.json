@@ -114401,7 +114401,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-10T10:58:50Z",
+  "checked": "2026-12-10T12:31:00Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -114462,8 +114462,14 @@
     ]
    }
   },
-  "merged_through": "2026-12-07T00:38:15Z",
-  "unreleased": {},
+  "merged_through": "2026-12-10T12:18:23Z",
+  "unreleased": {
+   "22388": {
+    "title": "fix(catalog): set Google AI Ultra image budgets and verified image tokenization",
+    "merge_commit": "63830ac5773c6210852d6e80243eb870879734c6",
+    "merged_at": "2026-12-10T12:18:23Z"
+   }
+  },
   "ready": [
    19513,
    19531,
@@ -114480,7 +114486,6 @@
    21921,
    22377,
    22379,
-   22388,
    22390,
    22399,
    22400,
@@ -114509,6 +114514,12 @@
       "addressed_by": null
      }
     ]
+   },
+   "22388": {
+    "title": "fix(catalog): set Google AI Ultra image budgets and verified image tokenization",
+    "merge_commit": "63830ac5773c6210852d6e80243eb870879734c6",
+    "merged_at": "2026-12-10T12:18:23Z",
+    "findings": []
    }
   },
   "events": [
@@ -115418,6 +115429,14 @@
     "files": [
      "packages/coding-agent/src/registry/persisted-scan.ts"
     ]
+   },
+   {
+    "at": "2026-12-10T12:31:00Z",
+    "kind": "merged",
+    "number": 22388,
+    "title": "fix(catalog): set Google AI Ultra image budgets and verified image tokenization",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
    }
   ]
  },
@@ -124204,7 +124223,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-10T10:58:51.179028Z",
+  "at": "2026-12-10T12:31:01.550370Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -124332,23 +124351,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-09T20:40:29Z"
-   },
-   {
-    "id": "google-ai-ultra-image-budgets",
-    "label": "#22388",
-    "number": 22388,
-    "state": "open",
-    "area": "catalog",
-    "priority": "P1",
-    "title": "fix(catalog): set Google AI Ultra image budgets and verified image tokenization",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-09T23:09:51Z"
    },
    {
     "id": "snapcompact-unicode-cmap",
