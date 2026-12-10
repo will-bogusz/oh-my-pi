@@ -114344,7 +114344,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-10T01:18:18Z",
+  "checked": "2026-12-10T02:19:03Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -114464,15 +114464,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-03T01:56:44Z",
-    "kind": "conflict",
-    "label": "#21223",
-    "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
-    "files": [
-     "packages/ai/src/auth/usage-report.ts"
-    ]
-   },
    {
     "at": "2026-12-03T05:00:11Z",
     "kind": "conflict",
@@ -124186,12 +124177,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-10T01:18:19.347986Z",
+  "at": "2026-12-10T02:19:04.790268Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 3,
-   "left": 5
+   "used": 0,
+   "left": 8
   },
   "rows": [
    {
