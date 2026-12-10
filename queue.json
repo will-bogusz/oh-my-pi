@@ -114378,7 +114378,11 @@
    ],
    "opened": "2026-12-10T01:01:29Z",
    "readied": "2026-12-10T01:01:51Z",
-   "advanced": "2026-12-10T17:20:03Z"
+   "advanced": "2026-12-10T17:20:03Z",
+   "tests_over_override": {
+    "reason": "Main, 2026-12-10: three tests, three branches (denseCompanion cutoff, dense shape in renderKey, rule revision in both cache keys across a mid-render rule change); the two cache tests need separate real sessions because one's render would serve the other",
+    "at": "2026-12-10T17:21:31Z"
+   }
   },
   {
    "id": "gemini-4-hydrogen-1568",
