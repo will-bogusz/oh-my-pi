@@ -114382,7 +114382,40 @@
    "tests_over_override": {
     "reason": "Main, 2026-12-10: three tests, three branches (denseCompanion cutoff, dense shape in renderKey, rule revision in both cache keys across a mid-render rule change); the two cache tests need separate real sessions because one's render would serve the other",
     "at": "2026-12-10T17:22:16Z"
-   }
+   },
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-10T17:22:21Z",
+     "reason": "Final-head review: cutoff key component replaced by the rule revision in both cache keys; the one session test split into two sharing a setup helper",
+     "old": "5714408f226274c7682ea34115ee4ce91b89659b",
+     "new": "068c39f6231563c6df0132a46f6ba5e539ce0c92",
+     "dropped": {
+      "packages/coding-agent/src/session/session-maintenance.ts": [
+       "import { resolveSnapcompactDenseMaxFrameSize } from \"@oh-my-pi/pi-catalog/compat/image-tokenization\";",
+       "\t *  setting, its dense-foveation cutoff and its budgets. */",
+       "\t\treturn `reader|${model.api}|${model.provider}/${model.id}|${snapcompact.readerIncludesThinking(model)}|${JSON.stringify(model.snapcompactShape ?? null)}|${shapeSetting}|${resolveSnapcompactDenseMaxFrameSize(model) ?? \"\"}|${this.#archiveTextBudget(model)}|${snapcompact.frameDataBytesBudget(model)}|${snapcompact.providerFrameBudget(model)}`;",
+       "\t\t\t\tconst renderKey = `${includeThinking}|${maxFrames}|${JSON.stringify(shape)}|${JSON.stringify(dense)}`;"
+      ],
+      "packages/coding-agent/test/agent-session-snapcompact-reader.test.ts": [
+       "\t\tconst geminiNeon = buildModel({ ...base, provider: \"google-custom\", id: \"gemini-4-neon\" });",
+       "\t\tawait session.prompt(\"Warm.\");",
+       "\t\texpect(requestContent(mock.calls.at(-1)?.context.messages).text).toContain(\"up to 128 rows tall\");",
+       "\t\tawait session.setModel(geminiNeon);",
+       "\t\tawait session.prompt(\"Read.\");",
+       "\t\tconst geminiText = requestContent(mock.calls.at(-1)?.context.messages).text;",
+       "\t\texpect(geminiText).toContain(\"up to 93 rows tall\");",
+       "\t\texpect(geminiText).not.toContain(\"128 rows tall\");",
+       "\t\t// Updating the cascade cutoff for a custom provider must invalidate `#shapedViewKey` for the same reader.",
+       "\t\tawait session.setModel(gemma);",
+       "\t\tsetRuntimeProviderRule(\"google-custom\", { \"snapcompact-dense-max-frame-size\": 1568 });",
+       "\t\t\tawait session.prompt(\"After cutoff.\");",
+       "\t\t\tconst updatedGemmaText = requestContent(mock.calls.at(-1)?.context.messages).text;",
+       "\t\t\texpect(updatedGemmaText).toContain(\"up to 93 rows tall\");",
+       "\t\t\texpect(updatedGemmaText).not.toContain(\"128 rows tall\");"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "gemini-4-hydrogen-1568",
