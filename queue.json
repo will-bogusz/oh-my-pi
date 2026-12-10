@@ -114113,7 +114113,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gemini-4-carbon-image-reads",
    "host": "MacBook-Pro",
    "added": "2026-12-10T00:53:45Z",
-   "updated": "2026-12-10T01:04:12Z",
+   "updated": "2026-12-10T01:04:35Z",
    "note": "",
    "built": [
     {
@@ -114207,7 +114207,8 @@
      "tree": "dd0c1f2dfa40007318f657db0c65139bfe33afaf"
     }
    ],
-   "opened": "2026-12-10T01:04:12Z"
+   "opened": "2026-12-10T01:04:12Z",
+   "readied": "2026-12-10T01:04:35Z"
   },
   {
    "id": "gemini-dense-companion-foveation",
