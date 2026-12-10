@@ -113991,7 +113991,7 @@
    "branch": "will/gemini-flash-lite-text-archive",
    "title": "fix(catalog): give Gemini 3.5 Flash-Lite its snapcompact archive as text",
    "area": "catalog",
-   "priority": "P1",
+   "priority": "P2",
    "needs": [],
    "base": "925afcc8399fe7db2284d2ce112f32222ffee0e3",
    "body": "bodies/gemini-flash-lite-text-archive.md",
@@ -114001,7 +114001,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gemini-flash-lite-text-archive",
    "host": "MacBook-Pro",
    "added": "2026-12-10T00:53:37Z",
-   "updated": "2026-12-10T01:03:13Z",
+   "updated": "2026-12-10T01:18:14Z",
    "note": "",
    "built": [
     {
@@ -114215,7 +114215,7 @@
    "branch": "will/gemini-dense-companion-foveation",
    "title": "fix(catalog,snapcompact): stop foveating 2048px Gemini archives into 8on16-bw",
    "area": "catalog",
-   "priority": "P1",
+   "priority": "P2",
    "needs": [],
    "base": "925afcc8399fe7db2284d2ce112f32222ffee0e3",
    "body": "bodies/gemini-dense-companion-foveation.md",
@@ -114225,7 +114225,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gemini-dense-companion-foveation",
    "host": "MacBook-Pro",
    "added": "2026-12-10T00:53:53Z",
-   "updated": "2026-12-10T01:01:51Z",
+   "updated": "2026-12-10T01:18:14Z",
    "note": "",
    "built": [
     {
