@@ -113065,7 +113065,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-wpf-click",
    "host": "MacBook-Pro",
    "added": "2026-12-05T19:43:54Z",
-   "updated": "2026-12-10T06:31:05Z",
+   "updated": "2026-12-10T06:44:27Z",
    "note": "dispatch-fence Windows click requests; every click send path marks its boundary (Codex 4813218165 on #21900)",
    "built": [
     {
@@ -113098,7 +113098,7 @@
    ],
    "opened": "2026-12-05T20:26:11Z",
    "readied": "2026-12-05T20:26:38Z",
-   "advanced": "2026-12-10T06:31:05Z"
+   "advanced": "2026-12-10T06:44:27Z"
   },
   {
    "id": "win-takeover-held-release",
