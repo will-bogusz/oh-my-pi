@@ -125785,5 +125785,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "gemini-dense-companion-foveation",
+  "token": "be6ce1ca65774568838227856959df5c",
+  "host": "MacBook-Pro",
+  "at": "2026-12-10T01:00:39Z"
  }
 }
