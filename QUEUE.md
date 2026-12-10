@@ -1,18 +1,17 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-10 01:03Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-10 01:04Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-10 00:54Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 3, conflict-held 19, stacked 10, held 20, parked 1, open PRs 20; merged 462, closed 51
+**Counts:** openable now 2, conflict-held 19, stacked 10, held 20, parked 1, open PRs 21; merged 462, closed 51
 
-## Openable now (3)
+## Openable now (2)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | factory-droid-1100-pin | feat(catalog): identify Factory Droid requests as droid 1.10.0 | factory-droid |  | 26d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-1100-pin) |
 | devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog |  | 9d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
-| gemini-4-carbon-image-reads | feat(catalog): opt Google AI Ultra Gemini 4 Carbon into snapcompact image reads | catalog | P2 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gemini-4-carbon-image-reads) |
 
 ## Conflict-held (19)
 
@@ -84,7 +83,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-10
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 22d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (20)
+## Open PRs (21)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -107,4 +106,5 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-10
 | [#22388](https://github.com/can1357/oh-my-pi/pull/22388) | google-ai-ultra-image-budgets | fix(catalog): set Google AI Ultra image budgets and verified image tokenization | catalog | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/google-ai-ultra-image-budgets) |
 | [#22390](https://github.com/can1357/oh-my-pi/pull/22390) | snapcompact-unicode-cmap | fix(natives): look up snapcompact glyphs from Unicode cmap subtables only | other | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-unicode-cmap) |
 | [#22400](https://github.com/can1357/oh-my-pi/pull/22400) | gemini-flash-lite-text-archive | fix(catalog): give Gemini 3.5 Flash-Lite its snapcompact archive as text | catalog | P1 | 0h | wait | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gemini-flash-lite-text-archive) |
+| [#22401](https://github.com/can1357/oh-my-pi/pull/22401) | gemini-4-carbon-image-reads | feat(catalog): opt Google AI Ultra Gemini 4 Carbon into snapcompact image reads | catalog | P2 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gemini-4-carbon-image-reads) |
 | [#22399](https://github.com/can1357/oh-my-pi/pull/22399) | gemini-dense-companion-foveation | fix(catalog,snapcompact): stop foveating 2048px Gemini archives into 8on16-bw | catalog | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gemini-dense-companion-foveation) |

@@ -114107,13 +114107,13 @@
    "needs": [],
    "base": "925afcc8399fe7db2284d2ce112f32222ffee0e3",
    "body": "bodies/gemini-4-carbon-image-reads.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 22401,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gemini-4-carbon-image-reads",
    "host": "MacBook-Pro",
    "added": "2026-12-10T00:53:45Z",
-   "updated": "2026-12-10T01:00:23Z",
+   "updated": "2026-12-10T01:04:12Z",
    "note": "",
    "built": [
     {
@@ -114206,7 +114206,8 @@
      "host": "MacBook-Pro",
      "tree": "dd0c1f2dfa40007318f657db0c65139bfe33afaf"
     }
-   ]
+   ],
+   "opened": "2026-12-10T01:04:12Z"
   },
   {
    "id": "gemini-dense-companion-foveation",
