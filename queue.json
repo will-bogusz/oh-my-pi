@@ -114096,7 +114096,24 @@
     }
    ],
    "opened": "2026-12-10T01:02:50Z",
-   "readied": "2026-12-10T01:03:13Z"
+   "readied": "2026-12-10T01:03:13Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-10T05:21:29Z",
+     "reason": "Dropped duplicate agent-session test per roboomp thread 4866038775",
+     "old": "40a8046831a6adc0d29d0d6db4fc3d4052c919c7",
+     "new": "ee4053bbaadc53b150967685e7b66388380717a9",
+     "dropped": {
+      "packages/coding-agent/test/agent-session-snapcompact-reader.test.ts": [
+       "\tit(\"sends Gemini 3.5 Flash-Lite the archive's text in place of its frames while keeping attached images\", async () => {",
+       "\t\tconst geminiFlashLite = getBundledModel(\"google-ai-ultra\", \"gemini-3.5-flash-lite\")!;",
+       "\t\tconst reader = await setup(gpt, undefined, undefined, gpt);",
+       "\t\treader.session.modelRegistry.authStorage.keys.setRuntime(\"google-ai-ultra\", \"test-key\");",
+       "\t\tawait reader.session.setModel(geminiFlashLite);"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "gemini-4-carbon-image-reads",
