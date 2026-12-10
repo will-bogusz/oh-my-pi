@@ -114226,7 +114226,30 @@
     }
    ],
    "opened": "2026-12-10T01:04:12Z",
-   "readied": "2026-12-10T01:04:35Z"
+   "readied": "2026-12-10T01:04:35Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-10T05:21:43Z",
+     "reason": "Replaced #true with catalog-endpoint and acme-carbon/gemini-4-neon with acme/gemini-4-carbon per roboomp threads 4866059426 and 4866059430",
+     "old": "1079c5e1af3189eb5bed48046e501ffbbf25d38a",
+     "new": "6a73846ba162d9c3d261ff8b4abfc8ddedcc87a2",
+     "dropped": {
+      "packages/catalog/src/compat/rules/classes/gemini.kdl": [
+       "\t\t\t\tsnapcompact-image-reads #true"
+      ],
+      "packages/catalog/test/gemini-4-carbon-image-reads.test.ts": [
+       "\t\t\ttrue,",
+       "\t\t// Sibling models, prefixed ids carrying \"carbon\", and unmeasured routes stay opted out.",
+       "\t\t\t\tid: \"acme-carbon/gemini-4-neon\","
+      ],
+      "packages/coding-agent/test/snapcompact-inline.test.ts": [
+       "\t\tconst carbon = await transformer().transform(context, getBundledModel(\"google-ai-ultra\", \"gemini-4-carbon\")!);",
+       "\t\tconst prefixedNeon = await transformer().transform(context, { ...neonModel, id: \"acme-carbon/gemini-4-neon\" });",
+       "\t\texpect(prefixedNeon.messages[1]).toBe(context.messages[1]);"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "gemini-dense-companion-foveation",
