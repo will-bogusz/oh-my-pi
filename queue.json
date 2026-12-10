@@ -114401,7 +114401,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-10T12:31:00Z",
+  "checked": "2026-12-10T13:31:44Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -114523,14 +114523,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-03T13:12:07Z",
-    "kind": "merged",
-    "number": 21471,
-    "title": "fix(utils): count the minutes when a rate limit resets in hours and minutes",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
    {
     "at": "2026-12-03T15:15:19Z",
     "kind": "released",
@@ -124223,7 +124215,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-10T12:31:01.550370Z",
+  "at": "2026-12-10T13:31:45.419454Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
