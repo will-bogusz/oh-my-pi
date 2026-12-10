@@ -2,7 +2,7 @@
 
 My #21941 left omp with two virtual pointers of the same name on a new master pair, so when udev re-registered them omp could attach the idle one and click at the user's own cursor; this gives the second pointer its own name.
 
-This fixes a regression from #21941 (v19.4.8 to v19.4.10), flagged in roboomp's [blocking thread](https://github.com/can1357/oh-my-pi/pull/21941#discussion_r4815154098).
+This fixes a regression from #21941 (since v19.4.8), flagged in roboomp's [blocking thread](https://github.com/can1357/oh-my-pi/pull/21941#discussion_r4815154098).
 
 - The pointer plugged after the probe is now `<session> uinput routed`; discovery, the route check and teardown match the full name, so a probe under the routed pointer's id reads as gone and the call is refused with nothing sent, as v19.4.7 does when its one pointer is replaced.
 - A reused pair plugs and names its one pointer as v19.4.7 did. The pair pool never reads slave names, so older omp processes sharing it are unaffected.
@@ -44,3 +44,4 @@ The ignored live tests pass (Xvfb for the third); with the names made equal the 
 - [ ] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution
+

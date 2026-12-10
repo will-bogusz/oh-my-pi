@@ -113836,7 +113836,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/x11-mpx-pointer-identity",
    "host": "MacBook-Pro",
    "added": "2026-12-09T20:47:12Z",
-   "updated": "2026-12-10T06:42:59Z",
+   "updated": "2026-12-10T06:43:33Z",
    "note": "Main, 2026-12-09: roboomp nit r4863559104 (InputBusy path: pointer_name still the probe's, so release_pair's wait_unplugged matches nothing) declined, no push. If ever taken as a follow-up, first read whether the routed `pointer` is already dropped when release_pair runs on that path (mpx.rs ~282-314): if still alive, waiting on (pointer_slave, fresh_name) would wait out UNPLUG_TIMEOUT. Moving the name needs a guest rerun of the refusal rows.",
    "built": [
     {
