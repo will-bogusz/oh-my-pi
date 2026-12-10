@@ -1,9 +1,9 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-10 17:22Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-10 17:24Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-10 17:13Z on MacBook-Pro; groups below are from it, states from the manifest)
+**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-10 17:23Z on MacBook-Pro; groups below are from it, states from the manifest)
 **Counts:** openable now 2, conflict-held 19, stacked 10, held 20, parked 1, open PRs 19; merged 463, closed 52
 
 ## Openable now (2)
@@ -105,4 +105,4 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-10
 | [#22390](https://github.com/can1357/oh-my-pi/pull/22390) | snapcompact-unicode-cmap | fix(natives): look up snapcompact glyphs from Unicode cmap subtables only | other | P1 | 17h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-unicode-cmap) |
 | [#22400](https://github.com/can1357/oh-my-pi/pull/22400) | gemini-flash-lite-text-archive | fix(catalog): give Gemini 3.5 Flash-Lite its snapcompact archive as text | catalog | P2 | 16h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gemini-flash-lite-text-archive) |
 | [#22401](https://github.com/can1357/oh-my-pi/pull/22401) | gemini-4-carbon-image-reads | feat(catalog): opt Google AI Ultra Gemini 4 Carbon into snapcompact image reads | catalog | P2 | 16h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gemini-4-carbon-image-reads) |
-| [#22399](https://github.com/can1357/oh-my-pi/pull/22399) | gemini-dense-companion-foveation | fix(catalog,snapcompact): stop foveating 2048px Gemini archives into 8on16-bw | catalog | P2 | 16h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gemini-dense-companion-foveation) |
+| [#22399](https://github.com/can1357/oh-my-pi/pull/22399) | gemini-dense-companion-foveation | fix(catalog,snapcompact): stop foveating 2048px Gemini archives into 8on16-bw | catalog | P2 | 16h | keep; tests-over: Main, 2026-12-10: three tests, three branches (denseCompanion cutoff, dense shape in renderKey, rule revision in both cache keys across a mid-render rule change); the two cache tests need separate real sessions because one's render would serve the other | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gemini-dense-companion-foveation) |

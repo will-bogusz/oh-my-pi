@@ -124246,7 +124246,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-10T17:13:06.723740Z",
+  "at": "2026-12-10T17:23:18.759634Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -124455,7 +124455,7 @@
     "title": "fix(catalog,snapcompact): stop foveating 2048px Gemini archives into 8on16-bw",
     "action": "keep",
     "reasons": [],
-    "note": "",
+    "note": "tests-over: Main, 2026-12-10: three tests, three branches (denseCompanion cutoff, dense shape in renderKey, rule revision in both cache keys across a mid-render rule change); the two cache tests need separate real sessions because one's render would serve the other",
     "over": [],
     "paired": [],
     "blocked_by": [],
@@ -124612,12 +124612,15 @@
     "title": "fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen",
     "action": "wait",
     "reasons": [
-     "needs #22399 (open)"
+     "needs #22399 (open)",
+     "conflicts with #22399 in packages/snapcompact/test/snapcompact.test.ts"
     ],
     "note": "needs #22399 (P2): a fix should not wait on it; restack its own commits onto main without it (git rebase --onto origin/main <#22399's tip> will/gemini-4-hydrogen-1568), then pr-queue set gemini-4-hydrogen-1568 --needs",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "#22399"
+    ],
     "needs": [
      "gemini-dense-companion-foveation"
     ],
