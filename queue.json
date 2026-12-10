@@ -114344,7 +114344,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-10T00:47:44Z",
+  "checked": "2026-12-10T01:18:18Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -114433,7 +114433,10 @@
    22377,
    22379,
    22388,
-   22390
+   22390,
+   22399,
+   22400,
+   22401
   ],
   "post_merge": {
    "18632": {
@@ -124183,12 +124186,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-10T00:54:16.635730Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-10T01:18:19.347986Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 0,
-   "left": 8
+   "used": 3,
+   "left": 5
   },
   "rows": [
    {
@@ -124411,12 +124414,50 @@
     "reasons": [
      "conflicts with main in packages/catalog/src/compat/rules/providers/devin.kdl, packages/snapcompact/test/snapcompact.test.ts"
     ],
+    "note": "accepted pair with #22399",
+    "over": [],
+    "paired": [
+     "#22399"
+    ],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-05T18:08:57Z"
+   },
+   {
+    "id": "gemini-dense-companion-foveation",
+    "label": "#22399",
+    "number": 22399,
+    "state": "open",
+    "area": "catalog",
+    "priority": "P2",
+    "title": "fix(catalog,snapcompact): stop foveating 2048px Gemini archives into 8on16-bw",
+    "action": "keep",
+    "reasons": [],
+    "note": "accepted pair with #21880",
+    "over": [],
+    "paired": [
+     "#21880"
+    ],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-10T01:01:28Z"
+   },
+   {
+    "id": "gemini-flash-lite-text-archive",
+    "label": "#22400",
+    "number": 22400,
+    "state": "open",
+    "area": "catalog",
+    "priority": "P2",
+    "title": "fix(catalog): give Gemini 3.5 Flash-Lite its snapcompact archive as text",
+    "action": "keep",
+    "reasons": [],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [],
     "needs": [],
-    "created": "2026-12-05T18:08:57Z"
+    "created": "2026-12-10T01:02:49Z"
    },
    {
     "id": "account-switch-reason",
@@ -124525,6 +124566,23 @@
     "created": "2026-12-01T03:30:30Z"
    },
    {
+    "id": "gemini-4-carbon-image-reads",
+    "label": "#22401",
+    "number": 22401,
+    "state": "open",
+    "area": "catalog",
+    "priority": "P2",
+    "title": "feat(catalog): opt Google AI Ultra Gemini 4 Carbon into snapcompact image reads",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-10T01:04:11Z"
+   },
+   {
     "id": "gemini-4-hydrogen-1568",
     "label": "gemini-4-hydrogen-1568",
     "number": null,
@@ -124534,10 +124592,10 @@
     "title": "fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen",
     "action": "wait",
     "reasons": [
-     "needs gemini-dense-companion-foveation (queued)",
+     "needs #22399 (open)",
      "conflicts with #21880 in packages/snapcompact/test/snapcompact.test.ts"
     ],
-    "note": "",
+    "note": "needs #22399 (P2): a fix should not wait on it; restack its own commits onto main without it (git rebase --onto origin/main <#22399's tip> will/gemini-4-hydrogen-1568), then pr-queue set gemini-4-hydrogen-1568 --needs",
     "over": [],
     "paired": [],
     "blocked_by": [
@@ -124547,46 +124605,6 @@
      "gemini-dense-companion-foveation"
     ],
     "created": "2026-12-10T00:54:01Z"
-   },
-   {
-    "id": "gemini-dense-companion-foveation",
-    "label": "gemini-dense-companion-foveation",
-    "number": null,
-    "state": "queued",
-    "area": "catalog",
-    "priority": "P1",
-    "title": "fix(catalog,snapcompact): stop foveating 2048px Gemini archives into 8on16-bw",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [
-     "#21880"
-    ],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-10T00:53:53Z"
-   },
-   {
-    "id": "gemini-flash-lite-text-archive",
-    "label": "gemini-flash-lite-text-archive",
-    "number": null,
-    "state": "queued",
-    "area": "catalog",
-    "priority": "P1",
-    "title": "fix(catalog): give Gemini 3.5 Flash-Lite its snapcompact archive as text",
-    "action": "wait",
-    "reasons": [
-     "conflicts with gemini-dense-companion-foveation in packages/coding-agent/test/agent-session-snapcompact-reader.test.ts"
-    ],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [
-     "gemini-dense-companion-foveation"
-    ],
-    "needs": [],
-    "created": "2026-12-10T00:53:37Z"
    },
    {
     "id": "browser-wait-text-regexp",
@@ -125029,7 +125047,7 @@
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #22377 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
-     "conflicts with gemini-dense-companion-foveation in packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with #22399 in packages/coding-agent/src/session/session-maintenance.ts",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -125040,7 +125058,7 @@
      "#21900",
      "#22377",
      "#19531",
-     "gemini-dense-companion-foveation"
+     "#22399"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -125160,18 +125178,18 @@
     "action": "held",
     "reasons": [
      "held: Will, 2026-11-02: account-broker cluster on hold for redesign (Codex flagged codex-auto-reset.ts over 9 rounds on #15128); do not open or advance",
+     "conflicts with #22399 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in packages/ai/src/auth/health.ts, packages/ai/test/auth-storage-model-usage-health.test.ts",
-     "conflicts with gemini-dense-companion-foveation in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#22399",
      "#19623",
-     "#19700",
-     "gemini-dense-companion-foveation"
+     "#19700"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -125197,23 +125215,6 @@
     ],
     "needs": [],
     "created": "2026-12-01T00:41:52Z"
-   },
-   {
-    "id": "gemini-4-carbon-image-reads",
-    "label": "gemini-4-carbon-image-reads",
-    "number": null,
-    "state": "queued",
-    "area": "catalog",
-    "priority": "P2",
-    "title": "feat(catalog): opt Google AI Ultra Gemini 4 Carbon into snapcompact image reads",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-10T00:53:45Z"
    },
    {
     "id": "observe-stable-ids",
@@ -125467,7 +125468,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
@@ -125486,14 +125487,14 @@
     "title": "fix(coding-agent): price a text-only fallback's archive text, not the failed request's frames, in the fit check",
     "action": "wait",
     "reasons": [
-     "conflicts with gemini-dense-companion-foveation in packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with #22399 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/context-fits-model.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "gemini-dense-companion-foveation"
+     "#22399"
     ],
     "needs": [],
     "created": "2026-10-31T21:07:28Z"
@@ -125646,14 +125647,14 @@
     "title": "refactor(agent,ai): count the anchored delta from the reader's transformed wire messages",
     "action": "wait",
     "reasons": [
-     "conflicts with gemini-dense-companion-foveation in packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with #22399 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "gemini-dense-companion-foveation"
+     "#22399"
     ],
     "needs": [],
     "created": "2026-11-03T01:33:54Z"
@@ -125668,16 +125669,16 @@
     "title": "feat(coding-agent): record what triggered each compaction",
     "action": "wait",
     "reasons": [
+     "conflicts with #22399 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19623 in packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with gemini-dense-companion-foveation in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/agent/src/compaction/messages.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-context.ts, packages/coding-agent/src/session/session-entries.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts, packages/tui/src/chat/compaction-summary-message.ts, packages/tui/test/compaction-divider.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19623",
-     "gemini-dense-companion-foveation"
+     "#22399",
+     "#19623"
     ],
     "needs": [],
     "created": "2026-10-20T23:41:41Z"
@@ -125774,14 +125775,14 @@
     "title": "feat(catalog,coding-agent): token-count framing policy in KDL",
     "action": "wait",
     "reasons": [
-     "conflicts with gemini-dense-companion-foveation in packages/catalog/src/compat/rules/README.md, packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with #22399 in packages/catalog/src/compat/rules/README.md, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "gemini-dense-companion-foveation"
+     "#22399"
     ],
     "needs": [],
     "created": "2026-11-03T01:24:37Z"
