@@ -124188,12 +124188,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-10T05:22:56.438585Z",
-  "host": "goliath",
+  "at": "2026-12-10T05:24:25.236259Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 0,
-   "left": 8
+   "used": 2,
+   "left": 6
   },
   "rows": [
    {
@@ -124405,6 +124405,23 @@
     "created": "2026-12-04T03:40:19Z"
    },
    {
+    "id": "gemini-dense-companion-foveation",
+    "label": "#22399",
+    "number": 22399,
+    "state": "open",
+    "area": "catalog",
+    "priority": "P2",
+    "title": "fix(catalog,snapcompact): stop foveating 2048px Gemini archives into 8on16-bw",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-10T01:01:28Z"
+   },
+   {
     "id": "gemini-flash-lite-text-archive",
     "label": "#22400",
     "number": 22400,
@@ -124526,6 +124543,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-01T03:30:30Z"
+   },
+   {
+    "id": "gemini-4-carbon-image-reads",
+    "label": "#22401",
+    "number": 22401,
+    "state": "open",
+    "area": "catalog",
+    "priority": "P2",
+    "title": "feat(catalog): opt Google AI Ultra Gemini 4 Carbon into snapcompact image reads",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-10T01:04:11Z"
    },
    {
     "id": "gemini-4-hydrogen-1568",
@@ -124989,6 +125023,7 @@
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #22377 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
+     "conflicts with #22399 in packages/coding-agent/src/session/session-maintenance.ts",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -124998,7 +125033,8 @@
     "blocked_by": [
      "#21900",
      "#22377",
-     "#19531"
+     "#19531",
+     "#22399"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -125118,6 +125154,7 @@
     "action": "held",
     "reasons": [
      "held: Will, 2026-11-02: account-broker cluster on hold for redesign (Codex flagged codex-auto-reset.ts over 9 rounds on #15128); do not open or advance",
+     "conflicts with #22399 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in packages/ai/src/auth/health.ts, packages/ai/test/auth-storage-model-usage-health.test.ts",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
@@ -125126,6 +125163,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#22399",
      "#19623",
      "#19700"
     ],
@@ -125406,7 +125444,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
@@ -125425,12 +125463,15 @@
     "title": "fix(coding-agent): price a text-only fallback's archive text, not the failed request's frames, in the fit check",
     "action": "wait",
     "reasons": [
+     "conflicts with #22399 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/context-fits-model.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "#22399"
+    ],
     "needs": [],
     "created": "2026-10-31T21:07:28Z"
    },
@@ -125582,12 +125623,15 @@
     "title": "refactor(agent,ai): count the anchored delta from the reader's transformed wire messages",
     "action": "wait",
     "reasons": [
+     "conflicts with #22399 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "#22399"
+    ],
     "needs": [],
     "created": "2026-11-03T01:33:54Z"
    },
@@ -125601,6 +125645,7 @@
     "title": "feat(coding-agent): record what triggered each compaction",
     "action": "wait",
     "reasons": [
+     "conflicts with #22399 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19623 in packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with main in packages/agent/src/compaction/messages.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-context.ts, packages/coding-agent/src/session/session-entries.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts, packages/tui/src/chat/compaction-summary-message.ts, packages/tui/test/compaction-divider.test.ts"
     ],
@@ -125608,6 +125653,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#22399",
      "#19623"
     ],
     "needs": [],
@@ -125705,29 +125751,24 @@
     "title": "feat(catalog,coding-agent): token-count framing policy in KDL",
     "action": "wait",
     "reasons": [
+     "conflicts with #22399 in packages/catalog/src/compat/rules/README.md, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #22400 in packages/catalog/src/compat/rules/README.md",
+     "conflicts with #22401 in packages/catalog/src/compat/rules/README.md",
      "conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22400"
+     "#22399",
+     "#22400",
+     "#22401"
     ],
     "needs": [],
     "created": "2026-11-03T01:24:37Z"
    }
   ],
-  "drafts": [
-   {
-    "label": "#22401",
-    "created": "2026-12-10T01:04:11Z"
-   },
-   {
-    "label": "#22399",
-    "created": "2026-12-10T01:01:28Z"
-   }
-  ],
+  "drafts": [],
   "parked": [
    {
     "label": "#16611",
