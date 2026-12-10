@@ -113938,7 +113938,7 @@
    "area": "other",
    "priority": "P1",
    "needs": [],
-   "base": "24b3ba19ef3464ec8b2f51427357a583cbccea3a",
+   "base": "6db4edd21a3df136a0609e4f59028674f1f761f3",
    "body": "bodies/snapcompact-unicode-cmap.md",
    "state": "open",
    "pr": 22390,
@@ -113946,7 +113946,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-unicode-cmap",
    "host": "MacBook-Pro",
    "added": "2026-12-09T23:38:08Z",
-   "updated": "2026-12-09T23:43:20Z",
+   "updated": "2026-12-10T17:19:14Z",
    "note": "",
    "built": [
     {
@@ -113987,7 +113987,8 @@
     }
    ],
    "opened": "2026-12-09T23:42:59Z",
-   "readied": "2026-12-09T23:43:20Z"
+   "readied": "2026-12-09T23:43:20Z",
+   "advanced": "2026-12-10T17:19:14Z"
   },
   {
    "id": "gemini-flash-lite-text-archive",
