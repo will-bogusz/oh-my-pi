@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-10
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-10 04:21Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 19, stacked 10, held 20, parked 1, open PRs 21; merged 462, closed 51
+**Counts:** openable now 2, conflict-held 19, stacked 10, held 20, parked 1, open PRs 20; merged 462, closed 52
 
 ## Openable now (2)
 
@@ -83,7 +83,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-10
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 22d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (21)
+## Open PRs (20)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -98,7 +98,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-10
 | [#21661](https://github.com/can1357/oh-my-pi/pull/21661) | frame-url-substring | fix(coding-agent): find a browser frame by part of its URL | browser | P2 | 6d | rebase | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/frame-url-substring) |
 | [#21675](https://github.com/can1357/oh-my-pi/pull/21675) | text-selector-rendered | fix(coding-agent): match browser text/ selectors ignoring case and whitespace when the exact text matches nothing | browser | P2 | 6d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-rendered) |
 | [#21724](https://github.com/can1357/oh-my-pi/pull/21724) | hidden-control-names-label | fix(browser): name the label of a hidden checkbox or radio when its click times out | browser | P1 | 5d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/hidden-control-names-label) |
-| [#21880](https://github.com/can1357/oh-my-pi/pull/21880) | snapcompact-neon-1568 | fix(catalog): give Gemini 4 Neon on Devin 1568px snapcompact frames | snapcompact | P2 | 4d | rebase; accepted pair with #22399 | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-neon-1568) |
 | [#21900](https://github.com/can1357/oh-my-pi/pull/21900) | win-wpf-click | fix(natives): click WPF buttons behind other windows through their default action | computer | P1 | 4d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-click) |
 | [#21921](https://github.com/can1357/oh-my-pi/pull/21921) | subagent-list-reread | fix(coding-agent): stop re-reading the whole session file after each subagent finishes | other | P1 | 4d | rebase | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/subagent-list-reread) |
 | [#22377](https://github.com/can1357/oh-my-pi/pull/22377) | wpf-mixed-axis-fallback | fix(natives): leave a mixed WPF scroll with an unserved axis to the real wheel | computer | P1 | 8h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wpf-mixed-axis-fallback) |
