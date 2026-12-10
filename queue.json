@@ -114221,7 +114221,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gemini-dense-companion-foveation",
    "host": "MacBook-Pro",
    "added": "2026-12-10T00:53:53Z",
-   "updated": "2026-12-10T01:01:29Z",
+   "updated": "2026-12-10T01:01:51Z",
    "note": "",
    "built": [
     {
@@ -114315,7 +114315,8 @@
      "tree": "dd0c1f2dfa40007318f657db0c65139bfe33afaf"
     }
    ],
-   "opened": "2026-12-10T01:01:29Z"
+   "opened": "2026-12-10T01:01:29Z",
+   "readied": "2026-12-10T01:01:51Z"
   },
   {
    "id": "gemini-4-hydrogen-1568",
