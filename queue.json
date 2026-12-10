@@ -113880,13 +113880,13 @@
    "needs": [],
    "base": "24b3ba19ef3464ec8b2f51427357a583cbccea3a",
    "body": "bodies/google-ai-ultra-image-budgets.md",
-   "state": "open",
+   "state": "merged",
    "pr": 22388,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/google-ai-ultra-image-budgets",
    "host": "MacBook-Pro",
    "added": "2026-12-09T23:05:39Z",
-   "updated": "2026-12-09T23:14:34Z",
+   "updated": "2026-12-10T12:30:47Z",
    "note": "",
    "built": [
     {
@@ -113928,7 +113928,8 @@
    ],
    "opened": "2026-12-09T23:09:52Z",
    "readied": "2026-12-09T23:10:18Z",
-   "advanced": "2026-12-09T23:14:34Z"
+   "advanced": "2026-12-09T23:14:34Z",
+   "merged_by": "pr"
   },
   {
    "id": "snapcompact-unicode-cmap",
