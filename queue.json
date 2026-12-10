@@ -113995,13 +113995,13 @@
    "needs": [],
    "base": "925afcc8399fe7db2284d2ce112f32222ffee0e3",
    "body": "bodies/gemini-flash-lite-text-archive.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 22400,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gemini-flash-lite-text-archive",
    "host": "MacBook-Pro",
    "added": "2026-12-10T00:53:37Z",
-   "updated": "2026-12-10T01:00:23Z",
+   "updated": "2026-12-10T01:02:50Z",
    "note": "",
    "built": [
     {
@@ -114094,7 +114094,8 @@
      "host": "MacBook-Pro",
      "tree": "dd0c1f2dfa40007318f657db0c65139bfe33afaf"
     }
-   ]
+   ],
+   "opened": "2026-12-10T01:02:50Z"
   },
   {
    "id": "gemini-4-carbon-image-reads",
