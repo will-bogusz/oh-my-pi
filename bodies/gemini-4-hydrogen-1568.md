@@ -36,8 +36,8 @@ Related: #22388
 
 ## Testing
 
-- `bun test packages/snapcompact/test/snapcompact.test.ts -t "Gemini 4 Hydrogen"`: Hydrogen resolves to 1568px across Google AI Ultra, Antigravity CLI, Google, Devin effort UIDs, and OpenRouter (failing on the parent branch, which gave 2048px); `gemini-4-hydrogen-us/gemini-4-neon` and `acme-hydrogen/gemini-4-neon` stay 2048px; overflowing Hydrogen archives render `196×71` + `196×98` at default 1568px and `256×93` only under an explicit `8on22-bw@2048` override.
-- `bun run gen:compat`, `bun check`, and `bun test packages/catalog/test/ packages/snapcompact/test/snapcompact.test.ts packages/coding-agent/test/agent-session-snapcompact-reader.test.ts` (2,047 passed, 0 failed).
+- `bun test packages/snapcompact/test/snapcompact.test.ts -t "Gemini 4 Hydrogen"`: Hydrogen resolves to 1568px across Google AI Ultra, Antigravity CLI, Google, Devin effort UIDs, and OpenRouter (fails on `main`, which gives 2048px); `gemini-4-hydrogen-us/gemini-4-neon` and `acme-hydrogen/gemini-4-neon` stay 2048px; overflowing Hydrogen archives render `196×71` + `196×98` at default 1568px and `256×93` only under an explicit `8on22-bw@2048` override.
+- `bun run gen:compat`, `bun check`, and `bun test packages/catalog/test/ packages/snapcompact/test/snapcompact.test.ts packages/coding-agent/test/agent-session-snapcompact-reader.test.ts` (2,066 passed, 0 failed).
 
 ---
 
