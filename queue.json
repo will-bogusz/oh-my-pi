@@ -97187,7 +97187,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/factory-droid-1100-pin",
    "host": "MacBook-Pro",
    "added": "2026-11-13T17:35:36Z",
-   "updated": "2026-12-10T01:00:23Z",
+   "updated": "2026-12-11T13:45:23Z",
    "note": "",
    "built": [
     {
@@ -97411,16 +97411,6 @@
      "tree": "c2a3127bf88529c6aa47339e20858518c40aa4da"
     },
     {
-     "with": "#21881",
-     "code": "2ce01c8d9d3dfcc120b3ef5dbca0d7384e45e2c5",
-     "with_code": "b12a45c4155658adc8c678f3407305877e23c97b",
-     "tip": "3336d0c48fe7e24ff937dcba4743738472ed1c1f",
-     "with_tip": "b0d2ae67d14f5795a45841f6aa9d115fd2815d02",
-     "at": "2026-12-10T01:00:23Z",
-     "host": "MacBook-Pro",
-     "tree": "dd0c1f2dfa40007318f657db0c65139bfe33afaf"
-    },
-    {
      "with": "#22388",
      "code": "2ce01c8d9d3dfcc120b3ef5dbca0d7384e45e2c5",
      "with_code": "bce8ccf47b0bc71e06b0a1f18ff1f75291f8d966",
@@ -97459,6 +97449,26 @@
      "at": "2026-12-10T01:00:23Z",
      "host": "MacBook-Pro",
      "tree": "dd0c1f2dfa40007318f657db0c65139bfe33afaf"
+    },
+    {
+     "with": "#21881",
+     "code": "2ce01c8d9d3dfcc120b3ef5dbca0d7384e45e2c5",
+     "with_code": "098d59b4c41434a4d395596ed08cb571300d0946",
+     "tip": "3336d0c48fe7e24ff937dcba4743738472ed1c1f",
+     "with_tip": "e5ec12d2be9149bb4b80c983c02bfc5b8e82c429",
+     "at": "2026-12-11T13:45:23Z",
+     "host": "MacBook-Pro",
+     "tree": "cb70711d8131811f0c4e9a1f87efd30f1f1cf723"
+    },
+    {
+     "with": "gemini-4-hydrogen-1568",
+     "code": "2ce01c8d9d3dfcc120b3ef5dbca0d7384e45e2c5",
+     "with_code": "23de265326ddbbc8f758f02614c62de2a3acea4f",
+     "tip": "3336d0c48fe7e24ff937dcba4743738472ed1c1f",
+     "with_tip": "40f6e21db281e2f6a2ac5fcd1b347ed3f0a20b16",
+     "at": "2026-12-11T13:45:23Z",
+     "host": "MacBook-Pro",
+     "tree": "cb70711d8131811f0c4e9a1f87efd30f1f1cf723"
     }
    ]
   },
@@ -109662,7 +109672,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/devin-flash-promo-card-drop",
    "host": "MacBook-Pro",
    "added": "2026-11-30T21:19:07Z",
-   "updated": "2026-12-10T01:00:23Z",
+   "updated": "2026-12-11T13:45:23Z",
    "note": "",
    "built": [
     {
@@ -109684,16 +109694,6 @@
      "at": "2026-12-02T21:58:49Z",
      "host": "MacBook-Pro",
      "tree": "c2a3127bf88529c6aa47339e20858518c40aa4da"
-    },
-    {
-     "with": "#21881",
-     "code": "cf9fa5913068ef33fee41107be447a50bcfeed61",
-     "with_code": "b12a45c4155658adc8c678f3407305877e23c97b",
-     "tip": "a1f5b336d26615b8f56a422ae94c757d6285d721",
-     "with_tip": "b0d2ae67d14f5795a45841f6aa9d115fd2815d02",
-     "at": "2026-12-10T01:00:23Z",
-     "host": "MacBook-Pro",
-     "tree": "dd0c1f2dfa40007318f657db0c65139bfe33afaf"
     },
     {
      "with": "#22388",
@@ -109734,6 +109734,26 @@
      "at": "2026-12-10T01:00:23Z",
      "host": "MacBook-Pro",
      "tree": "dd0c1f2dfa40007318f657db0c65139bfe33afaf"
+    },
+    {
+     "with": "#21881",
+     "code": "cf9fa5913068ef33fee41107be447a50bcfeed61",
+     "with_code": "098d59b4c41434a4d395596ed08cb571300d0946",
+     "tip": "a1f5b336d26615b8f56a422ae94c757d6285d721",
+     "with_tip": "e5ec12d2be9149bb4b80c983c02bfc5b8e82c429",
+     "at": "2026-12-11T13:45:23Z",
+     "host": "MacBook-Pro",
+     "tree": "cb70711d8131811f0c4e9a1f87efd30f1f1cf723"
+    },
+    {
+     "with": "gemini-4-hydrogen-1568",
+     "code": "cf9fa5913068ef33fee41107be447a50bcfeed61",
+     "with_code": "23de265326ddbbc8f758f02614c62de2a3acea4f",
+     "tip": "a1f5b336d26615b8f56a422ae94c757d6285d721",
+     "with_tip": "40f6e21db281e2f6a2ac5fcd1b347ed3f0a20b16",
+     "at": "2026-12-11T13:45:23Z",
+     "host": "MacBook-Pro",
+     "tree": "cb70711d8131811f0c4e9a1f87efd30f1f1cf723"
     }
    ]
   },
@@ -114434,9 +114454,41 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gemini-4-hydrogen-1568",
    "host": "MacBook-Pro",
    "added": "2026-12-10T00:54:01Z",
-   "updated": "2026-12-11T13:40:55Z",
+   "updated": "2026-12-11T13:45:23Z",
    "note": "",
-   "advanced": "2026-12-11T13:40:55Z"
+   "advanced": "2026-12-11T13:40:55Z",
+   "built": [
+    {
+     "with": "#21881",
+     "code": "23de265326ddbbc8f758f02614c62de2a3acea4f",
+     "with_code": "098d59b4c41434a4d395596ed08cb571300d0946",
+     "tip": "40f6e21db281e2f6a2ac5fcd1b347ed3f0a20b16",
+     "with_tip": "e5ec12d2be9149bb4b80c983c02bfc5b8e82c429",
+     "at": "2026-12-11T13:45:23Z",
+     "host": "MacBook-Pro",
+     "tree": "cb70711d8131811f0c4e9a1f87efd30f1f1cf723"
+    },
+    {
+     "with": "devin-flash-promo-card-drop",
+     "code": "23de265326ddbbc8f758f02614c62de2a3acea4f",
+     "with_code": "cf9fa5913068ef33fee41107be447a50bcfeed61",
+     "tip": "40f6e21db281e2f6a2ac5fcd1b347ed3f0a20b16",
+     "with_tip": "a1f5b336d26615b8f56a422ae94c757d6285d721",
+     "at": "2026-12-11T13:45:23Z",
+     "host": "MacBook-Pro",
+     "tree": "cb70711d8131811f0c4e9a1f87efd30f1f1cf723"
+    },
+    {
+     "with": "factory-droid-1100-pin",
+     "code": "23de265326ddbbc8f758f02614c62de2a3acea4f",
+     "with_code": "2ce01c8d9d3dfcc120b3ef5dbca0d7384e45e2c5",
+     "tip": "40f6e21db281e2f6a2ac5fcd1b347ed3f0a20b16",
+     "with_tip": "3336d0c48fe7e24ff937dcba4743738472ed1c1f",
+     "at": "2026-12-11T13:45:23Z",
+     "host": "MacBook-Pro",
+     "tree": "cb70711d8131811f0c4e9a1f87efd30f1f1cf723"
+    }
+   ]
   }
  ],
  "watch": {
