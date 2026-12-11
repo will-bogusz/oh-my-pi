@@ -114439,7 +114439,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-11T03:21:11Z",
+  "checked": "2026-12-11T04:21:52Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -114561,34 +114561,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-04T04:02:34Z",
-    "kind": "unopenable",
-    "id": "eval-log-visible",
-    "title": "fix(coding-agent): show a cell's log() lines in eval results",
-    "why": "opened as #21678"
-   },
-   {
-    "at": "2026-12-04T04:02:34Z",
-    "kind": "unopenable",
-    "id": "tab-name-other-agent",
-    "title": "fix(browser): refuse opening a tab name another agent holds",
-    "why": "opened as #21676"
-   },
-   {
-    "at": "2026-12-04T04:02:34Z",
-    "kind": "unopenable",
-    "id": "text-selector-rendered",
-    "title": "fix(coding-agent): match browser text/ selectors ignoring case and whitespace when the exact text matches nothing",
-    "why": "opened as #21675"
-   },
-   {
-    "at": "2026-12-04T04:02:34Z",
-    "kind": "unopenable",
-    "id": "computer-doc-ids-scroll-press",
-    "title": "docs(coding-agent): say computer window ids are strings",
-    "why": "opened as #21677"
-   },
    {
     "at": "2026-12-04T08:07:37Z",
     "kind": "openable",
@@ -124092,7 +124064,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-11T03:21:12.265952Z",
+  "at": "2026-12-11T04:21:52.860388Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
