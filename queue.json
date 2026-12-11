@@ -124246,7 +124246,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-10T23:47:15.532602Z",
+  "at": "2026-12-11T00:17:49.415511Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -125043,7 +125043,8 @@
     "title": "feat(coding-agent): send the computer guide with the first computer call",
     "action": "held",
     "reasons": [
-     "held: Main, 2026-12-05: not opened. (1) The September case (a wasted first step reading the doc) is gone, since main inlines the guide; what is left is a token trade. (2) Arm B: without a new model-facing line the first call fails 9/10 on Haiku, so the description carries load, and the fix rests on one sentence sampled on one model at n=10. (3) Cost goes the wrong way for sessions that use the tool (~1.5x on a short desktop task: a cache write per conversation vs a shared cached prefix); the saving for sessions that never call computer is cache-read tokens. (4) A default change with a Breaking line and a P2 forecast is the shape that waits. Reopen only if a maintainer moves the computer guide to the first-call channel or asks for it, then with Sol and Gemini samples and the post-review fixes re-reviewed. A/B: ~/tmp/oh-my-pi/queuesixtyfive/GuideFirstUse/ab/RESULTS.md"
+     "held: Main, 2026-12-05: not opened. (1) The September case (a wasted first step reading the doc) is gone, since main inlines the guide; what is left is a token trade. (2) Arm B: without a new model-facing line the first call fails 9/10 on Haiku, so the description carries load, and the fix rests on one sentence sampled on one model at n=10. (3) Cost goes the wrong way for sessions that use the tool (~1.5x on a short desktop task: a cache write per conversation vs a shared cached prefix); the saving for sessions that never call computer is cache-read tokens. (4) A default change with a Breaking line and a P2 forecast is the shape that waits. Reopen only if a maintainer moves the computer guide to the first-call channel or asks for it, then with Sol and Gemini samples and the post-review fixes re-reviewed. A/B: ~/tmp/oh-my-pi/queuesixtyfive/GuideFirstUse/ab/RESULTS.md",
+     "conflicts with main in packages/coding-agent/src/tools/eval-doc-topics.ts, packages/coding-agent/src/tools/eval.ts"
     ],
     "note": "",
     "over": [],
