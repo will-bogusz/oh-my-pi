@@ -114442,7 +114442,7 @@
    "branch": "will/gemini-4-hydrogen-1568",
    "title": "fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen",
    "area": "catalog",
-   "priority": "P1",
+   "priority": "P2",
    "needs": [
     "gemini-dense-companion-foveation"
    ],
@@ -114454,7 +114454,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gemini-4-hydrogen-1568",
    "host": "MacBook-Pro",
    "added": "2026-12-10T00:54:01Z",
-   "updated": "2026-12-11T13:52:15Z",
+   "updated": "2026-12-11T14:03:36Z",
    "note": "",
    "advanced": "2026-12-11T13:52:15Z",
    "built": [
