@@ -124020,7 +124020,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-11T13:32:08.063069Z",
+  "at": "2026-12-11T13:32:54.862340Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -124142,10 +124142,8 @@
     "area": "computer",
     "priority": "P1",
     "title": "fix(natives): leave a mixed WPF scroll with an unserved axis to the real wheel",
-    "action": "close",
-    "reasons": [
-     "its commits are already on main"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "",
     "over": [],
     "paired": [],
@@ -124161,10 +124159,8 @@
     "area": "other",
     "priority": "P1",
     "title": "fix(natives): look up snapcompact glyphs from Unicode cmap subtables only",
-    "action": "close",
-    "reasons": [
-     "its commits are already on main"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "",
     "over": [],
     "paired": [],
@@ -124233,10 +124229,8 @@
     "area": "other",
     "priority": "P2",
     "title": "fix(catalog,snapcompact): stop foveating 2048px Gemini archives into 8on16-bw",
-    "action": "close",
-    "reasons": [
-     "its commits are already on main"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "",
     "over": [],
     "paired": [],
@@ -124252,10 +124246,8 @@
     "area": "other",
     "priority": "P2",
     "title": "fix(catalog): give Gemini 3.5 Flash-Lite its snapcompact archive as text",
-    "action": "close",
-    "reasons": [
-     "its commits are already on main"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "",
     "over": [],
     "paired": [],
@@ -124377,9 +124369,9 @@
     "area": "catalog",
     "priority": "P2",
     "title": "feat(catalog): opt Google AI Ultra Gemini 4 Carbon into snapcompact image reads",
-    "action": "close",
+    "action": "rebase",
     "reasons": [
-     "its commits are already on main"
+     "conflicts with main in packages/snapcompact/src/snapcompact.ts"
     ],
     "note": "",
     "over": [],
@@ -125546,12 +125538,15 @@
     "title": "feat(catalog,coding-agent): token-count framing policy in KDL",
     "action": "wait",
     "reasons": [
+     "conflicts with #22401 in packages/catalog/src/compat/rules/README.md",
      "conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "#22401"
+    ],
     "needs": [],
     "created": "2026-11-03T01:24:37Z"
    }
