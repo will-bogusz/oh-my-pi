@@ -114496,7 +114496,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-11T18:08:12Z",
+  "checked": "2026-12-11T19:09:39Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -114643,79 +114643,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-04T18:51:51Z",
-    "kind": "released",
-    "number": 21677,
-    "title": "docs(coding-agent): say computer window ids are strings",
-    "tag": "v19.4.4"
-   },
-   {
-    "at": "2026-12-04T18:51:51Z",
-    "kind": "released",
-    "number": 21671,
-    "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal",
-    "tag": "v19.4.4"
-   },
-   {
-    "at": "2026-12-04T18:51:51Z",
-    "kind": "released",
-    "number": 21658,
-    "title": "fix(coding-agent): accept an options-only tab.extract argument and refuse unknown formats",
-    "tag": "v19.4.4"
-   },
-   {
-    "at": "2026-12-04T18:51:51Z",
-    "kind": "released",
-    "number": 21655,
-    "title": "fix(natives): open an app by name when its display name hides a direction mark",
-    "tag": "v19.4.4"
-   },
-   {
-    "at": "2026-12-04T18:51:51Z",
-    "kind": "merged",
-    "number": 21666,
-    "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-04T18:51:51Z",
-    "kind": "released",
-    "number": 21666,
-    "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text",
-    "tag": "v19.4.4"
-   },
-   {
-    "at": "2026-12-04T18:51:51Z",
-    "kind": "merged",
-    "number": 21657,
-    "title": "fix(coding-agent): return page text from tab.extract when Readability finds no article",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-04T18:51:51Z",
-    "kind": "released",
-    "number": 21657,
-    "title": "fix(coding-agent): return page text from tab.extract when Readability finds no article",
-    "tag": "v19.4.4"
-   },
-   {
-    "at": "2026-12-04T18:51:51Z",
-    "kind": "merged",
-    "number": 21663,
-    "title": "fix(coding-agent): say why no browser relay was found",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-04T18:51:51Z",
-    "kind": "released",
-    "number": 21663,
-    "title": "fix(coding-agent): say why no browser relay was found",
-    "tag": "v19.4.4"
-   },
    {
     "at": "2026-12-04T21:24:04Z",
     "kind": "openable",
