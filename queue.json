@@ -114496,7 +114496,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-11T21:12:33Z",
+  "checked": "2026-12-11T21:43:14Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -114643,12 +114643,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-04T21:24:04Z",
-    "kind": "openable",
-    "id": "frame-miss-lists-frames",
-    "title": "fix(coding-agent): list the page's frames when tab.frame() finds none"
-   },
    {
     "at": "2026-12-04T21:55:09Z",
     "kind": "unopenable",
@@ -124147,7 +124141,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-11T20:41:37.313991Z",
+  "at": "2026-12-11T21:43:14.638320Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
