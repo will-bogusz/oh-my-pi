@@ -114496,7 +114496,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-11T17:07:15Z",
+  "checked": "2026-12-11T18:08:12Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -114558,38 +114558,7 @@
    }
   },
   "merged_through": "2026-12-11T14:55:10Z",
-  "unreleased": {
-   "22400": {
-    "title": "fix(catalog): give Gemini 3.5 Flash-Lite its snapcompact archive as text",
-    "merge_commit": "31335af533628c833bbdc82295750dc16e8fbc67",
-    "merged_at": "2026-12-11T14:55:09Z"
-   },
-   "22390": {
-    "title": "fix(natives): look up snapcompact glyphs from Unicode cmap subtables only",
-    "merge_commit": "31335af533628c833bbdc82295750dc16e8fbc67",
-    "merged_at": "2026-12-11T14:55:09Z"
-   },
-   "22401": {
-    "title": "feat(catalog): opt Google AI Ultra Gemini 4 Carbon into snapcompact image reads",
-    "merge_commit": "31335af533628c833bbdc82295750dc16e8fbc67",
-    "merged_at": "2026-12-11T14:55:10Z"
-   },
-   "22399": {
-    "title": "fix(catalog,snapcompact): stop foveating 2048px Gemini archives into 8on16-bw",
-    "merge_commit": "31335af533628c833bbdc82295750dc16e8fbc67",
-    "merged_at": "2026-12-11T14:55:10Z"
-   },
-   "22379": {
-    "title": "fix(natives): name the X11 routed pointer apart from the hotplug probe",
-    "merge_commit": "31335af533628c833bbdc82295750dc16e8fbc67",
-    "merged_at": "2026-12-11T14:55:10Z"
-   },
-   "22377": {
-    "title": "fix(natives): leave a mixed WPF scroll with an unserved axis to the real wheel",
-    "merge_commit": "31335af533628c833bbdc82295750dc16e8fbc67",
-    "merged_at": "2026-12-11T14:55:10Z"
-   }
-  },
+  "unreleased": {},
   "ready": [
    19513,
    19531,
@@ -115423,6 +115392,48 @@
     "title": "fix(natives): leave a mixed WPF scroll with an unserved axis to the real wheel",
     "merged_by": "H4vC",
     "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-11T18:08:12Z",
+    "kind": "released",
+    "number": 22400,
+    "title": "fix(catalog): give Gemini 3.5 Flash-Lite its snapcompact archive as text",
+    "tag": "v19.5.1"
+   },
+   {
+    "at": "2026-12-11T18:08:12Z",
+    "kind": "released",
+    "number": 22390,
+    "title": "fix(natives): look up snapcompact glyphs from Unicode cmap subtables only",
+    "tag": "v19.5.1"
+   },
+   {
+    "at": "2026-12-11T18:08:12Z",
+    "kind": "released",
+    "number": 22401,
+    "title": "feat(catalog): opt Google AI Ultra Gemini 4 Carbon into snapcompact image reads",
+    "tag": "v19.5.1"
+   },
+   {
+    "at": "2026-12-11T18:08:12Z",
+    "kind": "released",
+    "number": 22399,
+    "title": "fix(catalog,snapcompact): stop foveating 2048px Gemini archives into 8on16-bw",
+    "tag": "v19.5.1"
+   },
+   {
+    "at": "2026-12-11T18:08:12Z",
+    "kind": "released",
+    "number": 22379,
+    "title": "fix(natives): name the X11 routed pointer apart from the hotplug probe",
+    "tag": "v19.5.1"
+   },
+   {
+    "at": "2026-12-11T18:08:12Z",
+    "kind": "released",
+    "number": 22377,
+    "title": "fix(natives): leave a mixed WPF scroll with an unserved axis to the real wheel",
+    "tag": "v19.5.1"
    }
   ]
  },
