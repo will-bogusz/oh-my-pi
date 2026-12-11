@@ -113809,13 +113809,13 @@
    "needs": [],
    "base": "0a7b644cc724bbedf7273f5e36fa2a56642b037b",
    "body": "bodies/wpf-mixed-axis-fallback.md",
-   "state": "open",
+   "state": "merged",
    "pr": 22377,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/wpf-mixed-axis-fallback",
    "host": "MacBook-Pro",
    "added": "2026-12-09T19:42:22Z",
-   "updated": "2026-12-10T06:43:49Z",
+   "updated": "2026-12-11T15:04:56Z",
    "note": "Follow-up (one line, not in this PR): count a requested axis with a 0 wheel setting as unserved (`unserved |= notches != 0;` in scroll_at_point's per_notch == 0 branch), matching main's all-zero fallback; dropped here because no existing seam lets a test fail without it (wheel_setting reads SPI directly; only a live test changing the session wheel setting could reach it).",
    "built": [
     {
@@ -113839,7 +113839,8 @@
    ],
    "opened": "2026-12-09T20:40:31Z",
    "readied": "2026-12-09T20:40:55Z",
-   "advanced": "2026-12-10T06:43:49Z"
+   "advanced": "2026-12-10T06:43:49Z",
+   "merged_by": "pr"
   },
   {
    "id": "x11-mpx-pointer-identity",
@@ -113850,13 +113851,13 @@
    "needs": [],
    "base": "0a7b644cc724bbedf7273f5e36fa2a56642b037b",
    "body": "bodies/x11-mpx-pointer-identity.md",
-   "state": "open",
+   "state": "merged",
    "pr": 22379,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/x11-mpx-pointer-identity",
    "host": "MacBook-Pro",
    "added": "2026-12-09T20:47:12Z",
-   "updated": "2026-12-10T06:43:33Z",
+   "updated": "2026-12-11T15:04:56Z",
    "note": "Main, 2026-12-09: roboomp nit r4863559104 (InputBusy path: pointer_name still the probe's, so release_pair's wait_unplugged matches nothing) declined, no push. If ever taken as a follow-up, first read whether the routed `pointer` is already dropped when release_pair runs on that path (mpx.rs ~282-314): if still alive, waiting on (pointer_slave, fresh_name) would wait out UNPLUG_TIMEOUT. Moving the name needs a guest rerun of the refusal rows.",
    "built": [
     {
@@ -113889,7 +113890,8 @@
    ],
    "opened": "2026-12-09T20:55:59Z",
    "readied": "2026-12-09T20:56:21Z",
-   "advanced": "2026-12-10T06:42:59Z"
+   "advanced": "2026-12-10T06:42:59Z",
+   "merged_by": "pr"
   },
   {
    "id": "google-ai-ultra-image-budgets",
