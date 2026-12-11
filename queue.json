@@ -114439,7 +114439,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-11T09:59:03Z",
+  "checked": "2026-12-11T10:59:48Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -114501,13 +114501,7 @@
    }
   },
   "merged_through": "2026-12-10T12:18:23Z",
-  "unreleased": {
-   "22388": {
-    "title": "fix(catalog): set Google AI Ultra image budgets and verified image tokenization",
-    "merge_commit": "63830ac5773c6210852d6e80243eb870879734c6",
-    "merged_at": "2026-12-10T12:18:23Z"
-   }
-  },
+  "unreleased": {},
   "ready": [
    19513,
    19531,
@@ -115265,6 +115259,13 @@
     "title": "fix(catalog): set Google AI Ultra image budgets and verified image tokenization",
     "merged_by": "H4vC",
     "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-11T10:59:48Z",
+    "kind": "released",
+    "number": 22388,
+    "title": "fix(catalog): set Google AI Ultra image budgets and verified image tokenization",
+    "tag": "v19.5.0"
    }
   ]
  },
