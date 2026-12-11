@@ -114496,7 +114496,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-11T21:43:14Z",
+  "checked": "2026-12-11T22:14:09Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -114643,13 +114643,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-04T21:55:09Z",
-    "kind": "unopenable",
-    "id": "frame-miss-lists-frames",
-    "title": "fix(coding-agent): list the page's frames when tab.frame() finds none",
-    "why": "opened as #21795"
-   },
    {
     "at": "2026-12-04T23:25:59Z",
     "kind": "merged",
