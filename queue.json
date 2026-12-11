@@ -114439,7 +114439,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-10T23:47:15Z",
+  "checked": "2026-12-11T00:48:11Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -114561,84 +114561,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-04T00:26:52Z",
-    "kind": "openable",
-    "id": "app-name-invisible-chars",
-    "title": "fix(natives): open an app by name when its display name hides a direction mark"
-   },
-   {
-    "at": "2026-12-04T00:26:52Z",
-    "kind": "openable",
-    "id": "click-hidden-control-label",
-    "title": "fix(browser): click hidden checkboxes and radios through their label"
-   },
-   {
-    "at": "2026-12-04T00:26:52Z",
-    "kind": "openable",
-    "id": "extract-form-pages",
-    "title": "fix(coding-agent): return page text from tab.extract when Readability finds no article"
-   },
-   {
-    "at": "2026-12-04T00:26:52Z",
-    "kind": "openable",
-    "id": "extract-options-first",
-    "title": "fix(coding-agent): accept an options-only tab.extract argument and refuse unknown formats"
-   },
-   {
-    "at": "2026-12-04T00:26:52Z",
-    "kind": "openable",
-    "id": "frame-url-substring",
-    "title": "fix(coding-agent): find a browser frame by part of its URL and list frames on a miss"
-   },
-   {
-    "at": "2026-12-04T00:26:52Z",
-    "kind": "openable",
-    "id": "invalid-selector-with-timeout",
-    "title": "fix(browser): refuse an unparseable selector at once when a wait is given a timeout"
-   },
-   {
-    "at": "2026-12-04T00:26:52Z",
-    "kind": "openable",
-    "id": "relay-not-found-says-why",
-    "title": "fix(coding-agent): say why no browser relay was found"
-   },
-   {
-    "at": "2026-12-04T00:26:52Z",
-    "kind": "openable",
-    "id": "request-body-text-types",
-    "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text"
-   },
-   {
-    "at": "2026-12-04T00:26:52Z",
-    "kind": "openable",
-    "id": "screen-sharing-secret-echo",
-    "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal"
-   },
-   {
-    "at": "2026-12-04T00:26:52Z",
-    "kind": "openable",
-    "id": "secure-input-note-once",
-    "title": "fix(coding-agent): say the macOS secure-input note once per change, not on every computer run"
-   },
-   {
-    "at": "2026-12-04T00:26:52Z",
-    "kind": "openable",
-    "id": "tab-name-other-agent",
-    "title": "fix(browser): refuse opening a tab name another agent holds"
-   },
-   {
-    "at": "2026-12-04T00:26:52Z",
-    "kind": "openable",
-    "id": "text-selector-rendered",
-    "title": "fix(coding-agent): match browser text/ selectors ignoring case and whitespace when the exact text matches nothing"
-   },
-   {
-    "at": "2026-12-04T00:26:52Z",
-    "kind": "openable",
-    "id": "computer-doc-ids-scroll-press",
-    "title": "docs(coding-agent): say computer window ids are strings"
-   },
    {
     "at": "2026-12-04T02:30:55Z",
     "kind": "openable",
