@@ -124020,8 +124020,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-11T12:31:45.373667Z",
-  "host": "goliath",
+  "at": "2026-12-11T13:32:08.063069Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -124036,8 +124036,10 @@
     "area": "computer",
     "priority": "P0",
     "title": "fix(natives): name the X11 routed pointer apart from the hotplug probe",
-    "action": "keep",
-    "reasons": [],
+    "action": "close",
+    "reasons": [
+     "its commits are already on main"
+    ],
     "note": "",
     "over": [],
     "paired": [],
@@ -124140,8 +124142,10 @@
     "area": "computer",
     "priority": "P1",
     "title": "fix(natives): leave a mixed WPF scroll with an unserved axis to the real wheel",
-    "action": "keep",
-    "reasons": [],
+    "action": "close",
+    "reasons": [
+     "its commits are already on main"
+    ],
     "note": "",
     "over": [],
     "paired": [],
@@ -124150,15 +124154,17 @@
     "created": "2026-12-09T20:40:29Z"
    },
    {
-    "id": "snapcompact-unicode-cmap",
+    "id": "#22390",
     "label": "#22390",
     "number": 22390,
     "state": "open",
     "area": "other",
     "priority": "P1",
     "title": "fix(natives): look up snapcompact glyphs from Unicode cmap subtables only",
-    "action": "keep",
-    "reasons": [],
+    "action": "close",
+    "reasons": [
+     "its commits are already on main"
+    ],
     "note": "",
     "over": [],
     "paired": [],
@@ -124220,16 +124226,18 @@
     "created": "2026-12-04T03:40:19Z"
    },
    {
-    "id": "gemini-dense-companion-foveation",
+    "id": "#22399",
     "label": "#22399",
     "number": 22399,
     "state": "open",
-    "area": "catalog",
+    "area": "other",
     "priority": "P2",
     "title": "fix(catalog,snapcompact): stop foveating 2048px Gemini archives into 8on16-bw",
-    "action": "keep",
-    "reasons": [],
-    "note": "tests-over: Main, 2026-12-10: three tests, three branches (denseCompanion cutoff, dense shape in renderKey, rule revision in both cache keys across a mid-render rule change); the two cache tests need separate real sessions because one's render would serve the other",
+    "action": "close",
+    "reasons": [
+     "its commits are already on main"
+    ],
+    "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [],
@@ -124237,15 +124245,17 @@
     "created": "2026-12-10T01:01:28Z"
    },
    {
-    "id": "gemini-flash-lite-text-archive",
+    "id": "#22400",
     "label": "#22400",
     "number": 22400,
     "state": "open",
-    "area": "catalog",
+    "area": "other",
     "priority": "P2",
     "title": "fix(catalog): give Gemini 3.5 Flash-Lite its snapcompact archive as text",
-    "action": "keep",
-    "reasons": [],
+    "action": "close",
+    "reasons": [
+     "its commits are already on main"
+    ],
     "note": "",
     "over": [],
     "paired": [],
@@ -124360,15 +124370,17 @@
     "created": "2026-12-01T03:30:30Z"
    },
    {
-    "id": "gemini-4-carbon-image-reads",
+    "id": "#22401",
     "label": "#22401",
     "number": 22401,
     "state": "open",
     "area": "catalog",
     "priority": "P2",
     "title": "feat(catalog): opt Google AI Ultra Gemini 4 Carbon into snapcompact image reads",
-    "action": "keep",
-    "reasons": [],
+    "action": "close",
+    "reasons": [
+     "its commits are already on main"
+    ],
     "note": "",
     "over": [],
     "paired": [],
@@ -124384,20 +124396,13 @@
     "area": "catalog",
     "priority": "P1",
     "title": "fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen",
-    "action": "wait",
-    "reasons": [
-     "needs #22399 (open)",
-     "conflicts with #22399 in packages/snapcompact/test/snapcompact.test.ts"
-    ],
-    "note": "needs #22399 (P2): a fix should not wait on it; restack its own commits onto main without it (git rebase --onto origin/main <#22399's tip> will/gemini-4-hydrogen-1568), then pr-queue set gemini-4-hydrogen-1568 --needs",
+    "action": "open",
+    "reasons": [],
+    "note": "advance first",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#22399"
-    ],
-    "needs": [
-     "gemini-dense-companion-foveation"
-    ],
+    "blocked_by": [],
+    "needs": [],
     "created": "2026-12-10T00:54:01Z"
    },
    {
@@ -124676,7 +124681,6 @@
     "action": "wait",
     "reasons": [
      "conflicts with #21900 in docs/tools/computer.md",
-     "conflicts with #22377 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
@@ -124685,7 +124689,6 @@
     "paired": [],
     "blocked_by": [
      "#21900",
-     "#22377",
      "#19531"
     ],
     "needs": [],
@@ -124818,7 +124821,7 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-12-05: not opened. (1) The September case (a wasted first step reading the doc) is gone, since main inlines the guide; what is left is a token trade. (2) Arm B: without a new model-facing line the first call fails 9/10 on Haiku, so the description carries load, and the fix rests on one sentence sampled on one model at n=10. (3) Cost goes the wrong way for sessions that use the tool (~1.5x on a short desktop task: a cache write per conversation vs a shared cached prefix); the saving for sessions that never call computer is cache-read tokens. (4) A default change with a Breaking line and a P2 forecast is the shape that waits. Reopen only if a maintainer moves the computer guide to the first-call channel or asks for it, then with Sol and Gemini samples and the post-review fixes re-reviewed. A/B: ~/tmp/oh-my-pi/queuesixtyfive/GuideFirstUse/ab/RESULTS.md",
-     "conflicts with main in packages/coding-agent/src/tools/eval-doc-topics.ts, packages/coding-agent/src/tools/eval.ts"
+     "conflicts with main in packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/eval-doc-topics.ts, packages/coding-agent/src/tools/eval.ts"
     ],
     "note": "",
     "over": [],
@@ -124840,9 +124843,7 @@
      "held: Main for InputDiffFix, 2026-11-12: held; the fix round failed two Opus acceptance lines fixed beforehand (Finder steps 1.47x, Automator tokens 1.26x vs main); code branch stays local and unpushed; see note",
      "needs computer-ui-quiet (queued)",
      "conflicts with #21900 in docs/tools/computer.md",
-     "conflicts with #22377 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
-     "conflicts with #22399 in packages/coding-agent/src/session/session-maintenance.ts",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -124851,9 +124852,7 @@
     "paired": [],
     "blocked_by": [
      "#21900",
-     "#22377",
-     "#19531",
-     "#22399"
+     "#19531"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -124872,7 +124871,6 @@
     "reasons": [
      "needs computer-ui-quiet (queued)",
      "conflicts with #21900 in docs/tools/computer.md",
-     "conflicts with #22377 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/natives/src/desktop/mod.rs, docs/tools/computer.md"
@@ -124882,7 +124880,6 @@
     "paired": [],
     "blocked_by": [
      "#21900",
-     "#22377",
      "#19531"
     ],
     "needs": [
@@ -124928,7 +124925,6 @@
     "reasons": [
      "held: Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check | Main 2026-11-12: before it opens, the waiting-key-chord case with the cursor actually drawn (20 trials at a 20 s deadline; CursorDemo's cursor-on arm never drew one, and an early run on the combined tree returned 'Cancelled, input may be partial' 11/11, unexplained), on the polished branch will/desktop-cursor-polish.",
      "conflicts with #21900 in docs/tools/computer.md",
-     "conflicts with #22377 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/cursor.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/capture.rs, crates/natives/src/desktop/macos/cursor.rs, crates/natives/src/desktop/macos/cursor/helper.m, crates/natives/src/desktop/macos/mod.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, docs/settings.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
@@ -124937,7 +124933,6 @@
     "paired": [],
     "blocked_by": [
      "#21900",
-     "#22377",
      "#19531"
     ],
     "needs": [],
@@ -124973,7 +124968,6 @@
     "action": "held",
     "reasons": [
      "held: Will, 2026-11-02: account-broker cluster on hold for redesign (Codex flagged codex-auto-reset.ts over 9 rounds on #15128); do not open or advance",
-     "conflicts with #22399 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in packages/ai/src/auth/health.ts, packages/ai/test/auth-storage-model-usage-health.test.ts",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
@@ -124982,7 +124976,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22399",
      "#19623",
      "#19700"
     ],
@@ -125083,7 +125076,6 @@
     "reasons": [
      "held: Main, 2026-11-12: proposal; opens only after entry A merges and Will has seen the body",
      "conflicts with #21900 in docs/tools/computer.md",
-     "conflicts with #22377 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
@@ -125092,7 +125084,6 @@
     "paired": [],
     "blocked_by": [
      "#21900",
-     "#22377",
      "#19531"
     ],
     "needs": [],
@@ -125263,7 +125254,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
@@ -125282,15 +125273,12 @@
     "title": "fix(coding-agent): price a text-only fallback's archive text, not the failed request's frames, in the fit check",
     "action": "wait",
     "reasons": [
-     "conflicts with #22399 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/context-fits-model.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#22399"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-10-31T21:07:28Z"
    },
@@ -125326,15 +125314,12 @@
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C via win-takeover-settle: needs the \"person input since the takeover started\" veto in its caret loops and a restack on the new restore code (cut C removed activity::check). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "needs win-takeover-settle (queued)",
-     "conflicts with #22377 in crates/natives/src/desktop/win32/mod.rs",
      "its need win-takeover-settle conflicts with main in crates/natives/src/desktop/win32/activity.rs, crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/natives/native/index.d.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#22377"
-    ],
+    "blocked_by": [],
     "needs": [
      "win-takeover-settle"
     ],
@@ -125352,7 +125337,6 @@
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C (f2d071a1915): needs new production code, since the cut removed what it used: it must carry the WM_NULL settle_activation fence and the interruptible bring_forward arrival loop itself, and a \"person input since the takeover started\" veto (on cut C alone only the polled last-input date, pointer moves veto too; activity::check() only with the listener + stop-on-press follow-up). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "conflicts with #21900 in docs/tools/computer.md",
-     "conflicts with #22377 in crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
@@ -125361,7 +125345,6 @@
     "paired": [],
     "blocked_by": [
      "#21900",
-     "#22377",
      "#19531"
     ],
     "needs": [],
@@ -125378,7 +125361,6 @@
     "action": "wait",
     "reasons": [
      "conflicts with #21900 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
-     "conflicts with #22377 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
@@ -125387,7 +125369,6 @@
     "paired": [],
     "blocked_by": [
      "#21900",
-     "#22377",
      "#19531"
     ],
     "needs": [],
@@ -125442,15 +125423,12 @@
     "title": "refactor(agent,ai): count the anchored delta from the reader's transformed wire messages",
     "action": "wait",
     "reasons": [
-     "conflicts with #22399 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#22399"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-11-03T01:33:54Z"
    },
@@ -125464,7 +125442,6 @@
     "title": "feat(coding-agent): record what triggered each compaction",
     "action": "wait",
     "reasons": [
-     "conflicts with #22399 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19623 in packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with main in packages/agent/src/compaction/messages.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-context.ts, packages/coding-agent/src/session/session-entries.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts, packages/tui/src/chat/compaction-summary-message.ts, packages/tui/test/compaction-divider.test.ts"
     ],
@@ -125472,7 +125449,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22399",
      "#19623"
     ],
     "needs": [],
@@ -125570,19 +125546,12 @@
     "title": "feat(catalog,coding-agent): token-count framing policy in KDL",
     "action": "wait",
     "reasons": [
-     "conflicts with #22399 in packages/catalog/src/compat/rules/README.md, packages/coding-agent/src/session/session-maintenance.ts",
-     "conflicts with #22400 in packages/catalog/src/compat/rules/README.md",
-     "conflicts with #22401 in packages/catalog/src/compat/rules/README.md",
      "conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#22399",
-     "#22400",
-     "#22401"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-11-03T01:24:37Z"
    }
