@@ -124209,7 +124209,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-11T17:07:15.552594Z",
+  "at": "2026-12-11T17:37:45.756024Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -125200,7 +125200,7 @@
      "needs token-count-policy (queued), wire-delta-count (queued)",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
-     "its need wire-delta-count conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts",
+     "its need wire-delta-count conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/settings-stream-fn.ts",
      "conflicts with main in packages/agent/test/normalize-tools-prune.test.ts, packages/ai/src/providers/amazon-bedrock.ts, packages/ai/src/providers/anthropic.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/google-gemini-cli.ts, packages/ai/src/providers/google-shared.ts, packages/ai/src/providers/openai-responses.ts, packages/coding-agent/scripts/measure-prompt-tokens.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/context-usage.ts, packages/coding-agent/src/session/context-view.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/test/modes/context-usage.test.ts, packages/coding-agent/test/modes/context-view.test.ts, packages/coding-agent/test/status-line-context-cache.test.ts, packages/tui/src/status-line/component.ts, packages/tui/test/context-usage.test.ts"
     ],
     "note": "",
@@ -125498,7 +125498,7 @@
     "title": "refactor(agent,ai): count the anchored delta from the reader's transformed wire messages",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts"
+     "conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/settings-stream-fn.ts"
     ],
     "note": "",
     "over": [],
