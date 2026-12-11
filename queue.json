@@ -114439,7 +114439,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-11T01:49:03Z",
+  "checked": "2026-12-11T02:50:47Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -114561,75 +114561,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-04T02:30:55Z",
-    "kind": "openable",
-    "id": "eval-log-visible",
-    "title": "fix(coding-agent): show a cell's log() lines in eval results"
-   },
-   {
-    "at": "2026-12-04T02:30:55Z",
-    "kind": "unopenable",
-    "id": "app-name-invisible-chars",
-    "title": "fix(natives): open an app by name when its display name hides a direction mark",
-    "why": "opened as #21655"
-   },
-   {
-    "at": "2026-12-04T02:30:55Z",
-    "kind": "unopenable",
-    "id": "click-hidden-control-label",
-    "title": "fix(browser): click hidden checkboxes and radios through their label",
-    "why": "opened as #21654"
-   },
-   {
-    "at": "2026-12-04T02:30:55Z",
-    "kind": "unopenable",
-    "id": "extract-form-pages",
-    "title": "fix(coding-agent): return page text from tab.extract when Readability finds no article",
-    "why": "opened as #21657"
-   },
-   {
-    "at": "2026-12-04T02:30:55Z",
-    "kind": "unopenable",
-    "id": "extract-options-first",
-    "title": "fix(coding-agent): accept an options-only tab.extract argument and refuse unknown formats",
-    "why": "opened as #21658"
-   },
-   {
-    "at": "2026-12-04T02:30:55Z",
-    "kind": "unopenable",
-    "id": "frame-url-substring",
-    "title": "fix(coding-agent): find a browser frame by part of its URL and list frames on a miss",
-    "why": "opened as #21661"
-   },
-   {
-    "at": "2026-12-04T02:30:55Z",
-    "kind": "unopenable",
-    "id": "invalid-selector-with-timeout",
-    "title": "fix(browser): refuse an unparseable selector at once when a wait is given a timeout",
-    "why": "opened as #21662"
-   },
-   {
-    "at": "2026-12-04T02:30:55Z",
-    "kind": "unopenable",
-    "id": "relay-not-found-says-why",
-    "title": "fix(coding-agent): say why no browser relay was found",
-    "why": "opened as #21663"
-   },
-   {
-    "at": "2026-12-04T02:30:55Z",
-    "kind": "unopenable",
-    "id": "request-body-text-types",
-    "title": "fix(coding-agent): read GraphQL and NDJSON browser response bodies as text",
-    "why": "opened as #21666"
-   },
-   {
-    "at": "2026-12-04T02:30:55Z",
-    "kind": "unopenable",
-    "id": "secure-input-note-once",
-    "title": "fix(coding-agent): say the macOS secure-input note once per change, not on every computer run",
-    "why": "opened as #21667"
-   },
    {
     "at": "2026-12-04T03:01:25Z",
     "kind": "unopenable",
