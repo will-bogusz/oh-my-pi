@@ -114439,7 +114439,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-11T07:25:32Z",
+  "checked": "2026-12-11T08:26:40Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -114561,12 +114561,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-04T08:07:37Z",
-    "kind": "openable",
-    "id": "hidden-control-names-label",
-    "title": "fix(browser): name the label of a hidden checkbox or radio when its click times out"
-   },
    {
     "at": "2026-12-04T08:38:24Z",
     "kind": "unopenable",
@@ -124064,7 +124058,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-11T07:25:32.719898Z",
+  "at": "2026-12-11T08:26:40.820585Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
