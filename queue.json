@@ -114439,7 +114439,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-11T12:01:06Z",
+  "checked": "2026-12-11T13:02:39Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -114555,38 +114555,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-04T12:43:35Z",
-    "kind": "merged",
-    "number": 21677,
-    "title": "docs(coding-agent): say computer window ids are strings",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-04T12:43:35Z",
-    "kind": "merged",
-    "number": 21671,
-    "title": "fix(natives): stop quoting typed characters in the Screen Sharing modifier refusal",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-04T12:43:35Z",
-    "kind": "merged",
-    "number": 21658,
-    "title": "fix(coding-agent): accept an options-only tab.extract argument and refuse unknown formats",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-04T12:43:35Z",
-    "kind": "merged",
-    "number": 21655,
-    "title": "fix(natives): open an app by name when its display name hides a direction mark",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
    {
     "at": "2026-12-04T18:51:51Z",
     "kind": "released",
