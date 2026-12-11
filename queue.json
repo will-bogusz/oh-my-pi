@@ -114426,7 +114426,7 @@
    "needs": [
     "gemini-dense-companion-foveation"
    ],
-   "base": "bfcf9bdde8032ee8c330263be65dce82a0e3c86c",
+   "base": "90af7f9f98e59547a8b1855a32982c2ef8c698cd",
    "body": "bodies/gemini-4-hydrogen-1568.md",
    "state": "queued",
    "pr": null,
@@ -114434,8 +114434,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gemini-4-hydrogen-1568",
    "host": "MacBook-Pro",
    "added": "2026-12-10T00:54:01Z",
-   "updated": "2026-12-10T05:05:35Z",
-   "note": ""
+   "updated": "2026-12-11T13:39:41Z",
+   "note": "",
+   "advanced": "2026-12-11T13:39:41Z"
   }
  ],
  "watch": {
