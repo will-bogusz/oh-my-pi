@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-11
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-11 12:31Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 19, stacked 10, held 20, parked 1, open PRs 18; merged 464, closed 52
+**Counts:** openable now 2, conflict-held 19, stacked 10, held 20, parked 1, open PRs 17; merged 465, closed 52
 
 ## Openable now (2)
 
@@ -83,7 +83,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-11
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 23d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (18)
+## Open PRs (17)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -104,4 +104,3 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-11
 | [#22379](https://github.com/can1357/oh-my-pi/pull/22379) | x11-mpx-pointer-identity | fix(natives): name the X11 routed pointer apart from the hotplug probe | computer | P0 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/x11-mpx-pointer-identity) |
 | [#22400](https://github.com/can1357/oh-my-pi/pull/22400) | gemini-flash-lite-text-archive | fix(catalog): give Gemini 3.5 Flash-Lite its snapcompact archive as text | catalog | P2 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gemini-flash-lite-text-archive) |
 | [#22401](https://github.com/can1357/oh-my-pi/pull/22401) | gemini-4-carbon-image-reads | feat(catalog): opt Google AI Ultra Gemini 4 Carbon into snapcompact image reads | catalog | P2 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gemini-4-carbon-image-reads) |
-| [#22399](https://github.com/can1357/oh-my-pi/pull/22399) | gemini-dense-companion-foveation | fix(catalog,snapcompact): stop foveating 2048px Gemini archives into 8on16-bw | catalog | P2 | 1d | keep; tests-over: Main, 2026-12-10: three tests, three branches (denseCompanion cutoff, dense shape in renderKey, rule revision in both cache keys across a mid-render rule change); the two cache tests need separate real sessions because one's render would serve the other | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gemini-dense-companion-foveation) |
