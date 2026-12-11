@@ -114454,7 +114454,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gemini-4-hydrogen-1568",
    "host": "MacBook-Pro",
    "added": "2026-12-10T00:54:01Z",
-   "updated": "2026-12-11T13:46:14Z",
+   "updated": "2026-12-11T13:46:36Z",
    "note": "",
    "advanced": "2026-12-11T13:40:55Z",
    "built": [
@@ -114489,7 +114489,8 @@
      "tree": "cb70711d8131811f0c4e9a1f87efd30f1f1cf723"
     }
    ],
-   "opened": "2026-12-11T13:46:14Z"
+   "opened": "2026-12-11T13:46:14Z",
+   "readied": "2026-12-11T13:46:36Z"
   }
  ],
  "watch": {
