@@ -113999,14 +113999,14 @@
    "needs": [],
    "base": "a89ca2ae8f5d51afd37fcedef2899ce471602fd4",
    "body": "bodies/gemini-flash-lite-text-archive.md",
-   "state": "open",
+   "state": "merged",
    "pr": 22400,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gemini-flash-lite-text-archive",
    "host": "MacBook-Pro",
    "added": "2026-12-10T00:53:37Z",
-   "updated": "2026-12-10T05:21:35Z",
-   "note": "",
+   "updated": "2026-12-11T13:20:36Z",
+   "note": "Main, 2026-12-11: Brit cherry-picked (-x) this PR's head ee4053bbaad onto main as linear commits ending c242d44e1b3 in his 242-commit integration push (main 90af7f9f98e, 13:13Z); code identical, GitHub leaves the PR open and patch ids differ only in CHANGELOG/rules.json context. Do not rebase or push this branch.",
    "built": [
     {
      "with": "#21724",
