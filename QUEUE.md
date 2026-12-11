@@ -1,9 +1,9 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-11 13:33Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-11 13:34Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-11 13:32Z on MacBook-Pro; groups below are from it, states from the manifest)
+**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-11 13:33Z on goliath; groups below are from it, states from the manifest)
 **Counts:** openable now 3, conflict-held 19, stacked 9, held 20, parked 1, open PRs 19; merged 467, closed 52
 
 ## Openable now (3)
@@ -103,6 +103,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-11
 | [#22377](https://github.com/can1357/oh-my-pi/pull/22377) | wpf-mixed-axis-fallback | fix(natives): leave a mixed WPF scroll with an unserved axis to the real wheel | computer | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wpf-mixed-axis-fallback) |
 | [#22379](https://github.com/can1357/oh-my-pi/pull/22379) | x11-mpx-pointer-identity | fix(natives): name the X11 routed pointer apart from the hotplug probe | computer | P0 | 1d | close | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/x11-mpx-pointer-identity) |
 | [#22390](https://github.com/can1357/oh-my-pi/pull/22390) | #22390 | fix(natives): look up snapcompact glyphs from Unicode cmap subtables only | other | P1 | 1d | keep |  |
-| [#22399](https://github.com/can1357/oh-my-pi/pull/22399) | #22399 | fix(catalog,snapcompact): stop foveating 2048px Gemini archives into 8on16-bw | other | P2 | 1d | keep |  |
-| [#22400](https://github.com/can1357/oh-my-pi/pull/22400) | #22400 | fix(catalog): give Gemini 3.5 Flash-Lite its snapcompact archive as text | other | P2 | 1d | keep |  |
+| [#22399](https://github.com/can1357/oh-my-pi/pull/22399) | #22399 | fix(catalog,snapcompact): stop foveating 2048px Gemini archives into 8on16-bw | catalog | P2 | 1d | keep |  |
+| [#22400](https://github.com/can1357/oh-my-pi/pull/22400) | #22400 | fix(catalog): give Gemini 3.5 Flash-Lite its snapcompact archive as text | catalog | P2 | 1d | keep |  |
 | [#22401](https://github.com/can1357/oh-my-pi/pull/22401) | #22401 | feat(catalog): opt Google AI Ultra Gemini 4 Carbon into snapcompact image reads | catalog | P2 | 1d | rebase |  |

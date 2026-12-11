@@ -114439,10 +114439,14 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-11T13:02:39Z",
+  "checked": "2026-12-11T13:33:11Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
+   "gemini-4-hydrogen-1568": {
+    "since": "2026-12-11T13:33:11Z",
+    "title": "fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen"
+   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -114497,6 +114501,13 @@
     "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes",
     "files": [
      "packages/coding-agent/src/registry/persisted-scan.ts"
+    ]
+   },
+   "#22401": {
+    "since": "2026-12-11T13:33:11Z",
+    "title": "feat(catalog): opt Google AI Ultra Gemini 4 Carbon into snapcompact image reads",
+    "files": [
+     "packages/snapcompact/src/snapcompact.ts"
     ]
    }
   },
@@ -115234,6 +115245,21 @@
     "number": 22388,
     "title": "fix(catalog): set Google AI Ultra image budgets and verified image tokenization",
     "tag": "v19.5.0"
+   },
+   {
+    "at": "2026-12-11T13:33:11Z",
+    "kind": "openable",
+    "id": "gemini-4-hydrogen-1568",
+    "title": "fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen"
+   },
+   {
+    "at": "2026-12-11T13:33:11Z",
+    "kind": "conflict",
+    "label": "#22401",
+    "title": "feat(catalog): opt Google AI Ultra Gemini 4 Carbon into snapcompact image reads",
+    "files": [
+     "packages/snapcompact/src/snapcompact.ts"
+    ]
    }
   ]
  },
@@ -124020,8 +124046,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-11T13:32:54.862340Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-11T13:33:11.803894Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -124226,7 +124252,7 @@
     "label": "#22399",
     "number": 22399,
     "state": "open",
-    "area": "other",
+    "area": "catalog",
     "priority": "P2",
     "title": "fix(catalog,snapcompact): stop foveating 2048px Gemini archives into 8on16-bw",
     "action": "keep",
@@ -124243,7 +124269,7 @@
     "label": "#22400",
     "number": 22400,
     "state": "open",
-    "area": "other",
+    "area": "catalog",
     "priority": "P2",
     "title": "fix(catalog): give Gemini 3.5 Flash-Lite its snapcompact archive as text",
     "action": "keep",
@@ -125246,7 +125272,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
