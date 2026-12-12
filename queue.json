@@ -121463,6 +121463,11 @@
     "sha": "beaf9cd910380f0b7666bdfda2deadebbdf02ae4",
     "at": "2026-12-12T07:39:15Z",
     "host": "goliath"
+   },
+   "windows": {
+    "sha": "beaf9cd910380f0b7666bdfda2deadebbdf02ae4",
+    "at": "2026-12-12T07:41:53Z",
+    "host": "goliath"
    }
   }
  },
