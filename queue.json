@@ -115178,7 +115178,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-12T15:33:26Z",
+  "checked": "2026-12-12T16:35:04Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115239,8 +115239,59 @@
     ]
    }
   },
-  "merged_through": "2026-12-11T14:55:10Z",
-  "unreleased": {},
+  "merged_through": "2026-12-12T16:22:02Z",
+  "unreleased": {
+   "22660": {
+    "title": "fix(natives): refuse Windows native value writes behind a disabled window",
+    "merge_commit": "5dc49b224d1d580265927870f9166ca2031ae1c0",
+    "merged_at": "2026-12-12T16:22:01Z"
+   },
+   "22654": {
+    "title": "fix(natives): refuse a macOS press on a web page's control behind its window's sheet",
+    "merge_commit": "2a4855ea3eb7baba23dad670abde7644cb6ccf63",
+    "merged_at": "2026-12-12T16:22:01Z"
+   },
+   "22658": {
+    "title": "fix(natives): confirm a macOS text write into a field named by its own text",
+    "merge_commit": "82b5841cf80c2d518c6afa711eb3616ec23712ee",
+    "merged_at": "2026-12-12T16:22:02Z"
+   },
+   "22655": {
+    "title": "fix(natives): say when a macOS background drag's outcome was not checked",
+    "merge_commit": "f8181b36e8f57edd49f44b9d941de155a30c1a7d",
+    "merged_at": "2026-12-12T16:22:02Z"
+   },
+   "22653": {
+    "title": "fix(coding-agent): seed omp's profile preferences for a Chromium started from a path",
+    "merge_commit": "4dca90000d986a6f1f54dbfb918852631a70f724",
+    "merged_at": "2026-12-12T16:22:02Z"
+   },
+   "22652": {
+    "title": "fix(coding-agent): print observe() states right after the role",
+    "merge_commit": "9d392edd6609b36a08e23c6e7a28e80cc7ce8c92",
+    "merged_at": "2026-12-12T16:22:02Z"
+   },
+   "22651": {
+    "title": "fix(natives): report where an X11 takeover left the active window",
+    "merge_commit": "e05c70bb541f4bdf2d9d06a61cc04d7a2990f114",
+    "merged_at": "2026-12-12T16:22:02Z"
+   },
+   "22650": {
+    "title": "fix(natives): refuse a Linux press or value write on a control a person could not operate",
+    "merge_commit": "8e1a6226b412407dee76a8a0c5fce07da2f9cbfd",
+    "merged_at": "2026-12-12T16:22:02Z"
+   },
+   "22642": {
+    "title": "fix(catalog): keep more snapcompact history on Codex Astra and Sol",
+    "merge_commit": "15844a1c29292c89bf05c54cef2023f720d9ad9b",
+    "merged_at": "2026-12-12T16:22:02Z"
+   },
+   "22549": {
+    "title": "fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen",
+    "merge_commit": "e2c6ac3108fdad8dbe0fb890ba305fe317e0253d",
+    "merged_at": "2026-12-12T16:22:02Z"
+   }
+  },
   "ready": [
    19513,
    19531,
@@ -115254,17 +115305,7 @@
    21724,
    21881,
    21900,
-   21921,
-   22549,
-   22642,
-   22650,
-   22651,
-   22652,
-   22653,
-   22654,
-   22655,
-   22658,
-   22660
+   21921
   ],
   "post_merge": {
    "18632": {
@@ -115324,6 +115365,66 @@
     "title": "feat(catalog): opt Google AI Ultra Gemini 4 Carbon into snapcompact image reads",
     "merge_commit": "31335af533628c833bbdc82295750dc16e8fbc67",
     "merged_at": "2026-12-11T14:55:10Z",
+    "findings": []
+   },
+   "22549": {
+    "title": "fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen",
+    "merge_commit": "e2c6ac3108fdad8dbe0fb890ba305fe317e0253d",
+    "merged_at": "2026-12-12T16:22:02Z",
+    "findings": []
+   },
+   "22642": {
+    "title": "fix(catalog): keep more snapcompact history on Codex Astra and Sol",
+    "merge_commit": "15844a1c29292c89bf05c54cef2023f720d9ad9b",
+    "merged_at": "2026-12-12T16:22:02Z",
+    "findings": []
+   },
+   "22650": {
+    "title": "fix(natives): refuse a Linux press or value write on a control a person could not operate",
+    "merge_commit": "8e1a6226b412407dee76a8a0c5fce07da2f9cbfd",
+    "merged_at": "2026-12-12T16:22:02Z",
+    "findings": []
+   },
+   "22651": {
+    "title": "fix(natives): report where an X11 takeover left the active window",
+    "merge_commit": "e05c70bb541f4bdf2d9d06a61cc04d7a2990f114",
+    "merged_at": "2026-12-12T16:22:02Z",
+    "findings": []
+   },
+   "22652": {
+    "title": "fix(coding-agent): print observe() states right after the role",
+    "merge_commit": "9d392edd6609b36a08e23c6e7a28e80cc7ce8c92",
+    "merged_at": "2026-12-12T16:22:02Z",
+    "findings": []
+   },
+   "22653": {
+    "title": "fix(coding-agent): seed omp's profile preferences for a Chromium started from a path",
+    "merge_commit": "4dca90000d986a6f1f54dbfb918852631a70f724",
+    "merged_at": "2026-12-12T16:22:02Z",
+    "findings": []
+   },
+   "22654": {
+    "title": "fix(natives): refuse a macOS press on a web page's control behind its window's sheet",
+    "merge_commit": "2a4855ea3eb7baba23dad670abde7644cb6ccf63",
+    "merged_at": "2026-12-12T16:22:01Z",
+    "findings": []
+   },
+   "22655": {
+    "title": "fix(natives): say when a macOS background drag's outcome was not checked",
+    "merge_commit": "f8181b36e8f57edd49f44b9d941de155a30c1a7d",
+    "merged_at": "2026-12-12T16:22:02Z",
+    "findings": []
+   },
+   "22658": {
+    "title": "fix(natives): confirm a macOS text write into a field named by its own text",
+    "merge_commit": "82b5841cf80c2d518c6afa711eb3616ec23712ee",
+    "merged_at": "2026-12-12T16:22:02Z",
+    "findings": []
+   },
+   "22660": {
+    "title": "fix(natives): refuse Windows native value writes behind a disabled window",
+    "merge_commit": "5dc49b224d1d580265927870f9166ca2031ae1c0",
+    "merged_at": "2026-12-12T16:22:01Z",
     "findings": []
    }
   },
@@ -115954,6 +116055,86 @@
     "id": "win-modal-disabled-owner",
     "title": "fix(natives): refuse Windows native value writes behind a disabled window",
     "why": "opened as #22660"
+   },
+   {
+    "at": "2026-12-12T16:35:04Z",
+    "kind": "merged",
+    "number": 22660,
+    "title": "fix(natives): refuse Windows native value writes behind a disabled window",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-12T16:35:04Z",
+    "kind": "merged",
+    "number": 22654,
+    "title": "fix(natives): refuse a macOS press on a web page's control behind its window's sheet",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-12T16:35:04Z",
+    "kind": "merged",
+    "number": 22658,
+    "title": "fix(natives): confirm a macOS text write into a field named by its own text",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-12T16:35:04Z",
+    "kind": "merged",
+    "number": 22655,
+    "title": "fix(natives): say when a macOS background drag's outcome was not checked",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-12T16:35:04Z",
+    "kind": "merged",
+    "number": 22653,
+    "title": "fix(coding-agent): seed omp's profile preferences for a Chromium started from a path",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-12T16:35:04Z",
+    "kind": "merged",
+    "number": 22652,
+    "title": "fix(coding-agent): print observe() states right after the role",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-12T16:35:04Z",
+    "kind": "merged",
+    "number": 22651,
+    "title": "fix(natives): report where an X11 takeover left the active window",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-12T16:35:04Z",
+    "kind": "merged",
+    "number": 22650,
+    "title": "fix(natives): refuse a Linux press or value write on a control a person could not operate",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-12T16:35:04Z",
+    "kind": "merged",
+    "number": 22642,
+    "title": "fix(catalog): keep more snapcompact history on Codex Astra and Sol",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-12T16:35:04Z",
+    "kind": "merged",
+    "number": 22549,
+    "title": "fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
    }
   ]
  },
@@ -122269,8 +122450,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-12T16:25:36.465776Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-12T16:35:05.468253Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -123391,7 +123572,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
