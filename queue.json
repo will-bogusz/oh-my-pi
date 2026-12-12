@@ -108982,7 +108982,7 @@
    "area": "catalog",
    "priority": "P1",
    "needs": [],
-   "base": "a89ca2ae8f5d51afd37fcedef2899ce471602fd4",
+   "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/devin-gemini-image-count-80.md",
    "state": "open",
    "pr": 21881,
@@ -108990,7 +108990,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/devin-gemini-image-count-80",
    "host": "MacBook-Pro",
    "added": "2026-11-20T22:18:48Z",
-   "updated": "2026-12-10T05:22:12Z",
+   "updated": "2026-12-12T07:47:20Z",
    "note": "StackRework, 2026-12-08: rebased onto 9fb37e220c7 (v19.4.9) after a real rules.json + CHANGELOG conflict; head b0d2ae67d14, MERGEABLE. Neither old head was in main or any origin branch. rules.json from main + gen:compat; CHANGELOG entry under Unreleased ### Changed. Tests 2,104 pass; rule reverted fails 2, class-wide 80 fails the Gemini Flash row. Pair with #21880 rebuilt and recorded. Earlier decisions stand: roboomp P1 narrowed (12-05); auth-reroute declined by design per Main (12-05, same as 11-21).",
    "kind": "fix",
    "built": [
@@ -109033,7 +109033,7 @@
    ],
    "opened": "2026-12-05T18:19:09Z",
    "readied": "2026-12-05T18:19:31Z",
-   "advanced": "2026-12-10T05:22:12Z",
+   "advanced": "2026-12-12T07:47:20Z",
    "line_loss_overrides": [
     {
      "at": "2026-12-12T07:47:14Z",
