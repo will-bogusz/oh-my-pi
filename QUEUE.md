@@ -112,4 +112,4 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
-| spawned-profile-prefs | fix(coding-agent): seed omp's profile preferences for a Chromium started from a path | browser |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spawned-profile-prefs) |
+| spawned-profile-prefs | fix(coding-agent): seed omp's profile preferences for a Chromium started from a path | browser | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spawned-profile-prefs) |
