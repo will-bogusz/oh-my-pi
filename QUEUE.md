@@ -3,21 +3,22 @@
 Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12 07:43Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-12 07:24Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 19, stacked 9, held 20, parked 1, open PRs 14, queued since the last plan 2; merged 469, closed 52
+**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-12 07:42Z on MacBook-Pro; groups below are from it, states from the manifest)
+**Counts:** openable now 3, conflict-held 19, stacked 9, held 20, parked 1, open PRs 14, queued since the last plan 1; merged 469, closed 52
 
-## Openable now (2)
+## Openable now (3)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | factory-droid-1100-pin | feat(catalog): identify Factory Droid requests as droid 1.10.0 | factory-droid |  | 28d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-1100-pin) |
 | devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog |  | 11d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
+| observe-long-states | fix(coding-agent): print observe() states right after the role | browser | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/observe-long-states) |
 
 ## Conflict-held (19)
 
 | id | title | area | priority | age | blocked by | branch |
 |---|---|---|---|---|---|---|
-| r2/relay-own-only | fix(browser): attach only the relay tabs omp opened or borrowed | browser | P2 | 59d | [#21661](https://github.com/can1357/oh-my-pi/pull/21661), [#21675](https://github.com/can1357/oh-my-pi/pull/21675), [#19633](https://github.com/can1357/oh-my-pi/pull/19633), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/r2/relay-own-only) |
+| r2/relay-own-only | fix(browser): attach only the relay tabs omp opened or borrowed | browser | P2 | 59d | [#21661](https://github.com/can1357/oh-my-pi/pull/21661), [#21675](https://github.com/can1357/oh-my-pi/pull/21675), [#19633](https://github.com/can1357/oh-my-pi/pull/19633), observe-long-states, main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/r2/relay-own-only) |
 | factory-droid-web-search | feat(coding-agent): search the web through a Factory Droid login (web/factory) | web | P2 | 54d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-web-search) |
 | computer-ui-quiet | fix(computer): wait for the app to finish reacting before the next read or input | computer | P2 | 54d | [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-ui-quiet) |
 | compaction-trigger | feat(coding-agent): record what triggered each compaction | other |  | 52d | [#19623](https://github.com/can1357/oh-my-pi/pull/19623), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/compaction-trigger) |
@@ -101,9 +102,8 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12
 | [#21921](https://github.com/can1357/oh-my-pi/pull/21921) | subagent-list-reread | fix(coding-agent): stop re-reading the whole session file after each subagent finishes | other | P1 | 6d | rebase | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/subagent-list-reread) |
 | [#22549](https://github.com/can1357/oh-my-pi/pull/22549) | gemini-4-hydrogen-1568 | fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen | catalog | P2 | 17h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gemini-4-hydrogen-1568) |
 
-## Queued since the last plan (2)
+## Queued since the last plan (1)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
-| observe-long-states | fix(coding-agent): print observe() states right after the role | browser | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/observe-long-states) |
 | codex-astra-snapcompact | fix(catalog): keep more snapcompact history on Codex Astra and Sol | catalog | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-astra-snapcompact) |
