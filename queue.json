@@ -123840,5 +123840,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "observe-long-states",
+  "token": "878884ce568746b3b6bd247d06112e59",
+  "host": "MacBook-Pro",
+  "at": "2026-12-12T08:34:48Z"
  }
 }
