@@ -114525,8 +114525,64 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/observe-long-states",
    "host": "MacBook-Pro",
    "added": "2026-12-12T07:33:51Z",
-   "updated": "2026-12-12T08:17:58Z",
-   "note": "BrowserNotes 2026-12-12: Aside IDEAS3 #6. Main chose fixed order (states after role). Docs-only textual conflict with queued observe-stable-ids at docs/tools/browser.md:120 (same paragraph; keep both contracts when the second rebases); no code overlap (stable-ids reads .elements/ids, not rendered rows). rank-forecast p1 3/3. Reviews: gpt-6.2-sol needs-changes x2 (round 1 shape replaced by Main's B; round 2 docs overpromise fixed in e4241a69993)."
+   "updated": "2026-12-12T08:29:50Z",
+   "note": "BrowserNotes 2026-12-12: Aside IDEAS3 #6. Main chose fixed order (states after role). Docs-only textual conflict with queued observe-stable-ids at docs/tools/browser.md:120 (same paragraph; keep both contracts when the second rebases); no code overlap (stable-ids reads .elements/ids, not rendered rows). rank-forecast p1 3/3. Reviews: gpt-6.2-sol needs-changes x2 (round 1 shape replaced by Main's B; round 2 docs overpromise fixed in e4241a69993).",
+   "built": [
+    {
+     "with": "#21724",
+     "code": "2c4b5f5bbafc61155156e55663f722610c1e228a",
+     "with_code": "c308284f6de4fc24aeef9f44b83a13c1900ece87",
+     "tip": "e4241a699934bbec517e111d2dc95815cce3f585",
+     "with_tip": "3d7c8bdc716beb1ed6f0135f565b07b7f4c81188",
+     "at": "2026-12-12T08:29:45Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21881",
+     "code": "2c4b5f5bbafc61155156e55663f722610c1e228a",
+     "with_code": "681aff7a3b2b62d8f6129a5dddecd0936f8f51b5",
+     "tip": "e4241a699934bbec517e111d2dc95815cce3f585",
+     "with_tip": "1ab4e0c22af13f88852d37c906defe9bb30dfd76",
+     "at": "2026-12-12T08:29:49Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21675",
+     "code": "2c4b5f5bbafc61155156e55663f722610c1e228a",
+     "with_code": "174e0c9eaad6404026ff9de17dbc867aa4976e85",
+     "tip": "e4241a699934bbec517e111d2dc95815cce3f585",
+     "with_tip": "dc7fb60f8a1b9b00dbccdcf535e2adff990aa3e4",
+     "at": "2026-12-12T08:29:49Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19633",
+     "code": "2c4b5f5bbafc61155156e55663f722610c1e228a",
+     "with_code": "5ee2f781610beefb3e401193acb251ed7b2e1173",
+     "tip": "e4241a699934bbec517e111d2dc95815cce3f585",
+     "with_tip": "dfd7b6a2739d89816bdd502d7c1676250ace6c1b",
+     "at": "2026-12-12T08:29:49Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "spawned-profile-prefs",
+     "code": "2c4b5f5bbafc61155156e55663f722610c1e228a",
+     "with_code": "954900656570454abe09343d348ea3ef9ce272f7",
+     "tip": "e4241a699934bbec517e111d2dc95815cce3f585",
+     "with_tip": "7019ff32c2d204e08443750e4523513c0141bc57",
+     "at": "2026-12-12T08:29:49Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "browser-dialog-notes",
+     "code": "2c4b5f5bbafc61155156e55663f722610c1e228a",
+     "with_code": "69d91af59d49334edfb543e45482355dccbcbf57",
+     "tip": "e4241a699934bbec517e111d2dc95815cce3f585",
+     "with_tip": "feb7fa3d53b7b510f2674f3f931991c4742c81d6",
+     "at": "2026-12-12T08:29:49Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   },
   {
    "id": "codex-astra-snapcompact",
