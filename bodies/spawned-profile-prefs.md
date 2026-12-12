@@ -1,6 +1,6 @@
 ## What
 
-I wanted a Chrome that omp starts from a path to get the same quiet profile as the Chrome omp manages, so a page's `print()` or a sign-in can't stall it.
+I wanted a Chrome that omp starts from a path to get the same profile preferences as the Chrome omp manages, so it meets a page's `print()` or a sign-in the way managed Chrome does.
 
 `browser.open({ app: "/path/to/Google Chrome" })` with no `--user-data-dir` starts that Chrome on omp's own profile for it. Managed and shared launches write two preferences into omp's profiles before Chrome starts: printing off (so `window.print()` returns at once instead of opening a preview that holds the page's script) and password-leak detection off (whose "Change your password" dialog swallows input after a sign-in form). This route never wrote them. It now does, through the same `seedOwnedProfilePreferences` the other launches call, right before the spawn.
 
@@ -16,14 +16,14 @@ Headless Chrome for Testing 157 on this Mac, started through `acquireBrowser({ k
 
 | | Preferences at open | leak detection | printing |
 |---|---|---|---|
-| `main` | absent | Chrome's default (on) | Chrome's default (on) |
+| `main` | absent | not set by omp | not set by omp |
 | this PR | written | `false` | `false` |
 
 ```sh
 bun test packages/coding-agent/test/tools/browser-attach.test.ts
 ```
 
-The new test starts a copy of the Bun binary named `chromium` from a path; as it starts, it posts the Preferences it finds. On omp's own (temporary) profile both values are set, and fail with the `registry.ts` lines reverted; on a caller's `--user-data-dir` its own preferences are unchanged, and fail with the ownership check removed. As in managed launches, the preferences are written before the spawn, so a path that fails to start still leaves them in omp's profile. Not run: Windows and Linux path launches (same code path), and `print()` in a visible browser.
+The new test starts a copy of the Bun binary named `chromium` from a path; as it starts, it posts the Preferences it finds. On omp's own (temporary) profile both values are set, and fail with the `registry.ts` lines reverted; on a caller's `--user-data-dir` its own preferences are unchanged, and fail with the ownership check removed. As in managed launches, the preferences are written before the spawn, so a path that fails to start still leaves them in omp's profile. This measures the Preferences file omp writes, not the setting Chrome applies at runtime. Not run: a `print()` or sign-in in any browser, and Windows and Linux path launches (same code path).
 
 ---
 

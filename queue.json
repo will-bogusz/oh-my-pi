@@ -114678,7 +114678,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/spawned-profile-prefs",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:17:41Z",
-   "updated": "2026-12-12T08:17:50Z",
+   "updated": "2026-12-12T08:20:22Z",
    "note": "BrowserNotes 2026-12-12: Aside IDEAS3 #15. Route reachable (browser.open({app: exe path}) without --user-data-dir). Review gpt-6.2-sol needs-changes @d77ae6a: fixed Windows exe name, surfaced launch failure, mock restore, caller-profile row, docs/body wording; declined --profile-directory (helper seeds Default like managed launches; Limits) and failed-spawn write (managed launch seeds before resolving the executable too). Not re-reviewed after. rank-forecast p0 2/3, p1 1/3. No overlap with browser-dialog-notes/observe-long-states (docs/browser.md different lines).",
    "tests_over_override": {
     "reason": "BrowserNotes, 2026-12-12: two rows, one per path (omp's own profile seeded; a caller's profile untouched, asked for by review); the rest is the stand-in launch both share",
