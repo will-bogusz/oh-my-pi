@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12 09:53Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12 09:56Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 4 of 8 ready events used in the hour before the last plan, 4 left (plan of 2026-12-12 09:47Z on MacBook-Pro; groups below are from it, states from the manifest)
@@ -109,4 +109,4 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12
 | [#22655](https://github.com/can1357/oh-my-pi/pull/22655) | macos-drag-unchecked-note | fix(natives): say when a macOS background drag's outcome was not checked | computer | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-drag-unchecked-note) |
 | [#22653](https://github.com/can1357/oh-my-pi/pull/22653) | spawned-profile-prefs | fix(coding-agent): seed omp's profile preferences for a Chromium started from a path | browser | P1 | 1h | keep; tests-over: BrowserNotes, 2026-12-12: two rows, one per path (omp's own profile seeded; a caller's profile untouched, asked for by review); the rest is the stand-in launch both share | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spawned-profile-prefs) |
 | [#22660](https://github.com/can1357/oh-my-pi/pull/22660) | win-modal-disabled-owner | fix(natives): refuse Windows native value writes behind a disabled window | computer | P0 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-modal-disabled-owner) |
-| [#22658](https://github.com/can1357/oh-my-pi/pull/22658) | macos-self-labelled-write | fix(natives): confirm a macOS text write into a field named by its own text | computer | P1 | 0h | draft | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-self-labelled-write) |
+| [#22658](https://github.com/can1357/oh-my-pi/pull/22658) | macos-self-labelled-write | fix(natives): confirm a macOS text write into a field named by its own text | computer | P1 | 1h | draft | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-self-labelled-write) |
