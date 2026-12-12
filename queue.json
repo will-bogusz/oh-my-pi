@@ -114590,6 +114590,24 @@
     "reason": "Main, 2026-12-12: regression cases for the held old pull, overlapping replies and detached rejection during the final read were requested",
     "at": "2026-12-12T08:01:57Z"
    }
+  },
+  {
+   "id": "atspi-press-disabled",
+   "branch": "will/atspi-press-disabled",
+   "title": "fix(natives): refuse a Linux press or value write on a control a person could not operate",
+   "area": "computer",
+   "priority": "P0",
+   "needs": [],
+   "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
+   "body": "bodies/atspi-press-disabled.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/atspi-press-disabled",
+   "host": "MacBook-Pro",
+   "added": "2026-12-12T08:10:49Z",
+   "updated": "2026-12-12T08:10:49Z",
+   "note": ""
   }
  ],
  "watch": {
