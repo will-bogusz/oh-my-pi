@@ -1,18 +1,17 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12 09:35Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12 09:36Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 8 of 8 ready events used in the hour before the last plan, 0 left (plan of 2026-12-12 09:26Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 3, conflict-held 19, stacked 9, held 21, parked 1, open PRs 22; merged 469, closed 52
+**Counts:** openable now 2, conflict-held 19, stacked 9, held 21, parked 1, open PRs 23; merged 469, closed 52
 
-## Openable now (3)
+## Openable now (2)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | factory-droid-1100-pin | feat(catalog): identify Factory Droid requests as droid 1.10.0 | factory-droid |  | 28d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-1100-pin) |
 | devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog |  | 11d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
-| win-modal-disabled-owner | fix(natives): refuse Windows native value writes behind a disabled window | computer |  | 1h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-modal-disabled-owner) |
 
 ## Conflict-held (19)
 
@@ -84,7 +83,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 24d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (22)
+## Open PRs (23)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -102,11 +101,12 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12
 | [#21900](https://github.com/can1357/oh-my-pi/pull/21900) | win-wpf-click | fix(natives): click WPF buttons behind other windows through their default action | computer | P1 | 6d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-click) |
 | [#21921](https://github.com/can1357/oh-my-pi/pull/21921) | subagent-list-reread | fix(coding-agent): stop re-reading the whole session file after each subagent finishes | other | P1 | 6d | rebase | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/subagent-list-reread) |
 | [#22549](https://github.com/can1357/oh-my-pi/pull/22549) | gemini-4-hydrogen-1568 | fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen | catalog | P2 | 19h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gemini-4-hydrogen-1568) |
-| [#22652](https://github.com/can1357/oh-my-pi/pull/22652) | observe-long-states | fix(coding-agent): print observe() states right after the role | browser | P0 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/observe-long-states) |
+| [#22652](https://github.com/can1357/oh-my-pi/pull/22652) | observe-long-states | fix(coding-agent): print observe() states right after the role | browser | P0 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/observe-long-states) |
 | [#22642](https://github.com/can1357/oh-my-pi/pull/22642) | codex-astra-snapcompact | fix(catalog): keep more snapcompact history on Codex Astra and Sol | catalog | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-astra-snapcompact) |
 | [#22650](https://github.com/can1357/oh-my-pi/pull/22650) | atspi-press-disabled | fix(natives): refuse a Linux press or value write on a control a person could not operate | computer | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-press-disabled) |
 | [#22651](https://github.com/can1357/oh-my-pi/pull/22651) | x11-takeover-focus-return | fix(natives): report where an X11 takeover left the active window | computer | P0 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/x11-takeover-focus-return) |
 | [#22654](https://github.com/can1357/oh-my-pi/pull/22654) | macos-web-sheet-press | fix(natives): refuse a macOS press on a web page's control behind its window's sheet | computer | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-web-sheet-press) |
 | [#22655](https://github.com/can1357/oh-my-pi/pull/22655) | macos-drag-unchecked-note | fix(natives): say when a macOS background drag's outcome was not checked | computer | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-drag-unchecked-note) |
 | [#22653](https://github.com/can1357/oh-my-pi/pull/22653) | spawned-profile-prefs | fix(coding-agent): seed omp's profile preferences for a Chromium started from a path | browser | P1 | 0h | keep; tests-over: BrowserNotes, 2026-12-12: two rows, one per path (omp's own profile seeded; a caller's profile untouched, asked for by review); the rest is the stand-in launch both share | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spawned-profile-prefs) |
+| [#22660](https://github.com/can1357/oh-my-pi/pull/22660) | win-modal-disabled-owner | fix(natives): refuse Windows native value writes behind a disabled window | computer |  | 1h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-modal-disabled-owner) |
 | [#22658](https://github.com/can1357/oh-my-pi/pull/22658) | macos-self-labelled-write | fix(natives): confirm a macOS text write into a field named by its own text | computer | P1 | 0h | draft | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-self-labelled-write) |

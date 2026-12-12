@@ -114994,13 +114994,13 @@
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/win-modal-disabled-owner.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 22660,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-modal-disabled-owner",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:23:12Z",
-   "updated": "2026-12-12T09:18:19Z",
+   "updated": "2026-12-12T09:36:03Z",
    "note": "",
    "built": [
     {
@@ -115075,7 +115075,8 @@
      "at": "2026-12-12T09:18:16Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-12T09:36:03Z"
   },
   {
    "id": "macos-self-labelled-write",
