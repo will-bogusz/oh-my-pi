@@ -32,5 +32,5 @@ GTK 3 and Chromium answer a disabled control's action with success and run nothi
 ## Testing
 
 - `cargo test -p omp-natives --lib desktop::linux::ax` on Linux: 49 pass. `a_press_reaches_only_an_enabled_button_a_person_could_see` fails with either press check removed, or with the `setValue` check removed.
-- Live, goliath, Xvfb with openbox and the AT-SPI bus, X11: GTK 3.24 and GTK 4.14 (PyGObject), Qt 5.15 (PyQt5), Qt 6.4 (PyQt6) and a Chrome 159 page, driven through the native session's `axPerform` and `axSetValue` (what `el.press()` and `el.setValue()` call); `main` (`6db4edd21a3`) and this PR, 10 launches each.
+- Live, Ubuntu 24.04, Xvfb with openbox and the AT-SPI bus, X11: GTK 3.24 and GTK 4.14 (PyGObject), Qt 5.15 (PyQt5), Qt 6.4 (PyQt6) and a Chrome 159 page, driven through the native session's `axPerform` and `axSetValue` (what `el.press()` and `el.setValue()` call); `main` (`6db4edd21a3`) and this PR at `b59d0b3225c` (only formatting and a test changed since), 10 launches each.
 - Not run: Wayland (same AT-SPI code), Electron, Firefox, LibreOffice. `rust-check` on Linux.
