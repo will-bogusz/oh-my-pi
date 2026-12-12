@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12 08:01Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12 08:02Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 1 of 8 ready events used in the hour before the last plan, 7 left (plan of 2026-12-12 07:54Z on goliath; groups below are from it, states from the manifest)
@@ -107,4 +107,4 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
-| browser-dialog-notes | feat(coding-agent): print the browser dialogs omp answers on its own | browser |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-dialog-notes) |
+| browser-dialog-notes | feat(coding-agent): print the browser dialogs omp answers on its own | browser | P2 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-dialog-notes) |
