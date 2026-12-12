@@ -115044,6 +115044,24 @@
      "host": "MacBook-Pro"
     }
    ]
+  },
+  {
+   "id": "macos-self-labelled-write",
+   "branch": "will/macos-self-labelled-write",
+   "title": "fix(natives): confirm a macOS text write into a field named by its own text",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [],
+   "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
+   "body": "bodies/macos-self-labelled-write.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-self-labelled-write",
+   "host": "MacBook-Pro",
+   "added": "2026-12-12T08:40:51Z",
+   "updated": "2026-12-12T08:40:51Z",
+   "note": ""
   }
  ],
  "watch": {
