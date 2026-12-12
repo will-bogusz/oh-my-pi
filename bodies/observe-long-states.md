@@ -32,3 +32,9 @@ bun test packages/coding-agent/test/eval/browser-prelude-facade.test.ts
 A new case prints a short checkbox, a 2,000-character ASCII label and a text area with 210-character CJK name and value at the test session's 256-byte cap, and checks each line starts with its states; it fails with the prelude change reverted. The existing print-form row with states is updated to the new order, and the same test still checks that the observation's JSON is unchanged.
 
 Not run: WebKit and Tern observations go through the same printer and were not run separately. Python cells print the observation as a dict, which this does not touch.
+
+---
+
+- [ ] `bun check` passes
+- [x] Tested locally
+- [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
