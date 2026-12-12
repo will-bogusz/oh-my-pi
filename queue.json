@@ -114775,8 +114775,28 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-drag-unchecked-note",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:16:07Z",
-   "updated": "2026-12-12T08:16:07Z",
-   "note": ""
+   "updated": "2026-12-12T08:28:25Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#21900",
+     "code": "37df011bb371b7051cf701a06de2cbfe56966638",
+     "with_code": "b4c6de41a4aafd59c680b7f45ba41485b31ee32c",
+     "tip": "5000253947cd95b88a0b15ed430709f58ca36fd7",
+     "with_tip": "8229c146299e41d32813dd65119dc279da3a6beb",
+     "at": "2026-12-12T08:28:21Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19531",
+     "code": "37df011bb371b7051cf701a06de2cbfe56966638",
+     "with_code": "59e1ceb847f9a90b728c2f308b6d160b43ba1fd2",
+     "tip": "5000253947cd95b88a0b15ed430709f58ca36fd7",
+     "with_tip": "3ca38e3bb91e28bbf39ab51092cc082f015c9298",
+     "at": "2026-12-12T08:28:25Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   },
   {
    "id": "spawned-profile-prefs",
