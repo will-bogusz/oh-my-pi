@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12 07:41Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12 07:43Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-12 07:24Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 19, stacked 9, held 20, parked 1, open PRs 14, queued since the last plan 1; merged 469, closed 52
+**Counts:** openable now 2, conflict-held 19, stacked 9, held 20, parked 1, open PRs 14, queued since the last plan 2; merged 469, closed 52
 
 ## Openable now (2)
 
@@ -101,8 +101,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12
 | [#21921](https://github.com/can1357/oh-my-pi/pull/21921) | subagent-list-reread | fix(coding-agent): stop re-reading the whole session file after each subagent finishes | other | P1 | 6d | rebase | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/subagent-list-reread) |
 | [#22549](https://github.com/can1357/oh-my-pi/pull/22549) | gemini-4-hydrogen-1568 | fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen | catalog | P2 | 17h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gemini-4-hydrogen-1568) |
 
-## Queued since the last plan (1)
+## Queued since the last plan (2)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
 | observe-long-states | fix(coding-agent): print observe() states right after the role | browser | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/observe-long-states) |
+| codex-astra-snapcompact | fix(catalog): keep more snapcompact history on Codex Astra and Sol | catalog | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-astra-snapcompact) |
