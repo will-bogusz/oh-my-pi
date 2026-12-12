@@ -114703,7 +114703,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/atspi-press-disabled",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:10:49Z",
-   "updated": "2026-12-12T08:44:45Z",
+   "updated": "2026-12-12T08:49:49Z",
    "note": "",
    "built": [
     {
@@ -114753,7 +114753,8 @@
     }
    ],
    "opened": "2026-12-12T08:32:01Z",
-   "readied": "2026-12-12T08:32:28Z"
+   "readied": "2026-12-12T08:32:28Z",
+   "advanced": "2026-12-12T08:49:49Z"
   },
   {
    "id": "x11-takeover-focus-return",
