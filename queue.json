@@ -114685,6 +114685,24 @@
     "reason": "BrowserNotes, 2026-12-12: two rows, one per path (omp's own profile seeded; a caller's profile untouched, asked for by review); the rest is the stand-in launch both share",
     "at": "2026-12-12T08:17:46Z"
    }
+  },
+  {
+   "id": "win-modal-disabled-owner",
+   "branch": "will/win-modal-disabled-owner",
+   "title": "fix(natives): refuse Windows native value writes behind a disabled window",
+   "area": "computer",
+   "priority": null,
+   "needs": [],
+   "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
+   "body": "bodies/win-modal-disabled-owner.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-modal-disabled-owner",
+   "host": "MacBook-Pro",
+   "added": "2026-12-12T08:23:12Z",
+   "updated": "2026-12-12T08:23:12Z",
+   "note": ""
   }
  ],
  "watch": {

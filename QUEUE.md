@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12 08:21Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12 08:23Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 1 of 8 ready events used in the hour before the last plan, 7 left (plan of 2026-12-12 08:18Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 8, conflict-held 19, stacked 9, held 21, parked 1, open PRs 15; merged 469, closed 52
+**Counts:** openable now 8, conflict-held 19, stacked 9, held 21, parked 1, open PRs 15, queued since the last plan 1; merged 469, closed 52
 
 ## Openable now (8)
 
@@ -108,3 +108,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12
 | [#21921](https://github.com/can1357/oh-my-pi/pull/21921) | subagent-list-reread | fix(coding-agent): stop re-reading the whole session file after each subagent finishes | other | P1 | 6d | rebase | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/subagent-list-reread) |
 | [#22549](https://github.com/can1357/oh-my-pi/pull/22549) | gemini-4-hydrogen-1568 | fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen | catalog | P2 | 18h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gemini-4-hydrogen-1568) |
 | [#22642](https://github.com/can1357/oh-my-pi/pull/22642) | codex-astra-snapcompact | fix(catalog): keep more snapcompact history on Codex Astra and Sol | catalog | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-astra-snapcompact) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| win-modal-disabled-owner | fix(natives): refuse Windows native value writes behind a disabled window | computer |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-modal-disabled-owner) |
