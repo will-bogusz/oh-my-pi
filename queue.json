@@ -115178,7 +115178,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-12T18:37:40Z",
+  "checked": "2026-12-12T19:07:56Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115429,13 +115429,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-05T18:47:03Z",
-    "kind": "unopenable",
-    "id": "devin-gemini-image-count-80",
-    "title": "fix(catalog): let Gemini on Devin's own host carry 80 images",
-    "why": "opened as #21881"
-   },
    {
     "at": "2026-12-05T19:17:41Z",
     "kind": "openable",
