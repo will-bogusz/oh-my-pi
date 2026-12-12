@@ -114706,13 +114706,37 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-12T07:54:45Z",
+  "checked": "2026-12-12T08:25:27Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
+   "atspi-press-disabled": {
+    "since": "2026-12-12T08:25:27Z",
+    "title": "fix(natives): refuse a Linux press or value write on a control a person could not operate"
+   },
+   "x11-takeover-focus-return": {
+    "since": "2026-12-12T08:25:27Z",
+    "title": "fix(natives): report where an X11 takeover left the active window"
+   },
    "observe-long-states": {
     "since": "2026-12-12T07:54:45Z",
     "title": "fix(coding-agent): print observe() states right after the role"
+   },
+   "spawned-profile-prefs": {
+    "since": "2026-12-12T08:25:27Z",
+    "title": "fix(coding-agent): seed omp's profile preferences for a Chromium started from a path"
+   },
+   "macos-drag-unchecked-note": {
+    "since": "2026-12-12T08:25:27Z",
+    "title": "fix(natives): say when a macOS background drag's outcome was not checked"
+   },
+   "macos-web-sheet-press": {
+    "since": "2026-12-12T08:25:27Z",
+    "title": "fix(natives): refuse a macOS press on a web page's control behind its window's sheet"
+   },
+   "win-modal-disabled-owner": {
+    "since": "2026-12-12T08:25:27Z",
+    "title": "fix(natives): refuse Windows native value writes behind a disabled window"
    },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
@@ -115561,6 +115585,42 @@
     "kind": "openable",
     "id": "observe-long-states",
     "title": "fix(coding-agent): print observe() states right after the role"
+   },
+   {
+    "at": "2026-12-12T08:25:27Z",
+    "kind": "openable",
+    "id": "atspi-press-disabled",
+    "title": "fix(natives): refuse a Linux press or value write on a control a person could not operate"
+   },
+   {
+    "at": "2026-12-12T08:25:27Z",
+    "kind": "openable",
+    "id": "x11-takeover-focus-return",
+    "title": "fix(natives): report where an X11 takeover left the active window"
+   },
+   {
+    "at": "2026-12-12T08:25:27Z",
+    "kind": "openable",
+    "id": "spawned-profile-prefs",
+    "title": "fix(coding-agent): seed omp's profile preferences for a Chromium started from a path"
+   },
+   {
+    "at": "2026-12-12T08:25:27Z",
+    "kind": "openable",
+    "id": "macos-drag-unchecked-note",
+    "title": "fix(natives): say when a macOS background drag's outcome was not checked"
+   },
+   {
+    "at": "2026-12-12T08:25:27Z",
+    "kind": "openable",
+    "id": "macos-web-sheet-press",
+    "title": "fix(natives): refuse a macOS press on a web page's control behind its window's sheet"
+   },
+   {
+    "at": "2026-12-12T08:25:27Z",
+    "kind": "openable",
+    "id": "win-modal-disabled-owner",
+    "title": "fix(natives): refuse Windows native value writes behind a disabled window"
    }
   ]
  },
@@ -121814,8 +121874,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-12T08:23:24.511997Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-12T08:25:28.430310Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 1,
@@ -123117,7 +123177,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
