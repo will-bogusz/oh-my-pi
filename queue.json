@@ -115178,7 +115178,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-12T19:38:26Z",
+  "checked": "2026-12-12T20:08:53Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115429,19 +115429,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-05T19:48:29Z",
-    "kind": "openable",
-    "id": "win-wpf-click",
-    "title": "fix(natives): click WPF controls behind other windows through their default action"
-   },
-   {
-    "at": "2026-12-05T19:48:29Z",
-    "kind": "unopenable",
-    "id": "win-wpf-scroll-cap",
-    "title": "fix(natives): refuse oversized WPF scrolls before sending input",
-    "why": "opened as #21893"
-   },
    {
     "at": "2026-12-05T20:19:05Z",
     "kind": "released",
