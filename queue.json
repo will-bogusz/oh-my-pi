@@ -122269,65 +122269,14 @@
   }
  },
  "plan": {
-  "at": "2026-12-12T16:03:56.055207Z",
-  "host": "goliath",
+  "at": "2026-12-12T16:25:03.264089Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 0,
    "left": 8
   },
   "rows": [
-   {
-    "id": "x11-takeover-focus-return",
-    "label": "#22651",
-    "number": 22651,
-    "state": "open",
-    "area": "computer",
-    "priority": "P0",
-    "title": "fix(natives): report where an X11 takeover left the active window",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-12T08:33:52Z"
-   },
-   {
-    "id": "observe-long-states",
-    "label": "#22652",
-    "number": 22652,
-    "state": "open",
-    "area": "browser",
-    "priority": "P0",
-    "title": "fix(coding-agent): print observe() states right after the role",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-12T08:35:42Z"
-   },
-   {
-    "id": "win-modal-disabled-owner",
-    "label": "#22660",
-    "number": 22660,
-    "state": "open",
-    "area": "computer",
-    "priority": "P0",
-    "title": "fix(natives): refuse Windows native value writes behind a disabled window",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-12T09:36:02Z"
-   },
    {
     "id": "upload-stall-error-all-providers",
     "label": "#19513",
@@ -122416,108 +122365,6 @@
     "created": "2026-12-06T00:44:27Z"
    },
    {
-    "id": "codex-astra-snapcompact",
-    "label": "#22642",
-    "number": 22642,
-    "state": "open",
-    "area": "catalog",
-    "priority": "P1",
-    "title": "fix(catalog): keep more snapcompact history on Codex Astra and Sol",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-12T07:48:31Z"
-   },
-   {
-    "id": "atspi-press-disabled",
-    "label": "#22650",
-    "number": 22650,
-    "state": "open",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): refuse a Linux press or value write on a control a person could not operate",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-12T08:32:01Z"
-   },
-   {
-    "id": "spawned-profile-prefs",
-    "label": "#22653",
-    "number": 22653,
-    "state": "open",
-    "area": "browser",
-    "priority": "P1",
-    "title": "fix(coding-agent): seed omp's profile preferences for a Chromium started from a path",
-    "action": "keep",
-    "reasons": [],
-    "note": "tests-over: BrowserNotes, 2026-12-12: two rows, one per path (omp's own profile seeded; a caller's profile untouched, asked for by review); the rest is the stand-in launch both share",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-12T08:37:29Z"
-   },
-   {
-    "id": "macos-web-sheet-press",
-    "label": "#22654",
-    "number": 22654,
-    "state": "open",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): refuse a macOS press on a web page's control behind its window's sheet",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-12T08:39:48Z"
-   },
-   {
-    "id": "macos-drag-unchecked-note",
-    "label": "#22655",
-    "number": 22655,
-    "state": "open",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): say when a macOS background drag's outcome was not checked",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-12T08:41:50Z"
-   },
-   {
-    "id": "macos-self-labelled-write",
-    "label": "#22658",
-    "number": 22658,
-    "state": "open",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): confirm a macOS text write into a field named by its own text",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-12T08:53:39Z"
-   },
-   {
     "id": "x11-xtest-release",
     "label": "#19531",
     "number": 19531,
@@ -122569,23 +122416,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T03:40:19Z"
-   },
-   {
-    "id": "gemini-4-hydrogen-1568",
-    "label": "#22549",
-    "number": 22549,
-    "state": "open",
-    "area": "catalog",
-    "priority": "P2",
-    "title": "fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-11T13:46:13Z"
    },
    {
     "id": "account-switch-reason",
@@ -122770,9 +122600,6 @@
     "title": "fix(computer): wait for the app to finish reacting before the next read or input",
     "action": "wait",
     "reasons": [
-     "conflicts with #22651 in docs/computer-use.md",
-     "conflicts with #22654 in docs/computer-use.md",
-     "conflicts with #22658 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
@@ -122780,9 +122607,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22651",
-     "#22654",
-     "#22658",
      "#19531"
     ],
     "needs": [],
@@ -122818,9 +122642,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-18: rework against #19195's new drag logic after it merges (not a mechanical restack; drag_control.rs moved)",
-     "conflicts with #22651 in docs/computer-use.md, packages/natives/native/index.d.ts",
-     "conflicts with #22654 in docs/computer-use.md",
-     "conflicts with #22658 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax/drag_control.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md"
     ],
@@ -122828,9 +122649,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22651",
-     "#22654",
-     "#22658",
      "#19531"
     ],
     "needs": [],
@@ -122846,9 +122664,6 @@
     "title": "fix(natives): type into a background macOS web page field without a takeover",
     "action": "wait",
     "reasons": [
-     "conflicts with #22651 in docs/computer-use.md",
-     "conflicts with #22654 in docs/computer-use.md",
-     "conflicts with #22658 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
@@ -122856,9 +122671,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22651",
-     "#22654",
-     "#22658",
      "#19531"
     ],
     "needs": [],
@@ -122874,8 +122686,6 @@
     "title": "fix(browser): attach only the relay tabs omp opened or borrowed",
     "action": "wait",
     "reasons": [
-     "conflicts with #22652 in docs/tools/browser.md",
-     "conflicts with #22653 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/test/tools/browser-attach.test.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
@@ -122885,8 +122695,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22652",
-     "#22653",
      "#21661",
      "#21675",
      "#19633"
@@ -122905,8 +122713,6 @@
     "action": "wait",
     "reasons": [
      "needs r2/relay-own-only (queued)",
-     "conflicts with #22652 in docs/tools/browser.md",
-     "conflicts with #22653 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
@@ -122917,8 +122723,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22652",
-     "#22653",
      "#21661",
      "#21675",
      "#19633"
@@ -122939,8 +122743,6 @@
     "action": "wait",
     "reasons": [
      "needs r2/relay-popup-owned (queued), r2/page-waiting (queued)",
-     "conflicts with #22652 in docs/tools/browser.md",
-     "conflicts with #22653 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
@@ -122952,8 +122754,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22652",
-     "#22653",
      "#21661",
      "#21675",
      "#19633"
@@ -122998,11 +122798,7 @@
     "title": "fix(natives): expose Windows control state and stale-reference matches",
     "action": "wait",
     "reasons": [
-     "conflicts with #22660 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
-     "conflicts with #22650 in docs/tools/computer.md",
-     "conflicts with #22654 in docs/tools/computer.md",
-     "conflicts with #22655 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
@@ -123010,11 +122806,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22660",
      "#21900",
-     "#22650",
-     "#22654",
-     "#22655",
      "#19531"
     ],
     "needs": [],
@@ -123050,15 +122842,13 @@
     "action": "wait",
     "reasons": [
      "needs #19633 (open)",
-     "conflicts with #22652 in docs/tools/browser.md",
      "conflicts with #21661 in packages/coding-agent/src/prompts/tools/browser.md",
-     "conflicts with main in packages/coding-agent/src/prompts/tools/browser.md"
+     "conflicts with main in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22652",
      "#21661"
     ],
     "needs": [
@@ -123077,9 +122867,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-18: needs an independent review and a VM row before it can open; no work on it now",
-     "conflicts with #22651 in docs/computer-use.md",
-     "conflicts with #22654 in docs/computer-use.md",
-     "conflicts with #22658 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
@@ -123087,9 +122874,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22651",
-     "#22654",
-     "#22658",
      "#19531"
     ],
     "needs": [],
@@ -123195,13 +122979,7 @@
     "reasons": [
      "held: Main for InputDiffFix, 2026-11-12: held; the fix round failed two Opus acceptance lines fixed beforehand (Finder steps 1.47x, Automator tokens 1.26x vs main); code branch stays local and unpushed; see note",
      "needs computer-ui-quiet (queued)",
-     "conflicts with #22651 in docs/computer-use.md",
-     "conflicts with #22660 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
-     "conflicts with #22650 in docs/tools/computer.md",
-     "conflicts with #22654 in docs/computer-use.md, docs/tools/computer.md",
-     "conflicts with #22655 in docs/tools/computer.md",
-     "conflicts with #22658 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
@@ -123210,13 +122988,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22651",
-     "#22660",
      "#21900",
-     "#22650",
-     "#22654",
-     "#22655",
-     "#22658",
      "#19531"
     ],
     "needs": [
@@ -123235,11 +123007,7 @@
     "action": "wait",
     "reasons": [
      "needs computer-ui-quiet (queued)",
-     "conflicts with #22660 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
-     "conflicts with #22650 in docs/tools/computer.md",
-     "conflicts with #22654 in docs/tools/computer.md",
-     "conflicts with #22655 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/natives/src/desktop/mod.rs, docs/tools/computer.md"
@@ -123248,11 +123016,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22660",
      "#21900",
-     "#22650",
-     "#22654",
-     "#22655",
      "#19531"
     ],
     "needs": [
@@ -123297,13 +123061,7 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check | Main 2026-11-12: before it opens, the waiting-key-chord case with the cursor actually drawn (20 trials at a 20 s deadline; CursorDemo's cursor-on arm never drew one, and an early run on the combined tree returned 'Cancelled, input may be partial' 11/11, unexplained), on the polished branch will/desktop-cursor-polish.",
-     "conflicts with #22651 in docs/computer-use.md, packages/natives/native/index.d.ts",
-     "conflicts with #22660 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
-     "conflicts with #22650 in docs/tools/computer.md",
-     "conflicts with #22654 in docs/computer-use.md, docs/tools/computer.md",
-     "conflicts with #22655 in docs/tools/computer.md",
-     "conflicts with #22658 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/cursor.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/capture.rs, crates/natives/src/desktop/macos/cursor.rs, crates/natives/src/desktop/macos/cursor/helper.m, crates/natives/src/desktop/macos/mod.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, docs/settings.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
@@ -123311,13 +123069,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22651",
-     "#22660",
      "#21900",
-     "#22650",
-     "#22654",
-     "#22655",
-     "#22658",
      "#19531"
     ],
     "needs": [],
@@ -123400,17 +123152,15 @@
     "action": "wait",
     "reasons": [
      "needs act-look-prompt (queued)",
-     "conflicts with #22652 in docs/tools/browser.md",
      "conflicts with #21661 in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-observe.test.ts",
-     "its need act-look-prompt conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
+     "its need act-look-prompt conflicts with main in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-observe.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22652",
      "#21661",
      "#19633"
     ],
@@ -123430,9 +123180,7 @@
     "action": "wait",
     "reasons": [
      "needs r2/relay-own-only (queued)",
-     "conflicts with #22652 in docs/tools/browser.md",
      "conflicts with #21724 in packages/coding-agent/src/tools/browser/interactions.ts",
-     "conflicts with #22653 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser-core.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
@@ -123443,9 +123191,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22652",
      "#21724",
-     "#22653",
      "#21661",
      "#21675",
      "#19633"
@@ -123466,11 +123212,7 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-12: proposal; opens only after entry A merges and Will has seen the body",
-     "conflicts with #22660 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
-     "conflicts with #22650 in docs/tools/computer.md",
-     "conflicts with #22654 in docs/tools/computer.md",
-     "conflicts with #22655 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
@@ -123478,11 +123220,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22660",
      "#21900",
-     "#22650",
-     "#22654",
-     "#22655",
      "#19531"
     ],
     "needs": [],
@@ -123592,17 +123330,12 @@
     "title": "fix(natives): accept a macOS secure text field's own mask when setValue reads it back",
     "action": "wait",
     "reasons": [
-     "conflicts with #22654 in crates/natives/src/desktop/macos/ax.rs",
-     "conflicts with #22658 in crates/natives/src/desktop/macos/ax.rs",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#22654",
-     "#22658"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T00:03:11Z"
    },
@@ -123658,7 +123391,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
@@ -123740,11 +123473,7 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C (f2d071a1915): needs new production code, since the cut removed what it used: it must carry the WM_NULL settle_activation fence and the interruptible bring_forward arrival loop itself, and a \"person input since the takeover started\" veto (on cut C alone only the polled last-input date, pointer moves veto too; activity::check() only with the listener + stop-on-press follow-up). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
-     "conflicts with #22660 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
-     "conflicts with #22650 in docs/tools/computer.md",
-     "conflicts with #22654 in docs/tools/computer.md",
-     "conflicts with #22655 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
@@ -123752,11 +123481,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22660",
      "#21900",
-     "#22650",
-     "#22654",
-     "#22655",
      "#19531"
     ],
     "needs": [],
@@ -123772,11 +123497,7 @@
     "title": "fix(natives): set WPF text boxes, sliders and combo boxes behind other windows",
     "action": "wait",
     "reasons": [
-     "conflicts with #22660 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
      "conflicts with #21900 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
-     "conflicts with #22650 in docs/tools/computer.md",
-     "conflicts with #22654 in docs/tools/computer.md",
-     "conflicts with #22655 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
@@ -123784,11 +123505,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22660",
      "#21900",
-     "#22650",
-     "#22654",
-     "#22655",
      "#19531"
     ],
     "needs": [],
@@ -123944,16 +123661,13 @@
     "action": "wait",
     "reasons": [
      "needs token-count-policy (queued)",
-     "conflicts with #22651 in packages/natives/native/index.d.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
      "conflicts with main in crates/natives/data/LICENSE.gemma4, crates/natives/data/gemma4.bin.zst, crates/natives/fixtures/gemma4.json, crates/natives/src/tokens.rs, crates/natives/src/utok/bpe.rs, crates/natives/src/utok/gemma.rs, crates/natives/src/utok/tables.rs, crates/natives/src/utok/tests/gemma.rs, crates/natives/tools/bench-natives.ts, crates/natives/tools/gen-gemma-fixtures.py, crates/natives/tools/pack-gemma.ts, crates/pi-natives/data/README.md, crates/pi-natives/src/utok/mod.rs, docs/models.md, packages/agent/src/tokenizer.ts, packages/agent/test/tokenizer.test.ts, packages/coding-agent/src/config/models-config-schema-bundle.ts, packages/coding-agent/test/config/models-config-validation.test.ts, packages/natives/THIRD-PARTY-NOTICES.txt, packages/natives/native/index.d.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#22651"
-    ],
+    "blocked_by": [],
     "needs": [
      "token-count-policy"
     ],
