@@ -114571,10 +114571,14 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-12T06:52:53Z",
+  "checked": "2026-12-12T07:54:45Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
+   "observe-long-states": {
+    "since": "2026-12-12T07:54:45Z",
+    "title": "fix(coding-agent): print observe() states right after the role"
+   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -114648,7 +114652,8 @@
    21881,
    21900,
    21921,
-   22549
+   22549,
+   22642
   ],
   "post_merge": {
    "18632": {
@@ -115415,6 +115420,12 @@
     "number": 22377,
     "title": "fix(natives): leave a mixed WPF scroll with an unserved axis to the real wheel",
     "tag": "v19.5.1"
+   },
+   {
+    "at": "2026-12-12T07:54:45Z",
+    "kind": "openable",
+    "id": "observe-long-states",
+    "title": "fix(coding-agent): print observe() states right after the role"
    }
   ]
  },
@@ -121572,12 +121583,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-12T07:43:20.415700Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-12T07:54:45.968321Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 0,
-   "left": 8
+   "used": 1,
+   "left": 7
   },
   "rows": [
    {
@@ -121666,6 +121677,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-06T00:44:27Z"
+   },
+   {
+    "id": "codex-astra-snapcompact",
+    "label": "#22642",
+    "number": 22642,
+    "state": "open",
+    "area": "catalog",
+    "priority": "P1",
+    "title": "fix(catalog): keep more snapcompact history on Codex Astra and Sol",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-12T07:48:31Z"
    },
    {
     "id": "x11-xtest-release",
@@ -121842,23 +121870,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-01T03:30:30Z"
-   },
-   {
-    "id": "codex-astra-snapcompact",
-    "label": "codex-astra-snapcompact",
-    "number": null,
-    "state": "queued",
-    "area": "catalog",
-    "priority": "P1",
-    "title": "fix(catalog): keep more snapcompact history on Codex Astra and Sol",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-12T07:43:11Z"
    },
    {
     "id": "observe-long-states",
@@ -122738,7 +122749,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
