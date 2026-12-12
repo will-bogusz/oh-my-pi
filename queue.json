@@ -115178,7 +115178,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-12T20:08:53Z",
+  "checked": "2026-12-12T20:39:45Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115429,111 +115429,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-05T20:19:05Z",
-    "kind": "released",
-    "number": 19195,
-    "title": "fix(natives): stop macOS background drags reporting moves that did not happen",
-    "tag": "v19.4.5"
-   },
-   {
-    "at": "2026-12-05T20:19:05Z",
-    "kind": "released",
-    "number": 21795,
-    "title": "fix(coding-agent): list the page's frames when tab.frame() finds none",
-    "tag": "v19.4.5"
-   },
-   {
-    "at": "2026-12-05T20:19:05Z",
-    "kind": "released",
-    "number": 21678,
-    "title": "fix(coding-agent): show a cell's log() lines in eval results",
-    "tag": "v19.4.5"
-   },
-   {
-    "at": "2026-12-05T20:19:05Z",
-    "kind": "released",
-    "number": 21676,
-    "title": "fix(browser): refuse opening a tab name another agent holds",
-    "tag": "v19.4.5"
-   },
-   {
-    "at": "2026-12-05T20:19:05Z",
-    "kind": "released",
-    "number": 21667,
-    "title": "fix(coding-agent): send the macOS secure-input note in full once per holder, then one line per computer run",
-    "tag": "v19.4.5"
-   },
-   {
-    "at": "2026-12-05T20:19:05Z",
-    "kind": "released",
-    "number": 21662,
-    "title": "fix(browser): refuse an unparseable selector at once when a wait is given a timeout",
-    "tag": "v19.4.5"
-   },
-   {
-    "at": "2026-12-05T20:19:05Z",
-    "kind": "released",
-    "number": 20179,
-    "title": "fix(natives): press WPF controls behind other windows through their default action",
-    "tag": "v19.4.5"
-   },
-   {
-    "at": "2026-12-05T20:19:05Z",
-    "kind": "released",
-    "number": 20178,
-    "title": "fix(natives): set WPF sliders and combo boxes through RangeValue and SelectionItem",
-    "tag": "v19.4.5"
-   },
-   {
-    "at": "2026-12-05T20:19:05Z",
-    "kind": "released",
-    "number": 20019,
-    "title": "fix(natives): wait for the user to pause before a Windows takeover",
-    "tag": "v19.4.5"
-   },
-   {
-    "at": "2026-12-05T20:19:05Z",
-    "kind": "released",
-    "number": 19870,
-    "title": "fix(natives): scroll WPF windows through UI Automation and report a scroll that moved nothing",
-    "tag": "v19.4.5"
-   },
-   {
-    "at": "2026-12-05T20:19:05Z",
-    "kind": "released",
-    "number": 19626,
-    "title": "feat(coding-agent): log every saved-reset spend attempt at info",
-    "tag": "v19.4.5"
-   },
-   {
-    "at": "2026-12-05T20:19:05Z",
-    "kind": "released",
-    "number": 19620,
-    "title": "fix(snapcompact,coding-agent): re-render a snapcompact archive in the frame shape of the model reading it",
-    "tag": "v19.4.5"
-   },
-   {
-    "at": "2026-12-05T20:19:05Z",
-    "kind": "released",
-    "number": 19618,
-    "title": "fix(natives): report the Wayland display count as unknown before the first capture",
-    "tag": "v19.4.5"
-   },
-   {
-    "at": "2026-12-05T20:19:05Z",
-    "kind": "released",
-    "number": 19615,
-    "title": "fix(natives): keep the Wayland ScreenCast stream open between screenshots on Hyprland and wlroots",
-    "tag": "v19.4.5"
-   },
-   {
-    "at": "2026-12-05T20:19:05Z",
-    "kind": "released",
-    "number": 19592,
-    "title": "feat(ai,coding-agent): exchanged omp versions between auth-broker clients and the broker",
-    "tag": "v19.4.5"
-   },
    {
     "at": "2026-12-05T20:49:33Z",
     "kind": "unopenable",
@@ -122418,7 +122313,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-12T19:38:27.059892Z",
+  "at": "2026-12-12T20:39:46.073095Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
