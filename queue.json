@@ -115209,7 +115209,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-tool-replay",
    "host": "MacBook-Pro",
    "added": "2026-12-12T22:34:18Z",
-   "updated": "2026-12-12T22:37:21Z",
+   "updated": "2026-12-12T22:38:37Z",
    "note": "",
    "built": [
     {
@@ -115231,7 +115231,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-12T22:37:21Z"
+   "opened": "2026-12-12T22:37:21Z",
+   "readied": "2026-12-12T22:38:37Z"
   }
  ],
  "watch": {
