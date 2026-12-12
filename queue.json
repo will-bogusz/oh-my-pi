@@ -114543,8 +114543,28 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-astra-snapcompact",
    "host": "MacBook-Pro",
    "added": "2026-12-12T07:43:11Z",
-   "updated": "2026-12-12T07:46:45Z",
-   "note": ""
+   "updated": "2026-12-12T07:47:33Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#21881",
+     "code": "b60c879004598fe6fd2d1fad44f811ca45b71795",
+     "with_code": "681aff7a3b2b62d8f6129a5dddecd0936f8f51b5",
+     "tip": "a9a21be185bda051b1d1185d64bf0cda6bd0683a",
+     "with_tip": "1ab4e0c22af13f88852d37c906defe9bb30dfd76",
+     "at": "2026-12-12T07:47:28Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#22549",
+     "code": "b60c879004598fe6fd2d1fad44f811ca45b71795",
+     "with_code": "dece6c420fc2fa9b99de0ca9fd538d43ddbb5ac6",
+     "tip": "a9a21be185bda051b1d1185d64bf0cda6bd0683a",
+     "with_tip": "e356b8e390dc904aaef02e04d083325d71f03c94",
+     "at": "2026-12-12T07:47:33Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   }
  ],
  "watch": {
