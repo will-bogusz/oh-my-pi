@@ -121773,7 +121773,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-12T08:11:15.417872Z",
+  "at": "2026-12-12T08:16:16.521090Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -122924,6 +122924,40 @@
     "created": "2026-11-20T18:38:26Z"
    },
    {
+    "id": "macos-drag-unchecked-note",
+    "label": "macos-drag-unchecked-note",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": null,
+    "title": "fix(natives): say when a macOS background drag's outcome was not checked",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-12T08:16:07Z"
+   },
+   {
+    "id": "macos-web-sheet-press",
+    "label": "macos-web-sheet-press",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": null,
+    "title": "fix(natives): refuse a macOS press on a web page's control behind its window's sheet",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-12T08:15:55Z"
+   },
+   {
     "id": "playwright-chain-selector",
     "label": "playwright-chain-selector",
     "number": null,
@@ -122957,12 +122991,15 @@
     "title": "fix(natives): accept a macOS secure text field's own mask when setValue reads it back",
     "action": "wait",
     "reasons": [
+     "conflicts with macos-web-sheet-press in crates/natives/src/desktop/macos/ax.rs",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "macos-web-sheet-press"
+    ],
     "needs": [],
     "created": "2026-12-04T00:03:11Z"
    },
@@ -123108,6 +123145,8 @@
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with atspi-press-disabled in docs/tools/computer.md",
+     "conflicts with macos-drag-unchecked-note in docs/tools/computer.md",
+     "conflicts with macos-web-sheet-press in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
@@ -123116,7 +123155,9 @@
     "blocked_by": [
      "#21900",
      "#19531",
-     "atspi-press-disabled"
+     "atspi-press-disabled",
+     "macos-drag-unchecked-note",
+     "macos-web-sheet-press"
     ],
     "needs": [],
     "created": "2026-11-20T13:55:57Z"
@@ -123134,6 +123175,8 @@
      "conflicts with #21900 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with atspi-press-disabled in docs/tools/computer.md",
+     "conflicts with macos-drag-unchecked-note in docs/tools/computer.md",
+     "conflicts with macos-web-sheet-press in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -123142,7 +123185,9 @@
     "blocked_by": [
      "#21900",
      "#19531",
-     "atspi-press-disabled"
+     "atspi-press-disabled",
+     "macos-drag-unchecked-note",
+     "macos-web-sheet-press"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"
@@ -123277,7 +123322,7 @@
     "area": "factory-droid",
     "priority": null,
     "title": "feat(catalog): identify Factory Droid requests as droid 1.10.0",
-    "action": "open",
+    "action": "next-hour",
     "reasons": [],
     "note": "",
     "over": [],
