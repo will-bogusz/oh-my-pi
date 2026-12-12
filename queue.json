@@ -115175,6 +115175,24 @@
    "readied": "2026-12-12T08:54:02Z",
    "advanced": "2026-12-12T09:53:20Z",
    "merged_by": "pr"
+  },
+  {
+   "id": "task-session-item",
+   "branch": "will/task-session-item",
+   "title": "feat(coding-agent): record the parent task index in child sessions",
+   "area": "other",
+   "priority": null,
+   "needs": [],
+   "base": "6f4d4d5d6aa2db73f4e988b7c8bcb29534c36c2a",
+   "body": "bodies/task-session-item.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/task-session-item",
+   "host": "MacBook-Pro",
+   "added": "2026-12-12T22:19:06Z",
+   "updated": "2026-12-12T22:19:06Z",
+   "note": ""
   }
  ],
  "watch": {
