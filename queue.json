@@ -114728,8 +114728,37 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-web-sheet-press",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:15:55Z",
-   "updated": "2026-12-12T08:15:55Z",
-   "note": ""
+   "updated": "2026-12-12T08:28:17Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#21900",
+     "code": "0cb11ebea882f80cc21f09bf7f2f2df5f99faada",
+     "with_code": "b4c6de41a4aafd59c680b7f45ba41485b31ee32c",
+     "tip": "08b3d2dac9e5752c60bc17ba514101cf4ed2b23e",
+     "with_tip": "8229c146299e41d32813dd65119dc279da3a6beb",
+     "at": "2026-12-12T08:28:13Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19531",
+     "code": "0cb11ebea882f80cc21f09bf7f2f2df5f99faada",
+     "with_code": "59e1ceb847f9a90b728c2f308b6d160b43ba1fd2",
+     "tip": "08b3d2dac9e5752c60bc17ba514101cf4ed2b23e",
+     "with_tip": "3ca38e3bb91e28bbf39ab51092cc082f015c9298",
+     "at": "2026-12-12T08:28:17Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "macos-drag-unchecked-note",
+     "code": "0cb11ebea882f80cc21f09bf7f2f2df5f99faada",
+     "with_code": "37df011bb371b7051cf701a06de2cbfe56966638",
+     "tip": "08b3d2dac9e5752c60bc17ba514101cf4ed2b23e",
+     "with_tip": "5000253947cd95b88a0b15ed430709f58ca36fd7",
+     "at": "2026-12-12T08:28:17Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   },
   {
    "id": "macos-drag-unchecked-note",
