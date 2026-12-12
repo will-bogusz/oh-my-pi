@@ -114493,6 +114493,24 @@
    ],
    "opened": "2026-12-11T13:46:14Z",
    "readied": "2026-12-11T13:46:36Z"
+  },
+  {
+   "id": "observe-long-states",
+   "branch": "will/observe-long-states",
+   "title": "fix(coding-agent): print observe() states right after the role",
+   "area": "browser",
+   "priority": null,
+   "needs": [],
+   "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
+   "body": "bodies/observe-long-states.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/observe-long-states",
+   "host": "MacBook-Pro",
+   "added": "2026-12-12T07:33:51Z",
+   "updated": "2026-12-12T07:33:51Z",
+   "note": ""
   }
  ],
  "watch": {
