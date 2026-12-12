@@ -115064,7 +115064,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-self-labelled-write",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:40:51Z",
-   "updated": "2026-12-12T08:53:40Z",
+   "updated": "2026-12-12T08:54:02Z",
    "note": "",
    "built": [
     {
@@ -115131,7 +115131,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-12T08:53:40Z"
+   "opened": "2026-12-12T08:53:40Z",
+   "readied": "2026-12-12T08:54:02Z"
   }
  ],
  "watch": {
