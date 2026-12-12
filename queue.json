@@ -115209,8 +115209,28 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-tool-replay",
    "host": "MacBook-Pro",
    "added": "2026-12-12T22:34:18Z",
-   "updated": "2026-12-12T22:34:18Z",
-   "note": ""
+   "updated": "2026-12-12T22:34:31Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#19513",
+     "code": "3e2db6c1ccf38575b6b0d1bf1fdf546dcb42b6fb",
+     "with_code": "8a05cba45e98a0dd0d0737eb6ee6b88d9f62328c",
+     "tip": "e8fc679f0a0494f44473d0bfc1f209beb6c17137",
+     "with_tip": "a5e6af57db5453409ffba452f74472cce4fa5951",
+     "at": "2026-12-12T22:34:27Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21881",
+     "code": "3e2db6c1ccf38575b6b0d1bf1fdf546dcb42b6fb",
+     "with_code": "681aff7a3b2b62d8f6129a5dddecd0936f8f51b5",
+     "tip": "e8fc679f0a0494f44473d0bfc1f209beb6c17137",
+     "with_tip": "1ab4e0c22af13f88852d37c906defe9bb30dfd76",
+     "at": "2026-12-12T22:34:31Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   }
  ],
  "watch": {
