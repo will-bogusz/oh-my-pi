@@ -114976,8 +114976,28 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-modal-disabled-owner",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:23:12Z",
-   "updated": "2026-12-12T08:23:12Z",
-   "note": ""
+   "updated": "2026-12-12T08:31:01Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#21900",
+     "code": "2d7cffc5a1f3b372c1a7583cfb6cc1ae0ffb0cd8",
+     "with_code": "b4c6de41a4aafd59c680b7f45ba41485b31ee32c",
+     "tip": "1bbe8ebacbaf972dfd6edd08d0000f46bdcffab3",
+     "with_tip": "8229c146299e41d32813dd65119dc279da3a6beb",
+     "at": "2026-12-12T08:30:58Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19531",
+     "code": "2d7cffc5a1f3b372c1a7583cfb6cc1ae0ffb0cd8",
+     "with_code": "59e1ceb847f9a90b728c2f308b6d160b43ba1fd2",
+     "tip": "1bbe8ebacbaf972dfd6edd08d0000f46bdcffab3",
+     "with_tip": "3ca38e3bb91e28bbf39ab51092cc082f015c9298",
+     "at": "2026-12-12T08:31:01Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   }
  ],
  "watch": {
