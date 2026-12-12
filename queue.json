@@ -115168,7 +115168,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-12T09:57:00Z",
+  "checked": "2026-12-12T10:27:48Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115253,8 +115253,7 @@
    22653,
    22654,
    22655,
-   22658,
-   22660
+   22658
   ],
   "post_merge": {
    "18632": {
@@ -122427,12 +122426,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-12T09:57:01.373984Z",
+  "at": "2026-12-12T10:27:49.483392Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 4,
-   "left": 4
+   "used": 3,
+   "left": 5
   },
   "rows": [
    {
@@ -122468,23 +122467,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-12T08:35:42Z"
-   },
-   {
-    "id": "win-modal-disabled-owner",
-    "label": "#22660",
-    "number": 22660,
-    "state": "open",
-    "area": "computer",
-    "priority": "P0",
-    "title": "fix(natives): refuse Windows native value writes behind a disabled window",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-12T09:36:02Z"
    },
    {
     "id": "upload-stall-error-all-providers",
@@ -123156,7 +123138,6 @@
     "title": "fix(natives): expose Windows control state and stale-reference matches",
     "action": "wait",
     "reasons": [
-     "conflicts with #22660 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #22650 in docs/tools/computer.md",
      "conflicts with #22654 in docs/tools/computer.md",
@@ -123168,7 +123149,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22660",
      "#21900",
      "#22650",
      "#22654",
@@ -123354,7 +123334,6 @@
      "held: Main for InputDiffFix, 2026-11-12: held; the fix round failed two Opus acceptance lines fixed beforehand (Finder steps 1.47x, Automator tokens 1.26x vs main); code branch stays local and unpushed; see note",
      "needs computer-ui-quiet (queued)",
      "conflicts with #22651 in docs/computer-use.md",
-     "conflicts with #22660 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #22650 in docs/tools/computer.md",
      "conflicts with #22654 in docs/computer-use.md, docs/tools/computer.md",
@@ -123369,7 +123348,6 @@
     "paired": [],
     "blocked_by": [
      "#22651",
-     "#22660",
      "#21900",
      "#22650",
      "#22654",
@@ -123393,7 +123371,6 @@
     "action": "wait",
     "reasons": [
      "needs computer-ui-quiet (queued)",
-     "conflicts with #22660 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #22650 in docs/tools/computer.md",
      "conflicts with #22654 in docs/tools/computer.md",
@@ -123406,7 +123383,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22660",
      "#21900",
      "#22650",
      "#22654",
@@ -123456,7 +123432,6 @@
     "reasons": [
      "held: Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check | Main 2026-11-12: before it opens, the waiting-key-chord case with the cursor actually drawn (20 trials at a 20 s deadline; CursorDemo's cursor-on arm never drew one, and an early run on the combined tree returned 'Cancelled, input may be partial' 11/11, unexplained), on the polished branch will/desktop-cursor-polish.",
      "conflicts with #22651 in docs/computer-use.md, packages/natives/native/index.d.ts",
-     "conflicts with #22660 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #22650 in docs/tools/computer.md",
      "conflicts with #22654 in docs/computer-use.md, docs/tools/computer.md",
@@ -123470,7 +123445,6 @@
     "paired": [],
     "blocked_by": [
      "#22651",
-     "#22660",
      "#21900",
      "#22650",
      "#22654",
@@ -123624,7 +123598,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-12: proposal; opens only after entry A merges and Will has seen the body",
-     "conflicts with #22660 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #22650 in docs/tools/computer.md",
      "conflicts with #22654 in docs/tools/computer.md",
@@ -123636,7 +123609,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22660",
      "#21900",
      "#22650",
      "#22654",
@@ -123898,7 +123870,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C (f2d071a1915): needs new production code, since the cut removed what it used: it must carry the WM_NULL settle_activation fence and the interruptible bring_forward arrival loop itself, and a \"person input since the takeover started\" veto (on cut C alone only the polled last-input date, pointer moves veto too; activity::check() only with the listener + stop-on-press follow-up). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
-     "conflicts with #22660 in docs/tools/computer.md",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #22650 in docs/tools/computer.md",
      "conflicts with #22654 in docs/tools/computer.md",
@@ -123910,7 +123881,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22660",
      "#21900",
      "#22650",
      "#22654",
@@ -123930,7 +123900,6 @@
     "title": "fix(natives): set WPF text boxes, sliders and combo boxes behind other windows",
     "action": "wait",
     "reasons": [
-     "conflicts with #22660 in docs/tools/computer.md",
      "conflicts with #21900 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
      "conflicts with #22650 in docs/tools/computer.md",
      "conflicts with #22654 in docs/tools/computer.md",
@@ -123942,7 +123911,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22660",
      "#21900",
      "#22650",
      "#22654",
@@ -124137,7 +124105,12 @@
     "created": "2026-11-03T01:24:37Z"
    }
   ],
-  "drafts": [],
+  "drafts": [
+   {
+    "label": "#22660",
+    "created": "2026-12-12T09:36:02Z"
+   }
+  ],
   "parked": [
    {
     "label": "#16611",
