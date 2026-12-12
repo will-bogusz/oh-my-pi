@@ -122407,12 +122407,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-12T08:57:58.435206Z",
+  "at": "2026-12-12T08:59:29.844099Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 7,
-   "left": 1
+   "used": 8,
+   "left": 0
   },
   "rows": [
    {
@@ -122605,13 +122605,13 @@
     "created": "2026-12-12T08:39:48Z"
    },
    {
-    "id": "macos-self-labelled-write",
-    "label": "#22658",
-    "number": 22658,
+    "id": "macos-drag-unchecked-note",
+    "label": "#22655",
+    "number": 22655,
     "state": "open",
     "area": "computer",
     "priority": "P1",
-    "title": "fix(natives): confirm a macOS text write into a field named by its own text",
+    "title": "fix(natives): say when a macOS background drag's outcome was not checked",
     "action": "keep",
     "reasons": [],
     "note": "",
@@ -122619,7 +122619,7 @@
     "paired": [],
     "blocked_by": [],
     "needs": [],
-    "created": "2026-12-12T08:53:39Z"
+    "created": "2026-12-12T08:41:50Z"
    },
    {
     "id": "x11-xtest-release",
@@ -122876,7 +122876,6 @@
     "reasons": [
      "conflicts with #22651 in docs/computer-use.md",
      "conflicts with #22654 in docs/computer-use.md",
-     "conflicts with #22658 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
@@ -122886,7 +122885,6 @@
     "blocked_by": [
      "#22651",
      "#22654",
-     "#22658",
      "#19531"
     ],
     "needs": [],
@@ -122924,7 +122922,6 @@
      "held: Main, 2026-11-18: rework against #19195's new drag logic after it merges (not a mechanical restack; drag_control.rs moved)",
      "conflicts with #22651 in docs/computer-use.md, packages/natives/native/index.d.ts",
      "conflicts with #22654 in docs/computer-use.md",
-     "conflicts with #22658 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax/drag_control.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md"
     ],
@@ -122934,7 +122931,6 @@
     "blocked_by": [
      "#22651",
      "#22654",
-     "#22658",
      "#19531"
     ],
     "needs": [],
@@ -122952,7 +122948,6 @@
     "reasons": [
      "conflicts with #22651 in docs/computer-use.md",
      "conflicts with #22654 in docs/computer-use.md",
-     "conflicts with #22658 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
@@ -122962,7 +122957,6 @@
     "blocked_by": [
      "#22651",
      "#22654",
-     "#22658",
      "#19531"
     ],
     "needs": [],
@@ -123105,6 +123099,7 @@
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #22650 in docs/tools/computer.md",
      "conflicts with #22654 in docs/tools/computer.md",
+     "conflicts with #22655 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
@@ -123115,6 +123110,7 @@
      "#21900",
      "#22650",
      "#22654",
+     "#22655",
      "#19531"
     ],
     "needs": [],
@@ -123179,7 +123175,6 @@
      "held: Main, 2026-11-18: needs an independent review and a VM row before it can open; no work on it now",
      "conflicts with #22651 in docs/computer-use.md",
      "conflicts with #22654 in docs/computer-use.md",
-     "conflicts with #22658 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
@@ -123189,7 +123184,6 @@
     "blocked_by": [
      "#22651",
      "#22654",
-     "#22658",
      "#19531"
     ],
     "needs": [],
@@ -123299,7 +123293,7 @@
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #22650 in docs/tools/computer.md",
      "conflicts with #22654 in docs/computer-use.md, docs/tools/computer.md",
-     "conflicts with #22658 in docs/computer-use.md",
+     "conflicts with #22655 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
@@ -123312,7 +123306,7 @@
      "#21900",
      "#22650",
      "#22654",
-     "#22658",
+     "#22655",
      "#19531"
     ],
     "needs": [
@@ -123334,6 +123328,7 @@
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #22650 in docs/tools/computer.md",
      "conflicts with #22654 in docs/tools/computer.md",
+     "conflicts with #22655 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/natives/src/desktop/mod.rs, docs/tools/computer.md"
@@ -123345,6 +123340,7 @@
      "#21900",
      "#22650",
      "#22654",
+     "#22655",
      "#19531"
     ],
     "needs": [
@@ -123393,7 +123389,7 @@
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #22650 in docs/tools/computer.md",
      "conflicts with #22654 in docs/computer-use.md, docs/tools/computer.md",
-     "conflicts with #22658 in docs/computer-use.md",
+     "conflicts with #22655 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/cursor.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/capture.rs, crates/natives/src/desktop/macos/cursor.rs, crates/natives/src/desktop/macos/cursor/helper.m, crates/natives/src/desktop/macos/mod.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, docs/settings.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
@@ -123405,7 +123401,7 @@
      "#21900",
      "#22650",
      "#22654",
-     "#22658",
+     "#22655",
      "#19531"
     ],
     "needs": [],
@@ -123557,6 +123553,7 @@
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #22650 in docs/tools/computer.md",
      "conflicts with #22654 in docs/tools/computer.md",
+     "conflicts with #22655 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
@@ -123567,6 +123564,7 @@
      "#21900",
      "#22650",
      "#22654",
+     "#22655",
      "#19531"
     ],
     "needs": [],
@@ -123677,15 +123675,13 @@
     "action": "wait",
     "reasons": [
      "conflicts with #22654 in crates/natives/src/desktop/macos/ax.rs",
-     "conflicts with #22658 in crates/natives/src/desktop/macos/ax.rs",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22654",
-     "#22658"
+     "#22654"
     ],
     "needs": [],
     "created": "2026-12-04T00:03:11Z"
@@ -123798,7 +123794,7 @@
     "area": "computer",
     "priority": null,
     "title": "fix(natives): refuse Windows native value writes behind a disabled window",
-    "action": "open",
+    "action": "next-hour",
     "reasons": [],
     "note": "",
     "over": [],
@@ -123844,6 +123840,7 @@
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #22650 in docs/tools/computer.md",
      "conflicts with #22654 in docs/tools/computer.md",
+     "conflicts with #22655 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with win-modal-disabled-owner in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
@@ -123855,6 +123852,7 @@
      "#21900",
      "#22650",
      "#22654",
+     "#22655",
      "#19531",
      "win-modal-disabled-owner"
     ],
@@ -123874,6 +123872,7 @@
      "conflicts with #21900 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
      "conflicts with #22650 in docs/tools/computer.md",
      "conflicts with #22654 in docs/tools/computer.md",
+     "conflicts with #22655 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with win-modal-disabled-owner in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
@@ -123885,6 +123884,7 @@
      "#21900",
      "#22650",
      "#22654",
+     "#22655",
      "#19531",
      "win-modal-disabled-owner"
     ],
@@ -124078,8 +124078,8 @@
   ],
   "drafts": [
    {
-    "label": "#22655",
-    "created": "2026-12-12T08:41:50Z"
+    "label": "#22658",
+    "created": "2026-12-12T08:53:39Z"
    }
   ],
   "parked": [
