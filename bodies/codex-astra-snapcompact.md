@@ -1,7 +1,7 @@
 ## What
 
-Snapcompact was reserving 5,024 tokens per image when Codex actually charges 2,882 for a full default page. Using the measured costs reframes the amount of conversation history that we can have.
- 
+Snapcompact was reserving 5,024 tokens per image when Codex actually charges 2,882 for a full default page. We now use the measured cost so we can keep more conversation history.
+
 At a 340k compaction trigger, the same replayed session kept 32 → 56 pages on Codex GPT-6.3 Astra, GPT-6.2 Astra and GPT-6.2 Sol. That's 460,992 more characters of history without shrinking the type.
 
 ## Why
@@ -24,7 +24,7 @@ Unlike the earlier GPT rule in #15442, this one stays on Codex: no measurements 
 | GPT-6.3 Astra | 29/72 | 63/72 |
 | GPT-6.2 Astra | 30/72 | 63/72 |
 | GPT-6.2 Sol | 29/72 | 64/72 |
- 
+
 - `bun run gen:compat`; `bun test packages/catalog/test/ packages/snapcompact/test/snapcompact.test.ts packages/coding-agent/test/agent-session-snapcompact-{budget,frame-dead-end,trigger-room,reader}.test.ts`: 2,134 passed. The three measured model cases fail against the previous rules.
 - `bun check` stops on existing formatting in `session-refs.ts`; the separate type check hits an existing `SessionMoveDetails` error in `session-move-notice.ts`. The changed test passes lint and formatting.
 
