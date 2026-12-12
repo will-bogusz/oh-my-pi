@@ -114515,7 +114515,7 @@
    "branch": "will/observe-long-states",
    "title": "fix(coding-agent): print observe() states right after the role",
    "area": "browser",
-   "priority": "P1",
+   "priority": "P0",
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/observe-long-states.md",
@@ -114525,7 +114525,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/observe-long-states",
    "host": "MacBook-Pro",
    "added": "2026-12-12T07:33:51Z",
-   "updated": "2026-12-12T08:36:04Z",
+   "updated": "2026-12-12T08:44:45Z",
    "note": "BrowserNotes 2026-12-12: Aside IDEAS3 #6. Main chose fixed order (states after role). Docs-only textual conflict with queued observe-stable-ids at docs/tools/browser.md:120 (same paragraph; keep both contracts when the second rebases); no code overlap (stable-ids reads .elements/ids, not rendered rows). rank-forecast p1 3/3. Reviews: gpt-6.2-sol needs-changes x2 (round 1 shape replaced by Main's B; round 2 docs overpromise fixed in e4241a69993).",
    "built": [
     {
@@ -114693,7 +114693,7 @@
    "branch": "will/atspi-press-disabled",
    "title": "fix(natives): refuse a Linux press or value write on a control a person could not operate",
    "area": "computer",
-   "priority": "P0",
+   "priority": "P1",
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/atspi-press-disabled.md",
@@ -114703,7 +114703,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/atspi-press-disabled",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:10:49Z",
-   "updated": "2026-12-12T08:32:28Z",
+   "updated": "2026-12-12T08:44:45Z",
    "note": "",
    "built": [
     {
@@ -114818,7 +114818,7 @@
    "branch": "will/macos-web-sheet-press",
    "title": "fix(natives): refuse a macOS press on a web page's control behind its window's sheet",
    "area": "computer",
-   "priority": null,
+   "priority": "P1",
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/macos-web-sheet-press.md",
@@ -114828,7 +114828,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-web-sheet-press",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:15:55Z",
-   "updated": "2026-12-12T08:40:10Z",
+   "updated": "2026-12-12T08:44:45Z",
    "note": "",
    "built": [
     {
@@ -114867,7 +114867,7 @@
    "branch": "will/macos-drag-unchecked-note",
    "title": "fix(natives): say when a macOS background drag's outcome was not checked",
    "area": "computer",
-   "priority": null,
+   "priority": "P1",
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/macos-drag-unchecked-note.md",
@@ -114877,7 +114877,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-drag-unchecked-note",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:16:07Z",
-   "updated": "2026-12-12T08:42:11Z",
+   "updated": "2026-12-12T08:44:45Z",
    "note": "",
    "built": [
     {
