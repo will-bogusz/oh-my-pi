@@ -121962,6 +121962,11 @@
     "sha": "e62a0becc8b646604a9af3e411edca5bd822a5c5",
     "at": "2026-12-12T08:27:30Z",
     "host": "goliath"
+   },
+   "windows": {
+    "sha": "e62a0becc8b646604a9af3e411edca5bd822a5c5",
+    "at": "2026-12-12T08:28:12Z",
+    "host": "goliath"
    }
   }
  },
