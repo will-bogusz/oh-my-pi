@@ -114828,7 +114828,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-web-sheet-press",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:15:55Z",
-   "updated": "2026-12-12T08:39:49Z",
+   "updated": "2026-12-12T08:40:10Z",
    "note": "",
    "built": [
     {
@@ -114859,7 +114859,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-12T08:39:49Z"
+   "opened": "2026-12-12T08:39:49Z",
+   "readied": "2026-12-12T08:40:10Z"
   },
   {
    "id": "macos-drag-unchecked-note",
