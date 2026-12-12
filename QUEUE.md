@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12 09:45Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12 09:47Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 5 of 8 ready events used in the hour before the last plan, 3 left (plan of 2026-12-12 09:41Z on MacBook-Pro; groups below are from it, states from the manifest)
@@ -100,7 +100,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12
 | [#21724](https://github.com/can1357/oh-my-pi/pull/21724) | hidden-control-names-label | fix(browser): name the label of a hidden checkbox or radio when its click times out | browser | P1 | 8d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/hidden-control-names-label) |
 | [#21900](https://github.com/can1357/oh-my-pi/pull/21900) | win-wpf-click | fix(natives): click WPF buttons behind other windows through their default action | computer | P1 | 6d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-click) |
 | [#21921](https://github.com/can1357/oh-my-pi/pull/21921) | subagent-list-reread | fix(coding-agent): stop re-reading the whole session file after each subagent finishes | other | P1 | 6d | rebase | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/subagent-list-reread) |
-| [#22549](https://github.com/can1357/oh-my-pi/pull/22549) | gemini-4-hydrogen-1568 | fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen | catalog | P2 | 19h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gemini-4-hydrogen-1568) |
+| [#22549](https://github.com/can1357/oh-my-pi/pull/22549) | gemini-4-hydrogen-1568 | fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen | catalog | P2 | 20h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gemini-4-hydrogen-1568) |
 | [#22652](https://github.com/can1357/oh-my-pi/pull/22652) | observe-long-states | fix(coding-agent): print observe() states right after the role | browser | P0 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/observe-long-states) |
 | [#22642](https://github.com/can1357/oh-my-pi/pull/22642) | codex-astra-snapcompact | fix(catalog): keep more snapcompact history on Codex Astra and Sol | catalog | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-astra-snapcompact) |
 | [#22650](https://github.com/can1357/oh-my-pi/pull/22650) | atspi-press-disabled | fix(natives): refuse a Linux press or value write on a control a person could not operate | computer | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-press-disabled) |
