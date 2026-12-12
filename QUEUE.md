@@ -105,4 +105,4 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
-| observe-long-states | fix(coding-agent): print observe() states right after the role | browser |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/observe-long-states) |
+| observe-long-states | fix(coding-agent): print observe() states right after the role | browser | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/observe-long-states) |

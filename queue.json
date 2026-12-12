@@ -114499,7 +114499,7 @@
    "branch": "will/observe-long-states",
    "title": "fix(coding-agent): print observe() states right after the role",
    "area": "browser",
-   "priority": null,
+   "priority": "P1",
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/observe-long-states.md",
@@ -114509,8 +114509,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/observe-long-states",
    "host": "MacBook-Pro",
    "added": "2026-12-12T07:33:51Z",
-   "updated": "2026-12-12T07:33:51Z",
-   "note": ""
+   "updated": "2026-12-12T07:34:06Z",
+   "note": "BrowserNotes 2026-12-12: Aside IDEAS3 #6. Main chose fixed order (states after role). Docs-only textual conflict with queued observe-stable-ids at docs/tools/browser.md:120 (same paragraph; keep both contracts when the second rebases); no code overlap (stable-ids reads .elements/ids, not rendered rows). rank-forecast p1 3/3. Reviews: gpt-6.2-sol needs-changes x2 (round 1 shape replaced by Main's B; round 2 docs overpromise fixed in e4241a69993)."
   }
  ],
  "watch": {
