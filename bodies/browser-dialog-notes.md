@@ -48,3 +48,9 @@ bun test packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts pac
 ```
 
 The Chromium test extends the auto-accept test (alert, auto-dismissed confirm, seven-alert loop). The WebKit test feeds three answered alerts between runs and four during the next one: five lines and the overflow line in that run, then a fresh alert in the next run prints once. In-process tests cover the final read after a return and a throw, a failing read, and a detached rejection during it; a WebKit case overlaps it with an older pull in both answer orders (each dialog once) and answers a pull after its run ended (held for the next run). Each fails with its production lines reverted. The Chromium tab resetting its count when a run ends has no CI test (it needs a dialog between runs, which only a timer raises).
+
+---
+
+- [ ] `bun check` passes
+- [x] Tested locally
+- [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
