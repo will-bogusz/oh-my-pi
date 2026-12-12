@@ -1314,7 +1314,10 @@ describe("cold revival replays the system prompt the last request sent", () => {
 		return holder;
 	}
 
-	function runChild(cwd: string, extra: { sessionFile?: string; artifactsDir: string }) {
+	function runChild(
+		cwd: string,
+		extra: { sessionFile?: string; artifactsDir: string; parentToolCallId?: string; index?: number; id?: string },
+	) {
 		return executorModule.runSubprocess({
 			cwd,
 			agent: { name: "task", description: "test", systemPrompt: "charter", source: "bundled" },
@@ -1536,6 +1539,18 @@ describe("cold revival replays the system prompt the last request sent", () => {
 		const revived = await reviveAndFollowUp(cwd);
 		expect(revived.system).toEqual(spawned.requests.at(-1)!);
 		expect(revived.tools).toBe(spawned.toolRequests.at(-1)!);
+	});
+
+	it("distinguishes saved siblings with identical tasks from the same parent call", async () => {
+		const cwd = makeTempDir();
+		for (const [index, id] of ["Left", "Right"].entries()) {
+			nextRecordingSession(() => ["base"], spawnResponses());
+			const child = await runChild(cwd, { artifactsDir: cwd, parentToolCallId: "batch", index, id });
+			expect(child.exitCode, child.error).toBe(0);
+		}
+		const load = async (id: string) => (await SessionManager.peekSessionInit(path.join(cwd, `${id}.jsonl`)))?.init;
+		expect(await load("Right")).toMatchObject({ parentToolCallId: "batch", parentTaskIndex: 1 });
+		expect(await load("Left")).toMatchObject({ parentToolCallId: "batch", parentTaskIndex: 0 });
 	});
 
 	it("keeps a finished child in the Agent Hub when startup extensions append many entries", async () => {

@@ -6338,6 +6338,7 @@ async function runSubprocessOnThisThread(options: ExecutorOptions): Promise<Sing
 				// even when the workspace was retained for recovery.
 				isolated: worktree !== undefined || undefined,
 				parentToolCallId: options.parentToolCallId,
+				parentTaskIndex: options.parentToolCallId !== undefined ? index : undefined,
 			});
 
 			abortSignal.addEventListener(

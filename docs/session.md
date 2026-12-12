@@ -521,6 +521,11 @@ Records the provider and a pseudonymous SHA-256 account/scope hash used to re-pi
 }
 ```
 
+For a child spawned by `task`, `parentToolCallId` identifies the parent call
+and `parentTaskIndex` identifies its zero-based position in `tasks[]` (`0` for
+a single item). These match `before_subagent_spawn`'s `parentToolCallId` and
+`itemIndex`. Older transcripts can have the call ID without an index.
+
 The latest `session_init` is also the cold-subagent revival contract. Optional
 fields include `agent`, `modelRole`, `resolvedModel`, `perCallModel` (boolean),
 `perCallModelIdentity`, `perCallThinkingLevel`, `retryFallback`, `readOnly`,

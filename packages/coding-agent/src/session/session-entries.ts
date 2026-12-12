@@ -515,6 +515,8 @@ export interface PersistedSessionInit {
 	 * which of the parent's cut-off calls continue as restored background jobs. Absent on older files.
 	 */
 	parentToolCallId?: string;
+	/** Zero-based position in the parent's `task` batch. Absent without a parent call or on older files. */
+	parentTaskIndex?: number;
 }
 
 /** Session init entry - captures initial context for subagent sessions (debugging/replay). */

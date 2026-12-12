@@ -5965,6 +5965,7 @@ export function extractSessionInit(entries: readonly FileEntry[]): PersistedSess
 			...(entry.cacheRetention !== undefined ? { cacheRetention: entry.cacheRetention } : undefined),
 			...(entry.workPoolYieldItems !== undefined ? { workPoolYieldItems: entry.workPoolYieldItems } : undefined),
 			...(entry.parentToolCallId !== undefined ? { parentToolCallId: entry.parentToolCallId } : undefined),
+			...(entry.parentTaskIndex !== undefined ? { parentTaskIndex: entry.parentTaskIndex } : undefined),
 			...(entry.context !== undefined ? { context: entry.context } : undefined),
 		};
 	}
