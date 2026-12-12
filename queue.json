@@ -122379,6 +122379,11 @@
     "sha": "156130a751a160af9fe66dbae7a71ac80a9ed056",
     "at": "2026-12-12T08:55:40Z",
     "host": "MacBook-Pro"
+   },
+   "linux": {
+    "sha": "156130a751a160af9fe66dbae7a71ac80a9ed056",
+    "at": "2026-12-12T08:57:28Z",
+    "host": "goliath"
    }
   }
  },
