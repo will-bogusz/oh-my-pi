@@ -115203,13 +115203,13 @@
    "needs": [],
    "base": "fb6cda8186bb8a30b0ea8da400074a06e8532ef7",
    "body": "bodies/codex-tool-replay.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 22725,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-tool-replay",
    "host": "MacBook-Pro",
    "added": "2026-12-12T22:34:18Z",
-   "updated": "2026-12-12T22:34:31Z",
+   "updated": "2026-12-12T22:37:21Z",
    "note": "",
    "built": [
     {
@@ -115230,7 +115230,8 @@
      "at": "2026-12-12T22:34:31Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-12T22:37:21Z"
   }
  ],
  "watch": {
