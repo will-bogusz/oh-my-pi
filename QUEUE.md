@@ -1,9 +1,9 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12 09:18Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12 09:27Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 8 of 8 ready events used in the hour before the last plan, 0 left (plan of 2026-12-12 08:59Z on MacBook-Pro; groups below are from it, states from the manifest)
+**Ready budget:** 8 of 8 ready events used in the hour before the last plan, 0 left (plan of 2026-12-12 09:26Z on goliath; groups below are from it, states from the manifest)
 **Counts:** openable now 3, conflict-held 19, stacked 9, held 21, parked 1, open PRs 22; merged 469, closed 52
 
 ## Openable now (3)
@@ -12,7 +12,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12
 |---|---|---|---|---|---|---|
 | factory-droid-1100-pin | feat(catalog): identify Factory Droid requests as droid 1.10.0 | factory-droid |  | 28d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-1100-pin) |
 | devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog |  | 11d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
-| win-modal-disabled-owner | fix(natives): refuse Windows native value writes behind a disabled window | computer |  | 0h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-modal-disabled-owner) |
+| win-modal-disabled-owner | fix(natives): refuse Windows native value writes behind a disabled window | computer |  | 1h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-modal-disabled-owner) |
 
 ## Conflict-held (19)
 
