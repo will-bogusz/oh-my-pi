@@ -115236,7 +115236,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-12T22:11:16Z",
+  "checked": "2026-12-12T22:42:12Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115247,6 +115247,10 @@
    "factory-droid-1100-pin": {
     "since": "2026-11-17T00:39:57Z",
     "title": "feat(catalog): identify Factory Droid requests as droid 1.10.0"
+   },
+   "task-session-item": {
+    "since": "2026-12-12T22:42:12Z",
+    "title": "feat(coding-agent): record the parent task index in child sessions"
    }
   },
   "conflicts": {
@@ -115363,7 +115367,8 @@
    21724,
    21881,
    21900,
-   21921
+   21921,
+   22725
   ],
   "post_merge": {
    "18632": {
@@ -116049,6 +116054,12 @@
     "title": "fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen",
     "merged_by": "H4vC",
     "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-12T22:42:12Z",
+    "kind": "openable",
+    "id": "task-session-item",
+    "title": "feat(coding-agent): record the parent task index in child sessions"
    }
   ]
  },
@@ -122364,12 +122375,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-12T22:34:36.025274Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-12T22:42:13.267894Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 0,
-   "left": 8
+   "used": 1,
+   "left": 7
   },
   "rows": [
    {
@@ -122511,6 +122522,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T03:40:19Z"
+   },
+   {
+    "id": "codex-tool-replay",
+    "label": "#22725",
+    "number": 22725,
+    "state": "open",
+    "area": "ai",
+    "priority": "P2",
+    "title": "fix(ai): preserve Codex reasoning when a tool definition changes",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-12T22:37:20Z"
    },
    {
     "id": "account-switch-reason",
@@ -122665,23 +122693,6 @@
     ],
     "needs": [],
     "created": "2026-11-10T16:51:21Z"
-   },
-   {
-    "id": "codex-tool-replay",
-    "label": "codex-tool-replay",
-    "number": null,
-    "state": "queued",
-    "area": "ai",
-    "priority": "P2",
-    "title": "fix(ai): preserve Codex reasoning when a tool definition changes",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-12T22:34:18Z"
    },
    {
     "id": "computer-filter-types",
@@ -123372,8 +123383,8 @@
     "action": "wait",
     "reasons": [
      "needs token-count-policy (queued), wire-delta-count (queued)",
+     "conflicts with #22725 in packages/ai/src/providers/openai-codex-responses.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with codex-tool-replay in packages/ai/src/providers/openai-codex-responses.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
      "its need wire-delta-count conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/settings-stream-fn.ts",
      "conflicts with main in packages/agent/test/normalize-tools-prune.test.ts, packages/ai/src/providers/amazon-bedrock.ts, packages/ai/src/providers/anthropic.ts, packages/ai/src/providers/azure-openai-responses.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/google-gemini-cli.ts, packages/ai/src/providers/google-shared.ts, packages/ai/src/providers/openai-codex-responses.ts, packages/ai/src/providers/openai-responses.ts, packages/coding-agent/scripts/measure-prompt-tokens.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/context-usage.ts, packages/coding-agent/src/session/context-view.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/test/modes/context-usage.test.ts, packages/coding-agent/test/modes/context-view.test.ts, packages/coding-agent/test/status-line-context-cache.test.ts, packages/tui/src/status-line/component.ts, packages/tui/test/context-usage.test.ts"
@@ -123382,8 +123393,8 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19623",
-     "codex-tool-replay"
+     "#22725",
+     "#19623"
     ],
     "needs": [
      "token-count-policy",
@@ -123505,7 +123516,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
@@ -123716,14 +123727,14 @@
     "action": "held",
     "reasons": [
      "held: Will, 2026-10-22: parked; reopens only when Will asks",
-     "conflicts with codex-tool-replay in docs/provider-quirks.md",
+     "conflicts with #22725 in docs/provider-quirks.md",
      "conflicts with main in docs/provider-quirks.md, packages/ai/test/devin-router.test.ts, packages/coding-agent/src/modes/controllers/command-controller.ts, packages/coding-agent/src/modes/rpc/wire/state.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "codex-tool-replay"
+     "#22725"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -123778,7 +123789,7 @@
     "action": "wait",
     "reasons": [
      "needs token-count-policy (queued)",
-     "conflicts with codex-tool-replay in packages/catalog/src/types.ts",
+     "conflicts with #22725 in packages/catalog/src/types.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
      "conflicts with main in crates/natives/data/LICENSE.gemma4, crates/natives/data/gemma4.bin.zst, crates/natives/fixtures/gemma4.json, crates/natives/src/tokens.rs, crates/natives/src/utok/bpe.rs, crates/natives/src/utok/gemma.rs, crates/natives/src/utok/tables.rs, crates/natives/src/utok/tests/gemma.rs, crates/natives/tools/bench-natives.ts, crates/natives/tools/gen-gemma-fixtures.py, crates/natives/tools/pack-gemma.ts, crates/pi-natives/data/README.md, crates/pi-natives/src/utok/mod.rs, docs/models.md, packages/agent/src/tokenizer.ts, packages/agent/test/tokenizer.test.ts, packages/coding-agent/src/config/models-config-schema-bundle.ts, packages/coding-agent/test/config/models-config-validation.test.ts, packages/natives/THIRD-PARTY-NOTICES.txt, packages/natives/native/index.d.ts"
     ],
@@ -123786,7 +123797,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "codex-tool-replay"
+     "#22725"
     ],
     "needs": [
      "token-count-policy"
@@ -123820,14 +123831,14 @@
     "title": "feat(catalog,coding-agent): token-count framing policy in KDL",
     "action": "wait",
     "reasons": [
-     "conflicts with codex-tool-replay in packages/catalog/src/types.ts",
+     "conflicts with #22725 in packages/catalog/src/types.ts",
      "conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "codex-tool-replay"
+     "#22725"
     ],
     "needs": [],
     "created": "2026-11-03T01:24:37Z"
