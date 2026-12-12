@@ -114920,7 +114920,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/spawned-profile-prefs",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:17:41Z",
-   "updated": "2026-12-12T08:37:52Z",
+   "updated": "2026-12-12T09:06:42Z",
    "note": "BrowserNotes 2026-12-12: Aside IDEAS3 #15. Route reachable (browser.open({app: exe path}) without --user-data-dir). Review gpt-6.2-sol needs-changes @d77ae6a: fixed Windows exe name, surfaced launch failure, mock restore, caller-profile row, docs/body wording; declined --profile-directory (helper seeds Default like managed launches; Limits) and failed-spawn write (managed launch seeds before resolving the executable too). Not re-reviewed after. rank-forecast p0 2/3, p1 1/3. No overlap with browser-dialog-notes/observe-long-states (docs/browser.md different lines).",
    "tests_over_override": {
     "reason": "BrowserNotes, 2026-12-12: two rows, one per path (omp's own profile seeded; a caller's profile untouched, asked for by review); the rest is the stand-in launch both share",
@@ -114929,47 +114929,56 @@
    "built": [
     {
      "with": "#21724",
-     "code": "954900656570454abe09343d348ea3ef9ce272f7",
+     "code": "cadf98642edf7ce16be677070b23c54820397257",
      "with_code": "c308284f6de4fc24aeef9f44b83a13c1900ece87",
-     "tip": "7019ff32c2d204e08443750e4523513c0141bc57",
+     "tip": "1e7e61fac3f9ec7358b8935912ae8f64e1172349",
      "with_tip": "3d7c8bdc716beb1ed6f0135f565b07b7f4c81188",
-     "at": "2026-12-12T08:29:55Z",
+     "at": "2026-12-12T09:06:37Z",
      "host": "MacBook-Pro"
     },
     {
      "with": "#21881",
-     "code": "954900656570454abe09343d348ea3ef9ce272f7",
+     "code": "cadf98642edf7ce16be677070b23c54820397257",
      "with_code": "681aff7a3b2b62d8f6129a5dddecd0936f8f51b5",
-     "tip": "7019ff32c2d204e08443750e4523513c0141bc57",
+     "tip": "1e7e61fac3f9ec7358b8935912ae8f64e1172349",
      "with_tip": "1ab4e0c22af13f88852d37c906defe9bb30dfd76",
-     "at": "2026-12-12T08:29:58Z",
+     "at": "2026-12-12T09:06:41Z",
      "host": "MacBook-Pro"
     },
     {
      "with": "#21675",
-     "code": "954900656570454abe09343d348ea3ef9ce272f7",
+     "code": "cadf98642edf7ce16be677070b23c54820397257",
      "with_code": "174e0c9eaad6404026ff9de17dbc867aa4976e85",
-     "tip": "7019ff32c2d204e08443750e4523513c0141bc57",
+     "tip": "1e7e61fac3f9ec7358b8935912ae8f64e1172349",
      "with_tip": "dc7fb60f8a1b9b00dbccdcf535e2adff990aa3e4",
-     "at": "2026-12-12T08:29:58Z",
+     "at": "2026-12-12T09:06:41Z",
      "host": "MacBook-Pro"
     },
     {
      "with": "#19633",
-     "code": "954900656570454abe09343d348ea3ef9ce272f7",
+     "code": "cadf98642edf7ce16be677070b23c54820397257",
      "with_code": "5ee2f781610beefb3e401193acb251ed7b2e1173",
-     "tip": "7019ff32c2d204e08443750e4523513c0141bc57",
+     "tip": "1e7e61fac3f9ec7358b8935912ae8f64e1172349",
      "with_tip": "dfd7b6a2739d89816bdd502d7c1676250ace6c1b",
-     "at": "2026-12-12T08:29:59Z",
+     "at": "2026-12-12T09:06:41Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#22652",
+     "code": "cadf98642edf7ce16be677070b23c54820397257",
+     "with_code": "2c4b5f5bbafc61155156e55663f722610c1e228a",
+     "tip": "1e7e61fac3f9ec7358b8935912ae8f64e1172349",
+     "with_tip": "3fef04372cd73f44405fac932f4afc5292cfe835",
+     "at": "2026-12-12T09:06:41Z",
      "host": "MacBook-Pro"
     },
     {
      "with": "browser-dialog-notes",
-     "code": "954900656570454abe09343d348ea3ef9ce272f7",
+     "code": "cadf98642edf7ce16be677070b23c54820397257",
      "with_code": "69d91af59d49334edfb543e45482355dccbcbf57",
-     "tip": "7019ff32c2d204e08443750e4523513c0141bc57",
+     "tip": "1e7e61fac3f9ec7358b8935912ae8f64e1172349",
      "with_tip": "feb7fa3d53b7b510f2674f3f931991c4742c81d6",
-     "at": "2026-12-12T08:29:59Z",
+     "at": "2026-12-12T09:06:41Z",
      "host": "MacBook-Pro"
     }
    ],
