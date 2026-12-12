@@ -114466,13 +114466,13 @@
    ],
    "base": "90af7f9f98e59547a8b1855a32982c2ef8c698cd",
    "body": "bodies/gemini-4-hydrogen-1568.md",
-   "state": "open",
+   "state": "merged",
    "pr": 22549,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gemini-4-hydrogen-1568",
    "host": "MacBook-Pro",
    "added": "2026-12-10T00:54:01Z",
-   "updated": "2026-12-11T14:03:36Z",
+   "updated": "2026-12-12T16:24:59Z",
    "note": "",
    "advanced": "2026-12-11T13:52:15Z",
    "built": [
@@ -114508,7 +114508,8 @@
     }
    ],
    "opened": "2026-12-11T13:46:14Z",
-   "readied": "2026-12-11T13:46:36Z"
+   "readied": "2026-12-11T13:46:36Z",
+   "merged_by": "pr"
   },
   {
    "id": "observe-long-states",
@@ -114519,13 +114520,13 @@
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/observe-long-states.md",
-   "state": "open",
+   "state": "merged",
    "pr": 22652,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/observe-long-states",
    "host": "MacBook-Pro",
    "added": "2026-12-12T07:33:51Z",
-   "updated": "2026-12-12T08:44:45Z",
+   "updated": "2026-12-12T16:24:59Z",
    "note": "BrowserNotes 2026-12-12: Aside IDEAS3 #6. Main chose fixed order (states after role). Docs-only textual conflict with queued observe-stable-ids at docs/tools/browser.md:120 (same paragraph; keep both contracts when the second rebases); no code overlap (stable-ids reads .elements/ids, not rendered rows). rank-forecast p1 3/3. Reviews: gpt-6.2-sol needs-changes x2 (round 1 shape replaced by Main's B; round 2 docs overpromise fixed in e4241a69993).",
    "built": [
     {
@@ -114584,7 +114585,8 @@
     }
    ],
    "opened": "2026-12-12T08:35:42Z",
-   "readied": "2026-12-12T08:36:04Z"
+   "readied": "2026-12-12T08:36:04Z",
+   "merged_by": "pr"
   },
   {
    "id": "codex-astra-snapcompact",
@@ -114595,13 +114597,13 @@
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/codex-astra-snapcompact.md",
-   "state": "open",
+   "state": "merged",
    "pr": 22642,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-astra-snapcompact",
    "host": "MacBook-Pro",
    "added": "2026-12-12T07:43:11Z",
-   "updated": "2026-12-12T07:53:18Z",
+   "updated": "2026-12-12T16:24:59Z",
    "note": "",
    "built": [
     {
@@ -114625,7 +114627,8 @@
    ],
    "opened": "2026-12-12T07:48:32Z",
    "readied": "2026-12-12T07:48:54Z",
-   "advanced": "2026-12-12T07:53:18Z"
+   "advanced": "2026-12-12T07:53:18Z",
+   "merged_by": "pr"
   },
   {
    "id": "browser-dialog-notes",
@@ -114697,13 +114700,13 @@
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/atspi-press-disabled.md",
-   "state": "open",
+   "state": "merged",
    "pr": 22650,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/atspi-press-disabled",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:10:49Z",
-   "updated": "2026-12-12T09:15:13Z",
+   "updated": "2026-12-12T16:24:59Z",
    "note": "",
    "built": [
     {
@@ -114754,7 +114757,8 @@
    ],
    "opened": "2026-12-12T08:32:01Z",
    "readied": "2026-12-12T08:32:28Z",
-   "advanced": "2026-12-12T09:15:13Z"
+   "advanced": "2026-12-12T09:15:13Z",
+   "merged_by": "pr"
   },
   {
    "id": "x11-takeover-focus-return",
@@ -114765,13 +114769,13 @@
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/x11-takeover-focus-return.md",
-   "state": "open",
+   "state": "merged",
    "pr": 22651,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/x11-takeover-focus-return",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:11:00Z",
-   "updated": "2026-12-12T08:34:14Z",
+   "updated": "2026-12-12T16:24:59Z",
    "note": "",
    "built": [
     {
@@ -114812,7 +114816,8 @@
     }
    ],
    "opened": "2026-12-12T08:33:53Z",
-   "readied": "2026-12-12T08:34:13Z"
+   "readied": "2026-12-12T08:34:13Z",
+   "merged_by": "pr"
   },
   {
    "id": "macos-web-sheet-press",
@@ -114823,13 +114828,13 @@
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/macos-web-sheet-press.md",
-   "state": "open",
+   "state": "merged",
    "pr": 22654,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-web-sheet-press",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:15:55Z",
-   "updated": "2026-12-12T09:05:01Z",
+   "updated": "2026-12-12T16:24:59Z",
    "note": "",
    "built": [
     {
@@ -114862,7 +114867,8 @@
    ],
    "opened": "2026-12-12T08:39:49Z",
    "readied": "2026-12-12T08:40:10Z",
-   "advanced": "2026-12-12T09:05:01Z"
+   "advanced": "2026-12-12T09:05:01Z",
+   "merged_by": "pr"
   },
   {
    "id": "macos-drag-unchecked-note",
@@ -114873,13 +114879,13 @@
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/macos-drag-unchecked-note.md",
-   "state": "open",
+   "state": "merged",
    "pr": 22655,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-drag-unchecked-note",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:16:07Z",
-   "updated": "2026-12-12T08:57:47Z",
+   "updated": "2026-12-12T16:24:59Z",
    "note": "",
    "built": [
     {
@@ -114903,7 +114909,8 @@
    ],
    "opened": "2026-12-12T08:41:51Z",
    "readied": "2026-12-12T08:42:11Z",
-   "advanced": "2026-12-12T08:57:47Z"
+   "advanced": "2026-12-12T08:57:47Z",
+   "merged_by": "pr"
   },
   {
    "id": "spawned-profile-prefs",
@@ -114914,13 +114921,13 @@
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/spawned-profile-prefs.md",
-   "state": "open",
+   "state": "merged",
    "pr": 22653,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/spawned-profile-prefs",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:17:41Z",
-   "updated": "2026-12-12T09:06:42Z",
+   "updated": "2026-12-12T16:24:59Z",
    "note": "BrowserNotes 2026-12-12: Aside IDEAS3 #15. Route reachable (browser.open({app: exe path}) without --user-data-dir). Review gpt-6.2-sol needs-changes @d77ae6a: fixed Windows exe name, surfaced launch failure, mock restore, caller-profile row, docs/body wording; declined --profile-directory (helper seeds Default like managed launches; Limits) and failed-spawn write (managed launch seeds before resolving the executable too). Not re-reviewed after. rank-forecast p0 2/3, p1 1/3. No overlap with browser-dialog-notes/observe-long-states (docs/browser.md different lines).",
    "tests_over_override": {
     "reason": "BrowserNotes, 2026-12-12: two rows, one per path (omp's own profile seeded; a caller's profile untouched, asked for by review); the rest is the stand-in launch both share",
@@ -114983,7 +114990,8 @@
     }
    ],
    "opened": "2026-12-12T08:37:30Z",
-   "readied": "2026-12-12T08:37:52Z"
+   "readied": "2026-12-12T08:37:52Z",
+   "merged_by": "pr"
   },
   {
    "id": "win-modal-disabled-owner",
@@ -114994,13 +115002,13 @@
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/win-modal-disabled-owner.md",
-   "state": "open",
+   "state": "merged",
    "pr": 22660,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-modal-disabled-owner",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:23:12Z",
-   "updated": "2026-12-12T10:31:03Z",
+   "updated": "2026-12-12T16:24:59Z",
    "note": "",
    "built": [
     {
@@ -115078,7 +115086,8 @@
    ],
    "opened": "2026-12-12T09:36:03Z",
    "readied": "2026-12-12T09:36:26Z",
-   "advanced": "2026-12-12T10:30:31Z"
+   "advanced": "2026-12-12T10:30:31Z",
+   "merged_by": "pr"
   },
   {
    "id": "macos-self-labelled-write",
@@ -115089,13 +115098,13 @@
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/macos-self-labelled-write.md",
-   "state": "open",
+   "state": "merged",
    "pr": 22658,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-self-labelled-write",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:40:51Z",
-   "updated": "2026-12-12T09:53:20Z",
+   "updated": "2026-12-12T16:24:59Z",
    "note": "",
    "built": [
     {
@@ -115164,7 +115173,8 @@
    ],
    "opened": "2026-12-12T08:53:40Z",
    "readied": "2026-12-12T08:54:02Z",
-   "advanced": "2026-12-12T09:53:20Z"
+   "advanced": "2026-12-12T09:53:20Z",
+   "merged_by": "pr"
   }
  ],
  "watch": {
