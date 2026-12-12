@@ -114543,7 +114543,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-astra-snapcompact",
    "host": "MacBook-Pro",
    "added": "2026-12-12T07:43:11Z",
-   "updated": "2026-12-12T07:48:55Z",
+   "updated": "2026-12-12T07:53:18Z",
    "note": "",
    "built": [
     {
@@ -114566,7 +114566,8 @@
     }
    ],
    "opened": "2026-12-12T07:48:32Z",
-   "readied": "2026-12-12T07:48:54Z"
+   "readied": "2026-12-12T07:48:54Z",
+   "advanced": "2026-12-12T07:53:18Z"
   }
  ],
  "watch": {
