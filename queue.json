@@ -123838,5 +123838,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "codex-tool-replay",
+  "token": "74deb8c45e9d4539b13fe66489c6fc63",
+  "host": "MacBook-Pro",
+  "at": "2026-12-12T22:35:44Z"
  }
 }
