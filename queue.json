@@ -123847,5 +123847,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "spawned-profile-prefs",
+  "token": "75897b55afd849d7a7bd152d6500bdd0",
+  "host": "MacBook-Pro",
+  "at": "2026-12-12T08:36:35Z"
  }
 }
