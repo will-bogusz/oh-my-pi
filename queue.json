@@ -114871,13 +114871,13 @@
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/macos-drag-unchecked-note.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 22655,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-drag-unchecked-note",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:16:07Z",
-   "updated": "2026-12-12T08:28:25Z",
+   "updated": "2026-12-12T08:41:51Z",
    "note": "",
    "built": [
     {
@@ -114898,7 +114898,8 @@
      "at": "2026-12-12T08:28:25Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-12T08:41:51Z"
   },
   {
    "id": "spawned-profile-prefs",
