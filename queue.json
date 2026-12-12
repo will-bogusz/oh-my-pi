@@ -115168,14 +115168,10 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-12T09:26:26Z",
+  "checked": "2026-12-12T09:57:00Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
-   "win-modal-disabled-owner": {
-    "since": "2026-12-12T08:25:27Z",
-    "title": "fix(natives): refuse Windows native value writes behind a disabled window"
-   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -115256,7 +115252,9 @@
    22652,
    22653,
    22654,
-   22655
+   22655,
+   22658,
+   22660
   ],
   "post_merge": {
    "18632": {
@@ -116107,6 +116105,13 @@
     "id": "macos-web-sheet-press",
     "title": "fix(natives): refuse a macOS press on a web page's control behind its window's sheet",
     "why": "opened as #22654"
+   },
+   {
+    "at": "2026-12-12T09:57:00Z",
+    "kind": "unopenable",
+    "id": "win-modal-disabled-owner",
+    "title": "fix(natives): refuse Windows native value writes behind a disabled window",
+    "why": "opened as #22660"
    }
   ]
  },
@@ -122509,8 +122514,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-12T09:47:51.800274Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-12T09:57:01.373984Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 4,
@@ -122739,6 +122744,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-12T08:41:50Z"
+   },
+   {
+    "id": "macos-self-labelled-write",
+    "label": "#22658",
+    "number": 22658,
+    "state": "open",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): confirm a macOS text write into a field named by its own text",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-12T08:53:39Z"
    },
    {
     "id": "x11-xtest-release",
@@ -122995,6 +123017,7 @@
     "reasons": [
      "conflicts with #22651 in docs/computer-use.md",
      "conflicts with #22654 in docs/computer-use.md",
+     "conflicts with #22658 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
@@ -123004,6 +123027,7 @@
     "blocked_by": [
      "#22651",
      "#22654",
+     "#22658",
      "#19531"
     ],
     "needs": [],
@@ -123041,6 +123065,7 @@
      "held: Main, 2026-11-18: rework against #19195's new drag logic after it merges (not a mechanical restack; drag_control.rs moved)",
      "conflicts with #22651 in docs/computer-use.md, packages/natives/native/index.d.ts",
      "conflicts with #22654 in docs/computer-use.md",
+     "conflicts with #22658 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax/drag_control.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md"
     ],
@@ -123050,6 +123075,7 @@
     "blocked_by": [
      "#22651",
      "#22654",
+     "#22658",
      "#19531"
     ],
     "needs": [],
@@ -123067,6 +123093,7 @@
     "reasons": [
      "conflicts with #22651 in docs/computer-use.md",
      "conflicts with #22654 in docs/computer-use.md",
+     "conflicts with #22658 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
@@ -123076,6 +123103,7 @@
     "blocked_by": [
      "#22651",
      "#22654",
+     "#22658",
      "#19531"
     ],
     "needs": [],
@@ -123296,6 +123324,7 @@
      "held: Main, 2026-11-18: needs an independent review and a VM row before it can open; no work on it now",
      "conflicts with #22651 in docs/computer-use.md",
      "conflicts with #22654 in docs/computer-use.md",
+     "conflicts with #22658 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
@@ -123305,6 +123334,7 @@
     "blocked_by": [
      "#22651",
      "#22654",
+     "#22658",
      "#19531"
     ],
     "needs": [],
@@ -123416,6 +123446,7 @@
      "conflicts with #22650 in docs/tools/computer.md",
      "conflicts with #22654 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with #22655 in docs/tools/computer.md",
+     "conflicts with #22658 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
@@ -123430,6 +123461,7 @@
      "#22650",
      "#22654",
      "#22655",
+     "#22658",
      "#19531"
     ],
     "needs": [
@@ -123516,6 +123548,7 @@
      "conflicts with #22650 in docs/tools/computer.md",
      "conflicts with #22654 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with #22655 in docs/tools/computer.md",
+     "conflicts with #22658 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/cursor.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/capture.rs, crates/natives/src/desktop/macos/cursor.rs, crates/natives/src/desktop/macos/cursor/helper.m, crates/natives/src/desktop/macos/mod.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, docs/settings.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
@@ -123529,6 +123562,7 @@
      "#22650",
      "#22654",
      "#22655",
+     "#22658",
      "#19531"
     ],
     "needs": [],
@@ -123804,13 +123838,15 @@
     "action": "wait",
     "reasons": [
      "conflicts with #22654 in crates/natives/src/desktop/macos/ax.rs",
+     "conflicts with #22658 in crates/natives/src/desktop/macos/ax.rs",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22654"
+     "#22654",
+     "#22658"
     ],
     "needs": [],
     "created": "2026-12-04T00:03:11Z"
@@ -123867,7 +123903,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
@@ -124188,12 +124224,7 @@
     "created": "2026-11-03T01:24:37Z"
    }
   ],
-  "drafts": [
-   {
-    "label": "#22658",
-    "created": "2026-12-12T08:53:39Z"
-   }
-  ],
+  "drafts": [],
   "parked": [
    {
     "label": "#16611",
