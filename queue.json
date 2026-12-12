@@ -114762,13 +114762,13 @@
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/x11-takeover-focus-return.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 22651,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/x11-takeover-focus-return",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:11:00Z",
-   "updated": "2026-12-12T08:28:08Z",
+   "updated": "2026-12-12T08:33:53Z",
    "note": "",
    "built": [
     {
@@ -114807,7 +114807,8 @@
      "at": "2026-12-12T08:28:08Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-12T08:33:53Z"
   },
   {
    "id": "macos-web-sheet-press",
