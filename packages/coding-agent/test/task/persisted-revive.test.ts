@@ -1551,6 +1551,10 @@ describe("cold revival replays the system prompt the last request sent", () => {
 		const load = async (id: string) => (await SessionManager.peekSessionInit(path.join(cwd, `${id}.jsonl`)))?.init;
 		expect(await load("Right")).toMatchObject({ parentToolCallId: "batch", parentTaskIndex: 1 });
 		expect(await load("Left")).toMatchObject({ parentToolCallId: "batch", parentTaskIndex: 0 });
+		nextRecordingSession(() => ["base"], spawnResponses());
+		const solo = await runChild(cwd, { artifactsDir: cwd, index: 2, id: "Solo" });
+		expect(solo.exitCode, solo.error).toBe(0);
+		expect(await load("Solo")).not.toHaveProperty("parentTaskIndex");
 	});
 
 	it("keeps a finished child in the Agent Hub when startup extensions append many entries", async () => {
