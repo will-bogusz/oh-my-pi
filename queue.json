@@ -115064,7 +115064,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-self-labelled-write",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:40:51Z",
-   "updated": "2026-12-12T08:49:31Z",
+   "updated": "2026-12-12T08:52:20Z",
    "note": "",
    "built": [
     {
@@ -115082,15 +115082,6 @@
      "with_code": "59e1ceb847f9a90b728c2f308b6d160b43ba1fd2",
      "tip": "c95bea1098f5d44344f79dbfa6e4a49e40fbff3c",
      "with_tip": "3ca38e3bb91e28bbf39ab51092cc082f015c9298",
-     "at": "2026-12-12T08:46:35Z",
-     "host": "MacBook-Pro"
-    },
-    {
-     "with": "#22650",
-     "code": "a3ddea610a03c729a12762ce6c54039f12a5901c",
-     "with_code": "d71476b98f9ae9212a821604966ba445e481a77e",
-     "tip": "c95bea1098f5d44344f79dbfa6e4a49e40fbff3c",
-     "with_tip": "355b2e0d9c9761be4b4d1119a3b4a330c223266a",
      "at": "2026-12-12T08:46:35Z",
      "host": "MacBook-Pro"
     },
@@ -115128,6 +115119,15 @@
      "tip": "c95bea1098f5d44344f79dbfa6e4a49e40fbff3c",
      "with_tip": "ef27484f8a9e0228ea9e81742941594a12300a8b",
      "at": "2026-12-12T08:49:27Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#22650",
+     "code": "a3ddea610a03c729a12762ce6c54039f12a5901c",
+     "with_code": "8e05a2be145d310a0c6306337aff2276ac748e37",
+     "tip": "c95bea1098f5d44344f79dbfa6e4a49e40fbff3c",
+     "with_tip": "0e88f91ab49b34692c69840c008cc9a18b8b0418",
+     "at": "2026-12-12T08:52:16Z",
      "host": "MacBook-Pro"
     }
    ]
