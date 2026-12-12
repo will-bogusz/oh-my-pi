@@ -114525,7 +114525,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/observe-long-states",
    "host": "MacBook-Pro",
    "added": "2026-12-12T07:33:51Z",
-   "updated": "2026-12-12T08:35:42Z",
+   "updated": "2026-12-12T08:36:04Z",
    "note": "BrowserNotes 2026-12-12: Aside IDEAS3 #6. Main chose fixed order (states after role). Docs-only textual conflict with queued observe-stable-ids at docs/tools/browser.md:120 (same paragraph; keep both contracts when the second rebases); no code overlap (stable-ids reads .elements/ids, not rendered rows). rank-forecast p1 3/3. Reviews: gpt-6.2-sol needs-changes x2 (round 1 shape replaced by Main's B; round 2 docs overpromise fixed in e4241a69993).",
    "built": [
     {
@@ -114583,7 +114583,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-12T08:35:42Z"
+   "opened": "2026-12-12T08:35:42Z",
+   "readied": "2026-12-12T08:36:04Z"
   },
   {
    "id": "codex-astra-snapcompact",
