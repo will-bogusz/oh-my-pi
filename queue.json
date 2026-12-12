@@ -123829,5 +123829,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "atspi-press-disabled",
+  "token": "5ec2a378c4cf46f0bb4fc6e53d6857e2",
+  "host": "MacBook-Pro",
+  "at": "2026-12-12T08:31:07Z"
  }
 }
