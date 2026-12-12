@@ -114822,13 +114822,13 @@
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/macos-web-sheet-press.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 22654,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-web-sheet-press",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:15:55Z",
-   "updated": "2026-12-12T08:28:17Z",
+   "updated": "2026-12-12T08:39:49Z",
    "note": "",
    "built": [
     {
@@ -114858,7 +114858,8 @@
      "at": "2026-12-12T08:28:17Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-12T08:39:49Z"
   },
   {
    "id": "macos-drag-unchecked-note",
