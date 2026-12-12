@@ -36,6 +36,8 @@ export interface InProcessRunContext {
 	timeoutMs: number;
 	/** The run's absolute deadline in milliseconds since the epoch. */
 	deadline: number;
+	/** Shows the caller `text` now, ahead of the run's result, as a tab worker's notices do. */
+	notice?: (text: string) => void;
 }
 
 /** A backend tab whose `run` code executes in this process. */
@@ -55,6 +57,8 @@ export interface InProcessRunTab {
 	clearRunContext(context: InProcessRunContext): void;
 	/** Dispose the tab's runtime, so a run that never settled stops holding this process's realm. */
 	discardRuntime(): void;
+	/** Take in what the page reported since the last call, freshly, so its notices reach the run that ends now. */
+	readEvents?(timeoutMs: number, signal?: AbortSignal): Promise<void>;
 }
 
 /** Inputs of {@link callInProcessTab}: an allowlisted tab helper or handle call chain (`action: "call"`). */
@@ -64,6 +68,7 @@ export interface CallInProcessOptions {
 	signal?: AbortSignal;
 	/** Session facts for the facades. */
 	snapshot: SessionSnapshot;
+	onNotice?: (text: string) => void;
 }
 
 /** Inputs of {@link runInProcessTab}. */
@@ -78,6 +83,7 @@ export interface RunInProcessOptions {
 	snapshot: SessionSnapshot;
 	/** Managed tab name, used in diagnostics when a run times out waiting for the shared JS realm. */
 	tabName?: string;
+	onNotice?: (text: string) => void;
 }
 
 interface ActiveRun {
@@ -221,6 +227,20 @@ function createInProcessBudget(
 	};
 }
 
+/**
+ * Read `tab`'s queued events before a call that settled returns, within what is left of its budget. Best-effort: a
+ * failed read leaves the call's own result or error, and a cancelled call does not read.
+ */
+async function readEventsBeforeResult(tab: InProcessRunTab, deadline: number, signal?: AbortSignal): Promise<void> {
+	const remainingMs = deadline - Date.now();
+	if (!tab.readEvents || signal?.aborted || remainingMs <= 0) return;
+	try {
+		await tab.readEvents(remainingMs, signal);
+	} catch (error) {
+		logger.debug("Reading a browser tab's events before its result failed", { error: String(error) });
+	}
+}
+
 async function invokeMethod(
 	target: object,
 	step: TabCallStep,
@@ -268,6 +288,7 @@ export async function callInProcessTab(tab: InProcessRunTab, opts: CallInProcess
 		signal,
 		timeoutMs: opts.timeoutMs,
 		deadline,
+		notice: opts.onNotice,
 	};
 	tab.setRunContext(runContext);
 	try {
@@ -275,7 +296,9 @@ export async function callInProcessTab(tab: InProcessRunTab, opts: CallInProcess
 		const executing = executeTabCall(bindRunFacade(tab, signal), parsed, signal);
 		// If `cancelRejection` wins (timeout or tab close), a later backend rejection must not escape unhandled.
 		executing.catch(() => undefined);
-		const returnValue = await Promise.race([executing, budget.cancelRejection]);
+		const returnValue = await Promise.race([executing, budget.cancelRejection]).finally(() =>
+			readEventsBeforeResult(tab, deadline, signal),
+		);
 		const { output, screenshots } = runContext;
 		return { displays: output.finish(), returnValue: cloneSafe(returnValue), screenshots };
 	} finally {
@@ -349,6 +372,7 @@ export async function runInProcessTab(tab: InProcessRunTab, opts: RunInProcessOp
 			signal,
 			timeoutMs: remainingMs,
 			deadline: budget.deadline,
+			notice: opts.onNotice,
 		};
 		tab.setRunContext(runContext);
 
@@ -429,6 +453,7 @@ export async function runInProcessTab(tab: InProcessRunTab, opts: RunInProcessOp
 			for (const reason of activeRun.floatingRejections) {
 				logger.warn("Unhandled rejection accompanied a failed in-process browser run", { filename, error: reason });
 			}
+			if (runSettled) await readEventsBeforeResult(tab, budget.deadline, opts.signal);
 			throw runError instanceof Error ? runError : new Error(describeThrown(runError), { cause: runError });
 		}
 		if (activeRun.floatingRejections.length > 0) {
@@ -437,6 +462,8 @@ export async function runInProcessTab(tab: InProcessRunTab, opts: RunInProcessOp
 				rejections: activeRun.floatingRejections,
 			});
 		}
+		// After the outcome is decided, so a rejection during the read cannot change it.
+		await readEventsBeforeResult(tab, budget.deadline, opts.signal);
 		return { displays: output.finish(), returnValue: cloneSafe(returnValue), screenshots };
 	} finally {
 		if (holder && activeRunHolder === holder) activeRunHolder = prevHolder;

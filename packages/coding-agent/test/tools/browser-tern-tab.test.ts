@@ -126,15 +126,18 @@ async function openTab(fake: FakeDaemon, extra: Partial<TernOpenOptions> = {}): 
 function beginRun(tab: TernTab, timeoutMs = 5_000, cwd = os.tmpdir()) {
 	const output = new RunOutput();
 	const screenshots: ScreenshotResult[] = [];
-	tab.setRunContext({
+	const notices: string[] = [];
+	const context = {
 		timeoutMs,
 		deadline: Date.now() + timeoutMs,
 		signal: new AbortController().signal,
 		session: { cwd },
 		output,
 		screenshots,
-	});
-	return { output, screenshots };
+		notice: (text: string) => notices.push(text),
+	};
+	tab.setRunContext(context);
+	return { output, screenshots, notices, context };
 }
 
 describe("TernTab", () => {
@@ -359,6 +362,80 @@ describe("TernTab", () => {
 			text: "omp",
 		});
 		expect(await tab.dialog()).toEqual({ open: false });
+	});
+
+	it("notes the dialogs the host answered, held between runs, five per run", async () => {
+		const alert = (n: number) => ({
+			type: "dialog",
+			kind: "alert",
+			message: `alert ${n}`,
+			url: "https://example.test/",
+			handled: "accepted",
+		});
+		const fake = await startPage({
+			eventBatches: [[], [1, 2, 3].map(alert), [4, 5, 6, 7].map(alert), [alert(8)]],
+		});
+		const tab = await openTab(fake);
+		await tab.dialog();
+		const first = beginRun(tab);
+		await tab.readEvents(5_000, new AbortController().signal);
+		tab.clearRunContext(first.context);
+		expect(first.notices).toEqual([
+			...[1, 2, 3, 4, 5].map(n => `omp auto-accepted the page's alert("alert ${n}")`),
+			"omp auto-answered more dialogs; only five are listed per run",
+		]);
+		const second = beginRun(tab);
+		expect(second.notices).toEqual([]);
+		await tab.readEvents(5_000, new AbortController().signal);
+		expect(second.notices).toEqual(['omp auto-accepted the page\'s alert("alert 8")']);
+	});
+
+	it("notes each dialog once when its own event read overlaps an older pull, and never into a run that ended", async () => {
+		const ids: number[] = [];
+		let arrived = Promise.withResolvers<void>();
+		const fake = await startFakeDaemon((op, id) => {
+			if (op.op !== "events") return { ok: {} };
+			ids.push(id);
+			arrived.resolve();
+			return null;
+		});
+		daemon = fake;
+		client = new TernSocketClient({ socketPath: fake.socketPath });
+		const tab = new TernTab({ client, block: 7, name: "main", viewport: VIEWPORT });
+		const request = async (n: number): Promise<number> => {
+			while (ids.length < n) {
+				await arrived.promise;
+				arrived = Promise.withResolvers();
+			}
+			return ids[n - 1];
+		};
+		const alerts = (seq: number) => ({
+			ok: {
+				events: [{ seq, type: "dialog", kind: "alert", message: `alert ${seq}`, handled: "accepted" }],
+				next: seq,
+				dropped: 0,
+			},
+		});
+		const run = beginRun(tab);
+		for (const [seq, freshFirst] of [
+			[1, false],
+			[2, true],
+		] as const) {
+			const older = tab.dialog();
+			const olderId = await request(ids.length + 1);
+			const fresh = tab.readEvents(5_000);
+			const freshId = await request(ids.length + 1);
+			for (const id of freshFirst ? [freshId, olderId] : [olderId, freshId]) fake.answer(id, alerts(seq));
+			await Promise.all([older, fresh]);
+		}
+		expect(run.notices).toEqual([1, 2].map(n => `omp auto-accepted the page's alert("alert ${n}")`));
+		const late = tab.dialog();
+		const lateId = await request(ids.length + 1);
+		tab.clearRunContext(run.context);
+		fake.answer(lateId, alerts(3));
+		await late;
+		expect(run.notices).toHaveLength(2);
+		expect(beginRun(tab).notices).toEqual(['omp auto-accepted the page\'s alert("alert 3")']);
 	});
 
 	it("resolves waitForResponse by response arrival, including requests already in flight", async () => {

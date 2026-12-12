@@ -6,6 +6,7 @@
 
 - Choose `/effort persistent` or `--thinking persistent` on supported Codex models such as GPT-6.3 Astra for long-running work with a renewable task deadline.
 - Read a file or directory at a Git revision with `git://show/<rev>:<path>`, without checking it out.
+- The browser tool now prints each JavaScript dialog it answers on its own (an alert, a beforeunload, or any dialog under `tab.setDialogs()`) with the dialog's type and message, up to five per run, so a page's "Wrong password" alert reaches the model.
 
 ### Changed
 

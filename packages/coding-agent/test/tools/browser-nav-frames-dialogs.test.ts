@@ -83,7 +83,10 @@ const server = Bun.serve({
 });
 const baseUrl = `http://127.0.0.1:${server.port}`;
 
-const host = chromiumHost("browser-nav-frames-dialogs-test");
+let printed = "";
+const host = chromiumHost("browser-nav-frames-dialogs-test", undefined, text => {
+	printed += text;
+});
 const url = (name: string) => `${baseUrl}/${name}`;
 
 async function open(name: string, page = name) {
@@ -230,9 +233,11 @@ describe.skipIf(!CHROMIUM_AVAILABLE)("browser navigation, frames, and dialogs", 
 
 	test("auto-accepts alerts, accepts pending confirm/prompt dialogs, and can auto-dismiss", async () => {
 		const tab = await open("dialogs");
+		printed = "";
 		expect(await tab.run('return await tab.evaluate(() => { alert("notice"); return "continued"; });')).toBe(
 			"continued",
 		);
+		expect(printed).toBe('omp auto-accepted the page\'s alert("notice")\n');
 		const cases = [
 			{
 				type: "confirm",
@@ -258,8 +263,17 @@ describe.skipIf(!CHROMIUM_AVAILABLE)("browser navigation, frames, and dialogs", 
 			expect(await tab.run("return await tab.evaluate(() => globalThis.answer);")).toBe(expected);
 		}
 		await tab.call("setDialogs", "dismiss");
+		printed = "";
 		expect(await tab.run('return await tab.evaluate(() => confirm("auto-dismissed"));')).toBe(false);
+		expect(printed).toBe('omp auto-dismissed the page\'s confirm("auto-dismissed")\n');
 		await tab.call("setDialogs", null);
+		printed = "";
+		await tab.run(`await tab.evaluate(() => { for (let i = 0; i < 7; i++) alert("loop " + i); });`);
+		expect(printed.split("\n").slice(4, 7)).toEqual([
+			'omp auto-accepted the page\'s alert("loop 4")',
+			"omp auto-answered more dialogs; only five are listed per run",
+			"",
+		]);
 	}, 30_000);
 
 	test("returns from a click that opens a confirm and fails page calls until it is answered", async () => {

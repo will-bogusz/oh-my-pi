@@ -1617,6 +1617,7 @@ async function dispatchRun(
 						timeoutMs: opts.timeoutMs,
 						signal: runSignal,
 						snapshot,
+						onNotice: opts.onNotice,
 					})
 				: runInProcessTab(targetTab, {
 						code: opts.code,
@@ -1625,6 +1626,7 @@ async function dispatchRun(
 						session: pending.session,
 						snapshot,
 						tabName: name,
+						onNotice: opts.onNotice,
 					});
 			execution.then(pending.resolve, pending.reject);
 			return await boundInProcessRun(promise, closeAc, name, opts.timeoutMs, opts.signal).catch((error: unknown) => {

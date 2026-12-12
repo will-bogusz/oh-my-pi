@@ -14,6 +14,7 @@ import { acquireTab, releaseTab, runInTab } from "@oh-my-pi/pi-coding-agent/tool
 import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools/index";
 import { ToolError } from "@oh-my-pi/pi-coding-agent/tools/tool-errors";
 import { isRecord } from "@oh-my-pi/pi-utils";
+import { rejectionOf } from "../helpers/rejection";
 import { type FakeAnswer, startFakeDaemon } from "./tern-fake-daemon";
 
 const describeCall = (fn: unknown, args: unknown[]) => ({
@@ -54,6 +55,14 @@ class FakeTab implements InProcessRunTab {
 	}
 
 	clearRunContext(): void {}
+
+	/** Notes the page "reported" since the last call; reading events hands them to the running context. */
+	unreadNotes: string[] = [];
+	readFailure?: Error;
+	async readEvents(): Promise<void> {
+		if (this.readFailure) throw this.readFailure;
+		for (const note of this.unreadNotes.splice(0)) this.contexts.at(-1)?.notice?.(note);
+	}
 
 	discardRuntime(): void {
 		this.discarded++;
@@ -233,6 +242,57 @@ describe("in-process browser runs", () => {
 		expect((await queued).returnValue).toBe(42);
 		await holding;
 		expect(waiter.contexts.map(context => context.timeoutMs)).toEqual([1_400]);
+	});
+
+	it("reads the tab's events before a run returns or throws, and a failed read leaves its result", async () => {
+		const tab = new FakeTab();
+		const notices: string[] = [];
+		const onNotice = (text: string) => notices.push(text);
+		const runOn = (code: string) => runInProcessTab(tab, { code, timeoutMs: 5_000, session, snapshot, onNotice });
+		tab.unreadNotes.push("first");
+		expect((await runOn("return 1;")).returnValue).toBe(1);
+		expect(notices).toEqual(["first"]);
+		tab.unreadNotes.push("second");
+		expect(await rejectionOf(runOn('throw new Error("boom");'))).toMatchObject({ message: "boom" });
+		expect(notices).toEqual(["first", "second"]);
+		// A read that fails, a timed-out one included, changes neither outcome.
+		tab.readFailure = new Error("events timed out");
+		expect((await runOn("return 2;")).returnValue).toBe(2);
+		expect(await rejectionOf(runOn('throw new Error("boom");'))).toMatchObject({ message: "boom" });
+	});
+
+	it("keeps a run's outcome when a detached rejection lands while its events are read", async () => {
+		// In a child process: `bun test` fails a test on any unhandled rejection, even one the run intercepts.
+		const probe = `
+import { JsRuntime } from "@oh-my-pi/pi-coding-agent/eval/js/shared/runtime";
+import { runInProcessTab } from "@oh-my-pi/pi-coding-agent/tools/browser/in-process-run";
+const release = Promise.withResolvers();
+const thrown = Promise.withResolvers();
+globalThis.__detached = { release: release.promise, thrown: thrown.resolve };
+let runtime;
+const tab = {
+	runLabel: "probe-run", page: {}, browser: {},
+	ensureRuntime: session => (runtime ??= new JsRuntime({ initialCwd: session.cwd, sessionId: "probe" })),
+	setRunContext() {}, clearRunContext() {}, discardRuntime() {},
+	// The guest's detached task rejects during the read; it is reported once that turn ends.
+	async readEvents() { release.resolve(); await thrown.promise; const turn = Promise.withResolvers(); setImmediate(turn.resolve); await turn.promise; },
+};
+const code = '(async () => { await globalThis.__detached.release; globalThis.__detached.thrown(); throw new Error("late"); })(); return 1;';
+const result = await runInProcessTab(tab, { code, timeoutMs: 10_000, session: { cwd: "." }, snapshot: { cwd: "." } });
+process.stdout.write(String(result.returnValue));
+runtime.dispose();
+`;
+		const proc = Bun.spawn([process.execPath, "--eval", probe], {
+			cwd: import.meta.dir,
+			stdout: "pipe",
+			stderr: "pipe",
+		});
+		const [exitCode, stdout, stderr] = await Promise.all([
+			proc.exited,
+			new Response(proc.stdout).text(),
+			new Response(proc.stderr).text(),
+		]);
+		expect({ exitCode, stdout }, stderr).toEqual({ exitCode: 0, stdout: "1" });
 	});
 
 	it("navigates a Tern tab via action 'call' and tab reuse while another tab holds tab.run", async () => {

@@ -259,7 +259,13 @@ import {
 	whileDrawing,
 } from "./screenshot";
 import { PointerSpace } from "./pointer-space";
-import { type DialogPolicy, type DialogState, dialogBlocksPageError, RuntimeDialogController } from "./dialogs";
+import {
+	answeredDialogNote,
+	type DialogPolicy,
+	type DialogState,
+	dialogBlocksPageError,
+	RuntimeDialogController,
+} from "./dialogs";
 import { FrontTab, NativeWindowWatch, readBrowserPageFrames, readTabFrame } from "./native-windows";
 import {
 	type BrowserFrameApi,
@@ -2010,6 +2016,8 @@ export class WorkerCore {
 	readonly #dialogListeners = new Set<(dialog: PageDialog) => unknown>();
 	/** Dialog notices no run was in flight to take; the next run starts with them. */
 	#heldDialogNotices: string[] = [];
+	/** Dialogs the tab answered itself since the last run ended; notes held for the next run count toward its cap. */
+	#answeredDialogs = 0;
 	#network?: BrowserNetworkManager;
 	#initScripts?: InitScriptManager;
 	#downloads?: DownloadManager;
@@ -2515,7 +2523,14 @@ export class WorkerCore {
 	#observeDialogs(): void {
 		const page = this.#requirePage();
 		this.#dialogs?.dispose();
-		this.#dialogs = new RuntimeDialogController(page, (message, details) => this.#log("debug", message, details));
+		this.#dialogs = new RuntimeDialogController(
+			page,
+			(message, details) => this.#log("debug", message, details),
+			(type, message, accepted) => {
+				const note = answeredDialogNote(type, message, accepted, this.#answeredDialogs++);
+				if (note && !this.#notice(note)) this.#heldDialogNotices.push(note);
+			},
+		);
 		this.#dialogs.observe();
 		this.#pageDialogs?.stop();
 		this.#pageDialogs = new PageDialogWatcher(
@@ -2774,6 +2789,7 @@ export class WorkerCore {
 			failure = this.#foldFloatingRejections(active, failure);
 			if (this.#active?.id === msg.id) {
 				this.#active = null;
+				this.#answeredDialogs = 0;
 				this.#downloads?.setRunActive(false);
 			}
 		}

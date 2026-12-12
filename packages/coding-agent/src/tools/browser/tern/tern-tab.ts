@@ -42,7 +42,13 @@ import {
 	consoleCaptureResult,
 	errorCaptureResult,
 } from "../console-capture";
-import { assertDialogPolicy, type DialogPolicy, type DialogState, dialogBlocksPageError } from "../dialogs";
+import {
+	answeredDialogNote,
+	assertDialogPolicy,
+	type DialogPolicy,
+	type DialogState,
+	dialogBlocksPageError,
+} from "../dialogs";
 import type { BrowserDownload } from "../downloads";
 import {
 	type BrowserEmulateOptions,
@@ -546,6 +552,10 @@ export class TernTab implements InProcessRunTab {
 	readonly #events: TernEvent[] = [];
 	#pulling: Promise<void> | undefined;
 	#runContext: InProcessRunContext | undefined;
+	/** Dialogs the host answered itself since the last run ended; notes held for the next run count toward its cap. */
+	#answeredDialogs = 0;
+	/** Notes of dialogs answered while no run was in flight; the next run starts with them. */
+	readonly #heldDialogNotes: string[] = [];
 	readonly #readScope = new AsyncLocalStorage<{ deadline: number; signal?: AbortSignal }>();
 	#rendererFailure: ToolError | undefined;
 	#rendererProbe: Promise<void> | undefined;
@@ -750,11 +760,23 @@ export class TernTab implements InProcessRunTab {
 	/** Publish the active run. */
 	setRunContext(context: InProcessRunContext): void {
 		this.#runContext = context;
+		for (const note of this.#heldDialogNotes.splice(0)) context.notice?.(note);
 	}
 
 	/** Forget finished run `context`; a later run's context stays. */
 	clearRunContext(context: InProcessRunContext): void {
-		if (this.#runContext === context) this.#runContext = undefined;
+		if (this.#runContext !== context) return;
+		this.#runContext = undefined;
+		this.#answeredDialogs = 0;
+	}
+
+	/** Read the events the host queued since the last call with a request of its own: a pull in flight may predate them. */
+	async readEvents(timeoutMs: number, signal?: AbortSignal): Promise<void> {
+		const answer = await this.#client.request(
+			{ op: "events", block: this.block, after: this.#cursor },
+			{ timeoutMs, signal },
+		);
+		this.#ingestEvents(answer);
 	}
 
 	/** Page facts the supervisor records for the tab. */
@@ -1207,6 +1229,16 @@ export class TernTab implements InProcessRunTab {
 					};
 					const held = this.#dialogState();
 					for (const notify of this.#dialogWaiters) notify(held);
+				} else {
+					const accepted = event.handled === "accepted";
+					const note = answeredDialogNote(
+						stringOr(event.kind, "alert"),
+						stringOr(event.message, ""),
+						accepted,
+						this.#answeredDialogs++,
+					);
+					if (note && this.#runContext) this.#runContext.notice?.(note);
+					else if (note) this.#heldDialogNotes.push(note);
 				}
 				return;
 			case "download":

@@ -35,19 +35,39 @@ export function dialogBlocksPageError(label: string, state: DialogState, when: "
 	);
 }
 
+/** Dialogs a run notes before {@link answeredDialogNote} says the rest go unnoted. */
+const ANSWERED_DIALOG_NOTES = 5;
+
+/**
+ * The note for the `nth` (from 0) dialog since the last run ended that omp answered itself, quoting the page's message as
+ * {@link dialogBlocksPageError} does; none past the cap, so a page that alerts in a loop cannot flood the run.
+ */
+export function answeredDialogNote(type: string, message: string, accepted: boolean, nth: number): string | undefined {
+	if (nth > ANSWERED_DIALOG_NOTES) return undefined;
+	if (nth === ANSWERED_DIALOG_NOTES) return "omp auto-answered more dialogs; only five are listed per run";
+	return `omp auto-${accepted ? "accepted" : "dismissed"} the page's ${type}(${JSON.stringify(message.slice(0, 80))})`;
+}
+
 /** Runtime controller for automatic and explicitly handled JavaScript dialogs. */
 export class RuntimeDialogController {
 	readonly #page: Page;
 	readonly #logFailure: (message: string, details: Record<string, unknown>) => void;
+	readonly #answered: (type: string, message: string, accepted: boolean) => void;
 	#policy: DialogPolicy | undefined;
 	#pending: Dialog | undefined;
 	#installed = false;
 	/** Callers of {@link whenPending} still waiting. */
 	readonly #waiters = new Set<(state: DialogState) => void>();
 
-	constructor(page: Page, logFailure: (message: string, details: Record<string, unknown>) => void) {
+	/** `answered` hears of each dialog the controller answered itself: an alert, a beforeunload, or one under a policy. */
+	constructor(
+		page: Page,
+		logFailure: (message: string, details: Record<string, unknown>) => void,
+		answered: (type: string, message: string, accepted: boolean) => void,
+	) {
 		this.#page = page;
 		this.#logFailure = logFailure;
+		this.#answered = answered;
 	}
 
 	/** Install the page listeners exactly once. */
@@ -136,13 +156,13 @@ export class RuntimeDialogController {
 			// Puppeteer keeps the answered flag `protected`.
 			if (Reflect.get(dialog, "handled") === true) return;
 			const policy = this.#policy;
-			if (policy) {
-				void this.#settle(dialog, policy === "accept", undefined).catch(error => this.#report(error, policy));
-				return;
-			}
 			const type = dialog.type();
-			if (type === "alert" || type === "beforeunload") {
-				void this.#settle(dialog, true, undefined).catch(error => this.#report(error, "accept"));
+			if (policy || type === "alert" || type === "beforeunload") {
+				const accept = policy !== "dismiss";
+				// Checked unhandled just above, so this answer is omp's own.
+				void this.#settle(dialog, accept, undefined)
+					.then(() => this.#answered(type, dialog.message(), accept))
+					.catch(error => this.#report(error, policy ?? "accept"));
 				return;
 			}
 			this.#pending = dialog;

@@ -51,7 +51,8 @@ function value<T>(result: { details?: unknown }): T {
 	return (details as { value?: T }).value as T;
 }
 
-export function chromiumHost(toolCallId: string, cwd = process.cwd()) {
+/** `print` receives what runs print into the cell output, the notices a run raised included. */
+export function chromiumHost(toolCallId: string, cwd = process.cwd(), print?: (text: string) => void) {
 	const session: ToolSession = {
 		cwd,
 		hasUI: false,
@@ -68,7 +69,7 @@ export function chromiumHost(toolCallId: string, cwd = process.cwd()) {
 	};
 	const prelude = createBrowserPrelude(session);
 	const invoke = (parameters: unknown, signal?: AbortSignal) =>
-		prelude.invoke(parameters, { session, toolCallId, signal });
+		prelude.invoke(parameters, { session, toolCallId, signal, print });
 	return {
 		invoke,
 		tab(name: string) {
