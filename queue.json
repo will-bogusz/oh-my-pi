@@ -114608,6 +114608,24 @@
    "added": "2026-12-12T08:10:49Z",
    "updated": "2026-12-12T08:10:49Z",
    "note": ""
+  },
+  {
+   "id": "x11-takeover-focus-return",
+   "branch": "will/x11-takeover-focus-return",
+   "title": "fix(natives): report where an X11 takeover left the active window",
+   "area": "computer",
+   "priority": "P0",
+   "needs": [],
+   "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
+   "body": "bodies/x11-takeover-focus-return.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/x11-takeover-focus-return",
+   "host": "MacBook-Pro",
+   "added": "2026-12-12T08:11:00Z",
+   "updated": "2026-12-12T08:11:00Z",
+   "note": ""
   }
  ],
  "watch": {
