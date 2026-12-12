@@ -75430,7 +75430,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-settle-reads",
    "host": "MacBook-Pro",
    "added": "2026-11-10T18:56:55Z",
-   "updated": "2026-12-12T07:12:00Z",
+   "updated": "2026-12-12T07:25:07Z",
    "note": "",
    "kind": "proposal",
    "built": [
@@ -75817,7 +75817,7 @@
      "host": "MacBook-Pro"
     }
    ],
-   "advanced": "2026-12-12T07:12:00Z",
+   "advanced": "2026-12-12T07:25:07Z",
    "line_loss_overrides": [
     {
      "at": "2026-11-17T23:37:48Z",
