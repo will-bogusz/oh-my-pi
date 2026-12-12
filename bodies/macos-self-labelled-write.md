@@ -6,11 +6,11 @@ Some fields take their accessible label from their content: a spreadsheet's Name
 
 ## Why
 
-In 54 recorded benchmark runs on v18.20.0, 13 writes ended with this error; in 9 of them the new label was exactly the typed text (`E1`, `C5:E5`), and in the other 4 `type()` had inserted at the caret (`Controls.A1A1`), which now reports success like the same insertion into any other field. The error ends the rest of the call.
+In 54 recorded benchmark runs on v18.20.0, 13 writes ended with this error. In 9 the new label was exactly the typed text (`E1`, `C5:E5`). In the other 4, `type()` had inserted at the caret (`Controls.A1A1`); such an insertion now reports success, as in any other field, whether or not it was what the run meant to do. The error ends the rest of the call.
 
 A field the app hands to another control still fails, since the new control's label is not the text written (Contacts' City field answering as "Street"), and so does one that changes role or whose value differs from its label. Number writes are unchanged. A secure field labelled by its own text fails at the write's read-back on both builds, before this check.
 
-Limits: an element the app recycled for another field whose label and value both equal the text written would pass; the write's read-back still shows the element holds that text. The ref is not re-keyed, so the next action on the same ref (`setValue(x)` then `press("enter")`) still throws `StaleRef` with nothing sent, and the ref that error names takes it.
+Limits: an element the app recycled for another field whose label and value both equal the text written would pass; the write's read-back still shows the element holds that text. The ref is not re-keyed, so the next action on the same ref (`setValue(x)` then `press("enter")`) still throws `StaleRef` with nothing sent. `focus()` worked with the new ref; Return was not tested.
 
 ## Testing
 
