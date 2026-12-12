@@ -121814,7 +121814,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-12T08:18:09.198078Z",
+  "at": "2026-12-12T08:23:24.511997Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -122607,8 +122607,10 @@
     "area": "browser",
     "priority": "P2",
     "title": "feat(coding-agent): print the browser dialogs omp answers on its own",
-    "action": "open",
-    "reasons": [],
+    "action": "held",
+    "reasons": [
+     "held: Main, 2026-12-12: separate review of the new output and extra WebKit event read before opening; act and expect still drop notices."
+    ],
     "note": "tests-over: Main, 2026-12-12: regression cases for the held old pull, overlapping replies and detached rejection during the final read were requested",
     "over": [],
     "paired": [],
@@ -122834,7 +122836,6 @@
      "conflicts with #21661 in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-observe.test.ts",
      "conflicts with observe-long-states in docs/tools/browser.md",
-     "conflicts with browser-dialog-notes in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "its need act-look-prompt conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-observe.test.ts"
     ],
@@ -122844,8 +122845,7 @@
     "blocked_by": [
      "#21661",
      "#19633",
-     "observe-long-states",
-     "browser-dialog-notes"
+     "observe-long-states"
     ],
     "needs": [
      "act-look-prompt"
@@ -122869,7 +122869,6 @@
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with observe-long-states in docs/tools/browser.md",
      "conflicts with spawned-profile-prefs in docs/tools/browser.md",
-     "conflicts with browser-dialog-notes in docs/tools/browser.md, packages/coding-agent/src/tools/browser/dialogs.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "its need r2/relay-own-only conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/dialogs.ts, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts, packages/coding-agent/test/tools/browser-upload-chooser.test.ts, packages/coding-agent/test/tools/browser-upload-contents.test.ts"
     ],
@@ -122882,8 +122881,7 @@
      "#21675",
      "#19633",
      "observe-long-states",
-     "spawned-profile-prefs",
-     "browser-dialog-notes"
+     "spawned-profile-prefs"
     ],
     "needs": [
      "r2/relay-own-only"
@@ -122929,15 +122927,13 @@
     "reasons": [
      "held: Main, 2026-12-03: built and reviewed, not opened. Model replay (Haiku 5.5 + GPT-6.1 Sol, next cell after the failed call, run live) recovered 39/40 on main and 40/40 on the branch: at ceiling, no measured gain, and optional-chained calls (tab.snapshot?.()) now throw instead of falling through. Will's bar for this round is a measured net improvement; reopen only with a case where main's bare TypeError costs more than one cell.",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-dialog-notes in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tab-worker.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19633",
-     "browser-dialog-notes"
+     "#19633"
     ],
     "needs": [],
     "created": "2026-12-04T00:02:05Z"
@@ -123100,15 +123096,13 @@
     "reasons": [
      "held: Main, 2026-12-04: built and reviewed, not opened. Harness A/B, three wrong-page shapes on omp's WebKit: Haiku 27 paired runs pass 27/27 vs 26/27, cells -0.48 [-1.04, 0.07], wall +0.9 s [-16.0, 17.4]; Sol 9 pairs 0.00 [-0.33, 0.33]: no measurable change (the model looks at the page after a miss on both arms). Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-miss-names-page/harness/runs/",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-dialog-notes in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19633",
-     "browser-dialog-notes"
+     "#19633"
     ],
     "needs": [],
     "created": "2026-12-04T01:20:38Z"
@@ -123162,17 +123156,31 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-12-04: built and reviewed, not opened. Harness A/B on stock Haiku (16 paired runs, omp's WebKit): pass 16/16 both arms, cells +0.31 [-0.94, 1.63], tool errors +0.44 [-0.31, 1.25]: neutral; a refusal comes up in about a third of runs and saves a cell at best. Side finding: naming a cover as a cookie banner made Haiku decline to click it (3/4 vs 1/4). Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/webkit-action-refusal-reasons/ab/runs/",
-     "conflicts with browser-dialog-notes in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tern/page-kit.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-interactions.test.ts, packages/coding-agent/test/tools/browser-tern-dom.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "browser-dialog-notes"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T00:07:09Z"
+   },
+   {
+    "id": "win-modal-disabled-owner",
+    "label": "win-modal-disabled-owner",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": null,
+    "title": "fix(natives): refuse Windows native value writes behind a disabled window",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-12T08:23:12Z"
    },
    {
     "id": "win-takeover-selection",
@@ -123213,6 +123221,7 @@
      "conflicts with atspi-press-disabled in docs/tools/computer.md",
      "conflicts with macos-drag-unchecked-note in docs/tools/computer.md",
      "conflicts with macos-web-sheet-press in docs/tools/computer.md",
+     "conflicts with win-modal-disabled-owner in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
@@ -123223,7 +123232,8 @@
      "#19531",
      "atspi-press-disabled",
      "macos-drag-unchecked-note",
-     "macos-web-sheet-press"
+     "macos-web-sheet-press",
+     "win-modal-disabled-owner"
     ],
     "needs": [],
     "created": "2026-11-20T13:55:57Z"
@@ -123243,6 +123253,7 @@
      "conflicts with atspi-press-disabled in docs/tools/computer.md",
      "conflicts with macos-drag-unchecked-note in docs/tools/computer.md",
      "conflicts with macos-web-sheet-press in docs/tools/computer.md",
+     "conflicts with win-modal-disabled-owner in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -123253,7 +123264,8 @@
      "#19531",
      "atspi-press-disabled",
      "macos-drag-unchecked-note",
-     "macos-web-sheet-press"
+     "macos-web-sheet-press",
+     "win-modal-disabled-owner"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"
