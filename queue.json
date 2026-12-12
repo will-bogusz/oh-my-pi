@@ -114568,6 +114568,28 @@
    "opened": "2026-12-12T07:48:32Z",
    "readied": "2026-12-12T07:48:54Z",
    "advanced": "2026-12-12T07:53:18Z"
+  },
+  {
+   "id": "browser-dialog-notes",
+   "branch": "will/browser-dialog-notes",
+   "title": "feat(coding-agent): print the browser dialogs omp answers on its own",
+   "area": "browser",
+   "priority": null,
+   "needs": [],
+   "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
+   "body": "bodies/browser-dialog-notes.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-dialog-notes",
+   "host": "MacBook-Pro",
+   "added": "2026-12-12T08:01:52Z",
+   "updated": "2026-12-12T08:01:52Z",
+   "note": "",
+   "tests_over_override": {
+    "reason": "Main, 2026-12-12: regression cases for the held old pull, overlapping replies and detached rejection during the final read were requested",
+    "at": "2026-12-12T08:01:57Z"
+   }
   }
  ],
  "watch": {
