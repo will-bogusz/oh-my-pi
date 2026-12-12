@@ -115058,13 +115058,13 @@
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/macos-self-labelled-write.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 22658,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-self-labelled-write",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:40:51Z",
-   "updated": "2026-12-12T08:52:20Z",
+   "updated": "2026-12-12T08:53:40Z",
    "note": "",
    "built": [
     {
@@ -115130,7 +115130,8 @@
      "at": "2026-12-12T08:52:16Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-12T08:53:40Z"
   }
  ],
  "watch": {

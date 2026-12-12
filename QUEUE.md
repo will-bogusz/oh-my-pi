@@ -1,19 +1,18 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12 08:52Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12 08:53Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 7 of 8 ready events used in the hour before the last plan, 1 left (plan of 2026-12-12 08:46Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 4, conflict-held 19, stacked 9, held 21, parked 1, open PRs 21; merged 469, closed 52
+**Counts:** openable now 3, conflict-held 19, stacked 9, held 21, parked 1, open PRs 22; merged 469, closed 52
 
-## Openable now (4)
+## Openable now (3)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | factory-droid-1100-pin | feat(catalog): identify Factory Droid requests as droid 1.10.0 | factory-droid |  | 28d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-1100-pin) |
 | devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog |  | 11d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
 | win-modal-disabled-owner | fix(natives): refuse Windows native value writes behind a disabled window | computer |  | 0h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-modal-disabled-owner) |
-| macos-self-labelled-write | fix(natives): confirm a macOS text write into a field named by its own text | computer | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-self-labelled-write) |
 
 ## Conflict-held (19)
 
@@ -85,7 +84,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 24d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (21)
+## Open PRs (22)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -110,3 +109,4 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-12
 | [#22654](https://github.com/can1357/oh-my-pi/pull/22654) | macos-web-sheet-press | fix(natives): refuse a macOS press on a web page's control behind its window's sheet | computer | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-web-sheet-press) |
 | [#22655](https://github.com/can1357/oh-my-pi/pull/22655) | macos-drag-unchecked-note | fix(natives): say when a macOS background drag's outcome was not checked | computer | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-drag-unchecked-note) |
 | [#22653](https://github.com/can1357/oh-my-pi/pull/22653) | spawned-profile-prefs | fix(coding-agent): seed omp's profile preferences for a Chromium started from a path | browser | P1 | 0h | keep; tests-over: BrowserNotes, 2026-12-12: two rows, one per path (omp's own profile seeded; a caller's profile untouched, asked for by review); the rest is the stand-in launch both share | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spawned-profile-prefs) |
+| [#22658](https://github.com/can1357/oh-my-pi/pull/22658) | macos-self-labelled-write | fix(natives): confirm a macOS text write into a field named by its own text | computer | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-self-labelled-write) |
