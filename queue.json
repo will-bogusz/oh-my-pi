@@ -115000,7 +115000,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-modal-disabled-owner",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:23:12Z",
-   "updated": "2026-12-12T09:36:03Z",
+   "updated": "2026-12-12T09:36:26Z",
    "note": "",
    "built": [
     {
@@ -115076,7 +115076,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-12T09:36:03Z"
+   "opened": "2026-12-12T09:36:03Z",
+   "readied": "2026-12-12T09:36:26Z"
   },
   {
    "id": "macos-self-labelled-write",
