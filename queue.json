@@ -122462,12 +122462,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-12T09:26:27.489632Z",
-  "host": "goliath",
+  "at": "2026-12-12T09:36:54.448998Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 8,
-   "left": 0
+   "used": 6,
+   "left": 2
   },
   "rows": [
    {
@@ -122853,6 +122853,23 @@
     "created": "2026-12-01T03:30:30Z"
    },
    {
+    "id": "win-modal-disabled-owner",
+    "label": "#22660",
+    "number": 22660,
+    "state": "open",
+    "area": "computer",
+    "priority": null,
+    "title": "fix(natives): refuse Windows native value writes behind a disabled window",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-12T09:36:02Z"
+   },
+   {
     "id": "browser-wait-text-regexp",
     "label": "browser-wait-text-regexp",
     "number": null,
@@ -123156,6 +123173,7 @@
      "conflicts with #22654 in docs/tools/computer.md",
      "conflicts with #22655 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with #22660 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -123166,7 +123184,8 @@
      "#22650",
      "#22654",
      "#22655",
-     "#19531"
+     "#19531",
+     "#22660"
     ],
     "needs": [],
     "created": "2026-11-11T10:16:04Z"
@@ -123350,6 +123369,7 @@
      "conflicts with #22654 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with #22655 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
+     "conflicts with #22660 in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -123362,7 +123382,8 @@
      "#22650",
      "#22654",
      "#22655",
-     "#19531"
+     "#19531",
+     "#22660"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -123385,6 +123406,7 @@
      "conflicts with #22654 in docs/tools/computer.md",
      "conflicts with #22655 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with #22660 in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/natives/src/desktop/mod.rs, docs/tools/computer.md"
     ],
@@ -123396,7 +123418,8 @@
      "#22650",
      "#22654",
      "#22655",
-     "#19531"
+     "#19531",
+     "#22660"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -123446,6 +123469,7 @@
      "conflicts with #22654 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with #22655 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
+     "conflicts with #22660 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/cursor.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/capture.rs, crates/natives/src/desktop/macos/cursor.rs, crates/natives/src/desktop/macos/cursor/helper.m, crates/natives/src/desktop/macos/mod.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, docs/settings.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
     "note": "",
@@ -123457,7 +123481,8 @@
      "#22650",
      "#22654",
      "#22655",
-     "#19531"
+     "#19531",
+     "#22660"
     ],
     "needs": [],
     "created": "2026-11-11T00:21:12Z"
@@ -123610,6 +123635,7 @@
      "conflicts with #22654 in docs/tools/computer.md",
      "conflicts with #22655 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with #22660 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -123620,7 +123646,8 @@
      "#22650",
      "#22654",
      "#22655",
-     "#19531"
+     "#19531",
+     "#22660"
     ],
     "needs": [],
     "created": "2026-11-12T04:40:13Z"
@@ -123793,7 +123820,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
@@ -123842,23 +123869,6 @@
     "created": "2026-12-04T00:07:09Z"
    },
    {
-    "id": "win-modal-disabled-owner",
-    "label": "win-modal-disabled-owner",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": null,
-    "title": "fix(natives): refuse Windows native value writes behind a disabled window",
-    "action": "next-hour",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-12T08:23:12Z"
-   },
-   {
     "id": "win-takeover-selection",
     "label": "win-takeover-selection",
     "number": null,
@@ -123897,7 +123907,7 @@
      "conflicts with #22654 in docs/tools/computer.md",
      "conflicts with #22655 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with win-modal-disabled-owner in docs/tools/computer.md",
+     "conflicts with #22660 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
@@ -123909,7 +123919,7 @@
      "#22654",
      "#22655",
      "#19531",
-     "win-modal-disabled-owner"
+     "#22660"
     ],
     "needs": [],
     "created": "2026-11-20T13:55:57Z"
@@ -123929,7 +123939,7 @@
      "conflicts with #22654 in docs/tools/computer.md",
      "conflicts with #22655 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with win-modal-disabled-owner in docs/tools/computer.md",
+     "conflicts with #22660 in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -123941,7 +123951,7 @@
      "#22654",
      "#22655",
      "#19531",
-     "win-modal-disabled-owner"
+     "#22660"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"
@@ -123976,7 +123986,7 @@
     "area": "catalog",
     "priority": null,
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
@@ -124076,7 +124086,7 @@
     "area": "factory-droid",
     "priority": null,
     "title": "feat(catalog): identify Factory Droid requests as droid 1.10.0",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
