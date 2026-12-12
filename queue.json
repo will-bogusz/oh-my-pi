@@ -114990,7 +114990,7 @@
    "branch": "will/win-modal-disabled-owner",
    "title": "fix(natives): refuse Windows native value writes behind a disabled window",
    "area": "computer",
-   "priority": null,
+   "priority": "P0",
    "needs": [],
    "base": "ec6b512c2264c21be4fa91f95eac7f8f9b2253c5",
    "body": "bodies/win-modal-disabled-owner.md",
@@ -115000,7 +115000,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-modal-disabled-owner",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:23:12Z",
-   "updated": "2026-12-12T09:56:48Z",
+   "updated": "2026-12-12T09:56:57Z",
    "note": "",
    "built": [
     {
