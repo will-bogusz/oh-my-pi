@@ -109033,7 +109033,23 @@
    ],
    "opened": "2026-12-05T18:19:09Z",
    "readied": "2026-12-05T18:19:31Z",
-   "advanced": "2026-12-10T05:22:12Z"
+   "advanced": "2026-12-10T05:22:12Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-12T07:47:14Z",
+     "reason": "Replaced the four lines of the default-size test wrapper with an explicit 1568px model fixture. The assertion is unchanged: 60 without the rule, 80 with it. 2148 branch tests and 2219 combined tests passed.",
+     "old": "e5ec12d2be9149bb4b80c983c02bfc5b8e82c429",
+     "new": "1ab4e0c22af13f88852d37c906defe9bb30dfd76",
+     "dropped": {
+      "packages/coding-agent/test/agent-session-snapcompact-budget.test.ts": [
+       "\tit(\"caps maxFrames at Devin's 80 Gemini images on its own host\", async () => {",
+       "\t\tsession.agent.setModel(",
+       "\t\t\tbuildModel({",
+       "\t\t\t}),"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "cursor-long-context-output",
