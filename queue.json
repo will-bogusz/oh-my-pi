@@ -115178,7 +115178,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-12T19:07:56Z",
+  "checked": "2026-12-12T19:38:26Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115429,12 +115429,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-05T19:17:41Z",
-    "kind": "openable",
-    "id": "win-wpf-scroll-cap",
-    "title": "fix(natives): refuse oversized WPF scrolls before sending input"
-   },
    {
     "at": "2026-12-05T19:48:29Z",
     "kind": "openable",
@@ -122437,7 +122431,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-12T18:37:40.560506Z",
+  "at": "2026-12-12T19:38:27.059892Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
