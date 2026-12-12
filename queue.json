@@ -123838,5 +123838,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "x11-takeover-focus-return",
+  "token": "d7e0343b3f4a4d87b8085b4e2c6d85d3",
+  "host": "MacBook-Pro",
+  "at": "2026-12-12T08:32:57Z"
  }
 }
