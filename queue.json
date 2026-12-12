@@ -114584,12 +114584,13 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-dialog-notes",
    "host": "MacBook-Pro",
    "added": "2026-12-12T08:01:52Z",
-   "updated": "2026-12-12T08:17:54Z",
+   "updated": "2026-12-12T08:21:39Z",
    "note": "BrowserNotes 2026-12-12: Aside IDEAS3 #3. Main chose both engines (Chromium + WebKit/Tern). Overlap: queued r2/page-waiting conflicts textually (dialogs.ts onDialog 3 hunks, tab-worker 2, docs 1; page-waiting is stale and already conflicts with main); semantics compose (page-waiting stops auto-accepting alerts in connected/relay browsers; this notes only dialogs omp answers). browser-action-outcome: no new conflicts, complementary (it prints a pending dialog). #19633: no conflict. Deferred per Main: act/expect forwarding notices; no prompt edit (browser.md:89 stays true). Reviews gpt-6.2-sol: needs-changes @ec26abc, @966ea0a, targeted @076d58b; all must-fixes fixed in feb7fa3d53b with regression tests, not re-reviewed after. rank-forecast p2 3/3.",
    "tests_over_override": {
     "reason": "Main, 2026-12-12: regression cases for the held old pull, overlapping replies and detached rejection during the final read were requested",
     "at": "2026-12-12T08:01:57Z"
-   }
+   },
+   "hold": "Main, 2026-12-12: separate review of the new output and extra WebKit event read before opening; act and expect still drop notices."
   },
   {
    "id": "atspi-press-disabled",
