@@ -115236,7 +115236,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-13T13:58:57Z",
+  "checked": "2026-12-13T14:59:28Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115342,42 +115342,6 @@
       "addressed_by": null
      }
     ]
-   },
-   "22377": {
-    "title": "fix(natives): leave a mixed WPF scroll with an unserved axis to the real wheel",
-    "merge_commit": "31335af533628c833bbdc82295750dc16e8fbc67",
-    "merged_at": "2026-12-11T14:55:10Z",
-    "findings": []
-   },
-   "22379": {
-    "title": "fix(natives): name the X11 routed pointer apart from the hotplug probe",
-    "merge_commit": "31335af533628c833bbdc82295750dc16e8fbc67",
-    "merged_at": "2026-12-11T14:55:10Z",
-    "findings": []
-   },
-   "22390": {
-    "title": "fix(natives): look up snapcompact glyphs from Unicode cmap subtables only",
-    "merge_commit": "31335af533628c833bbdc82295750dc16e8fbc67",
-    "merged_at": "2026-12-11T14:55:09Z",
-    "findings": []
-   },
-   "22399": {
-    "title": "fix(catalog,snapcompact): stop foveating 2048px Gemini archives into 8on16-bw",
-    "merge_commit": "31335af533628c833bbdc82295750dc16e8fbc67",
-    "merged_at": "2026-12-11T14:55:10Z",
-    "findings": []
-   },
-   "22400": {
-    "title": "fix(catalog): give Gemini 3.5 Flash-Lite its snapcompact archive as text",
-    "merge_commit": "31335af533628c833bbdc82295750dc16e8fbc67",
-    "merged_at": "2026-12-11T14:55:09Z",
-    "findings": []
-   },
-   "22401": {
-    "title": "feat(catalog): opt Google AI Ultra Gemini 4 Carbon into snapcompact image reads",
-    "merge_commit": "31335af533628c833bbdc82295750dc16e8fbc67",
-    "merged_at": "2026-12-11T14:55:10Z",
-    "findings": []
    },
    "22549": {
     "title": "fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen",
@@ -122226,7 +122190,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-13T13:58:57.749476Z",
+  "at": "2026-12-13T14:59:29.334747Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
