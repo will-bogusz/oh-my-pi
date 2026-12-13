@@ -115236,7 +115236,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-13T00:42:57Z",
+  "checked": "2026-12-13T01:13:35Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115441,33 +115441,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-06T00:54:50Z",
-    "kind": "openable",
-    "id": "iphone-mirror-scroll-distance",
-    "title": "fix(natives): scroll iPhone Mirroring the whole distance asked for in the background"
-   },
-   {
-    "at": "2026-12-06T00:54:50Z",
-    "kind": "unopenable",
-    "id": "computer-focused-window",
-    "title": "fix(natives): follow the app in front in macOS computer.focusedWindow() and windows()",
-    "why": "opened as #21919"
-   },
-   {
-    "at": "2026-12-06T00:54:50Z",
-    "kind": "unopenable",
-    "id": "subagent-list-reread",
-    "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes",
-    "why": "opened as #21921"
-   },
-   {
-    "at": "2026-12-06T00:54:50Z",
-    "kind": "unopenable",
-    "id": "windows-session-read",
-    "title": "perf(coding-agent): load large sessions faster on Windows",
-    "why": "opened as #21922"
-   },
    {
     "at": "2026-12-06T01:25:34Z",
     "kind": "openable",
