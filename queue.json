@@ -115236,7 +115236,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-13T19:32:10Z",
+  "checked": "2026-12-13T20:02:31Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115405,13 +115405,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-06T19:49:22Z",
-    "kind": "released",
-    "number": 21926,
-    "title": "fix(coding-agent): stop rewriting the session file to correct a compaction token count",
-    "tag": "v19.4.7"
-   },
    {
     "at": "2026-12-07T00:56:06Z",
     "kind": "merged",
@@ -122182,7 +122175,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-13T19:02:16.581250Z",
+  "at": "2026-12-13T20:02:31.571942Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
