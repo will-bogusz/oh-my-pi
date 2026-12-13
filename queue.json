@@ -115236,7 +115236,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-13T01:13:35Z",
+  "checked": "2026-12-13T01:44:13Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115441,26 +115441,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-06T01:25:34Z",
-    "kind": "openable",
-    "id": "computer-open-foreground",
-    "title": "fix(natives,coding-agent): report when an app opened in the background came in front of the user's"
-   },
-   {
-    "at": "2026-12-06T01:25:34Z",
-    "kind": "unopenable",
-    "id": "iphone-mirror-scroll-distance",
-    "title": "fix(natives): scroll iPhone Mirroring the whole distance asked for in the background",
-    "why": "opened as #21923"
-   },
-   {
-    "at": "2026-12-06T01:25:34Z",
-    "kind": "unopenable",
-    "id": "compaction-no-rewrite",
-    "title": "fix(coding-agent): stop rewriting the session file to correct a compaction token count",
-    "why": "opened as #21926"
-   },
    {
     "at": "2026-12-06T01:56:05Z",
     "kind": "unopenable",
@@ -122343,7 +122323,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-13T00:42:58.121594Z",
+  "at": "2026-12-13T01:44:14.408118Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
