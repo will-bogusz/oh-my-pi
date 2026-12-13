@@ -115236,7 +115236,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-13T12:26:59Z",
+  "checked": "2026-12-13T12:57:06Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115441,96 +115441,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-06T12:39:27Z",
-    "kind": "merged",
-    "number": 21922,
-    "title": "perf(coding-agent): load large sessions faster on Windows",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-06T12:39:27Z",
-    "kind": "released",
-    "number": 21922,
-    "title": "perf(coding-agent): load large sessions faster on Windows",
-    "tag": "v19.4.6"
-   },
-   {
-    "at": "2026-12-06T12:39:27Z",
-    "kind": "merged",
-    "number": 21893,
-    "title": "fix(natives): refuse oversized WPF scrolls before sending input",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-06T12:39:27Z",
-    "kind": "released",
-    "number": 21893,
-    "title": "fix(natives): refuse oversized WPF scrolls before sending input",
-    "tag": "v19.4.6"
-   },
-   {
-    "at": "2026-12-06T12:39:27Z",
-    "kind": "merged",
-    "number": 21929,
-    "title": "fix(natives,coding-agent): report when an app opened in the background came in front of the user's",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-06T12:39:27Z",
-    "kind": "released",
-    "number": 21929,
-    "title": "fix(natives,coding-agent): report when an app opened in the background came in front of the user's",
-    "tag": "v19.4.6"
-   },
-   {
-    "at": "2026-12-06T12:39:27Z",
-    "kind": "merged",
-    "number": 21919,
-    "title": "fix(natives): follow the app in front in macOS computer.focusedWindow() and windows()",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-06T12:39:27Z",
-    "kind": "released",
-    "number": 21919,
-    "title": "fix(natives): follow the app in front in macOS computer.focusedWindow() and windows()",
-    "tag": "v19.4.6"
-   },
-   {
-    "at": "2026-12-06T12:39:27Z",
-    "kind": "merged",
-    "number": 21896,
-    "title": "fix(natives): remember held input at the Windows takeover deadline",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-06T12:39:27Z",
-    "kind": "released",
-    "number": 21896,
-    "title": "fix(natives): remember held input at the Windows takeover deadline",
-    "tag": "v19.4.6"
-   },
-   {
-    "at": "2026-12-06T12:39:27Z",
-    "kind": "merged",
-    "number": 21882,
-    "title": "test(coding-agent): pin DeepSeek's text view over a re-render after a model switch",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-06T12:39:27Z",
-    "kind": "released",
-    "number": 21882,
-    "title": "test(coding-agent): pin DeepSeek's text view over a re-render after a model switch",
-    "tag": "v19.4.6"
-   },
    {
     "at": "2026-12-06T17:16:25Z",
     "kind": "merged",
@@ -122316,7 +122226,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-13T11:56:12.979078Z",
+  "at": "2026-12-13T12:57:07.500391Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
