@@ -115236,7 +115236,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-14T04:40:44Z",
+  "checked": "2026-12-14T05:42:25Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115405,27 +115405,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-07T05:31:04Z",
-    "kind": "released",
-    "number": 21941,
-    "title": "fix(natives): stop the first X11 background click or key from crashing Cinnamon",
-    "tag": "v19.4.8"
-   },
-   {
-    "at": "2026-12-07T05:31:04Z",
-    "kind": "released",
-    "number": 21928,
-    "title": "fix(natives): keep iPhone Mirroring background scrolls moving after a takeover",
-    "tag": "v19.4.8"
-   },
-   {
-    "at": "2026-12-07T05:31:04Z",
-    "kind": "released",
-    "number": 21923,
-    "title": "fix(natives): scroll iPhone Mirroring the whole distance asked for in the background",
-    "tag": "v19.4.8"
-   },
    {
     "at": "2026-12-09T07:57:50Z",
     "kind": "conflict",
@@ -122151,7 +122130,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-14T04:40:45.088050Z",
+  "at": "2026-12-14T05:42:26.148880Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
