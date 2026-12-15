@@ -1,39 +1,30 @@
 ## What
 
-I like that each agent gets its own colour in the agent hub and task cards, but the computer cursor was the one thing breaking from my theme, so now it uses those same colours.
+I wanted to be able to tell which agent clicked without putting a name tag next to the cursor, so I used the same colours you see in the agent hub.
 
-The computer agent cursor's heel and click ripples now take the acting agent's colour under the current theme instead of a fixed cyan. The arrow body and outline are unchanged.
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (min-width: 1244px)" srcset="https://github.com/user-attachments/assets/1bc4ee72-ea94-4b95-afc1-d9f77b4ae201">
+  <source media="(prefers-reduced-motion: reduce)" width="440" srcset="https://github.com/user-attachments/assets/22afd1d4-557c-4514-8bfe-2ebdd4d3eb19">
+  <source media="(min-width: 1244px)" srcset="https://github.com/user-attachments/assets/260ad256-7d37-4576-b278-c91e51397e96">
+  <source width="440" srcset="https://github.com/user-attachments/assets/30925905-79dc-47d1-bd56-5ef94abc0432">
+  <img width="455" alt="Before, every cursor used cyan. With the built-in dark theme the main cursor uses amber and three subagents use blue, green and yellow, on the heel and the click ring." src="https://github.com/user-attachments/assets/260ad256-7d37-4576-b278-c91e51397e96" />
+</picture>
 
-| Who moves the cursor | Heel and ripples before | Now |
-|---|---|---|
-| Main agent | cyan | theme accent (dark `#febc38`) |
-| A subagent | cyan | its agent hub and task card colour (dark: `#4697f4`, `#0dbc79`, `#e5e510`, …) |
-| Any agent after a theme switch | cyan | the new theme's colour from its next computer call |
-| `computer.agentCursor: false` (applies from the next desktop session) | no cursor | no cursor |
-| A natives caller that sets no colour | cyan | cyan |
-
-<!-- MEDIA: mac-accents.gif -->
+Only the heel and click ring change. Main uses the theme accent. Each subagent gets its task card colour, not a colour assigned to its role.
 
 ## Why
 
-With several agents on the desktop every cursor was the same cyan, while their names elsewhere in omp already carry per-agent theme colours (#18987). Reusing that palette tells the cursors apart without a setting or a second palette.
+A desktop session can outlive a theme switch. The next computer run that can move the cursor picks up the new colour. Read-only runs, capability checks and calls with the cursor off don't allocate an agent colour or reset an existing cursor.
 
-**Decisions.**
-- The colour is set on every computer call that can move the cursor, not at desktop session creation: a session outlives theme switches (including the automatic dark/light one). Each agent's worker owns its own session and overlay, so colours never cross agents. Read-only calls and capability queries resolve no colour, so they hand out no agent hub slot.
-- `DesktopSession.setAgentCursorColor(color?)` takes `#rgb` or `#rrggbb`; `null` returns to cyan; anything else throws `InvalidArg` and keeps the current colour. omp normalises the resolved colour with `Bun.color` and sends nothing it cannot parse, leaving the cursor's colour as it is instead of failing a computer call.
-
-**Non-goals.** No setting, palette or theme change; the cursor's shape, motion and capture exclusion are as before.
-
-**Maintenance.** The macOS helper's private stdin protocol gains one colour record (`op 3`); Windows and X11 redraw their cached bitmap when the colour changes.
+The choice here is whether to use the theme by default. I'd reuse the palette from #18987 rather than add a cursor setting. Native callers that don't set a colour still get cyan.
 
 ## Testing
 
-- Real omp computer calls (prelude to native session; no model) on a private composited X11 display on Linux: Main and three subagents each clicked once, and the heel pixel in an outside screenshot equals each agent's hub colour exactly. With the setting off nothing is drawn. After `setTheme("light")` the same Main worker's next call drew `#436868`. A natives session that sets nothing drew `#66ddd9`; `"teal"` threw `InvalidArg` and the cursor stayed cyan; `"#c678dd"`, then `null`, drew that colour, then cyan.
-- macOS: `helper.m`'s `CursorView`, recoloured through its `op 3` handler and rendered offscreen, paints each heel in the exact hex (figure above).
-- `cargo nextest run -p omp-natives --lib -E 'test(desktop::cursor::)'`: all pass, including the per-frame colour, malformed colours and the bitmap heel and ripple.
-- `bun test packages/coding-agent/test/tools/computer.test.ts`: the new case drives the computer tool for Main and a subagent, then a read-only run, a capabilities query and a run with the setting off on the same worker, which leave the colour alone; it fails with the plumbing reverted.
-- `bun check --no-script` in natives and coding-agent: clean apart from the `session-move-notice.ts` error `origin/main` also has.
-- Not run: Windows, which shares the X11 bitmap renderer.
+On a private X11 display I ran the computer tool for Main and three subagents without a model. All four heel colours matched the hub pixel for pixel. Switching the same Main worker to the light theme changed the next click from amber to `#436868`. With the cursor off nothing appeared.
+
+The figure uses the macOS cursor view rendered offscreen. Windows shares the X11 sprite renderer. I didn't run the theme switch on Windows.
+
+All 21 native cursor tests passed. The new case in `packages/coding-agent/test/tools/computer.test.ts` passed and failed with the change reverted. Package typechecks still hit the same `session-move-notice.ts` error as `main`.
 
 ---
 
