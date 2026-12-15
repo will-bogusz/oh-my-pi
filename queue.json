@@ -115249,7 +115249,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-compact-tool-updates",
    "host": "MacBook-Pro",
    "added": "2026-12-15T05:18:00Z",
-   "updated": "2026-12-15T05:20:39Z",
+   "updated": "2026-12-15T05:22:55Z",
    "note": "",
    "built": [
     {
@@ -115262,7 +115262,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-15T05:20:39Z"
+   "opened": "2026-12-15T05:20:39Z",
+   "readied": "2026-12-15T05:22:46Z"
   }
  ],
  "watch": {
