@@ -75422,7 +75422,7 @@
    "needs": [
     "observe-settle"
    ],
-   "base": "f8e5b80af1229795be26731e0904864a0090f3de",
+   "base": "0fb4c960d3b8e36f1d8a6a2efaecdb68d7149546",
    "body": "bodies/settle-reads.md",
    "state": "open",
    "pr": 19633,
@@ -75430,7 +75430,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-settle-reads",
    "host": "MacBook-Pro",
    "added": "2026-11-10T18:56:55Z",
-   "updated": "2026-12-13T04:43:34Z",
+   "updated": "2026-12-15T04:35:31Z",
    "note": "",
    "kind": "proposal",
    "built": [
@@ -75817,7 +75817,7 @@
      "host": "MacBook-Pro"
     }
    ],
-   "advanced": "2026-12-13T04:43:34Z",
+   "advanced": "2026-12-15T04:35:31Z",
    "line_loss_overrides": [
     {
      "at": "2026-11-17T23:37:48Z",
