@@ -115492,14 +115492,10 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-15T07:38:25Z",
+  "checked": "2026-12-15T08:39:33Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
-   "relay-contact-sync": {
-    "since": "2026-12-15T06:36:43Z",
-    "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags"
-   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -115582,7 +115578,9 @@
    21900,
    21921,
    22950,
-   22964
+   22964,
+   22965,
+   22967
   ],
   "post_merge": {
    "18632": {
@@ -116070,6 +116068,13 @@
     "id": "cursor-target-feedback",
     "title": "fix(natives): keep the agent cursor on the drag points sent to the desktop",
     "why": "opened as #22964"
+   },
+   {
+    "at": "2026-12-15T08:39:33Z",
+    "kind": "unopenable",
+    "id": "relay-contact-sync",
+    "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags",
+    "why": "opened as #22967"
    }
   ]
  },
@@ -121078,7 +121083,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-15T07:38:25.794727Z",
+  "at": "2026-12-15T08:39:33.666952Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -121206,6 +121211,40 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-15T07:13:02Z"
+   },
+   {
+    "id": "cursor-canvas-occlusion",
+    "label": "#22965",
+    "number": 22965,
+    "state": "open",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): keep X11 window annotations visible under the agent cursor",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-15T07:18:09Z"
+   },
+   {
+    "id": "relay-contact-sync",
+    "label": "#22967",
+    "number": 22967,
+    "state": "open",
+    "area": "browser",
+    "priority": "P1",
+    "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags",
+    "action": "keep",
+    "reasons": [],
+    "note": "tests-over: Main, 2026-12-15: four extra lines keep the independent transport regression requested in review. The real Pointer needs a reversible DOM and animation clock to check contact, release and cancelled hover. The bridge test catches stripping zero before it reaches that pointer; reverting each fix fails its own test.",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-15T07:41:34Z"
    },
    {
     "id": "x11-xtest-release",
@@ -121529,6 +121568,7 @@
     "title": "fix(browser): attach only the relay tabs omp opened or borrowed",
     "action": "wait",
     "reasons": [
+     "conflicts with #22967 in packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
@@ -121538,6 +121578,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#22967",
      "#21661",
      "#21675",
      "#19633"
@@ -121556,6 +121597,7 @@
     "action": "wait",
     "reasons": [
      "needs r2/relay-own-only (queued)",
+     "conflicts with #22967 in packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
@@ -121566,6 +121608,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#22967",
      "#21661",
      "#21675",
      "#19633"
@@ -121586,6 +121629,7 @@
     "action": "wait",
     "reasons": [
      "needs r2/relay-popup-owned (queued), r2/page-waiting (queued)",
+     "conflicts with #22967 in packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
@@ -121597,6 +121641,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#22967",
      "#21661",
      "#21675",
      "#19633"
@@ -121617,6 +121662,7 @@
     "title": "fix(coding-agent,browser-relay): fail a browser call a print preview holds in an attached browser within seconds",
     "action": "wait",
     "reasons": [
+     "conflicts with #22967 in packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in packages/browser-relay/extension/background.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-detach.test.ts"
@@ -121625,6 +121671,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#22967",
      "#21661",
      "#19633"
     ],
@@ -122134,13 +122181,15 @@
     "reasons": [
      "held: LinuxUpstream2, 2026-11-20: delta review ReviewHyprList (gpt-6.2-sol) on 50e036edcd6 needs-changes, 3 must-fixes in new code (positional j/clients rows accepted; Hyprland::detect connects at backend startup and caches a failed probe; accept-queue test hits the FD limit); parked for Main/Will",
      "conflicts with #22964 in crates/natives/src/desktop/mod.rs",
+     "conflicts with #22965 in crates/natives/src/desktop/linux/wayland/mod.rs",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/mod.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22964"
+     "#22964",
+     "#22965"
     ],
     "needs": [],
     "created": "2026-11-20T18:38:26Z"
@@ -122168,23 +122217,6 @@
     ],
     "needs": [],
     "created": "2026-12-03T23:40:41Z"
-   },
-   {
-    "id": "relay-contact-sync",
-    "label": "relay-contact-sync",
-    "number": null,
-    "state": "queued",
-    "area": "browser",
-    "priority": null,
-    "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-15T06:30:48Z"
    },
    {
     "id": "secure-field-readback-mask",
@@ -122583,12 +122615,7 @@
     "created": "2026-11-03T01:24:37Z"
    }
   ],
-  "drafts": [
-   {
-    "label": "#22965",
-    "created": "2026-12-15T07:18:09Z"
-   }
-  ],
+  "drafts": [],
   "parked": [
    {
     "label": "#16611",
