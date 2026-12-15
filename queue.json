@@ -115505,7 +115505,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-flush-art",
    "host": "MacBook-Pro",
    "added": "2026-12-15T20:58:52Z",
-   "updated": "2026-12-15T21:17:35Z",
+   "updated": "2026-12-15T21:39:42Z",
    "note": "",
    "built": [
     {
@@ -115555,7 +115555,8 @@
     }
    ],
    "opened": "2026-12-15T21:17:11Z",
-   "readied": "2026-12-15T21:17:35Z"
+   "readied": "2026-12-15T21:17:35Z",
+   "advanced": "2026-12-15T21:39:42Z"
   },
   {
    "id": "cursor-win-annotation",
