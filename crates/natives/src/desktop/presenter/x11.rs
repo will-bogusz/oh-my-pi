@@ -31,12 +31,18 @@ use crate::desktop::{cursor, viewer};
 /// a different intervening sibling. Check both identity and adjacency.
 static ANNOTATIONS: Mutex<Vec<(cursor::ServerId, u32, u32)>> = Mutex::new(Vec::new());
 
-fn adjacent(c: &RustConnection, server: Option<&cursor::ServerId>, above: &[u32], id: u32) -> bool {
-	above.iter().position(|&w| w == id).is_some_and(|gap| {
-		above[..gap]
-			.iter()
-			.all(|&w| cursor::owns_window(c, server, w))
-	})
+/// Return the stack above `id` if only our own cursors precede it.
+fn after_adjacent<'a>(
+	c: &RustConnection,
+	server: Option<&cursor::ServerId>,
+	above: &'a [u32],
+	id: u32,
+) -> Option<&'a [u32]> {
+	let gap = above.iter().position(|&w| w == id)?;
+	above[..gap]
+		.iter()
+		.all(|&w| cursor::owns_window(c, server, w))
+		.then_some(&above[gap + 1..])
 }
 
 /// Both overlays are root children; a WM can nest the client inside a frame.
@@ -69,38 +75,45 @@ fn root_child(
 	None
 }
 
-pub(in crate::desktop) fn cursor_sibling(
+pub(in crate::desktop) fn cursor_stack(
 	c: &RustConnection,
 	root: u32,
 	client: u32,
 	point: (i16, i16),
-) -> Option<u32> {
+	current: Option<u32>,
+) -> Option<ConfigureWindowAux> {
 	let frame = root_child(c, root, client, Some(point))?;
-	let (server, annotation) = {
-		let windows = ANNOTATIONS.lock();
-		if windows.is_empty() {
-			return Some(frame);
-		}
-		let server = cursor::ServerId::peer(c.stream())?;
-		(
-			server,
-			windows
-				.iter()
-				.find(|&&(s, w, _)| s == server && w == client)
-				.map(|&(_, _, id)| id),
-		)
+	let over = |id| {
+		ConfigureWindowAux::new()
+			.sibling(id)
+			.stack_mode(StackMode::ABOVE)
 	};
-	let Some(id) = annotation else {
-		return Some(frame);
-	};
+	let windows = ANNOTATIONS.lock();
+	if windows.is_empty() && current.is_none() {
+		return Some(over(frame));
+	}
+	let server = cursor::ServerId::peer(c.stream())?;
+	let annotation = windows
+		.iter()
+		.find(|&&(s, w, _)| s == server && w == client)
+		.map(|&(_, _, id)| id);
+	drop(windows);
 	let tree = c.query_tree(root).ok()?.reply().ok()?;
 	let idx = tree.children.iter().position(|&w| w == frame)?;
-	if adjacent(c, Some(&server), &tree.children[idx + 1..], id)
+	let mut above = &tree.children[idx + 1..];
+	let mut anchor = frame;
+	if let Some(id) = annotation
+		&& let Some(rest) = after_adjacent(c, Some(&server), above, id)
 		&& viewer::x11_client_owner(c, id).ok()?.1 == std::process::id()
 	{
-		return Some(id);
+		above = rest;
+		anchor = id;
 	}
-	Some(frame)
+	// Two sessions over the same client must not trade places on every tick.
+	if current.is_some_and(|id| after_adjacent(c, Some(&server), above, id).is_some()) {
+		return Some(ConfigureWindowAux::new());
+	}
+	Some(over(anchor))
 }
 
 fn xerr(e: impl std::fmt::Display) -> DesktopError {
@@ -362,7 +375,7 @@ impl Session {
 		// A cursor configured concurrently with initial placement may have
 		// inserted itself between the frame and our annotation.
 		if let Some(s) = surface
-			&& !adjacent(c, self.server.as_ref(), &tree.children[idx + 1..], s)
+			&& after_adjacent(c, self.server.as_ref(), &tree.children[idx + 1..], s).is_none()
 		{
 			return Err(changed());
 		}
@@ -726,11 +739,30 @@ mod tests {
 			.unwrap()
 			.check()
 			.unwrap();
-		cursor.place(client);
+		let window = |pid| cursor::Scope::Window { id: client.into(), pid };
+		let scope = window(std::process::id());
+		cursor.place(scope);
 		let tree = a.conn.query_tree(a.root).unwrap().reply().unwrap();
 		let z = |id| tree.children.iter().position(|&w| w == id).unwrap();
 		assert_eq!(z(cursor.id()), z(client) + 2);
 		assert!(z(cursor.id()) < z(cover));
+		let mut peer = mapped_cursor(left, a.root, a.visual);
+		let _peer = peer.register();
+		peer.place(scope);
+		let order = || a.conn.query_tree(a.root).unwrap().reply().unwrap().children;
+		let placed = order();
+		cursor.place(scope);
+		assert_eq!(order(), placed, "a refresh must not swap two cursors");
+		cursor.place(window(std::process::id() + 1));
+		let attrs = a
+			.conn
+			.get_window_attributes(cursor.id())
+			.unwrap()
+			.reply()
+			.unwrap();
+		assert_eq!(attrs.map_state, MapState::UNMAPPED);
+		cursor.place(cursor::Scope::Display);
+		assert_eq!(order().last(), Some(&cursor.id()));
 		drop(scene);
 		a.conn.destroy_window(cover).unwrap().check().unwrap();
 		drop(guard);

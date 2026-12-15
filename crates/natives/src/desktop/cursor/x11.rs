@@ -241,7 +241,7 @@ impl Overlay {
 
 	/// The point stays in desktop coordinates. Recheck even at rest: its
 	/// window may have moved away, been lowered or disappeared without input.
-	fn sibling(&self, id: u64, pid: u32, x: i32, y: i32) -> Option<u32> {
+	fn stack(&self, id: u64, pid: u32, x: i32, y: i32) -> Option<ConfigureWindowAux> {
 		let c = &self.conn;
 		let client = u32::try_from(id).ok()?;
 		let attributes = c.get_window_attributes(client).ok()?;
@@ -263,7 +263,9 @@ impl Overlay {
 		{
 			return None;
 		}
-		presenter::cursor_sibling(c, self.root, client, (x.try_into().ok()?, y.try_into().ok()?))
+		let point = (x.try_into().ok()?, y.try_into().ok()?);
+		let current = (self.mapped && WINDOWS.lock().len() > 1).then_some(self.window);
+		presenter::cursor_stack(c, self.root, client, point, current)
 	}
 }
 
@@ -272,30 +274,22 @@ impl Surface for Overlay {
 		let offset = sprite::HOTSPOT.round() as i32;
 		let (x, y) = (frame.x.round() as i32, frame.y.round() as i32);
 		let c = &self.conn;
-		let position = ConfigureWindowAux::new()
-			.x(x - offset)
-			.y(y - offset)
-			.stack_mode(StackMode::ABOVE);
-		match scope {
-			Scope::Display => {
-				c.configure_window(self.window, &position).map_err(xerr)?;
-			},
+		let stack = match scope {
+			Scope::Display => ConfigureWindowAux::new().stack_mode(StackMode::ABOVE),
 			Scope::Window { id, pid } => {
-				let Some(sibling) = self.sibling(id, pid, x, y) else {
+				let Some(stack) = self.stack(id, pid, x, y) else {
 					return self.hide();
 				};
-				// A disappearing sibling must never leave us mapped in the old
-				// position or let an unplaced window map at the top.
-				if c
-					.configure_window(self.window, &position.sibling(sibling))
-					.map_err(xerr)?
-					.check()
-					.is_err()
-				{
-					return self.hide();
-				}
+				stack
 			},
 			Scope::Hidden => return self.hide(),
+		};
+		let position = stack.x(x - offset).y(y - offset);
+		let placed = c.configure_window(self.window, &position).map_err(xerr)?;
+		// A disappearing sibling must never leave us mapped in the old
+		// position or let an unplaced window map at the top.
+		if position.sibling.is_some() && placed.check().is_err() {
+			return self.hide();
 		}
 		if !self.mapped {
 			c.map_window(self.window).map_err(xerr)?;
@@ -401,10 +395,10 @@ pub(super) mod tests {
 			Registered::new(&self.0)
 		}
 
-		pub(in crate::desktop) fn place(&mut self, client: u32) {
+		pub(in crate::desktop) fn place(&mut self, scope: Scope) {
 			let frame = self.0.drawn.unwrap();
-			let scope = Scope::Window { id: client.into(), pid: std::process::id() };
 			self.0.show(&frame, scope, true).unwrap();
+			self.0.conn.get_input_focus().unwrap().reply().unwrap();
 		}
 	}
 
