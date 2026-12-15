@@ -115268,7 +115268,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-15T05:04:39Z",
+  "checked": "2026-12-15T05:34:58Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115300,6 +115300,7 @@
     "title": "feat(ai,coding-agent): record why a session's OAuth account switched",
     "files": [
      "packages/ai/test/auth-storage-account-reclaim.test.ts",
+     "packages/coding-agent/src/modes/controllers/event-controller.ts",
      "packages/coding-agent/src/modes/rpc/wire/rpc-wire.generated.ts",
      "sdk/python/omp-rpc/src/omp_rpc/_wire.py",
      "sdk/rust/omp-rpc/src/wire.rs"
@@ -115328,6 +115329,13 @@
      "packages/coding-agent/src/prompts/tools/browser.md"
     ]
    },
+   "#21900": {
+    "since": "2026-12-15T05:34:58Z",
+    "title": "fix(natives): click WPF buttons behind other windows through their default action",
+    "files": [
+     "crates/natives/src/desktop/win32/ax.rs"
+    ]
+   },
    "#21921": {
     "since": "2026-12-09T11:02:03Z",
     "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes",
@@ -115351,7 +115359,8 @@
    21724,
    21881,
    21900,
-   21921
+   21921,
+   22950
   ],
   "post_merge": {
    "18632": {
@@ -115797,6 +115806,15 @@
     "title": "fix(natives): release X11 XTest keys and buttons a killed omp held",
     "files": [
      "docs/tools/computer.md"
+    ]
+   },
+   {
+    "at": "2026-12-15T05:34:58Z",
+    "kind": "conflict",
+    "label": "#21900",
+    "title": "fix(natives): click WPF buttons behind other windows through their default action",
+    "files": [
+     "crates/natives/src/desktop/win32/ax.rs"
     ]
    }
   ]
@@ -122113,14 +122131,31 @@
   }
  },
  "plan": {
-  "at": "2026-12-15T05:18:19.107440Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-15T05:34:58.946850Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 0,
-   "left": 8
+   "used": 1,
+   "left": 7
   },
   "rows": [
+   {
+    "id": "codex-compact-tool-updates",
+    "label": "#22950",
+    "number": 22950,
+    "state": "open",
+    "area": "agent",
+    "priority": "P0",
+    "title": "fix(agent): trim oversized tool results before OpenAI tool and effort updates",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-15T05:20:38Z"
+   },
    {
     "id": "upload-stall-error-all-providers",
     "label": "#19513",
@@ -122180,8 +122215,10 @@
     "area": "computer",
     "priority": "P1",
     "title": "fix(natives): click WPF buttons behind other windows through their default action",
-    "action": "keep",
-    "reasons": [],
+    "action": "rebase",
+    "reasons": [
+     "conflicts with main in crates/natives/src/desktop/win32/ax.rs"
+    ],
     "note": "",
     "over": [],
     "paired": [],
@@ -122271,7 +122308,7 @@
     "title": "feat(ai,coding-agent): record why a session's OAuth account switched",
     "action": "rebase",
     "reasons": [
-     "conflicts with main in packages/ai/test/auth-storage-account-reclaim.test.ts, packages/coding-agent/src/modes/rpc/wire/rpc-wire.generated.ts, sdk/python/omp-rpc/src/omp_rpc/_wire.py, sdk/rust/omp-rpc/src/wire.rs"
+     "conflicts with main in packages/ai/test/auth-storage-account-reclaim.test.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/modes/rpc/wire/rpc-wire.generated.ts, sdk/python/omp-rpc/src/omp_rpc/_wire.py, sdk/rust/omp-rpc/src/wire.rs"
     ],
     "note": "accepted pair with #21223: Main, 2026-11-30: #19623 only records why a session's account switched, beside the restriction this PR extends; combined form keeps both; whichever merges second rebases",
     "over": [],
@@ -122368,23 +122405,6 @@
     "created": "2026-12-01T03:30:30Z"
    },
    {
-    "id": "codex-compact-tool-updates",
-    "label": "codex-compact-tool-updates",
-    "number": null,
-    "state": "queued",
-    "area": "agent",
-    "priority": "P0",
-    "title": "fix(agent): trim oversized tool results before OpenAI tool and effort updates",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-15T05:18:00Z"
-   },
-   {
     "id": "browser-wait-text-regexp",
     "label": "browser-wait-text-regexp",
     "number": null,
@@ -122462,7 +122482,7 @@
     "action": "wait",
     "reasons": [
      "conflicts with #19531 in docs/computer-use.md",
-     "conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts"
+     "conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts"
     ],
     "note": "",
     "over": [],
@@ -122844,7 +122864,7 @@
      "needs computer-ui-quiet (queued)",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
-     "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
+     "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
     "note": "",
@@ -122872,8 +122892,8 @@
      "needs computer-ui-quiet (queued)",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts",
-     "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/natives/src/desktop/mod.rs, docs/tools/computer.md"
+     "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
+     "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/pi-natives/src/desktop/backend.rs, docs/tools/computer.md, packages/natives/native/desktop-adapter.js"
     ],
     "note": "",
     "over": [],
@@ -123255,7 +123275,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
