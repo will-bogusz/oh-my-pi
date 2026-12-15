@@ -115370,7 +115370,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/relay-contact-sync",
    "host": "MacBook-Pro",
    "added": "2026-12-15T06:30:48Z",
-   "updated": "2026-12-15T07:50:45Z",
+   "updated": "2026-12-15T07:59:49Z",
    "note": "",
    "advanced": "2026-12-15T07:50:45Z",
    "built": [
@@ -115412,7 +115412,11 @@
     }
    ],
    "opened": "2026-12-15T07:41:35Z",
-   "readied": "2026-12-15T07:41:57Z"
+   "readied": "2026-12-15T07:41:57Z",
+   "tests_over_override": {
+    "reason": "Main, 2026-12-15: four extra lines keep the independent transport regression requested in review. The real Pointer needs a reversible DOM and animation clock to check contact, release and cancelled hover. The bridge test catches stripping zero before it reaches that pointer; reverting each fix fails its own test.",
+    "at": "2026-12-15T07:59:49Z"
+   }
   },
   {
    "id": "cursor-target-feedback",
