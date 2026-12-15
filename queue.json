@@ -115493,7 +115493,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-15T10:41:42Z",
+  "checked": "2026-12-15T11:12:36Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115562,8 +115562,14 @@
     ]
    }
   },
-  "merged_through": "2026-12-12T16:22:02Z",
-  "unreleased": {},
+  "merged_through": "2026-12-15T11:01:35Z",
+  "unreleased": {
+   "22950": {
+    "title": "fix(agent): trim oversized tool results before OpenAI tool and effort updates",
+    "merge_commit": "a8b83d30eddc1cb66fd62d19b026cb487cfb907b",
+    "merged_at": "2026-12-15T11:01:35Z"
+   }
+  },
   "ready": [
    19513,
    19531,
@@ -115578,7 +115584,6 @@
    21881,
    21900,
    21921,
-   22950,
    22964,
    22965,
    22967
@@ -115606,6 +115611,12 @@
       "addressed_by": null
      }
     ]
+   },
+   "22950": {
+    "title": "fix(agent): trim oversized tool results before OpenAI tool and effort updates",
+    "merge_commit": "a8b83d30eddc1cb66fd62d19b026cb487cfb907b",
+    "merged_at": "2026-12-15T11:01:35Z",
+    "findings": []
    }
   },
   "events": [
@@ -116076,6 +116087,14 @@
     "id": "relay-contact-sync",
     "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags",
     "why": "opened as #22967"
+   },
+   {
+    "at": "2026-12-15T11:12:36Z",
+    "kind": "merged",
+    "number": 22950,
+    "title": "fix(agent): trim oversized tool results before OpenAI tool and effort updates",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
    }
   ]
  },
@@ -121084,8 +121103,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-15T11:04:54.764608Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-15T11:12:37.137602Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -122273,7 +122292,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
