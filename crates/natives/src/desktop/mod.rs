@@ -2797,6 +2797,8 @@ struct SessionCore {
 	operation_timeout: Duration,
 	/// Whether the worker shows the agent cursor (the `agentCursor` option).
 	agent_cursor:      std::sync::atomic::AtomicBool,
+	/// The agent cursor's heel and ripple colour (`setAgentCursorColor`).
+	cursor_accent:     cursor::CursorAccent,
 }
 impl SessionCore {
 	fn new(
@@ -2829,6 +2831,7 @@ impl SessionCore {
 			cancellation: CancellationSource::counting_escapes(escape_stops, agent),
 			operation_timeout,
 			agent_cursor: std::sync::atomic::AtomicBool::new(true),
+			cursor_accent: cursor::CursorAccent::default(),
 		})
 	}
 
@@ -2846,11 +2849,13 @@ impl SessionCore {
 		let caps = Arc::clone(&self.capabilities);
 		let display_awake = Arc::clone(&self.display_awake);
 		let agent_cursor = self.agent_cursor.load(Ordering::Acquire);
+		let accent = self.cursor_accent.clone();
 		let join = thread::Builder::new()
 			.name("omp-desktop-session".into())
 			.spawn(move || {
-				Worker::new(selector, caps, display_awake, agent_cursor)
-					.serve(&rx, DISPLAY_AWAKE_GRACE);
+				let mut worker = Worker::new(selector, caps, display_awake, agent_cursor);
+				worker.cursor.tint(accent);
+				worker.serve(&rx, DISPLAY_AWAKE_GRACE);
 				let _ = done_tx.send(());
 			})
 			.map_err(|e| {
@@ -3329,6 +3334,26 @@ impl DesktopSession {
 			.ok()
 			.and_then(|remaining| Instant::now().checked_add(remaining));
 		self.core.cancellation.set_deadline(deadline);
+	}
+
+	/// Colours the agent cursor's heel and click ripples with `color`
+	/// (`#rgb` or `#rrggbb`) from its next frame; without one they return to
+	/// cyan. A malformed colour is refused and the cursor keeps its colour.
+	#[napi]
+	pub fn set_agent_cursor_color(&self, color: Option<String>) -> Result<()> {
+		self
+			.core
+			.cursor_accent
+			.set(color.as_deref())
+			.ok_or_else(|| {
+				napi::Error::new(
+					napi::Status::InvalidArg,
+					format!(
+						"agent cursor color must be #rgb or #rrggbb, got {:?}",
+						color.unwrap_or_default()
+					),
+				)
+			})
 	}
 
 	#[napi]

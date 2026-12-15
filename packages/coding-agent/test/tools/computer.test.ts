@@ -37,7 +37,8 @@ import {
 	resumeComputerUseForOwner,
 } from "@oh-my-pi/pi-coding-agent/tools/computer/supervisor";
 import { ComputerWorkerCore, type NativeDesktopSession } from "@oh-my-pi/pi-coding-agent/tools/computer/worker";
-import { cfgComputerEnabled } from "@oh-my-pi/pi-coding-agent/tools/settings";
+import { cfgComputerAgentCursor, cfgComputerEnabled } from "@oh-my-pi/pi-coding-agent/tools/settings";
+import { agentColorHex } from "@oh-my-pi/pi-coding-agent/ui/tools/agent-identity";
 import * as clipboard from "@oh-my-pi/pi-coding-agent/utils/clipboard";
 import { DesktopKeyboardReturn } from "@oh-my-pi/pi-natives";
 import type {
@@ -61,6 +62,7 @@ import type {
 	HoldOptions as NativeHoldOptions,
 	PointerOptions,
 } from "@oh-my-pi/pi-natives";
+import { currentTheme } from "@oh-my-pi/pi-tui/theme/runtime";
 
 type Outbound<K extends ComputerWorkerOutbound["type"]> = Extract<ComputerWorkerOutbound, { type: K }>;
 type RunResult = Outbound<"result">;
@@ -237,6 +239,8 @@ class FakeNativeSession implements NativeDesktopSession {
 	sourceHeight = 32;
 	/** Display-hold calls in order: `turn` for holdDisplayUntilReleased, `release` for releaseDisplayAwake. */
 	readonly displayHolds: string[] = [];
+	/** Agent cursor colours set, one per run. */
+	readonly agentCursorColors: (string | null | undefined)[] = [];
 	/** The selection a text drag makes, or `null` for a posted drag. */
 	dragSelection: AxTextSelection | null = null;
 	readonly selections: string[] = [];
@@ -282,6 +286,9 @@ class FakeNativeSession implements NativeDesktopSession {
 		this.displayHolds.push("release");
 	}
 	setRunDeadline(): void {}
+	setAgentCursorColor(color?: string | null): void {
+		this.agentCursorColors.push(color);
+	}
 	async listApplications() {
 		return [{ id: "test.editor", name: "Editor", path: "/Applications/Editor.app", running: true, pid: 123 }];
 	}
@@ -761,6 +768,29 @@ describe("computer prelude", () => {
 		expect(result.content).toContainEqual({ type: "text", text: expect.stringContaining("MARK") });
 		expect(result.content).toContainEqual(expect.objectContaining({ type: "image" }));
 		expect(result.content).toContainEqual({ type: "text", text: "UserIntervened: the user changed the target" });
+	});
+
+	it("colours the agent cursor like the agent's name on runs that can move it, and leaves it alone otherwise", async () => {
+		const native = new FakeNativeSession();
+		const main: ToolSession = { ...toolSession(), getAgentId: () => "Main" };
+		const scout: ToolSession = { ...toolSession(), getAgentId: () => "AccentScout" };
+		const mainTool = workerPrelude(main, native);
+		const call = (session: ToolSession, tool: HostEvalPreludeDefinition, params: Record<string, unknown>) =>
+			tool.invoke(params, { session, toolCallId: "cursor-color" });
+		await call(main, mainTool, { action: "run", code: "1" });
+		await call(scout, workerPrelude(scout, native), { action: "run", code: "1" });
+		// The same worker: neither a read-only run, a capabilities query nor a run after the setting is
+		// turned off recolours the cursor its session already shows.
+		await call(main, mainTool, { action: "run", code: "1", read_only: true });
+		await call(main, mainTool, { action: "capabilities" });
+		cfgComputerAgentCursor.override(main.settings, false);
+		await call(main, mainTool, { action: "run", code: "1" });
+		const theme = currentTheme();
+		expect(native.agentCursorColors).toEqual([
+			theme.hex("accent").toLowerCase(),
+			agentColorHex(theme, "AccentScout").toLowerCase(),
+		]);
+		expect(native.agentCursorColors[1]).not.toBe(native.agentCursorColors[0]);
 	});
 
 	it("keeps partial failure evidence through JavaScript and Python Eval", async () => {

@@ -5,7 +5,9 @@
 // stdin: records of 8 little-endian floats [op, x, y, opacity, press, r0, r1, r2]
 // in global display points (top-left origin of the primary display). op 1
 // shows the frame, op 2 hides and acknowledges one byte once the panel is off
-// screen. A ripple below 0 is absent. EOF or the parent's exit ends the helper.
+// screen, op 3 [3, red, green, blue, …] (sRGB, 0-255) recolours the heel and
+// ripples from the next frame. A ripple below 0 is absent. EOF or the parent's
+// exit ends the helper.
 // stdout: five ready bytes after launch (flags: bit 1 the user asked for
 // reduced motion, bit 2 ScreenCaptureKit display capture; then the panel's
 // window number), then one byte per hide.
@@ -26,6 +28,7 @@ static const CGFloat RippleRadius = 15, RippleFrom = 0.45, RippleWidth = 1.7, Ri
 @interface CursorView : NSView
 @property(nonatomic) CGFloat press;
 @property(nonatomic) CGFloat r0, r1, r2;
+@property(nonatomic, strong) NSColor *accent;
 @end
 @implementation CursorView
 - (BOOL)isFlipped { return YES; }
@@ -34,7 +37,7 @@ static const CGFloat RippleRadius = 15, RippleFrom = 0.45, RippleWidth = 1.7, Ri
 	CGContextRef context = NSGraphicsContext.currentContext.CGContext;
 	CGContextSaveGState(context);
 	CGContextTranslateCTM(context, Hotspot, Hotspot);
-	NSColor *accent = [NSColor colorWithSRGBRed:0x66 / 255.0 green:0xdd / 255.0 blue:0xd9 / 255.0 alpha:1];
+	NSColor *accent = self.accent;
 	CGFloat ripples[3] = { self.r0, self.r1, self.r2 };
 	for (int i = 0; i < 3; i++) {
 		CGFloat t = ripples[i];
@@ -42,7 +45,7 @@ static const CGFloat RippleRadius = 15, RippleFrom = 0.45, RippleWidth = 1.7, Ri
 		CGFloat scale = RippleFrom + (1 - RippleFrom) * t;
 		CGFloat radius = RippleRadius * scale;
 		CGRect ring = CGRectMake(-radius, -radius, radius * 2, radius * 2);
-		// Fade both strokes together so the dark edge never bleeds through the cyan.
+		// Fade both strokes together so the dark edge never bleeds through the accent.
 		CGContextSaveGState(context);
 		CGContextSetAlpha(context, 1 - t);
 		CGContextBeginTransparencyLayer(context, NULL);
@@ -97,6 +100,11 @@ static void Show(const float *r) {
 	if (!panel.visible) [panel orderFrontRegardless]; // never makeKey: no activation
 }
 
+static void Tint(const float *r) {
+	view.accent = [NSColor colorWithSRGBRed:r[1] / 255.0 green:r[2] / 255.0 blue:r[3] / 255.0 alpha:1];
+	view.needsDisplay = YES;
+}
+
 static BOOL Onscreen(CGWindowID number) {
 	NSArray *rows = CFBridgingRelease(CGWindowListCopyWindowInfo(kCGWindowListOptionIncludingWindow, number));
 	for (NSDictionary *row in rows)
@@ -147,6 +155,7 @@ int main(int argc, char **argv) {
 		panel.level = CGWindowLevelForKey(kCGCursorWindowLevelKey) - 1;
 		view = [[CursorView alloc] initWithFrame:NSMakeRect(0, 0, Side, Side)];
 		view.r0 = view.r1 = view.r2 = -1;
+		view.accent = [NSColor colorWithSRGBRed:0x66 / 255.0 green:0xdd / 255.0 blue:0xd9 / 255.0 alpha:1];
 		panel.contentView = view;
 		// Ready: flags, then the panel's window number (little-endian) so the
 		// addon's own display captures can leave it out.
@@ -176,6 +185,7 @@ int main(int argc, char **argv) {
 				dispatch_async(dispatch_get_main_queue(), ^{
 					if (copy.v[0] == 1) Show(copy.v);
 					else if (copy.v[0] == 2) Hide();
+					else if (copy.v[0] == 3) Tint(copy.v);
 					else Exit();
 				});
 			}

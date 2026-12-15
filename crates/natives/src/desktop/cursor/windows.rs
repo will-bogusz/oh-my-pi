@@ -23,7 +23,7 @@ use windows_sys::{
 	core::w,
 };
 
-use super::{CoreResult, Frame, Surface, sprite};
+use super::{Accent, CoreResult, Frame, Surface, sprite};
 use crate::desktop::DesktopError;
 
 pub(super) const fn available(_: Option<&str>) -> bool {
@@ -108,9 +108,9 @@ struct Overlay {
 	bits:     *mut core::ffi::c_void,
 	side:     u32,
 	pixels:   Vec<u8>,
-	/// The frame last rendered into the bitmap (ignoring position) and its
-	/// scale, to skip identical redraws while only gliding.
-	drawn:    Option<(Frame, f64)>,
+	/// The frame last rendered into the bitmap (ignoring position), its scale
+	/// and accent, to skip identical redraws while only gliding.
+	drawn:    Option<(Frame, f64, Accent)>,
 	visible:  bool,
 	excluded: bool,
 	reduced:  bool,
@@ -174,16 +174,21 @@ impl Overlay {
 }
 
 impl Surface for Overlay {
-	fn show(&mut self, frame: &Frame) -> CoreResult<()> {
+	fn show(&mut self, frame: &Frame, accent: Accent) -> CoreResult<()> {
 		let (x, y) = (frame.x.round() as i32, frame.y.round() as i32);
 		let scale = Self::scale_at(x, y);
 		self.resize(sprite::side(scale))?;
-		let unchanged = self.drawn.is_some_and(|(drawn, drawn_scale)| {
-			drawn_scale == scale && drawn.press == frame.press && drawn.ripples == frame.ripples
-		});
+		let unchanged = self
+			.drawn
+			.is_some_and(|(drawn, drawn_scale, drawn_accent)| {
+				drawn_scale == scale
+					&& drawn_accent == accent
+					&& drawn.press == frame.press
+					&& drawn.ripples == frame.ripples
+			});
 		if !unchanged {
 			// Opacity goes to SourceConstantAlpha, not into the pixels.
-			sprite::render(&Frame { opacity: 1.0, ..*frame }, scale, &mut self.pixels);
+			sprite::render(&Frame { opacity: 1.0, ..*frame }, scale, accent, &mut self.pixels);
 			// SAFETY: The DIB holds exactly side² BGRA pixels, as rendered.
 			unsafe {
 				std::ptr::copy_nonoverlapping(
@@ -192,7 +197,7 @@ impl Surface for Overlay {
 					self.pixels.len(),
 				);
 			}
-			self.drawn = Some((*frame, scale));
+			self.drawn = Some((*frame, scale, accent));
 		}
 		let offset = (sprite::HOTSPOT * scale).round() as i32;
 		let blend = BLENDFUNCTION {

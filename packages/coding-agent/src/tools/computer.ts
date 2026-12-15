@@ -3,11 +3,14 @@ import type { AgentToolResult, ToolApprovalDecision } from "@oh-my-pi/pi-agent-c
 import type { Model } from "@oh-my-pi/pi-ai";
 import { classifyModel } from "@oh-my-pi/pi-catalog/identity";
 import type { DesktopCapabilities } from "@oh-my-pi/pi-natives";
+import { currentTheme } from "@oh-my-pi/pi-tui/theme/runtime";
 import { once } from "@oh-my-pi/pi-utils";
 import * as prompt from "@oh-my-pi/pi-utils/prompt";
 import { callSessionTool } from "../eval/js/tool-bridge";
 import type { EvalPreludeContext, HostEvalPreludeDefinition } from "../eval/preludes";
 import computerUsePrompt from "../prompts/system/computer-use.md" with { type: "text" };
+import { MAIN_AGENT_ID } from "../registry/agent-hub-types";
+import { agentColorHex } from "../ui/tools/agent-identity";
 import { enforceInlineByteCap, saveOutputArtifact } from "./streaming-output";
 import { assertActEnabled, describeActDecision, describeExpectVerdict, isActEnabled } from "./act/decide";
 import { actInWindow, type ComputerCaller, expectInWindow, type WindowActOptions } from "./computer/act";
@@ -387,14 +390,22 @@ function resolveComputerRunCode(params: ComputerRunParams | ComputerCallParams):
 function buildComputerSnapshot(session: ToolSession, readOnly: boolean): ComputerSessionSnapshot {
 	const coordinateSafe = usesCoordinateSafeImageSizing(session.getActiveModel?.());
 	const cap = (configured: number, safe: number) => (coordinateSafe ? Math.min(configured, safe) : configured);
+	const agentId = session.getAgentId?.() ?? undefined;
+	const agentCursor = cfgComputerAgentCursor.get(session.settings);
 	return {
 		cwd: session.cwd,
 		sessionId: session.getEvalSessionId?.() ?? session.getSessionId?.() ?? "computer",
-		agentId: session.getAgentId?.() ?? undefined,
+		agentId,
 		captureMaxWidth: cap(cfgComputerMaxWidth.get(session.settings), COORDINATE_SAFE_MAX_CAPTURE_WIDTH),
 		captureMaxHeight: cap(cfgComputerMaxHeight.get(session.settings), COORDINATE_SAFE_MAX_CAPTURE_HEIGHT),
 		display: cfgComputerDisplay.get(session.settings),
-		agentCursor: cfgComputerAgentCursor.get(session.settings),
+		agentCursor,
+		// The colour the agent's name takes under the current theme, resolved only for runs that can move the
+		// cursor, since resolving a subagent's colour hands out its palette slot.
+		agentCursorColor:
+			agentCursor && !readOnly
+				? (Bun.color(agentColorHex(currentTheme(), agentId ?? MAIN_AGENT_ID), "hex") ?? undefined)
+				: undefined,
 		readOnly,
 		takeover: cfgComputerTakeover.get(session.settings),
 		displayTurn: computerTurnInFlight(session.getEvalKernelOwnerId?.() ?? undefined),

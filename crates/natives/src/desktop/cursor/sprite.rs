@@ -1,8 +1,8 @@
 //! Software rendering of the cursor for overlays that take a bitmap (Windows
-//! layered windows, X11 ARGB windows): a white arrow with a cyan heel and
+//! layered windows, X11 ARGB windows): a white arrow with an accent heel and
 //! click ripples, matching `CursorView` in `helper.m`.
 
-use super::motion::Frame;
+use super::{Accent, motion::Frame};
 
 /// Overlay side and hotspot offset from its top-left corner, in points. The
 /// arrow and the widest ripple both fit inside.
@@ -14,7 +14,6 @@ const ARROW: [(f64, f64); 7] =
 const RIM: f64 = 1.3;
 const BODY: [f32; 3] = [252.0 / 255.0, 252.0 / 255.0, 1.0];
 const KEYLINE: [f32; 3] = [17.0 / 255.0, 19.0 / 255.0, 27.0 / 255.0];
-const ACCENT: [f32; 3] = [102.0 / 255.0, 221.0 / 255.0, 217.0 / 255.0];
 const PRESS_SHRINK: f64 = 0.13;
 const RIPPLE_RADIUS: f64 = 15.0;
 const RIPPLE_FROM: f64 = 0.45;
@@ -62,12 +61,14 @@ fn over(dst: &mut [f32; 4], rgb: [f32; 3], alpha: f32) {
 	dst[3] = dst[3].mul_add(keep, alpha);
 }
 
-/// Render `frame` (its press, ripples and opacity; not its position) into
-/// `out` as premultiplied BGRA rows of [`side`] pixels at `scale`.
-pub(super) fn render(frame: &Frame, scale: f64, out: &mut Vec<u8>) {
+/// Render `frame` (its press, ripples and opacity; not its position) with its
+/// heel and ripples in `accent` into `out` as premultiplied BGRA rows of
+/// [`side`] pixels at `scale`.
+pub(super) fn render(frame: &Frame, scale: f64, accent: Accent, out: &mut Vec<u8>) {
 	let pixels = side(scale);
 	out.clear();
 	out.reserve(pixels as usize * pixels as usize * 4);
+	let accent = accent.map(|channel| f32::from(channel) / 255.0);
 	let press = f64::from(frame.press);
 	let shrink = PRESS_SHRINK.mul_add(-press, 1.0);
 	let heel_top = 3.0f64.mul_add(-press, 19.0) * shrink;
@@ -94,9 +95,9 @@ pub(super) fn render(frame: &Frame, scale: f64, out: &mut Vec<u8>) {
 					if edge == 0.0 {
 						continue;
 					}
-					let cyan = coverage((RIPPLE_WIDTH / 2.0).mul_add(-size, distance));
+					let stroke = coverage((RIPPLE_WIDTH / 2.0).mul_add(-size, distance));
 					// Fade both strokes as one layer.
-					over(&mut color, mix(RIPPLE_EDGE, ACCENT, cyan), edge * fade);
+					over(&mut color, mix(RIPPLE_EDGE, accent, stroke), edge * fade);
 				}
 			}
 			if arrow_x.contains(&point.0) && arrow_y.contains(&point.1) {
@@ -104,7 +105,7 @@ pub(super) fn render(frame: &Frame, scale: f64, out: &mut Vec<u8>) {
 				over(&mut color, KEYLINE, coverage(RIM.mul_add(-shrink, outside)));
 				// Apply coverage once to avoid a white fringe on the heel.
 				let fill = if point.0 >= 6.0 * shrink {
-					mix(BODY, ACCENT, coverage(heel_top - point.1))
+					mix(BODY, accent, coverage(heel_top - point.1))
 				} else {
 					BODY
 				};
@@ -119,7 +120,7 @@ pub(super) fn render(frame: &Frame, scale: f64, out: &mut Vec<u8>) {
 
 #[cfg(test)]
 mod tests {
-	use super::*;
+	use super::{super::DEFAULT_ACCENT, *};
 
 	fn frame(press: f32, ripples: [Option<f32>; 3]) -> Frame {
 		Frame { x: 0.0, y: 0.0, opacity: 1.0, press, ripples }
@@ -136,7 +137,7 @@ mod tests {
 	#[test]
 	fn white_arrow_has_a_dark_keyline_and_a_flush_cyan_heel() {
 		let mut out = Vec::new();
-		render(&frame(0.0, [None; 3]), 2.0, &mut out);
+		render(&frame(0.0, [None; 3]), 2.0, DEFAULT_ACCENT, &mut out);
 		assert_eq!(out.len(), 112 * 112 * 4);
 		let inside = pixel(&out, 2.0, (3.0, 9.0));
 		assert!(inside.iter().all(|&c| c > 245), "white body: {inside:?}");
@@ -151,11 +152,21 @@ mod tests {
 	}
 
 	#[test]
+	fn the_accent_paints_the_heel_and_the_ripple() {
+		let mut out = Vec::new();
+		render(&frame(0.0, [Some(0.0), None, None]), 2.0, [0xfe, 0xbc, 0x38], &mut out);
+		let amber = [0x38, 0xbc, 0xfe, 255];
+		assert_eq!(pixel(&out, 2.0, (9.5, 21.5)), amber, "heel");
+		assert_eq!(pixel(&out, 2.0, (-RIPPLE_RADIUS * RIPPLE_FROM, 0.0)), amber, "ripple");
+		assert!(pixel(&out, 2.0, (3.0, 9.0)).iter().all(|&c| c > 245), "body stays white");
+	}
+
+	#[test]
 	fn pressing_shrinks_the_arrow_toward_its_tip_and_ripples_ring_the_hotspot() {
 		let mut rest = Vec::new();
 		let mut pressed = Vec::new();
-		render(&frame(0.0, [None; 3]), 1.0, &mut rest);
-		render(&frame(1.0, [Some(0.5), None, None]), 1.0, &mut pressed);
+		render(&frame(0.0, [None; 3]), 1.0, DEFAULT_ACCENT, &mut rest);
+		render(&frame(1.0, [Some(0.5), None, None]), 1.0, DEFAULT_ACCENT, &mut pressed);
 		let tail = (10.5, 21.5);
 		assert_eq!(pixel(&rest, 1.0, tail)[3], 255);
 		assert_eq!(pixel(&pressed, 1.0, tail)[3], 0, "tail pulled in while pressed");
@@ -177,10 +188,10 @@ mod tests {
 	fn opacity_scales_premultiplied_channels() {
 		let mut full = Vec::new();
 		let mut half = Vec::new();
-		render(&frame(0.0, [None; 3]), 1.0, &mut full);
+		render(&frame(0.0, [None; 3]), 1.0, DEFAULT_ACCENT, &mut full);
 		let mut f = frame(0.0, [None; 3]);
 		f.opacity = 0.5;
-		render(&f, 1.0, &mut half);
+		render(&f, 1.0, DEFAULT_ACCENT, &mut half);
 		let (a, b) = (pixel(&full, 1.0, (3.0, 9.0)), pixel(&half, 1.0, (3.0, 9.0)));
 		assert_eq!(b[3], 128);
 		assert!(b.iter().zip(a).all(|(h, f)| *h <= f), "{b:?} vs {a:?}");

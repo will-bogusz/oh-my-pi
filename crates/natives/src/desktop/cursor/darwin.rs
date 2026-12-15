@@ -7,12 +7,13 @@ use std::{
 	process::{Child, ChildStdin, ChildStdout, Command, Stdio},
 };
 
-use super::{CoreResult, Frame, Surface};
+use super::{Accent, CoreResult, DEFAULT_ACCENT, Frame, Surface};
 use crate::desktop::{DesktopError, native_helper::HelperDirectory};
 
 const HELPER: &[u8] = include_bytes!(env!("OMP_AGENT_CURSOR_DARWIN_HELPER"));
 const SHOW: f32 = 1.0;
 const HIDE: f32 = 2.0;
+const TINT: f32 = 3.0;
 
 pub(super) const fn available(_: Option<&str>) -> bool {
 	!HELPER.is_empty()
@@ -33,7 +34,15 @@ pub(super) fn open() -> CoreResult<Box<dyn Surface>> {
 		let _ = child.wait();
 		return Err(DesktopError::internal("agent cursor pipes unavailable"));
 	};
-	let mut helper = Helper { child, input, output, flags: 0, window: 0, _directory: directory };
+	let mut helper = Helper {
+		child,
+		input,
+		output,
+		flags: 0,
+		window: 0,
+		accent: DEFAULT_ACCENT,
+		_directory: directory,
+	};
 	helper.wait_readable(2000)?;
 	let mut ready = [0u8; 5];
 	helper
@@ -57,6 +66,8 @@ struct Helper {
 	output:     ChildStdout,
 	flags:      u8,
 	window:     u32,
+	/// The accent the helper draws in; it starts with the default.
+	accent:     Accent,
 	_directory: HelperDirectory,
 }
 
@@ -95,7 +106,12 @@ impl Helper {
 }
 
 impl Surface for Helper {
-	fn show(&mut self, f: &Frame) -> CoreResult<()> {
+	fn show(&mut self, f: &Frame, accent: Accent) -> CoreResult<()> {
+		if self.accent != accent {
+			let [red, green, blue] = accent.map(f32::from);
+			self.send([TINT, red, green, blue, 0.0, 0.0, 0.0, 0.0])?;
+			self.accent = accent;
+		}
 		let [r0, r1, r2] = f.ripples.map(|r| r.unwrap_or(-1.0));
 		self.send([SHOW, f.x as f32, f.y as f32, f.opacity, f.press, r0, r1, r2])
 	}

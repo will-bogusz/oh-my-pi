@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- `DesktopSession.setAgentCursorColor()` colours the agent cursor's heel and click ripples; a session that sets none keeps cyan.
+
 ### Changed
 
 - The agent cursor on macOS, Windows and X11 is now a white arrow with a dark outline and a cyan heel that fills up on press ([#23064](https://github.com/can1357/oh-my-pi/pull/23064) by [@will-bogusz](https://github.com/will-bogusz))

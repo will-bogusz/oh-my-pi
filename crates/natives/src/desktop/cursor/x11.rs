@@ -19,7 +19,7 @@ use x11rb::{
 	wrapper::ConnectionExt as _,
 };
 
-use super::{CoreResult, Frame, Surface, WINDOWS, sprite};
+use super::{Accent, CoreResult, Frame, Surface, WINDOWS, sprite};
 use crate::desktop::{DesktopError, viewer};
 
 /// The X server's compositor repaints asynchronously after an unmap; give it
@@ -157,7 +157,7 @@ struct Overlay {
 	gc:       u32,
 	side:     u16,
 	pixels:   Vec<u8>,
-	drawn:    Option<Frame>,
+	drawn:    Option<(Frame, Accent)>,
 	mapped:   bool,
 }
 
@@ -229,7 +229,7 @@ impl Overlay {
 }
 
 impl Surface for Overlay {
-	fn show(&mut self, frame: &Frame) -> CoreResult<()> {
+	fn show(&mut self, frame: &Frame, accent: Accent) -> CoreResult<()> {
 		let offset = sprite::HOTSPOT.round() as i32;
 		let c = &self.conn;
 		c.configure_window(
@@ -245,13 +245,14 @@ impl Surface for Overlay {
 			self.mapped = true;
 			self.drawn = None;
 		}
-		let unchanged = self.drawn.is_some_and(|drawn| {
-			drawn.press == frame.press
+		let unchanged = self.drawn.is_some_and(|(drawn, drawn_accent)| {
+			drawn_accent == accent
+				&& drawn.press == frame.press
 				&& drawn.ripples == frame.ripples
 				&& drawn.opacity == frame.opacity
 		});
 		if !unchanged {
-			sprite::render(frame, 1.0, &mut self.pixels);
+			sprite::render(frame, 1.0, accent, &mut self.pixels);
 			c.put_image(
 				ImageFormat::Z_PIXMAP,
 				self.window,
@@ -265,7 +266,7 @@ impl Surface for Overlay {
 				&self.pixels,
 			)
 			.map_err(xerr)?;
-			self.drawn = Some(*frame);
+			self.drawn = Some((*frame, accent));
 		}
 		c.flush().map_err(xerr)
 	}
@@ -312,7 +313,7 @@ impl Drop for Overlay {
 #[cfg(test)]
 pub(super) mod tests {
 	use super::*;
-	use crate::desktop::cursor::Registered;
+	use crate::desktop::cursor::{DEFAULT_ACCENT, Registered};
 
 	#[test]
 	fn listeners_are_told_apart_by_their_exact_address() {
@@ -349,13 +350,16 @@ pub(super) mod tests {
 		let (conn, _) = x11rb::connect(Some(server)).unwrap();
 		let mut cursor = create(conn, root, visual).unwrap();
 		cursor
-			.show(&Frame {
-				x:       50.,
-				y:       50.,
-				opacity: 1.,
-				press:   0.,
-				ripples: Default::default(),
-			})
+			.show(
+				&Frame {
+					x:       50.,
+					y:       50.,
+					opacity: 1.,
+					press:   0.,
+					ripples: Default::default(),
+				},
+				DEFAULT_ACCENT,
+			)
 			.unwrap();
 		cursor.conn.get_input_focus().unwrap().reply().unwrap();
 		MappedCursor(cursor)

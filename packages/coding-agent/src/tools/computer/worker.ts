@@ -104,7 +104,7 @@ type NativeFeatureSurface = Pick<
 >;
 
 export interface NativeDesktopSession
-	extends NativeFeatureSurface, Partial<Pick<DesktopSession, "canvasBasis" | "menuTree">> {
+	extends NativeFeatureSurface, Partial<Pick<DesktopSession, "canvasBasis" | "menuTree" | "setAgentCursorColor">> {
 	readonly capabilities: DesktopCapabilities;
 	/** Lock and display-sleep state, read without waiting behind queued native work. */
 	readonly screenState: DesktopScreenState;
@@ -2344,6 +2344,8 @@ export class ComputerWorkerCore {
 			// An Escape after the host's check still ends the run before the script starts.
 			this.#checkEscape();
 			session.setRunDeadline(deadline - performance.now());
+			// Each run that can move the cursor recolours it, so a theme switch shows on the next one.
+			if (message.session.agentCursorColor) session.setAgentCursorColor?.(message.session.agentCursorColor);
 			const { displayTurn } = active;
 			if (displayTurn !== undefined && displayTurn > this.#releasedTurn) session.holdDisplayUntilReleased();
 			// Under `refuse` no foreground control stands, including a grant the

@@ -8,6 +8,7 @@
 ### Changed
 
 - Spotlight `:raw` reads now come back exactly as read. A multi-line `:raw` read over ~12k characters shows its first lines verbatim and names the range to read next, instead of being cut by relevance.
+- The computer agent cursor's heel and click ripples follow your theme: the accent for the main agent, and each subagent's agent hub colour.
 
 ### Fixed
 

@@ -18,7 +18,7 @@ use std::{
 	cell::RefCell,
 	sync::{
 		Arc,
-		atomic::{AtomicBool, Ordering},
+		atomic::{AtomicBool, AtomicU32, Ordering},
 		mpsc,
 	},
 	thread,
@@ -60,11 +60,60 @@ mod platform {
 	}
 }
 
+/// Straight sRGB of the cursor's heel and click ripples.
+type Accent = [u8; 3];
+
+/// The accent of a session that sets none.
+const DEFAULT_ACCENT: Accent = [0x66, 0xdd, 0xd9];
+
+/// A session's cursor accent, set from any thread; the cursor thread reads it
+/// for every frame it draws.
+#[derive(Clone)]
+pub(super) struct CursorAccent(Arc<AtomicU32>);
+
+impl Default for CursorAccent {
+	fn default() -> Self {
+		let [r, g, b] = DEFAULT_ACCENT;
+		Self(Arc::new(AtomicU32::new(u32::from_be_bytes([0, r, g, b]))))
+	}
+}
+
+impl CursorAccent {
+	/// Sets `#rgb` or `#rrggbb` (either case), or the default for `None`.
+	/// Returns `None`, keeping the accent, when `color` is neither form.
+	pub(super) fn set(&self, color: Option<&str>) -> Option<()> {
+		let [r, g, b] = match color {
+			None => DEFAULT_ACCENT,
+			Some(color) => {
+				let digits = color
+					.strip_prefix('#')
+					.filter(|digits| digits.bytes().all(|c| c.is_ascii_hexdigit()))?;
+				let value = u32::from_str_radix(digits, 16).ok()?;
+				match digits.len() {
+					6 => [(value >> 16) as u8, (value >> 8) as u8, value as u8],
+					3 => [8, 4, 0].map(|shift| ((value >> shift) & 15) as u8 * 17),
+					_ => return None,
+				}
+			},
+		};
+		self
+			.0
+			.store(u32::from_be_bytes([0, r, g, b]), Ordering::Relaxed);
+		Some(())
+	}
+
+	fn get(&self) -> Accent {
+		let [_, r, g, b] = self.0.load(Ordering::Relaxed).to_be_bytes();
+		[r, g, b]
+	}
+}
+
 /// A native overlay showing [`Frame`]s. Created, used and dropped on the
 /// cursor's own thread.
 trait Surface {
-	/// Show `frame`, moving and redrawing the overlay as needed.
-	fn show(&mut self, frame: &Frame) -> CoreResult<()>;
+	/// Show `frame` with its heel and ripples in `accent`, moving and redrawing
+	/// the overlay as needed.
+	fn show(&mut self, frame: &Frame, accent: Accent) -> CoreResult<()>;
 	/// Take the overlay off screen; returns once it no longer shows.
 	fn hide(&mut self) -> CoreResult<()>;
 	/// The system asks for reduced motion.
@@ -202,6 +251,7 @@ pub(super) struct AgentCursor {
 	enabled: bool,
 	open:    Opener,
 	shared:  Arc<Shared>,
+	accent:  CursorAccent,
 	driver:  Option<Driver>,
 }
 
@@ -242,7 +292,12 @@ impl AgentCursor {
 	}
 
 	fn with_opener(enabled: bool, open: Opener) -> Self {
-		Self { enabled, open, shared: Arc::default(), driver: None }
+		Self { enabled, open, shared: Arc::default(), accent: CursorAccent::default(), driver: None }
+	}
+
+	/// Draw in the session's `accent` from the next frame on.
+	pub(super) fn tint(&mut self, accent: CursorAccent) {
+		self.accent = accent;
 	}
 
 	/// Whether this session shows the cursor on the `backend` desktop: enabled,
@@ -273,9 +328,10 @@ impl AgentCursor {
 			let (tx, rx) = mpsc::channel();
 			let open = Arc::clone(&self.open);
 			let shared = Arc::clone(&self.shared);
+			let accent = self.accent.clone();
 			let thread = thread::Builder::new()
 				.name("omp-agent-cursor".into())
-				.spawn(move || run(&*open, &rx, &shared))
+				.spawn(move || run(&*open, &rx, &shared, &accent))
 				.ok();
 			let Some(thread) = thread else {
 				self.shared.failed.store(true, Ordering::Release);
@@ -370,9 +426,15 @@ impl AgentCursor {
 }
 
 /// Hides the overlay on any error, recording the failure for the session.
-fn render(surface: &mut dyn Surface, motion: &mut Motion, shared: &Shared, now: Instant) -> bool {
+fn render(
+	surface: &mut dyn Surface,
+	motion: &mut Motion,
+	shared: &Shared,
+	accent: &CursorAccent,
+	now: Instant,
+) -> bool {
 	let result = match motion.frame(now) {
-		Some(frame) => surface.show(&frame).map(|()| true),
+		Some(frame) => surface.show(&frame, accent.get()).map(|()| true),
 		None if shared.visible.load(Ordering::Acquire) => surface.hide().map(|()| false),
 		None => Ok(false),
 	};
@@ -391,6 +453,7 @@ fn run(
 	open: &(dyn Fn() -> CoreResult<Box<dyn Surface>> + Send + Sync),
 	rx: &mpsc::Receiver<Command>,
 	shared: &Shared,
+	accent: &CursorAccent,
 ) {
 	let Ok(first) = rx.recv() else {
 		return;
@@ -419,7 +482,7 @@ fn run(
 				Command::Click(count) => motion.click(count, now),
 				Command::Conceal(reply) => {
 					motion.conceal();
-					let hidden = render(&mut *surface, &mut motion, shared, now);
+					let hidden = render(&mut *surface, &mut motion, shared, accent, now);
 					let _ = reply.try_send(());
 					if !hidden {
 						break;
@@ -432,7 +495,7 @@ fn run(
 				continue;
 			}
 		}
-		if !render(&mut *surface, &mut motion, shared, now) {
+		if !render(&mut *surface, &mut motion, shared, accent, now) {
 			break;
 		}
 		surface.pump();
@@ -468,7 +531,7 @@ pub(super) type Shown = Arc<parking_lot::Mutex<Vec<((f64, f64), bool)>>>;
 pub(super) fn recording() -> (AgentCursor, Shown) {
 	struct Recorder(Shown);
 	impl Surface for Recorder {
-		fn show(&mut self, f: &Frame) -> CoreResult<()> {
+		fn show(&mut self, f: &Frame, _: Accent) -> CoreResult<()> {
 			self.0.lock().push(((f.x, f.y), f.ripples[0].is_some()));
 			Ok(())
 		}
@@ -510,6 +573,7 @@ mod tests {
 	#[derive(Default)]
 	struct Log {
 		events:  Mutex<Vec<Event>>,
+		accents: Mutex<Vec<Accent>>,
 		opened:  Mutex<u32>,
 		dropped: AtomicBool,
 	}
@@ -521,11 +585,12 @@ mod tests {
 	}
 
 	impl Surface for Fake {
-		fn show(&mut self, frame: &Frame) -> CoreResult<()> {
+		fn show(&mut self, frame: &Frame, accent: Accent) -> CoreResult<()> {
 			if self.fail {
 				return Err(DesktopError::window_unavailable("overlay gone"));
 			}
 			self.log.events.lock().push(Event::Show(*frame));
+			self.log.accents.lock().push(accent);
 			Ok(())
 		}
 
@@ -595,6 +660,35 @@ mod tests {
 		assert_eq!((last.x, last.y), (610.0, 10.0));
 		assert!(frames.iter().any(|f| f.x > 10.0 && f.x < 610.0), "drawn in between");
 		assert_eq!(*log.opened.lock(), 1, "one overlay per session");
+	}
+
+	#[test]
+	fn each_frame_takes_the_session_accent_and_malformed_colors_are_refused() {
+		let log = Arc::new(Log::default());
+		let mut surface = Fake { log: Arc::clone(&log), excluded: true, fail: false };
+		let now = Instant::now();
+		let mut motion = Motion::new(now);
+		motion.lead((0.0, 0.0), MAX_LEAD, now);
+		let shared = Shared::default();
+		let accent = CursorAccent::default();
+		let mut drawn = || {
+			assert!(render(&mut surface, &mut motion, &shared, &accent, now));
+			*log.accents.lock().last().unwrap()
+		};
+		assert_eq!(drawn(), DEFAULT_ACCENT, "cyan until set");
+		for (color, expected) in [
+			(Some("#FEBC38"), [0xfe, 0xbc, 0x38]),
+			(Some("#4af"), [0x44, 0xaa, 0xff]),
+			(None, DEFAULT_ACCENT),
+			(Some("#0dbc79"), [0x0d, 0xbc, 0x79]),
+		] {
+			assert_eq!(accent.set(color), Some(()));
+			assert_eq!(drawn(), expected, "{color:?}");
+		}
+		for malformed in ["0dbc79", "#0dbc7", "#+dbc79", "#0dbc79ff", "#ggg", "#", "teal"] {
+			assert_eq!(accent.set(Some(malformed)), None, "{malformed}");
+		}
+		assert_eq!(drawn(), [0x0d, 0xbc, 0x79], "kept");
 	}
 
 	#[test]

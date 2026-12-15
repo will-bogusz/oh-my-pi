@@ -225,6 +225,12 @@ export declare class DesktopSession {
    * lock gives up shortly before it.
    */
   setRunDeadline(remainingMs: number): void
+  /**
+   * Colours the agent cursor's heel and click ripples with `color`
+   * (`#rgb` or `#rrggbb`) from its next frame; without one they return to
+   * cyan. A malformed colour is refused and the cursor keeps its colour.
+   */
+  setAgentCursorColor(color?: string | undefined | null): void
   capture(target: string, caps?: CaptureCaps | undefined | null): Promise<DesktopCapture>
   /**
    * Capture a fresh native-detail region without replacing the full input
