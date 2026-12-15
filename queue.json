@@ -115236,7 +115236,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-15T04:03:10Z",
+  "checked": "2026-12-15T04:33:40Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115254,6 +115254,13 @@
    }
   },
   "conflicts": {
+   "#19531": {
+    "since": "2026-12-15T04:33:40Z",
+    "title": "fix(natives): release X11 XTest keys and buttons a killed omp held",
+    "files": [
+     "docs/tools/computer.md"
+    ]
+   },
    "#19700": {
     "since": "2026-12-02T13:40:44Z",
     "title": "feat(ai): reserve per usage limit in account policies",
@@ -115757,6 +115764,15 @@
     "number": 22549,
     "title": "fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen",
     "tag": "v19.6.0"
+   },
+   {
+    "at": "2026-12-15T04:33:40Z",
+    "kind": "conflict",
+    "label": "#19531",
+    "title": "fix(natives): release X11 XTest keys and buttons a killed omp held",
+    "files": [
+     "docs/tools/computer.md"
+    ]
    }
   ]
  },
@@ -122072,7 +122088,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-15T04:03:11.350192Z",
+  "at": "2026-12-15T04:33:40.689688Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -122175,8 +122191,10 @@
     "area": "computer",
     "priority": "P2",
     "title": "fix(natives): release X11 XTest keys and buttons a killed omp held",
-    "action": "keep",
-    "reasons": [],
+    "action": "rebase",
+    "reasons": [
+     "conflicts with main in docs/tools/computer.md"
+    ],
     "note": "",
     "over": [],
     "paired": [],
@@ -122625,7 +122643,7 @@
     "title": "fix(natives,coding-agent): show a minimized Windows app's window from apps.open instead of launching it again",
     "action": "wait",
     "reasons": [
-     "conflicts with main in crates/natives/src/desktop/applications.rs, crates/natives/src/desktop/win32/capture.rs, crates/natives/src/desktop/win32/reopen.rs, crates/pi-natives/src/desktop/win32/mod.rs, packages/coding-agent/src/prompts/tools/computer.md"
+     "conflicts with main in crates/natives/src/desktop/applications.rs, crates/natives/src/desktop/win32/reopen.rs, crates/pi-natives/src/desktop/win32/capture.rs, crates/pi-natives/src/desktop/win32/mod.rs, packages/coding-agent/src/prompts/tools/computer.md"
     ],
     "note": "",
     "over": [],
@@ -122868,7 +122886,7 @@
      "held: Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check | Main 2026-11-12: before it opens, the waiting-key-chord case with the cursor actually drawn (20 trials at a 20 s deadline; CursorDemo's cursor-on arm never drew one, and an early run on the combined tree returned 'Cancelled, input may be partial' 11/11, unexplained), on the polished branch will/desktop-cursor-polish.",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
-     "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/cursor.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/capture.rs, crates/natives/src/desktop/macos/cursor.rs, crates/natives/src/desktop/macos/cursor/helper.m, crates/natives/src/desktop/macos/mod.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, docs/settings.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/test/tools/computer.test.ts"
+     "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/cursor.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/capture.rs, crates/natives/src/desktop/macos/capture/screen_capture_kit.rs, crates/natives/src/desktop/macos/cursor.rs, crates/natives/src/desktop/macos/cursor/helper.m, crates/natives/src/desktop/macos/mod.rs, crates/natives/src/desktop/mod.rs, crates/pi-natives/src/desktop/macos/capture/helper.m, docs/computer-use.md, docs/settings.md, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/test/tools/computer.test.ts"
     ],
     "note": "",
     "over": [],
@@ -123092,7 +123110,8 @@
     "title": "fix(natives): list Hyprland window positions for native Wayland apps",
     "action": "held",
     "reasons": [
-     "held: LinuxUpstream2, 2026-11-20: delta review ReviewHyprList (gpt-6.2-sol) on 50e036edcd6 needs-changes, 3 must-fixes in new code (positional j/clients rows accepted; Hyprland::detect connects at backend startup and caches a failed probe; accept-queue test hits the FD limit); parked for Main/Will"
+     "held: LinuxUpstream2, 2026-11-20: delta review ReviewHyprList (gpt-6.2-sol) on 50e036edcd6 needs-changes, 3 must-fixes in new code (positional j/clients rows accepted; Hyprland::detect connects at backend startup and caches a failed probe; accept-queue test hits the FD limit); parked for Main/Will",
+     "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/mod.rs"
     ],
     "note": "",
     "over": [],
@@ -123304,7 +123323,7 @@
     "reasons": [
      "conflicts with #21900 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
+     "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
     "over": [],
