@@ -122416,11 +122416,5 @@
     "wake": ""
    }
   ]
- },
- "opening": {
-  "id": "cursor-canvas-occlusion",
-  "token": "4a439d009eca43d58f88d612f5d1e809",
-  "host": "goliath",
-  "at": "2026-12-15T07:18:22Z"
  }
 }
