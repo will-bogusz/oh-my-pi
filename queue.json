@@ -122775,5 +122775,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "cursor-win-annotation",
+  "token": "8ff22442606a4fb8bd019af4848a9355",
+  "host": "MacBook-Pro",
+  "at": "2026-12-15T21:14:28Z"
  }
 }
