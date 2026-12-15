@@ -115305,7 +115305,46 @@
    ],
    "opened": "2026-12-15T07:18:10Z",
    "readied": "2026-12-15T07:18:27Z",
-   "advanced": "2026-12-15T07:42:08Z"
+   "advanced": "2026-12-15T07:42:08Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-15T07:45:31Z",
+     "reason": "Main, 2026-12-15: replace numeric cursor registrations with socket peer and window ID pairs, reuse the Wayland peer PID helper and replace the unmapped cursor test with both mapped presenter orders and collision checks. Verified across two X servers.",
+     "old": "169a957a4bc5b8efaf76cbfb5b8a8c3d4d781491",
+     "new": "82aa1c05ab6368e6fe6277573a130dc872db1b7e",
+     "dropped": {
+      "crates/natives/src/desktop/cursor/mod.rs": [
+       "\t/// The overlay's native window number, so captures and annotation"
+      ],
+      "crates/natives/src/desktop/cursor/x11.rs": [
+       "use crate::desktop::{DesktopError, viewer};",
+       "/// XIDs are local to an X server. Check a registered ID against the",
+       "/// presenter's connection, not a client-supplied title or PID property.",
+       "pub(in crate::desktop) fn owns_window(conn: &RustConnection, window: u32) -> bool {",
+       "\tWINDOWS.lock().contains(&window)",
+       "\tfn window(&self) -> Option<u32> {",
+       "\t\tSome(self.window)",
+       "mod tests {",
+       "\t#[test]",
+       "\t#[ignore = \"requires composited X11 with XRes\"]",
+       "\tfn only_a_live_cursor_is_exempt_from_canvas_occlusion() {",
+       "\t\tlet (observer, _) = x11rb::connect(None).unwrap();",
+       "\t\tlet cursor = open().unwrap();",
+       "\t\tlet other = open().unwrap();",
+       "\t\tlet window = cursor.window().unwrap();",
+       "\t\tlet registration = Registered::new(&*cursor);",
+       "\t\tassert!(owns_window(&observer, window));",
+       "\t\t// Same process, title and attributes, but not the registered cursor.",
+       "\t\tassert!(!owns_window(&observer, other.window().unwrap()));",
+       "\t\tdrop(registration);",
+       "\t\tassert!(!owns_window(&observer, window));"
+      ],
+      "crates/natives/src/desktop/presenter/x11.rs": [
+       "\t\t\tif intersects(r, a.bounds) && !crate::desktop::cursor::owns_window(c, w) {"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "relay-contact-sync",
