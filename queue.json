@@ -115303,6 +115303,24 @@
      "host": "goliath"
     }
    ]
+  },
+  {
+   "id": "relay-contact-sync",
+   "branch": "will/relay-contact-sync",
+   "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags",
+   "area": "browser",
+   "priority": null,
+   "needs": [],
+   "base": "f67a1955fc40426896ac56af506c344c76f537b4",
+   "body": "bodies/relay-contact-sync.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/relay-contact-sync",
+   "host": "MacBook-Pro",
+   "added": "2026-12-15T06:30:48Z",
+   "updated": "2026-12-15T06:30:48Z",
+   "note": ""
   }
  ],
  "watch": {
