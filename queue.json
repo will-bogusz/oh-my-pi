@@ -115518,13 +115518,13 @@
    "needs": [],
    "base": "3f8bb10314a384db288cd724e52bcb93b590217c",
    "body": "bodies/cursor-win-annotation.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 23063,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-win-annotation",
    "host": "MacBook-Pro",
    "added": "2026-12-15T21:00:42Z",
-   "updated": "2026-12-15T21:14:23Z",
+   "updated": "2026-12-15T21:15:26Z",
    "note": "",
    "built": [
     {
@@ -115563,7 +115563,8 @@
      "at": "2026-12-15T21:14:23Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-15T21:15:26Z"
   }
  ],
  "watch": {
