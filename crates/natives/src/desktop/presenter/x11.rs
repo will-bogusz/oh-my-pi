@@ -100,15 +100,15 @@ pub(in crate::desktop) fn cursor_stack(
 	drop(windows);
 	let tree = c.query_tree(root).ok()?.reply().ok()?;
 	let idx = tree.children.iter().position(|&w| w == frame)?;
-	let mut above = &tree.children[idx + 1..];
-	let mut anchor = frame;
-	if let Some(id) = annotation
+	let above = &tree.children[idx + 1..];
+	let (anchor, above) = if let Some(id) = annotation
 		&& let Some(rest) = after_adjacent(c, Some(&server), above, id)
 		&& viewer::x11_client_owner(c, id).ok()?.1 == std::process::id()
 	{
-		above = rest;
-		anchor = id;
-	}
+		(id, rest)
+	} else {
+		(frame, above)
+	};
 	// Two sessions over the same client must not trade places on every tick.
 	if current.is_some_and(|id| after_adjacent(c, Some(&server), above, id).is_some()) {
 		return Some(ConfigureWindowAux::new());
