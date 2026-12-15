@@ -115508,6 +115508,24 @@
    "added": "2026-12-15T20:58:52Z",
    "updated": "2026-12-15T20:58:52Z",
    "note": ""
+  },
+  {
+   "id": "cursor-win-annotation",
+   "branch": "will/cursor-win-annotation",
+   "title": "fix(natives): keep window annotations visible under the agent cursor on Windows",
+   "area": "computer",
+   "priority": "P0",
+   "needs": [],
+   "base": "3f8bb10314a384db288cd724e52bcb93b590217c",
+   "body": "bodies/cursor-win-annotation.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-win-annotation",
+   "host": "MacBook-Pro",
+   "added": "2026-12-15T21:00:42Z",
+   "updated": "2026-12-15T21:00:42Z",
+   "note": ""
   }
  ],
  "watch": {
