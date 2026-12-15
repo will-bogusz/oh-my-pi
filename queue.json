@@ -121084,31 +121084,14 @@
   }
  },
  "plan": {
-  "at": "2026-12-15T10:11:18.907004Z",
-  "host": "goliath",
+  "at": "2026-12-15T11:04:54.764608Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 0,
    "left": 8
   },
   "rows": [
-   {
-    "id": "codex-compact-tool-updates",
-    "label": "#22950",
-    "number": 22950,
-    "state": "open",
-    "area": "agent",
-    "priority": "P0",
-    "title": "fix(agent): trim oversized tool results before OpenAI tool and effort updates",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-15T05:20:38Z"
-   },
    {
     "id": "upload-stall-error-all-providers",
     "label": "#19513",
@@ -122290,7 +122273,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
