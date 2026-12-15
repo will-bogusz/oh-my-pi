@@ -115233,6 +115233,24 @@
    ],
    "opened": "2026-12-12T22:37:21Z",
    "readied": "2026-12-12T22:38:37Z"
+  },
+  {
+   "id": "codex-compact-tool-updates",
+   "branch": "will/codex-compact-tool-updates",
+   "title": "fix(agent): trim oversized tool results before OpenAI tool and effort updates",
+   "area": "agent",
+   "priority": "P0",
+   "needs": [],
+   "base": "0fb4c960d3b8e36f1d8a6a2efaecdb68d7149546",
+   "body": "bodies/codex-compact-tool-updates.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-compact-tool-updates",
+   "host": "MacBook-Pro",
+   "added": "2026-12-15T05:18:00Z",
+   "updated": "2026-12-15T05:18:00Z",
+   "note": ""
   }
  ],
  "watch": {
