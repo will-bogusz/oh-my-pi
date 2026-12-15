@@ -115275,13 +115275,13 @@
    "needs": [],
    "base": "f67a1955fc40426896ac56af506c344c76f537b4",
    "body": "bodies/cursor-canvas-occlusion.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 22965,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-canvas-occlusion",
    "host": "MacBook-Pro",
    "added": "2026-12-15T06:12:20Z",
-   "updated": "2026-12-15T06:43:05Z",
+   "updated": "2026-12-15T07:18:10Z",
    "note": "",
    "built": [
     {
@@ -115302,7 +115302,8 @@
      "at": "2026-12-15T06:20:01Z",
      "host": "goliath"
     }
-   ]
+   ],
+   "opened": "2026-12-15T07:18:10Z"
   },
   {
    "id": "relay-contact-sync",
