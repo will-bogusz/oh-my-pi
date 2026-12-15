@@ -115265,6 +115265,24 @@
    "opened": "2026-12-15T05:20:39Z",
    "readied": "2026-12-15T05:22:46Z",
    "advanced": "2026-12-15T05:29:24Z"
+  },
+  {
+   "id": "cursor-canvas-occlusion",
+   "branch": "will/cursor-canvas-occlusion",
+   "title": "fix(natives): keep X11 window annotations visible under the agent cursor",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [],
+   "base": "f67a1955fc40426896ac56af506c344c76f537b4",
+   "body": "bodies/cursor-canvas-occlusion.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-canvas-occlusion",
+   "host": "MacBook-Pro",
+   "added": "2026-12-15T06:12:20Z",
+   "updated": "2026-12-15T06:12:20Z",
+   "note": ""
   }
  ],
  "watch": {
