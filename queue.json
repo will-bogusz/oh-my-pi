@@ -123578,5 +123578,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "codex-compact-tool-updates",
+  "token": "9e9e587a9e5743d5acf8e38adf947fd3",
+  "host": "MacBook-Pro",
+  "at": "2026-12-15T05:19:25Z"
  }
 }
