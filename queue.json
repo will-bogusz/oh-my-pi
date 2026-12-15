@@ -115524,7 +115524,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-win-annotation",
    "host": "MacBook-Pro",
    "added": "2026-12-15T21:00:42Z",
-   "updated": "2026-12-15T21:15:26Z",
+   "updated": "2026-12-15T21:15:54Z",
    "note": "",
    "built": [
     {
@@ -115564,7 +115564,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-15T21:15:26Z"
+   "opened": "2026-12-15T21:15:26Z",
+   "readied": "2026-12-15T21:15:53Z"
   }
  ],
  "watch": {
