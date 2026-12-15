@@ -115324,10 +115324,18 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-15T05:34:58Z",
+  "checked": "2026-12-15T06:36:43Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
+   "cursor-canvas-occlusion": {
+    "since": "2026-12-15T06:36:43Z",
+    "title": "fix(natives): keep X11 window annotations visible under the agent cursor"
+   },
+   "relay-contact-sync": {
+    "since": "2026-12-15T06:36:43Z",
+    "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags"
+   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -115383,13 +115391,6 @@
     "title": "fix(coding-agent): find a browser frame by part of its URL",
     "files": [
      "packages/coding-agent/src/prompts/tools/browser.md"
-    ]
-   },
-   "#21900": {
-    "since": "2026-12-15T05:34:58Z",
-    "title": "fix(natives): click WPF buttons behind other windows through their default action",
-    "files": [
-     "crates/natives/src/desktop/win32/ax.rs"
     ]
    },
    "#21921": {
@@ -115872,6 +115873,18 @@
     "files": [
      "crates/natives/src/desktop/win32/ax.rs"
     ]
+   },
+   {
+    "at": "2026-12-15T06:36:43Z",
+    "kind": "openable",
+    "id": "cursor-canvas-occlusion",
+    "title": "fix(natives): keep X11 window annotations visible under the agent cursor"
+   },
+   {
+    "at": "2026-12-15T06:36:43Z",
+    "kind": "openable",
+    "id": "relay-contact-sync",
+    "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags"
    }
   ]
  },
@@ -120802,8 +120815,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-15T06:32:08.884749Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-15T06:36:43.680921Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -121978,7 +121991,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
