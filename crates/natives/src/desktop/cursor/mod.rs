@@ -38,7 +38,7 @@ pub(super) enum Scope {
 
 impl Scope {
 	pub(super) fn window(window: &DesktopWindow) -> Self {
-		if !cfg!(target_os = "macos") {
+		if !cfg!(any(target_os = "macos", windows)) {
 			return Self::Display;
 		}
 		match (window.id.parse::<u32>(), window.pid) {

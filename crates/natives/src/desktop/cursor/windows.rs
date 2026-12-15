@@ -1,4 +1,4 @@
-//! The Windows overlay: a layered, transparent, topmost tool window that
+//! The Windows overlay: a layered, transparent tool window that
 //! never activates, excluded from capture with `WDA_EXCLUDEFROMCAPTURE`.
 //! Coordinates are per-monitor physical pixels, as the Win32 input backend
 //! posts them.
@@ -24,7 +24,7 @@ use windows_sys::{
 };
 
 use super::{CoreResult, Frame, Scope, Surface, sprite};
-use crate::desktop::DesktopError;
+use crate::desktop::{DesktopError, win32::overlay};
 
 pub(super) const fn available(_: Option<&str>) -> bool {
 	true
@@ -58,7 +58,7 @@ pub(super) fn open() -> CoreResult<Box<dyn Surface>> {
 			return Err(fail("set its DPI awareness"));
 		}
 		let hwnd = CreateWindowExW(
-			WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TOPMOST,
+			WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW,
 			w!("STATIC"),
 			w!("Pi agent cursor"),
 			WS_POPUP | WS_DISABLED,
@@ -93,11 +93,21 @@ pub(super) fn open() -> CoreResult<Box<dyn Surface>> {
 			side: 0,
 			pixels: Vec::new(),
 			drawn: None,
-			visible: false,
+			scope: Scope::Hidden,
+			rest: None,
+			uploaded: None,
 			excluded,
 			reduced,
 		}))
 	}
+}
+
+#[derive(Clone, Copy, PartialEq)]
+struct Upload {
+	position: (i32, i32),
+	source:   (i32, i32),
+	size:     (i32, i32),
+	alpha:    u8,
 }
 
 struct Overlay {
@@ -111,7 +121,9 @@ struct Overlay {
 	/// The frame last rendered into the bitmap (ignoring position) and its
 	/// scale, to skip identical redraws while only gliding.
 	drawn:    Option<(Frame, f64)>,
-	visible:  bool,
+	scope:    Scope,
+	rest:     Option<((i32, i32), (i32, i32))>,
+	uploaded: Option<Upload>,
 	excluded: bool,
 	reduced:  bool,
 }
@@ -174,8 +186,38 @@ impl Overlay {
 }
 
 impl Surface for Overlay {
-	fn show(&mut self, frame: &Frame, _: Scope, _: bool) -> CoreResult<()> {
-		let (x, y) = (frame.x.round() as i32, frame.y.round() as i32);
+	fn show(&mut self, frame: &Frame, scope: Scope, refresh: bool) -> CoreResult<()> {
+		if self.scope != scope {
+			self.hide()?;
+			self.scope = scope;
+		}
+		let mut x = frame.x.round() as i32;
+		let mut y = frame.y.round() as i32;
+		let (anchor, bounds) = match scope {
+			Scope::Display => (None, None),
+			Scope::Hidden => return self.hide(),
+			Scope::Window { id, pid } => {
+				let Some((anchor, bounds)) = overlay::anchor(id, pid) else {
+					return self.hide();
+				};
+				// A gesture supplies live screen points. Only a stationary
+				// redraw follows the window's movement.
+				if let Some((point, local)) = self.rest
+					&& refresh
+					&& point == (x, y)
+				{
+					x = bounds.left.saturating_add(local.0);
+					y = bounds.top.saturating_add(local.1);
+				} else {
+					self.rest =
+						Some(((x, y), (x.saturating_sub(bounds.left), y.saturating_sub(bounds.top))));
+				}
+				if x < bounds.left || x >= bounds.right || y < bounds.top || y >= bounds.bottom {
+					return self.hide();
+				}
+				(Some(anchor), Some(bounds))
+			},
+		};
 		let scale = Self::scale_at(x, y);
 		self.resize(sprite::side(scale))?;
 		let unchanged = self.drawn.is_some_and(|(drawn, drawn_scale)| {
@@ -201,34 +243,43 @@ impl Surface for Overlay {
 			SourceConstantAlpha: (frame.opacity.clamp(0.0, 1.0) * 255.0).round() as u8,
 			AlphaFormat:         AC_SRC_ALPHA as u8,
 		};
+		let (left, top) = (x - offset, y - offset);
+		let side = self.side as i32;
+		// Clip the source rectangle rather than changing the sprite bitmap.
+		let mut upload = Upload {
+			position: (left, top),
+			source:   (0, 0),
+			size:     (side, side),
+			alpha:    blend.SourceConstantAlpha,
+		};
+		if let Some(r) = bounds {
+			let (l, t) = (left.max(r.left), top.max(r.top));
+			upload.position = (l, t);
+			upload.source = (l - left, t - top);
+			upload.size = ((left + side).min(r.right) - l, (top + side).min(r.bottom) - t);
+		}
 		// SAFETY: Window and DC are ours, on this thread; the bitmap is selected.
 		unsafe {
-			if UpdateLayeredWindow(
-				self.hwnd,
-				null_mut(),
-				&POINT { x: x - offset, y: y - offset },
-				&SIZE { cx: self.side as i32, cy: self.side as i32 },
-				self.dc,
-				&POINT { x: 0, y: 0 },
-				0,
-				&blend,
-				ULW_ALPHA,
-			) == 0
+			if (!unchanged || self.uploaded != Some(upload))
+				&& UpdateLayeredWindow(
+					self.hwnd,
+					null_mut(),
+					&POINT { x: upload.position.0, y: upload.position.1 },
+					&SIZE { cx: upload.size.0, cy: upload.size.1 },
+					self.dc,
+					&POINT { x: upload.source.0, y: upload.source.1 },
+					0,
+					&blend,
+					ULW_ALPHA,
+				) == 0
 			{
 				return Err(fail("draw"));
 			}
-			// Stay above windows raised since, without activating.
-			SetWindowPos(
-				self.hwnd,
-				HWND_TOPMOST,
-				0,
-				0,
-				0,
-				0,
-				SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_SHOWWINDOW,
-			);
+			self.uploaded = Some(upload);
 		}
-		self.visible = true;
+		if !overlay::place(self.hwnd, anchor) {
+			return self.hide();
+		}
 		Ok(())
 	}
 
@@ -237,7 +288,7 @@ impl Surface for Overlay {
 		unsafe {
 			ShowWindow(self.hwnd, SW_HIDE);
 		}
-		self.visible = false;
+		self.rest = None;
 		Ok(())
 	}
 
@@ -290,6 +341,34 @@ mod tests {
 		super::{AgentCursor, Command, capture_exclusions},
 		*,
 	};
+
+	#[test]
+	fn switching_from_display_to_window_drops_the_cursor_below_topmost_windows() {
+		let target = open().unwrap();
+		let mut cursor = open().unwrap();
+		// A layered window only becomes visible after its first upload.
+		let frame = Frame {
+			x:       100.0,
+			y:       100.0,
+			opacity: 0.0,
+			press:   0.0,
+			ripples: Default::default(),
+		};
+		cursor.show(&frame, Scope::Display, false).unwrap();
+		let handle = |surface: &dyn Surface| {
+			std::ptr::with_exposed_provenance_mut(surface.window().unwrap() as usize)
+		};
+		let (window, hwnd) = (handle(&*target), handle(&*cursor));
+		// SAFETY: Both layered windows belong to this thread.
+		unsafe {
+			assert_ne!(GetWindowLongW(hwnd, GWL_EXSTYLE) as u32 & WS_EX_TOPMOST, 0);
+			assert!(overlay::place(hwnd, Some(window)));
+			assert_eq!(GetWindowLongW(hwnd, GWL_EXSTYLE) as u32 & WS_EX_TOPMOST, 0);
+			assert_eq!(GetWindow(window, GW_HWNDPREV), hwnd);
+			// Check our own visibility, not the test runner's window station.
+			assert_ne!(GetWindowLongW(hwnd, GWL_STYLE) as u32 & WS_VISIBLE, 0);
+		}
+	}
 
 	#[test]
 	fn only_the_registered_cursor_is_exempt_from_cover_checks() {

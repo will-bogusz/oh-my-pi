@@ -13,6 +13,8 @@ mod input;
 mod keyboard;
 #[cfg(target_os = "windows")]
 mod menus;
+#[cfg(target_os = "windows")]
+pub(super) mod overlay;
 #[cfg(any(target_os = "windows", test))]
 mod session;
 #[cfg(target_os = "windows")]

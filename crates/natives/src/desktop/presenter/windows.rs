@@ -33,6 +33,7 @@ use super::{
 	Anchor, CoreResult, DesktopError, Exclusion, Frame, Rect,
 	ui_thread::{UiThread, bgra},
 };
+use crate::desktop::win32::overlay;
 
 pub(super) fn available(_: Option<&str>) -> bool {
 	default_input_desktop()
@@ -304,6 +305,9 @@ struct Shown {
 }
 impl Drop for Shown {
 	fn drop(&mut self) {
+		if self.anchor.window.is_some() {
+			overlay::annotation(None, self.hwnd);
+		}
 		// SAFETY: Created, pumped and destroyed on the same UI thread.
 		unsafe {
 			DestroyWindow(self.hwnd);
@@ -376,28 +380,11 @@ impl Native {
 					if !current(a, null_mut()) {
 						return Err(changed());
 					}
-					let after = if let Some((id, ..)) = a.window {
-						let prev =
-							GetWindow(std::ptr::with_exposed_provenance_mut(id as usize), GW_HWNDPREV);
-						if prev == hwnd {
-							GetWindow(hwnd, GW_HWNDPREV)
-						} else {
-							prev
-						}
-					} else {
-						HWND_TOPMOST
-					};
-					if SetWindowPos(
-						hwnd,
-						after,
-						0,
-						0,
-						0,
-						0,
-						SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW | SWP_NOACTIVATE | SWP_NOOWNERZORDER,
-					) == 0
-						|| !current(a, hwnd)
-					{
+					let target = a.window.map(|(id, pid, _)| {
+						overlay::annotation(Some((id, pid)), hwnd);
+						std::ptr::with_exposed_provenance_mut(id as usize)
+					});
+					if !overlay::place(hwnd, target) || !current(a, hwnd) {
 						return Err(changed());
 					}
 					Ok(shown)
@@ -412,6 +399,9 @@ impl Native {
 					}
 				}
 				current(s.anchor, s.hwnd)
+					&& s.anchor.window.is_none_or(|(id, ..)| {
+						overlay::place(s.hwnd, Some(std::ptr::with_exposed_provenance_mut(id as usize)))
+					})
 			},
 			|s, frame| {
 				s.surface
