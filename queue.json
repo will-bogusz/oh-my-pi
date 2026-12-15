@@ -115236,7 +115236,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-14T23:59:05Z",
+  "checked": "2026-12-15T00:30:08Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115258,7 +115258,9 @@
     "since": "2026-12-02T13:40:44Z",
     "title": "feat(ai): reserve per usage limit in account policies",
     "files": [
-     "docs/auth-broker-gateway.md"
+     "docs/auth-broker-gateway.md",
+     "packages/ai/src/auth/health.ts",
+     "packages/ai/src/auth/usage-report.ts"
     ]
    },
    "#19623": {
@@ -115283,6 +115285,7 @@
     "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
     "files": [
      "docs/auth-broker-gateway.md",
+     "packages/ai/src/auth/select.ts",
      "packages/ai/src/auth/usage-report.ts"
     ]
    },
@@ -122070,7 +122073,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-14T23:59:05.786747Z",
+  "at": "2026-12-15T00:30:08.751850Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -122283,7 +122286,7 @@
     "title": "feat(ai): reserve per usage limit in account policies",
     "action": "rebase",
     "reasons": [
-     "conflicts with main in docs/auth-broker-gateway.md"
+     "conflicts with main in docs/auth-broker-gateway.md, packages/ai/src/auth/health.ts, packages/ai/src/auth/usage-report.ts"
     ],
     "note": "accepted pair with #19701: Main, 2026-11-18: both add account-policy keys side by side in docs/auth-broker-gateway.md (table row), ai auth-broker/discover.ts (allowed keys) and cli/usage-cli.ts (diagnostics fields, base spread, policy-line prefix); the combined form keeps both: reservePctByLimit/scopedInsideReserve plus autoRedeem*, prefix with limit reserves then reclaim then auto-redeem; accepted pair with #21223: Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it",
     "over": [],
@@ -122329,7 +122332,7 @@
     "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
     "action": "rebase",
     "reasons": [
-     "conflicts with main in docs/auth-broker-gateway.md, packages/ai/src/auth/usage-report.ts"
+     "conflicts with main in docs/auth-broker-gateway.md, packages/ai/src/auth/select.ts, packages/ai/src/auth/usage-report.ts"
     ],
     "note": "accepted pair with #19700: Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it; accepted pair with #19623: Main, 2026-11-30: #19623 only records why a session's account switched, beside the restriction this PR extends; combined form keeps both; whichever merges second rebases",
     "over": [],
