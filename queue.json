@@ -115676,6 +115676,26 @@
    "added": "2026-12-15T21:38:09Z",
    "updated": "2026-12-15T21:38:09Z",
    "note": ""
+  },
+  {
+   "id": "cursor-x11-placement",
+   "branch": "will/cursor-x11-placement",
+   "title": "fix(natives): keep the X11 agent cursor behind windows covering its target",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [
+    "cursor-window-placement"
+   ],
+   "base": "be96d4d308ba3d0830de7e24a3a342e4eaee732f",
+   "body": "bodies/cursor-x11-placement.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-x11-placement",
+   "host": "MacBook-Pro",
+   "added": "2026-12-15T21:38:54Z",
+   "updated": "2026-12-15T21:38:54Z",
+   "note": ""
   }
  ],
  "watch": {

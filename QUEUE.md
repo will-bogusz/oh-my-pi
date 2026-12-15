@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-15
 
 **Opening:** not paused
 **Ready budget:** 2 of 8 ready events used in the hour before the last plan, 6 left (plan of 2026-12-15 21:24Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 3, conflict-held 19, stacked 9, held 20, parked 1, open PRs 18, queued since the last plan 3; merged 480, closed 54
+**Counts:** openable now 3, conflict-held 19, stacked 9, held 20, parked 1, open PRs 18, queued since the last plan 4; merged 480, closed 54
 
 ## Openable now (3)
 
@@ -106,10 +106,11 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-15
 | [#23064](https://github.com/can1357/oh-my-pi/pull/23064) | cursor-flush-art | feat(natives): give the agent cursor a white arrow with a cyan heel | computer | P2 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-flush-art) |
 | [#23063](https://github.com/can1357/oh-my-pi/pull/23063) | cursor-win-annotation | fix(natives): keep window annotations visible under the agent cursor on Windows | computer | P0 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-win-annotation) |
 
-## Queued since the last plan (3)
+## Queued since the last plan (4)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
 | cursor-window-placement | fix(natives): keep the Mac agent cursor behind windows covering its target | computer | P2 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-window-placement) |
 | cursor-win-placement | fix(natives): keep the Windows agent cursor behind windows covering its target | computer | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-win-placement) |
 | cursor-agent-accent | feat(natives,coding-agent): colour the agent cursor's heel with the agent's theme colour | computer | P2 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-agent-accent) |
+| cursor-x11-placement | fix(natives): keep the X11 agent cursor behind windows covering its target | computer | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-x11-placement) |
