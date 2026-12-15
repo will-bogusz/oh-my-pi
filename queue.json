@@ -115694,8 +115694,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-x11-placement",
    "host": "MacBook-Pro",
    "added": "2026-12-15T21:38:54Z",
-   "updated": "2026-12-15T21:38:54Z",
-   "note": ""
+   "updated": "2026-12-15T21:38:59Z",
+   "note": "XPlacement, 2026-12-15: exact target only. Separate popups cover their parent\u2019s cursor; missing or sandbox-mismatched X11 PIDs hide it, never fall back to display. Display actions remain topmost. Xvfb/Picom late restacks took up to 21 ms to settle in the probe, not a hard bound."
   }
  ],
  "watch": {
