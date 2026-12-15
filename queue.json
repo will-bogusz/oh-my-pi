@@ -115274,7 +115274,7 @@
    "area": "computer",
    "priority": "P1",
    "needs": [],
-   "base": "160616067943eaf84aaca63b78afa337790fc350",
+   "base": "3f8bb10314a384db288cd724e52bcb93b590217c",
    "body": "bodies/cursor-canvas-occlusion.md",
    "state": "open",
    "pr": 22965,
@@ -115282,7 +115282,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-canvas-occlusion",
    "host": "MacBook-Pro",
    "added": "2026-12-15T06:12:20Z",
-   "updated": "2026-12-15T08:13:55Z",
+   "updated": "2026-12-15T20:45:25Z",
    "note": "",
    "built": [
     {
@@ -115315,7 +115315,7 @@
    ],
    "opened": "2026-12-15T07:18:10Z",
    "readied": "2026-12-15T07:18:27Z",
-   "advanced": "2026-12-15T08:13:47Z",
+   "advanced": "2026-12-15T20:45:25Z",
    "line_loss_overrides": [
     {
      "at": "2026-12-15T07:45:31Z",
