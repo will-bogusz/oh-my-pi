@@ -121507,8 +121507,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-15T21:24:06.289936Z",
-  "host": "goliath",
+  "at": "2026-12-15T21:47:39.236853Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 2,
@@ -121847,6 +121847,49 @@
     "created": "2026-12-15T21:17:09Z"
    },
    {
+    "id": "cursor-win-placement",
+    "label": "cursor-win-placement",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): keep the Windows agent cursor behind windows covering its target",
+    "action": "wait",
+    "reasons": [
+     "needs cursor-window-placement (queued), #23063 (open)"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [
+     "cursor-window-placement",
+     "cursor-win-annotation"
+    ],
+    "created": "2026-12-15T21:36:17Z"
+   },
+   {
+    "id": "cursor-x11-placement",
+    "label": "cursor-x11-placement",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): keep the X11 agent cursor behind windows covering its target",
+    "action": "wait",
+    "reasons": [
+     "needs cursor-window-placement (queued)"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [
+     "cursor-window-placement"
+    ],
+    "created": "2026-12-15T21:38:54Z"
+   },
+   {
     "id": "browser-wait-text-regexp",
     "label": "browser-wait-text-regexp",
     "number": null,
@@ -121934,6 +121977,31 @@
     ],
     "needs": [],
     "created": "2026-10-19T07:26:45Z"
+   },
+   {
+    "id": "cursor-window-placement",
+    "label": "cursor-window-placement",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P2",
+    "title": "fix(natives): keep the Mac agent cursor behind windows covering its target",
+    "action": "wait",
+    "reasons": [
+     "needs #22964 (open), #22965 (open)",
+     "conflicts with #23064 in crates/natives/src/desktop/cursor/helper.m"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [
+     "#23064"
+    ],
+    "needs": [
+     "cursor-target-feedback",
+     "cursor-canvas-occlusion"
+    ],
+    "created": "2026-12-15T21:24:03Z"
    },
    {
     "id": "macos-ax-cancel-before-send",
@@ -122358,6 +122426,30 @@
     "created": "2026-10-13T21:47:19Z"
    },
    {
+    "id": "cursor-agent-accent",
+    "label": "cursor-agent-accent",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P2",
+    "title": "feat(natives,coding-agent): colour the agent cursor's heel with the agent's theme colour",
+    "action": "wait",
+    "reasons": [
+     "needs #23064 (open)",
+     "conflicts with #22965 in crates/natives/src/desktop/cursor/x11.rs"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [
+     "#22965"
+    ],
+    "needs": [
+     "cursor-flush-art"
+    ],
+    "created": "2026-12-15T21:38:09Z"
+   },
+   {
     "id": "deadline-ranking",
     "label": "deadline-ranking",
     "number": null,
@@ -122705,7 +122797,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
