@@ -115315,13 +115315,13 @@
    "needs": [],
    "base": "160616067943eaf84aaca63b78afa337790fc350",
    "body": "bodies/relay-contact-sync.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 22967,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/relay-contact-sync",
    "host": "MacBook-Pro",
    "added": "2026-12-15T06:30:48Z",
-   "updated": "2026-12-15T07:38:57Z",
+   "updated": "2026-12-15T07:41:35Z",
    "note": "",
    "advanced": "2026-12-15T06:41:34Z",
    "built": [
@@ -115361,7 +115361,8 @@
      "at": "2026-12-15T07:37:46Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-15T07:41:35Z"
   },
   {
    "id": "cursor-target-feedback",
