@@ -115332,7 +115332,7 @@
    "area": "computer",
    "priority": "P1",
    "needs": [],
-   "base": "d9940e83517ac507405e37492231ea2090d0ecff",
+   "base": "160616067943eaf84aaca63b78afa337790fc350",
    "body": "bodies/cursor-target-feedback.md",
    "state": "open",
    "pr": 22964,
@@ -115340,7 +115340,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-target-feedback",
    "host": "MacBook-Pro",
    "added": "2026-12-15T06:51:23Z",
-   "updated": "2026-12-15T07:13:20Z",
+   "updated": "2026-12-15T07:33:38Z",
    "note": "",
    "built": [
     {
@@ -115394,7 +115394,8 @@
       ]
      }
     }
-   ]
+   ],
+   "advanced": "2026-12-15T07:33:38Z"
   }
  ],
  "watch": {
