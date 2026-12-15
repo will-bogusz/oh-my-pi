@@ -122528,5 +122528,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "relay-contact-sync",
+  "token": "52ca230ea2a644ceae6cefc92a2ad889",
+  "host": "goliath",
+  "at": "2026-12-15T07:39:02Z"
  }
 }
