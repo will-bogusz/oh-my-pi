@@ -115338,7 +115338,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-target-feedback",
    "host": "MacBook-Pro",
    "added": "2026-12-15T06:51:23Z",
-   "updated": "2026-12-15T07:13:03Z",
+   "updated": "2026-12-15T07:13:20Z",
    "note": "",
    "built": [
     {
@@ -115369,7 +115369,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-15T07:13:03Z"
+   "opened": "2026-12-15T07:13:03Z",
+   "readied": "2026-12-15T07:13:20Z"
   }
  ],
  "watch": {
