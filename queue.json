@@ -115243,13 +115243,13 @@
    "needs": [],
    "base": "0fb4c960d3b8e36f1d8a6a2efaecdb68d7149546",
    "body": "bodies/codex-compact-tool-updates.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 22950,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-compact-tool-updates",
    "host": "MacBook-Pro",
    "added": "2026-12-15T05:18:00Z",
-   "updated": "2026-12-15T05:18:14Z",
+   "updated": "2026-12-15T05:20:39Z",
    "note": "",
    "built": [
     {
@@ -115261,7 +115261,8 @@
      "at": "2026-12-15T05:18:10Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-15T05:20:39Z"
   }
  ],
  "watch": {
