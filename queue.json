@@ -115635,6 +115635,27 @@
    "added": "2026-12-15T21:24:03Z",
    "updated": "2026-12-15T21:26:47Z",
    "note": "Main, 2026-12-15: preserve the Mac panel clip before any hotspot translation when combining with the white-arrow style. Keep refresh and tint distinct on the 44-byte helper protocol when combining with agent colours. Native combined proof passed in a temporary checkout. Scope is exact target only; a late insertion took 8\u201342 ms to settle."
+  },
+  {
+   "id": "cursor-win-placement",
+   "branch": "will/cursor-win-placement",
+   "title": "fix(natives): keep the Windows agent cursor behind windows covering its target",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [
+    "cursor-window-placement",
+    "cursor-win-annotation"
+   ],
+   "base": "d0fc0a55bfeb133cb8b847ee62f0b23cc52a5685",
+   "body": "bodies/cursor-win-placement.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-win-placement",
+   "host": "MacBook-Pro",
+   "added": "2026-12-15T21:36:17Z",
+   "updated": "2026-12-15T21:36:17Z",
+   "note": ""
   }
  ],
  "watch": {
