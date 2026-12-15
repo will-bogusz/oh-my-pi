@@ -115360,7 +115360,7 @@
    "branch": "will/relay-contact-sync",
    "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags",
    "area": "browser",
-   "priority": null,
+   "priority": "P1",
    "needs": [],
    "base": "160616067943eaf84aaca63b78afa337790fc350",
    "body": "bodies/relay-contact-sync.md",
@@ -115370,7 +115370,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/relay-contact-sync",
    "host": "MacBook-Pro",
    "added": "2026-12-15T06:30:48Z",
-   "updated": "2026-12-15T07:59:49Z",
+   "updated": "2026-12-15T08:08:52Z",
    "note": "",
    "advanced": "2026-12-15T07:50:45Z",
    "built": [
