@@ -115322,6 +115322,24 @@
    "updated": "2026-12-15T06:41:34Z",
    "note": "",
    "advanced": "2026-12-15T06:41:34Z"
+  },
+  {
+   "id": "cursor-target-feedback",
+   "branch": "will/cursor-target-feedback",
+   "title": "fix(natives): keep the agent cursor on the drag points sent to the desktop",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [],
+   "base": "d9940e83517ac507405e37492231ea2090d0ecff",
+   "body": "bodies/cursor-target-feedback.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-target-feedback",
+   "host": "MacBook-Pro",
+   "added": "2026-12-15T06:51:23Z",
+   "updated": "2026-12-15T06:51:23Z",
+   "note": ""
   }
  ],
  "watch": {
