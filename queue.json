@@ -115281,7 +115281,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-canvas-occlusion",
    "host": "MacBook-Pro",
    "added": "2026-12-15T06:12:20Z",
-   "updated": "2026-12-15T07:18:10Z",
+   "updated": "2026-12-15T07:18:27Z",
    "note": "",
    "built": [
     {
@@ -115303,7 +115303,8 @@
      "host": "goliath"
     }
    ],
-   "opened": "2026-12-15T07:18:10Z"
+   "opened": "2026-12-15T07:18:10Z",
+   "readied": "2026-12-15T07:18:27Z"
   },
   {
    "id": "relay-contact-sync",
