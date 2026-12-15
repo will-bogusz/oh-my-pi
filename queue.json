@@ -120863,7 +120863,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-15T06:36:43.680921Z",
+  "at": "2026-12-15T06:56:30.370805Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -121150,6 +121150,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-15T06:12:20Z"
+   },
+   {
+    "id": "cursor-target-feedback",
+    "label": "cursor-target-feedback",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): keep the agent cursor on the drag points sent to the desktop",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-15T06:51:23Z"
    },
    {
     "id": "browser-wait-text-regexp",
@@ -121918,12 +121935,15 @@
     "action": "held",
     "reasons": [
      "held: LinuxUpstream2, 2026-11-20: delta review ReviewHyprList (gpt-6.2-sol) on 50e036edcd6 needs-changes, 3 must-fixes in new code (positional j/clients rows accepted; Hyprland::detect connects at backend startup and caches a failed probe; accept-queue test hits the FD limit); parked for Main/Will",
+     "conflicts with cursor-target-feedback in crates/natives/src/desktop/mod.rs",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/mod.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "cursor-target-feedback"
+    ],
     "needs": [],
     "created": "2026-11-20T18:38:26Z"
    },
@@ -122099,12 +122119,15 @@
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C via win-takeover-settle: needs the \"person input since the takeover started\" veto in its caret loops and a restack on the new restore code (cut C removed activity::check). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "needs win-takeover-settle (queued)",
+     "conflicts with cursor-target-feedback in crates/natives/src/desktop/win32/input.rs",
      "its need win-takeover-settle conflicts with main in crates/natives/src/desktop/win32/activity.rs, crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/natives/native/index.d.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "cursor-target-feedback"
+    ],
     "needs": [
      "win-takeover-settle"
     ],
@@ -122123,6 +122146,7 @@
      "held: Main, 2026-11-21: waits on a restack lane onto cut C (f2d071a1915): needs new production code, since the cut removed what it used: it must carry the WM_NULL settle_activation fence and the interruptible bring_forward arrival loop itself, and a \"person input since the takeover started\" veto (on cut C alone only the polled last-input date, pointer moves veto too; activity::check() only with the listener + stop-on-press follow-up). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with cursor-target-feedback in crates/natives/src/desktop/win32/input.rs",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
@@ -122130,7 +122154,8 @@
     "paired": [],
     "blocked_by": [
      "#21900",
-     "#19531"
+     "#19531",
+     "cursor-target-feedback"
     ],
     "needs": [],
     "created": "2026-11-20T13:55:57Z"
@@ -122147,6 +122172,7 @@
     "reasons": [
      "conflicts with #21900 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with cursor-target-feedback in crates/natives/src/desktop/mod.rs",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -122154,7 +122180,8 @@
     "paired": [],
     "blocked_by": [
      "#21900",
-     "#19531"
+     "#19531",
+     "cursor-target-feedback"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"
