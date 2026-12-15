@@ -115372,7 +115372,29 @@
     }
    ],
    "opened": "2026-12-15T07:13:03Z",
-   "readied": "2026-12-15T07:13:20Z"
+   "readied": "2026-12-15T07:13:20Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-15T07:33:31Z",
+     "reason": "Main, 2026-12-15: replaced both scope comments, moved the X11 and global Windows drag guards outside the movement closures to last through release, and imported cursor for the Windows begin_drag calls per review. No input code removed.",
+     "old": "0be02d8dd6662657f50d2a1d9ccc5cb207adbb90",
+     "new": "67a390cdc7a7fbef1e4438d82065cc3c2698a865",
+     "dropped": {
+      "crates/natives/src/desktop/cursor/mod.rs": [
+       "\t/// The backend resolves element clicks and knows which drag points it sent.",
+       "/// The press went out. Keep the cursor down through the backend's release."
+      ],
+      "crates/natives/src/desktop/linux/x11/input.rs": [
+       "\t\t\t\t\tlet held = cursor::begin_drag((f64::from(root_x), f64::from(root_y)));",
+       "\t\t\t\t\tlet held = cursor::begin_drag((f64::from(x), f64::from(y)));"
+      ],
+      "crates/natives/src/desktop/win32/input.rs": [
+       "\t\t\t\t\tlet held = crate::desktop::cursor::begin_drag((start_x, start_y));",
+       "\t\t\t\t\tlet held = crate::desktop::cursor::begin_drag((x, y));"
+      ]
+     }
+    }
+   ]
   }
  ],
  "watch": {
