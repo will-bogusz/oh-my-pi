@@ -115372,13 +115372,17 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-15T06:36:43Z",
+  "checked": "2026-12-15T07:07:26Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
    "cursor-canvas-occlusion": {
     "since": "2026-12-15T06:36:43Z",
     "title": "fix(natives): keep X11 window annotations visible under the agent cursor"
+   },
+   "cursor-target-feedback": {
+    "since": "2026-12-15T07:07:26Z",
+    "title": "fix(natives): keep the agent cursor on the drag points sent to the desktop"
    },
    "relay-contact-sync": {
     "since": "2026-12-15T06:36:43Z",
@@ -115933,6 +115937,12 @@
     "kind": "openable",
     "id": "relay-contact-sync",
     "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags"
+   },
+   {
+    "at": "2026-12-15T07:07:26Z",
+    "kind": "openable",
+    "id": "cursor-target-feedback",
+    "title": "fix(natives): keep the agent cursor on the drag points sent to the desktop"
    }
   ]
  },
