@@ -115493,7 +115493,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-15T17:49:42Z",
+  "checked": "2026-12-15T18:51:24Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115564,13 +115564,7 @@
    }
   },
   "merged_through": "2026-12-15T11:01:35Z",
-  "unreleased": {
-   "22950": {
-    "title": "fix(agent): trim oversized tool results before OpenAI tool and effort updates",
-    "merge_commit": "a8b83d30eddc1cb66fd62d19b026cb487cfb907b",
-    "merged_at": "2026-12-15T11:01:35Z"
-   }
-  },
+  "unreleased": {},
   "ready": [
    19513,
    19531,
@@ -116096,6 +116090,13 @@
     "title": "fix(agent): trim oversized tool results before OpenAI tool and effort updates",
     "merged_by": "H4vC",
     "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-15T18:51:24Z",
+    "kind": "released",
+    "number": 22950,
+    "title": "fix(agent): trim oversized tool results before OpenAI tool and effort updates",
+    "tag": "v19.7.0"
    }
   ]
  },
@@ -121104,7 +121105,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-15T17:49:43.312590Z",
+  "at": "2026-12-15T18:51:25.278090Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
