@@ -115619,7 +115619,7 @@
    "id": "cursor-window-placement",
    "branch": "will/cursor-window-placement",
    "title": "fix(natives): keep the Mac agent cursor behind windows covering its target",
-   "area": "natives",
+   "area": "computer",
    "priority": "P2",
    "needs": [
     "cursor-target-feedback",
@@ -115633,8 +115633,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-window-placement",
    "host": "MacBook-Pro",
    "added": "2026-12-15T21:24:03Z",
-   "updated": "2026-12-15T21:24:03Z",
-   "note": ""
+   "updated": "2026-12-15T21:26:47Z",
+   "note": "Main, 2026-12-15: preserve the Mac panel clip before any hotspot translation when combining with the white-arrow style. Keep refresh and tint distinct on the 44-byte helper protocol when combining with agent colours. Native combined proof passed in a temporary checkout. Scope is exact target only; a late insertion took 8\u201342 ms to settle."
   }
  ],
  "watch": {

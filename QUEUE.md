@@ -110,4 +110,4 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-15
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
-| cursor-window-placement | fix(natives): keep the Mac agent cursor behind windows covering its target | natives | P2 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-window-placement) |
+| cursor-window-placement | fix(natives): keep the Mac agent cursor behind windows covering its target | computer | P2 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-window-placement) |
