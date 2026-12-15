@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-15 20:56Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-15 20:58Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-15 20:53Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 3, conflict-held 19, stacked 9, held 21, parked 1, open PRs 16; merged 480, closed 53
+**Counts:** openable now 3, conflict-held 19, stacked 9, held 21, parked 1, open PRs 16, queued since the last plan 1; merged 480, closed 53
 
 ## Openable now (3)
 
@@ -104,3 +104,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-15
 | [#22965](https://github.com/can1357/oh-my-pi/pull/22965) | cursor-canvas-occlusion | fix(natives): keep X11 window annotations visible under the agent cursor | computer | P1 | 13h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-canvas-occlusion) |
 | [#22967](https://github.com/can1357/oh-my-pi/pull/22967) | relay-contact-sync | fix(browser-relay): keep the pointer on acknowledged presses and drags | browser | P1 | 13h | keep; tests-over: Main, 2026-12-15: four extra lines keep the independent transport regression requested in review. The real Pointer needs a reversible DOM and animation clock to check contact, release and cancelled hover. The bridge test catches stripping zero before it reaches that pointer; reverting each fix fails its own test. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-contact-sync) |
 | [#22964](https://github.com/can1357/oh-my-pi/pull/22964) | cursor-target-feedback | fix(natives): keep the agent cursor on the drag points sent to the desktop | computer | P1 | 13h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-target-feedback) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| cursor-flush-art | feat(natives): give the agent cursor a white arrow with a cyan heel | computer | P2 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-flush-art) |
