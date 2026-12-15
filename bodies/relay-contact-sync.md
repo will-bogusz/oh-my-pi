@@ -28,7 +28,7 @@ Real relay server and extension, headless Chrome for Testing 153 on Linux. Click
 | Worst drag frame | 335 px behind | 9 px behind |
 | Release to arrow at drop | 158–160 ms | 7–10 ms |
 
-`bun test packages/browser-relay/test/overlay-pointer.test.ts` fails on main at the press mid-glide, and on the first unheld move if only the mask check is reverted. Relay and bridge tests passed, as did package type checks. `check:ts` flagged formatting on two unchanged files on main too.
+`bun test packages/browser-relay/test/overlay-pointer.test.ts` fails on main at the press mid-glide, and on the first unheld move if only the mask check is reverted. Relay and bridge tests passed. On Linux the combined browser test run passed 533 with one skip. `bun run check:ts` and `check:types` fail on unmodified main too (formatting and Tern UI errors at `16061606794`).
 
 ---
 
