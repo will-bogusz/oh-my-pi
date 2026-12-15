@@ -9,6 +9,7 @@ use windows_sys::Win32::{
 };
 
 use super::window::{frame_bounds, process_id};
+use crate::desktop::cursor;
 
 // There is at most one presentation. Don't acquire the presentation gate
 // from either window thread: closing the presentation joins its UI thread.
@@ -60,6 +61,30 @@ fn topmost(hwnd: HWND) -> bool {
 
 const FLAGS: SET_WINDOW_POS_FLAGS = SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOOWNERZORDER;
 
+// Cursors from this process can share a target without fighting for the
+// nearest slot. Never skip another process's windows or let anything
+// between a window and its annotation.
+fn in_place(hwnd: HWND, mut above: HWND) -> bool {
+	if above == hwnd {
+		return true;
+	}
+	if !cursor::owns_window(hwnd) {
+		return false;
+	}
+	// Bound the walk in case the order changes under us.
+	for _ in 0..4096 {
+		if !cursor::owns_window(above) {
+			return false;
+		}
+		// SAFETY: Win32 validates the handle.
+		above = unsafe { GetWindow(above, GW_HWNDPREV) };
+		if above == hwnd {
+			return true;
+		}
+	}
+	false
+}
+
 /// Move only `hwnd`. Reordering an already visible window stays hidden
 /// until Windows confirms both adjacency and the expected band.
 pub(in crate::desktop) fn place(hwnd: HWND, anchor: Option<HWND>) -> bool {
@@ -72,9 +97,11 @@ pub(in crate::desktop) fn place(hwnd: HWND, anchor: Option<HWND>) -> bool {
 		let band = topmost(target);
 		let mut above = GetWindow(target, GW_HWNDPREV);
 		let placed = || {
-			GetWindow(target, GW_HWNDPREV) == hwnd && topmost(hwnd) == band && topmost(target) == band
+			in_place(hwnd, GetWindow(target, GW_HWNDPREV))
+				&& topmost(hwnd) == band
+				&& topmost(target) == band
 		};
-		if above != hwnd || topmost(hwnd) != band {
+		if !in_place(hwnd, above) || topmost(hwnd) != band {
 			if above == hwnd {
 				above = GetWindow(hwnd, GW_HWNDPREV);
 			}

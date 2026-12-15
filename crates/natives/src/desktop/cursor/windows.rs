@@ -338,13 +338,18 @@ mod tests {
 	use std::sync::{Arc, mpsc};
 
 	use super::{
-		super::{AgentCursor, Command, capture_exclusions},
+		super::{AgentCursor, Command, Registered, capture_exclusions},
 		*,
 	};
 
+	fn handle(surface: &dyn Surface) -> HWND {
+		std::ptr::with_exposed_provenance_mut(surface.window().unwrap() as usize)
+	}
+
 	#[test]
+	#[ignore = "needs an interactive Windows desktop for DWM window bounds and visibility"]
 	fn switching_from_display_to_window_drops_the_cursor_below_topmost_windows() {
-		let target = open().unwrap();
+		let mut target = open().unwrap();
 		let mut cursor = open().unwrap();
 		// A layered window only becomes visible after its first upload.
 		let frame = Frame {
@@ -354,19 +359,40 @@ mod tests {
 			press:   0.0,
 			ripples: Default::default(),
 		};
+		target.show(&frame, Scope::Display, false).unwrap();
 		cursor.show(&frame, Scope::Display, false).unwrap();
-		let handle = |surface: &dyn Surface| {
-			std::ptr::with_exposed_provenance_mut(surface.window().unwrap() as usize)
-		};
 		let (window, hwnd) = (handle(&*target), handle(&*cursor));
+		let scope = Scope::Window { id: window.expose_provenance() as u64, pid: std::process::id() };
 		// SAFETY: Both layered windows belong to this thread.
 		unsafe {
 			assert_ne!(GetWindowLongW(hwnd, GWL_EXSTYLE) as u32 & WS_EX_TOPMOST, 0);
-			assert!(overlay::place(hwnd, Some(window)));
+			let flags = SWP_NOACTIVATE | SWP_NOSIZE | SWP_NOMOVE;
+			assert_ne!(SetWindowPos(window, HWND_NOTOPMOST, 0, 0, 0, 0, flags), 0);
+			cursor.show(&frame, scope, false).unwrap();
 			assert_eq!(GetWindowLongW(hwnd, GWL_EXSTYLE) as u32 & WS_EX_TOPMOST, 0);
 			assert_eq!(GetWindow(window, GW_HWNDPREV), hwnd);
-			// Check our own visibility, not the test runner's window station.
-			assert_ne!(GetWindowLongW(hwnd, GWL_STYLE) as u32 & WS_VISIBLE, 0);
+			assert_ne!(IsWindowVisible(hwnd), 0);
+		}
+	}
+
+	#[test]
+	fn two_session_cursors_keep_their_order_on_refresh() {
+		let target = open().unwrap();
+		let a = open().unwrap();
+		let b = open().unwrap();
+		let _first = Registered::new(&*a);
+		let _second = Registered::new(&*b);
+		let anchor = handle(&*target);
+		let (x, y) = (handle(&*a), handle(&*b));
+		assert!(overlay::place(x, Some(anchor)));
+		assert!(overlay::place(y, Some(anchor)));
+		// SAFETY: All three windows belong to this test thread.
+		unsafe {
+			let near = GetWindow(anchor, GW_HWNDPREV);
+			let far = if near == x { y } else { x };
+			assert_eq!(GetWindow(near, GW_HWNDPREV), far);
+			assert!(overlay::place(far, Some(anchor)));
+			assert_eq!(GetWindow(anchor, GW_HWNDPREV), near);
 		}
 	}
 
