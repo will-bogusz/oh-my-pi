@@ -115243,13 +115243,13 @@
    "needs": [],
    "base": "d9940e83517ac507405e37492231ea2090d0ecff",
    "body": "bodies/codex-compact-tool-updates.md",
-   "state": "open",
+   "state": "merged",
    "pr": 22950,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-compact-tool-updates",
    "host": "MacBook-Pro",
    "added": "2026-12-15T05:18:00Z",
-   "updated": "2026-12-15T05:29:24Z",
+   "updated": "2026-12-15T11:04:48Z",
    "note": "",
    "built": [
     {
@@ -115264,7 +115264,8 @@
    ],
    "opened": "2026-12-15T05:20:39Z",
    "readied": "2026-12-15T05:22:46Z",
-   "advanced": "2026-12-15T05:29:24Z"
+   "advanced": "2026-12-15T05:29:24Z",
+   "merged_by": "pr"
   },
   {
    "id": "cursor-canvas-occlusion",
