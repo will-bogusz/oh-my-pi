@@ -115614,6 +115614,27 @@
    ],
    "opened": "2026-12-15T21:15:26Z",
    "readied": "2026-12-15T21:15:53Z"
+  },
+  {
+   "id": "cursor-window-placement",
+   "branch": "will/cursor-window-placement",
+   "title": "fix(natives): keep the Mac agent cursor behind windows covering its target",
+   "area": "natives",
+   "priority": "P2",
+   "needs": [
+    "cursor-target-feedback",
+    "cursor-canvas-occlusion"
+   ],
+   "base": "b5d54f71abdeb0473dc3141ecbc180b361798184",
+   "body": "bodies/cursor-window-placement.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-window-placement",
+   "host": "MacBook-Pro",
+   "added": "2026-12-15T21:24:03Z",
+   "updated": "2026-12-15T21:24:03Z",
+   "note": ""
   }
  ],
  "watch": {
