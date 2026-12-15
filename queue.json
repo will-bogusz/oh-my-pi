@@ -115656,6 +115656,26 @@
    "added": "2026-12-15T21:36:17Z",
    "updated": "2026-12-15T21:36:17Z",
    "note": ""
+  },
+  {
+   "id": "cursor-agent-accent",
+   "branch": "will/cursor-agent-accent",
+   "title": "feat(natives,coding-agent): colour the agent cursor's heel with the agent's theme colour",
+   "area": "computer",
+   "priority": "P2",
+   "needs": [
+    "cursor-flush-art"
+   ],
+   "base": "21cdfb8d597b7a4b1bd08917f60b8bcfcbaa209b",
+   "body": "bodies/cursor-agent-accent.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-agent-accent",
+   "host": "MacBook-Pro",
+   "added": "2026-12-15T21:38:09Z",
+   "updated": "2026-12-15T21:38:09Z",
+   "note": ""
   }
  ],
  "watch": {
