@@ -120746,7 +120746,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-15T05:34:58.946850Z",
+  "at": "2026-12-15T06:10:05.245961Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -120830,10 +120830,8 @@
     "area": "computer",
     "priority": "P1",
     "title": "fix(natives): click WPF buttons behind other windows through their default action",
-    "action": "rebase",
-    "reasons": [
-     "conflicts with main in crates/natives/src/desktop/win32/ax.rs"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "",
     "over": [],
     "paired": [],
