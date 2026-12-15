@@ -115236,7 +115236,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-15T04:33:40Z",
+  "checked": "2026-12-15T05:04:39Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115254,13 +115254,6 @@
    }
   },
   "conflicts": {
-   "#19531": {
-    "since": "2026-12-15T04:33:40Z",
-    "title": "fix(natives): release X11 XTest keys and buttons a killed omp held",
-    "files": [
-     "docs/tools/computer.md"
-    ]
-   },
    "#19700": {
     "since": "2026-12-02T13:40:44Z",
     "title": "feat(ai): reserve per usage limit in account policies",
@@ -122088,7 +122081,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-15T04:33:40.689688Z",
+  "at": "2026-12-15T05:04:40.159660Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -122191,10 +122184,8 @@
     "area": "computer",
     "priority": "P2",
     "title": "fix(natives): release X11 XTest keys and buttons a killed omp held",
-    "action": "rebase",
-    "reasons": [
-     "conflicts with main in docs/tools/computer.md"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "",
     "over": [],
     "paired": [],
