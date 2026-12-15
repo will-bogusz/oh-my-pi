@@ -115241,7 +115241,7 @@
    "area": "agent",
    "priority": "P0",
    "needs": [],
-   "base": "0fb4c960d3b8e36f1d8a6a2efaecdb68d7149546",
+   "base": "d9940e83517ac507405e37492231ea2090d0ecff",
    "body": "bodies/codex-compact-tool-updates.md",
    "state": "open",
    "pr": 22950,
@@ -115249,7 +115249,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-compact-tool-updates",
    "host": "MacBook-Pro",
    "added": "2026-12-15T05:18:00Z",
-   "updated": "2026-12-15T05:22:55Z",
+   "updated": "2026-12-15T05:29:24Z",
    "note": "",
    "built": [
     {
@@ -115263,7 +115263,8 @@
     }
    ],
    "opened": "2026-12-15T05:20:39Z",
-   "readied": "2026-12-15T05:22:46Z"
+   "readied": "2026-12-15T05:22:46Z",
+   "advanced": "2026-12-15T05:29:24Z"
   }
  ],
  "watch": {
