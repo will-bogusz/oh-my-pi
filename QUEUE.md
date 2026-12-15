@@ -1,9 +1,9 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-15 12:14Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-15 13:16Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-15 12:13Z on goliath; groups below are from it, states from the manifest)
+**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-15 13:14Z on goliath; groups below are from it, states from the manifest)
 **Counts:** openable now 3, conflict-held 19, stacked 9, held 21, parked 1, open PRs 16; merged 480, closed 53
 
 ## Openable now (3)
@@ -101,6 +101,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-15
 | [#21724](https://github.com/can1357/oh-my-pi/pull/21724) | hidden-control-names-label | fix(browser): name the label of a hidden checkbox or radio when its click times out | browser | P1 | 11d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/hidden-control-names-label) |
 | [#21900](https://github.com/can1357/oh-my-pi/pull/21900) | win-wpf-click | fix(natives): click WPF buttons behind other windows through their default action | computer | P1 | 9d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-click) |
 | [#21921](https://github.com/can1357/oh-my-pi/pull/21921) | subagent-list-reread | fix(coding-agent): stop re-reading the whole session file after each subagent finishes | other | P1 | 9d | rebase | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/subagent-list-reread) |
-| [#22965](https://github.com/can1357/oh-my-pi/pull/22965) | cursor-canvas-occlusion | fix(natives): keep X11 window annotations visible under the agent cursor | computer | P1 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-canvas-occlusion) |
-| [#22967](https://github.com/can1357/oh-my-pi/pull/22967) | relay-contact-sync | fix(browser-relay): keep the pointer on acknowledged presses and drags | browser | P1 | 4h | keep; tests-over: Main, 2026-12-15: four extra lines keep the independent transport regression requested in review. The real Pointer needs a reversible DOM and animation clock to check contact, release and cancelled hover. The bridge test catches stripping zero before it reaches that pointer; reverting each fix fails its own test. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-contact-sync) |
-| [#22964](https://github.com/can1357/oh-my-pi/pull/22964) | cursor-target-feedback | fix(natives): keep the agent cursor on the drag points sent to the desktop | computer | P1 | 5h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-target-feedback) |
+| [#22965](https://github.com/can1357/oh-my-pi/pull/22965) | cursor-canvas-occlusion | fix(natives): keep X11 window annotations visible under the agent cursor | computer | P1 | 5h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-canvas-occlusion) |
+| [#22967](https://github.com/can1357/oh-my-pi/pull/22967) | relay-contact-sync | fix(browser-relay): keep the pointer on acknowledged presses and drags | browser | P1 | 5h | keep; tests-over: Main, 2026-12-15: four extra lines keep the independent transport regression requested in review. The real Pointer needs a reversible DOM and animation clock to check contact, release and cancelled hover. The bridge test catches stripping zero before it reaches that pointer; reverting each fix fails its own test. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-contact-sync) |
+| [#22964](https://github.com/can1357/oh-my-pi/pull/22964) | cursor-target-feedback | fix(natives): keep the agent cursor on the drag points sent to the desktop | computer | P1 | 6h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-target-feedback) |
