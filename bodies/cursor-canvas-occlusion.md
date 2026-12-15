@@ -2,10 +2,9 @@
 
 I fixed a bug on X11 where moving the agent cursor over a window made its annotations disappear.
 
-| With the cursor over the target | Main | This PR |
-| --- | --- | --- |
-| Move, then show a canvas | `WindowUnavailable` | Canvas opens |
-| Show a canvas, then move | Canvas closes on its own | Canvas stays up |
+<img width="768" alt="With the cursor over the window, main cleared the red annotation; the patch kept it visible." src="https://github.com/user-attachments/assets/599bd08e-c231-4e20-b64c-a0dbfe27b735" />
+
+The other order failed too: move onto the window first and trying to show a canvas returned `WindowUnavailable`. It now opens in either order.
 
 ## Why
 
@@ -15,7 +14,7 @@ Review `Session::current` in `presenter/x11.rs` first. An overlapping window get
 
 ## Testing
 
-Ran the native `DesktopSession` on a private Xvfb display with picom. On `f67a1955fc40` and this branch I captured a focused window, added a red fill, and called `moveMouse` at its center immediately before or after `presentCanvas` (10 s duration). Checked the mapped windows and the rendered pixels. Both orders above reproduced with a window basis and with `captureScoped`.
+Ran the native `DesktopSession` on a private Xvfb display with picom. On `f67a1955fc40` and this branch I captured a focused window, added a red fill, and called `moveMouse` at its center immediately before or after `presentCanvas` (10 s duration). Checked the mapped windows and the rendered pixels. Both failures reproduced with a window basis and with `captureScoped`.
 
 With the cursor disabled, over a second window or on a display canvas, both orders worked on both builds. A separate covering window titled `Pi agent cursor` still prevented opening and closed an existing canvas on both builds.
 
