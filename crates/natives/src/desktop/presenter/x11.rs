@@ -25,7 +25,83 @@ use super::{
 	Anchor, CoreResult, DesktopError, Exclusion, Frame, Rect,
 	ui_thread::{UiThread, bgra},
 };
-use crate::desktop::cursor;
+use crate::desktop::{cursor, viewer};
+
+/// A cursor may sit above a window's own annotation, but never jump over
+/// a different intervening sibling. Check both identity and adjacency.
+static ANNOTATIONS: Mutex<Vec<(cursor::ServerId, u32, u32)>> = Mutex::new(Vec::new());
+
+fn adjacent(c: &RustConnection, server: Option<&cursor::ServerId>, above: &[u32], id: u32) -> bool {
+	above.iter().position(|&w| w == id).is_some_and(|gap| {
+		above[..gap]
+			.iter()
+			.all(|&w| cursor::owns_window(c, server, w))
+	})
+}
+
+/// Both overlays are root children; a WM can nest the client inside a frame.
+fn root_child(
+	c: &RustConnection,
+	root: u32,
+	mut window: u32,
+	point: Option<(i16, i16)>,
+) -> Option<u32> {
+	for _ in 0..32 {
+		let parent = c.query_tree(window).ok()?.reply().ok()?.parent;
+		if parent == root {
+			return Some(window);
+		}
+		// A root sibling cannot stack beneath another client in the same
+		// frame. Hide if a nested sibling covers the hotspot.
+		if let Some((x, y)) = point
+			&& c
+				.translate_coordinates(root, parent, x, y)
+				.ok()?
+				.reply()
+				.ok()?
+				.child
+				!= window
+		{
+			return None;
+		}
+		window = parent;
+	}
+	None
+}
+
+pub(in crate::desktop) fn cursor_sibling(
+	c: &RustConnection,
+	root: u32,
+	client: u32,
+	point: (i16, i16),
+) -> Option<u32> {
+	let frame = root_child(c, root, client, Some(point))?;
+	let (server, annotation) = {
+		let windows = ANNOTATIONS.lock();
+		if windows.is_empty() {
+			return Some(frame);
+		}
+		let server = cursor::ServerId::peer(c.stream())?;
+		(
+			server,
+			windows
+				.iter()
+				.find(|&&(s, w, _)| s == server && w == client)
+				.map(|&(_, _, id)| id),
+		)
+	};
+	let Some(id) = annotation else {
+		return Some(frame);
+	};
+	let tree = c.query_tree(root).ok()?.reply().ok()?;
+	let idx = tree.children.iter().position(|&w| w == frame)?;
+	if adjacent(c, Some(&server), &tree.children[idx + 1..], id)
+		&& viewer::x11_client_owner(c, id).ok()?.1 == std::process::id()
+	{
+		return Some(id);
+	}
+	Some(frame)
+}
 
 fn xerr(e: impl std::fmt::Display) -> DesktopError {
 	DesktopError::window_unavailable(format!("X11 annotation: {e}"))
@@ -272,19 +348,7 @@ impl Session {
 		{
 			return Err(changed());
 		}
-		let mut frame = window;
-		for _ in 0..32 {
-			let parent = c
-				.query_tree(frame)
-				.map_err(xerr)?
-				.reply()
-				.map_err(xerr)?
-				.parent;
-			if parent == self.root {
-				break;
-			}
-			frame = parent;
-		}
+		let frame = root_child(c, self.root, window, None).ok_or_else(changed)?;
 		let tree = c
 			.query_tree(self.root)
 			.map_err(xerr)?
@@ -295,8 +359,10 @@ impl Session {
 			.iter()
 			.position(|&w| w == frame)
 			.ok_or_else(changed)?;
+		// A cursor configured concurrently with initial placement may have
+		// inserted itself between the frame and our annotation.
 		if let Some(s) = surface
-			&& tree.children.get(idx + 1) != Some(&s)
+			&& !adjacent(c, self.server.as_ref(), &tree.children[idx + 1..], s)
 		{
 			return Err(changed());
 		}
@@ -403,6 +469,11 @@ fn put(
 }
 impl Drop for Shown {
 	fn drop(&mut self) {
+		if let Some(server) = self.session.server {
+			ANNOTATIONS
+				.lock()
+				.retain(|&(s, _, id)| s != server || id != self.id);
+		}
 		if let Ok(cookie) = self.session.conn.destroy_window(self.id) {
 			let _ = cookie.check();
 		}
@@ -529,6 +600,9 @@ impl Native {
 				c.map_window(id).map_err(xerr)?.check().map_err(xerr)?;
 				let shown =
 					Shown { session, id, anchor: a, pixmap: pix, gc, width, height, _lease: lease };
+				if let (Some(server), Some((client, ..))) = (shown.session.server, a.window) {
+					ANNOTATIONS.lock().push((server, client, id));
+				}
 				shown.session.current(a, Some(id))?;
 				Ok(shown)
 			},
@@ -619,7 +693,7 @@ mod tests {
 		let (left, right) = servers.split_once(',').unwrap();
 		let (a, anchor_a) = target(left);
 		let (b, anchor_b) = target(right);
-		let cursor = mapped_cursor(left, a.root, a.visual);
+		let mut cursor = mapped_cursor(left, a.root, a.visual);
 		let guard = cursor.register();
 		// A cursor already over the target must not prevent opening.
 		assert_eq!(a.current(anchor_a, None).unwrap(), Some(anchor_a.window.unwrap().0));
@@ -632,6 +706,33 @@ mod tests {
 		let _registered = other.register();
 		// Moving onto an existing canvas must not dismiss it.
 		assert_eq!(b.current(anchor_b, Some(canvas)).unwrap(), Some(anchor_b.window.unwrap().0));
+
+		// The cursor belongs above its canvas but below the next ordinary window.
+		let cover = mapped(&a);
+		// Keep it clear of the canvas so its visibility monitor stays active.
+		a.conn
+			.configure_window(cover, &ConfigureWindowAux::new().x(200))
+			.unwrap()
+			.check()
+			.unwrap();
+		let lease = std::fs::File::open("/dev/null").unwrap();
+		let scene = Native::open(anchor_a, raster(&anchor_a), Some(left), &lease).unwrap();
+		let client = anchor_a.window.unwrap().0;
+		let below = ConfigureWindowAux::new()
+			.sibling(cursor.id())
+			.stack_mode(StackMode::BELOW);
+		a.conn
+			.configure_window(cover, &below)
+			.unwrap()
+			.check()
+			.unwrap();
+		cursor.place(client);
+		let tree = a.conn.query_tree(a.root).unwrap().reply().unwrap();
+		let z = |id| tree.children.iter().position(|&w| w == id).unwrap();
+		assert_eq!(z(cursor.id()), z(client) + 2);
+		assert!(z(cursor.id()) < z(cover));
+		drop(scene);
+		a.conn.destroy_window(cover).unwrap().check().unwrap();
 		drop(guard);
 		// Same PID and XID, but now an unregistered cover on the left only.
 		assert_eq!(a.current(anchor_a, None).unwrap_err().code, ErrorCode::WindowUnavailable);

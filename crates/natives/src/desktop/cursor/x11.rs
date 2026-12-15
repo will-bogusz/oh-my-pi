@@ -12,7 +12,8 @@ use x11rb::{
 		shape::{self, ConnectionExt as _},
 		xproto::{
 			AtomEnum, ClipOrdering, ColormapAlloc, ConfigureWindowAux, ConnectionExt as _,
-			CreateGCAux, CreateWindowAux, ImageFormat, ImageOrder, PropMode, StackMode, WindowClass,
+			CreateGCAux, CreateWindowAux, ImageFormat, ImageOrder, MapState, PropMode, StackMode,
+			WindowClass,
 		},
 	},
 	rust_connection::RustConnection,
@@ -20,7 +21,7 @@ use x11rb::{
 };
 
 use super::{CoreResult, Frame, Scope, Surface, WINDOWS, sprite};
-use crate::desktop::{DesktopError, viewer};
+use crate::desktop::{DesktopError, presenter, viewer};
 
 /// The X server's compositor repaints asynchronously after an unmap; give it
 /// a frame before a capture reads the screen.
@@ -147,11 +148,22 @@ fn create(conn: RustConnection, root: u32, visual: u32) -> CoreResult<Overlay> {
 		.map_err(xerr)?
 		.check()
 		.map_err(xerr)?;
-	Ok(Overlay { conn, window, colormap, gc, side, pixels: Vec::new(), drawn: None, mapped: false })
+	Ok(Overlay {
+		conn,
+		root,
+		window,
+		colormap,
+		gc,
+		side,
+		pixels: Vec::new(),
+		drawn: None,
+		mapped: false,
+	})
 }
 
 struct Overlay {
 	conn:     RustConnection,
+	root:     u32,
 	window:   u32,
 	colormap: u32,
 	gc:       u32,
@@ -226,20 +238,65 @@ impl Overlay {
 			.visual;
 		Ok((conn, root, visual))
 	}
+
+	/// The point stays in desktop coordinates. Recheck even at rest: its
+	/// window may have moved away, been lowered or disappeared without input.
+	fn sibling(&self, id: u64, pid: u32, x: i32, y: i32) -> Option<u32> {
+		let c = &self.conn;
+		let client = u32::try_from(id).ok()?;
+		let attributes = c.get_window_attributes(client).ok()?;
+		let geometry = c.get_geometry(client).ok()?;
+		let origin = c.translate_coordinates(client, self.root, 0, 0).ok()?;
+		// Pipeline the independent queries with the server's owner check.
+		if viewer::x11_client_owner(c, client).ok()?.1 != pid {
+			return None;
+		}
+		let attributes = attributes.reply().ok()?;
+		let geometry = geometry.reply().ok()?;
+		let origin = origin.reply().ok()?;
+		let (left, top) = (i32::from(origin.dst_x), i32::from(origin.dst_y));
+		if attributes.map_state != MapState::VIEWABLE
+			|| attributes.class != WindowClass::INPUT_OUTPUT
+			|| geometry.root != self.root
+			|| !(left..left + i32::from(geometry.width)).contains(&x)
+			|| !(top..top + i32::from(geometry.height)).contains(&y)
+		{
+			return None;
+		}
+		presenter::cursor_sibling(c, self.root, client, (x.try_into().ok()?, y.try_into().ok()?))
+	}
 }
 
 impl Surface for Overlay {
-	fn show(&mut self, frame: &Frame, _: Scope, _: bool) -> CoreResult<()> {
+	fn show(&mut self, frame: &Frame, scope: Scope, _refresh: bool) -> CoreResult<()> {
 		let offset = sprite::HOTSPOT.round() as i32;
+		let (x, y) = (frame.x.round() as i32, frame.y.round() as i32);
 		let c = &self.conn;
-		c.configure_window(
-			self.window,
-			&ConfigureWindowAux::new()
-				.x(frame.x.round() as i32 - offset)
-				.y(frame.y.round() as i32 - offset)
-				.stack_mode(StackMode::ABOVE),
-		)
-		.map_err(xerr)?;
+		let position = ConfigureWindowAux::new()
+			.x(x - offset)
+			.y(y - offset)
+			.stack_mode(StackMode::ABOVE);
+		match scope {
+			Scope::Display => {
+				c.configure_window(self.window, &position).map_err(xerr)?;
+			},
+			Scope::Window { id, pid } => {
+				let Some(sibling) = self.sibling(id, pid, x, y) else {
+					return self.hide();
+				};
+				// A disappearing sibling must never leave us mapped in the old
+				// position or let an unplaced window map at the top.
+				if c
+					.configure_window(self.window, &position.sibling(sibling))
+					.map_err(xerr)?
+					.check()
+					.is_err()
+				{
+					return self.hide();
+				}
+			},
+			Scope::Hidden => return self.hide(),
+		}
 		if !self.mapped {
 			c.map_window(self.window).map_err(xerr)?;
 			self.mapped = true;
@@ -340,8 +397,14 @@ pub(super) mod tests {
 			self.0.window
 		}
 
-		pub(in crate::desktop) fn register(&self) -> impl Drop {
+		pub(in crate::desktop) fn register(&self) -> impl Drop + use<> {
 			Registered::new(&self.0)
+		}
+
+		pub(in crate::desktop) fn place(&mut self, client: u32) {
+			let frame = self.0.drawn.unwrap();
+			let scope = Scope::Window { id: client.into(), pid: std::process::id() };
+			self.0.show(&frame, scope, true).unwrap();
 		}
 	}
 

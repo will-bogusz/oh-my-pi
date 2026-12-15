@@ -14,6 +14,8 @@
 - On Windows and X11, moving the agent cursor over a window no longer hides existing annotations or prevents new ones from appearing. On X11, it also no longer causes `presentCanvas` to fail with `WindowUnavailable` ([#22965](https://github.com/can1357/oh-my-pi/pull/22965) by [@will-bogusz](https://github.com/will-bogusz), [#23063](https://github.com/can1357/oh-my-pi/pull/23063) by [@will-bogusz](https://github.com/will-bogusz)).
 - The `diff` builtin now accepts options between its two file operands ([#23186](https://github.com/can1357/oh-my-pi/pull/23186) by [@alphastorm](https://github.com/alphastorm)).
 - On Windows, `computer` can now click a WPF button in a background window without bringing the window forward or switching to takeover mode, as long as the click point is unobstructed. This matches `press()` behavior ([#21900](https://github.com/can1357/oh-my-pi/pull/21900) by [@will-bogusz](https://github.com/will-bogusz)).
+- Fixed the X11 agent cursor appearing over other apps when the agent works in a window behind them
+- Fixed X11 annotations disappearing when the agent cursor moved over their window, and `presentCanvas` failing with `WindowUnavailable` while the cursor was over it ([#22965](https://github.com/can1357/oh-my-pi/pull/22965) by [@will-bogusz](https://github.com/will-bogusz))
 
 ## [19.7.0] - 2026-12-15
 
