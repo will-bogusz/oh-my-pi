@@ -115249,8 +115249,19 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-compact-tool-updates",
    "host": "MacBook-Pro",
    "added": "2026-12-15T05:18:00Z",
-   "updated": "2026-12-15T05:18:00Z",
-   "note": ""
+   "updated": "2026-12-15T05:18:14Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#19513",
+     "code": "96a3b2c60274a41b1e990b82e9aa3311f455f7d4",
+     "with_code": "8a05cba45e98a0dd0d0737eb6ee6b88d9f62328c",
+     "tip": "85aa6e76e9fe9b21ff7a0422824aa3126aeed11d",
+     "with_tip": "75515e8633c6278af85ec91aec1c6fba0f2419c9",
+     "at": "2026-12-15T05:18:10Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   }
  ],
  "watch": {
