@@ -113092,7 +113092,7 @@
    "area": "computer",
    "priority": "P1",
    "needs": [],
-   "base": "c01bda75d2269cb901746ea81a9d9b5217c8a561",
+   "base": "2ae5030d624029db70fac3cafa5c45fb588b1b90",
    "body": "bodies/win-wpf-click.md",
    "state": "open",
    "pr": 21900,
@@ -113100,7 +113100,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-wpf-click",
    "host": "MacBook-Pro",
    "added": "2026-12-05T19:43:54Z",
-   "updated": "2026-12-16T17:44:25Z",
+   "updated": "2026-12-16T18:01:35Z",
    "note": "dispatch-fence Windows click requests; every click send path marks its boundary (Codex 4813218165 on #21900)",
    "built": [
     {
@@ -113133,7 +113133,7 @@
    ],
    "opened": "2026-12-05T20:26:11Z",
    "readied": "2026-12-05T20:26:38Z",
-   "advanced": "2026-12-16T17:44:25Z"
+   "advanced": "2026-12-16T18:01:35Z"
   },
   {
    "id": "win-takeover-held-release",
