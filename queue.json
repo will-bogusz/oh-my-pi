@@ -115788,7 +115788,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-16T23:19:57Z",
+  "checked": "2026-12-16T23:50:28Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115858,8 +115858,34 @@
     ]
    }
   },
-  "merged_through": "2026-12-15T11:01:35Z",
-  "unreleased": {},
+  "merged_through": "2026-12-16T23:23:41Z",
+  "unreleased": {
+   "21900": {
+    "title": "fix(natives): click WPF buttons behind other windows through their default action",
+    "merge_commit": "4170dc022a3e5de88d172b66711f515b995a3c2d",
+    "merged_at": "2026-12-16T23:22:17Z"
+   },
+   "23063": {
+    "title": "fix(natives): keep window annotations visible under the agent cursor on Windows",
+    "merge_commit": "5d93dfbea6f49fa511dee2c9fd338f17ae697689",
+    "merged_at": "2026-12-16T23:22:54Z"
+   },
+   "22965": {
+    "title": "fix(natives): keep X11 window annotations visible under the agent cursor",
+    "merge_commit": "d452c484169669151ff311d8726424fbd25fefc8",
+    "merged_at": "2026-12-16T23:23:12Z"
+   },
+   "22964": {
+    "title": "fix(natives): keep the agent cursor on the drag points sent to the desktop",
+    "merge_commit": "75583681bf2bee754685a3ec0221de1173ced908",
+    "merged_at": "2026-12-16T23:23:26Z"
+   },
+   "22967": {
+    "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags",
+    "merge_commit": "0141372b3a9400b9aef410900f29145080130e67",
+    "merged_at": "2026-12-16T23:23:41Z"
+   }
+  },
   "ready": [
    19513,
    19531,
@@ -115872,12 +115898,7 @@
    21675,
    21724,
    21881,
-   21900,
    21921,
-   22964,
-   22965,
-   22967,
-   23063,
    23064,
    23211
   ],
@@ -115905,10 +115926,40 @@
      }
     ]
    },
+   "21900": {
+    "title": "fix(natives): click WPF buttons behind other windows through their default action",
+    "merge_commit": "4170dc022a3e5de88d172b66711f515b995a3c2d",
+    "merged_at": "2026-12-16T23:22:17Z",
+    "findings": []
+   },
    "22950": {
     "title": "fix(agent): trim oversized tool results before OpenAI tool and effort updates",
     "merge_commit": "a8b83d30eddc1cb66fd62d19b026cb487cfb907b",
     "merged_at": "2026-12-15T11:01:35Z",
+    "findings": []
+   },
+   "22964": {
+    "title": "fix(natives): keep the agent cursor on the drag points sent to the desktop",
+    "merge_commit": "75583681bf2bee754685a3ec0221de1173ced908",
+    "merged_at": "2026-12-16T23:23:26Z",
+    "findings": []
+   },
+   "22965": {
+    "title": "fix(natives): keep X11 window annotations visible under the agent cursor",
+    "merge_commit": "d452c484169669151ff311d8726424fbd25fefc8",
+    "merged_at": "2026-12-16T23:23:12Z",
+    "findings": []
+   },
+   "22967": {
+    "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags",
+    "merge_commit": "0141372b3a9400b9aef410900f29145080130e67",
+    "merged_at": "2026-12-16T23:23:41Z",
+    "findings": []
+   },
+   "23063": {
+    "title": "fix(natives): keep window annotations visible under the agent cursor on Windows",
+    "merge_commit": "5d93dfbea6f49fa511dee2c9fd338f17ae697689",
+    "merged_at": "2026-12-16T23:22:54Z",
     "findings": []
    }
   },
@@ -116358,6 +116409,46 @@
     "number": 22950,
     "title": "fix(agent): trim oversized tool results before OpenAI tool and effort updates",
     "tag": "v19.7.0"
+   },
+   {
+    "at": "2026-12-16T23:50:28Z",
+    "kind": "merged",
+    "number": 21900,
+    "title": "fix(natives): click WPF buttons behind other windows through their default action",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-16T23:50:28Z",
+    "kind": "merged",
+    "number": 23063,
+    "title": "fix(natives): keep window annotations visible under the agent cursor on Windows",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-16T23:50:28Z",
+    "kind": "merged",
+    "number": 22965,
+    "title": "fix(natives): keep X11 window annotations visible under the agent cursor",
+    "merged_by": "H4vC",
+    "maintainer_commits": 2
+   },
+   {
+    "at": "2026-12-16T23:50:28Z",
+    "kind": "merged",
+    "number": 22964,
+    "title": "fix(natives): keep the agent cursor on the drag points sent to the desktop",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-16T23:50:28Z",
+    "kind": "merged",
+    "number": 22967,
+    "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags",
+    "merged_by": "H4vC",
+    "maintainer_commits": 2
    }
   ]
  },
@@ -121559,82 +121650,14 @@
   }
  },
  "plan": {
-  "at": "2026-12-16T23:19:58.577355Z",
+  "at": "2026-12-16T23:50:28.577388Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 1,
-   "left": 7
+   "used": 0,
+   "left": 8
   },
   "rows": [
-   {
-    "id": "win-wpf-click",
-    "label": "#21900",
-    "number": 21900,
-    "state": "open",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): click WPF buttons behind other windows through their default action",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-05T20:26:10Z"
-   },
-   {
-    "id": "cursor-canvas-occlusion",
-    "label": "#22965",
-    "number": 22965,
-    "state": "open",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): keep X11 window annotations visible under the agent cursor",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-15T07:18:09Z"
-   },
-   {
-    "id": "relay-contact-sync",
-    "label": "#22967",
-    "number": 22967,
-    "state": "open",
-    "area": "browser",
-    "priority": "P1",
-    "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags",
-    "action": "keep",
-    "reasons": [],
-    "note": "tests-over: Main, 2026-12-15: four extra lines keep the independent transport regression requested in review. The real Pointer needs a reversible DOM and animation clock to check contact, release and cancelled hover. The bridge test catches stripping zero before it reaches that pointer; reverting each fix fails its own test.",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-15T07:41:34Z"
-   },
-   {
-    "id": "cursor-win-annotation",
-    "label": "#23063",
-    "number": 23063,
-    "state": "open",
-    "area": "computer",
-    "priority": "P0",
-    "title": "fix(natives): keep window annotations visible under the agent cursor on Windows",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-15T21:15:25Z"
-   },
    {
     "id": "upload-stall-error-all-providers",
     "label": "#19513",
@@ -121704,23 +121727,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-06T00:44:27Z"
-   },
-   {
-    "id": "cursor-target-feedback",
-    "label": "#22964",
-    "number": 22964,
-    "state": "open",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): keep the agent cursor on the drag points sent to the desktop",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-15T07:13:02Z"
    },
    {
     "id": "codex-cache-evidence",
@@ -121928,15 +121934,15 @@
     "title": "fix(natives): keep the Windows agent cursor behind windows covering its target",
     "action": "wait",
     "reasons": [
-     "needs cursor-window-placement (queued), #23063 (open)"
+     "needs cursor-window-placement (queued)",
+     "its need cursor-window-placement conflicts with main in crates/natives/src/desktop/cursor/x11.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [],
     "needs": [
-     "cursor-window-placement",
-     "cursor-win-annotation"
+     "cursor-window-placement"
     ],
     "created": "2026-12-15T21:36:17Z"
    },
@@ -121950,7 +121956,8 @@
     "title": "fix(natives): keep the X11 agent cursor behind windows covering its target",
     "action": "wait",
     "reasons": [
-     "needs cursor-window-placement (queued)"
+     "needs cursor-window-placement (queued)",
+     "its need cursor-window-placement conflicts with main in crates/natives/src/desktop/cursor/x11.rs"
     ],
     "note": "",
     "over": [],
@@ -122060,7 +122067,6 @@
     "title": "fix(natives): keep the Mac agent cursor behind windows covering its target",
     "action": "wait",
     "reasons": [
-     "needs #22964 (open), #22965 (open)",
      "conflicts with #23064 in crates/natives/src/desktop/cursor/helper.m",
      "conflicts with main in crates/natives/src/desktop/cursor/x11.rs"
     ],
@@ -122070,10 +122076,7 @@
     "blocked_by": [
      "#23064"
     ],
-    "needs": [
-     "cursor-target-feedback",
-     "cursor-canvas-occlusion"
-    ],
+    "needs": [],
     "created": "2026-12-15T21:24:03Z"
    },
    {
@@ -122150,7 +122153,6 @@
     "title": "fix(browser): attach only the relay tabs omp opened or borrowed",
     "action": "wait",
     "reasons": [
-     "conflicts with #22967 in packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
@@ -122160,7 +122162,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22967",
      "#21661",
      "#21675",
      "#19633"
@@ -122179,7 +122180,6 @@
     "action": "wait",
     "reasons": [
      "needs r2/relay-own-only (queued)",
-     "conflicts with #22967 in packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
@@ -122190,7 +122190,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22967",
      "#21661",
      "#21675",
      "#19633"
@@ -122211,7 +122210,6 @@
     "action": "wait",
     "reasons": [
      "needs r2/relay-popup-owned (queued), r2/page-waiting (queued)",
-     "conflicts with #22967 in packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
@@ -122223,7 +122221,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22967",
      "#21661",
      "#21675",
      "#19633"
@@ -122244,7 +122241,6 @@
     "title": "fix(coding-agent,browser-relay): fail a browser call a print preview holds in an attached browser within seconds",
     "action": "wait",
     "reasons": [
-     "conflicts with #22967 in packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in packages/browser-relay/extension/background.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-detach.test.ts"
@@ -122253,7 +122249,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22967",
      "#21661",
      "#19633"
     ],
@@ -122270,7 +122265,6 @@
     "title": "fix(natives): expose Windows control state and stale-reference matches",
     "action": "wait",
     "reasons": [
-     "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
@@ -122278,7 +122272,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21900",
      "#19531"
     ],
     "needs": [],
@@ -122453,7 +122446,6 @@
     "reasons": [
      "held: Main for InputDiffFix, 2026-11-12: held; the fix round failed two Opus acceptance lines fixed beforehand (Finder steps 1.47x, Automator tokens 1.26x vs main); code branch stays local and unpushed; see note",
      "needs computer-ui-quiet (queued)",
-     "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
@@ -122462,7 +122454,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21900",
      "#19531"
     ],
     "needs": [
@@ -122481,7 +122472,6 @@
     "action": "wait",
     "reasons": [
      "needs computer-ui-quiet (queued)",
-     "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/pi-natives/src/desktop/backend.rs, docs/tools/computer.md, packages/natives/native/desktop-adapter.js"
@@ -122490,7 +122480,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21900",
      "#19531"
     ],
     "needs": [
@@ -122509,14 +122498,12 @@
     "action": "wait",
     "reasons": [
      "needs #23064 (open)",
-     "conflicts with #22965 in crates/natives/src/desktop/cursor/x11.rs"
+     "conflicts with main in crates/natives/src/desktop/cursor/x11.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#22965"
-    ],
+    "blocked_by": [],
     "needs": [
      "cursor-flush-art"
     ],
@@ -122687,7 +122674,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-12: proposal; opens only after entry A merges and Will has seen the body",
-     "conflicts with #21900 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
@@ -122695,7 +122681,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21900",
      "#19531"
     ],
     "needs": [],
@@ -122765,15 +122750,12 @@
     "action": "held",
     "reasons": [
      "held: LinuxUpstream2, 2026-11-20: delta review ReviewHyprList (gpt-6.2-sol) on 50e036edcd6 needs-changes, 3 must-fixes in new code (positional j/clients rows accepted; Hyprland::detect connects at backend startup and caches a failed probe; accept-queue test hits the FD limit); parked for Main/Will",
-     "conflicts with #22964 in crates/natives/src/desktop/mod.rs",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/mod.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#22964"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-11-20T18:38:26Z"
    },
@@ -122932,15 +122914,12 @@
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C via win-takeover-settle: needs the \"person input since the takeover started\" veto in its caret loops and a restack on the new restore code (cut C removed activity::check). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "needs win-takeover-settle (queued)",
-     "conflicts with #22964 in crates/natives/src/desktop/win32/input.rs",
      "its need win-takeover-settle conflicts with main in crates/natives/src/desktop/win32/activity.rs, crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/natives/native/index.d.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#22964"
-    ],
+    "blocked_by": [],
     "needs": [
      "win-takeover-settle"
     ],
@@ -122957,8 +122936,6 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C (f2d071a1915): needs new production code, since the cut removed what it used: it must carry the WM_NULL settle_activation fence and the interruptible bring_forward arrival loop itself, and a \"person input since the takeover started\" veto (on cut C alone only the polled last-input date, pointer moves veto too; activity::check() only with the listener + stop-on-press follow-up). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
-     "conflicts with #21900 in docs/tools/computer.md",
-     "conflicts with #22964 in crates/natives/src/desktop/win32/input.rs",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
@@ -122966,8 +122943,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21900",
-     "#22964",
      "#19531"
     ],
     "needs": [],
@@ -122983,8 +122958,6 @@
     "title": "fix(natives): set WPF text boxes, sliders and combo boxes behind other windows",
     "action": "wait",
     "reasons": [
-     "conflicts with #21900 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
-     "conflicts with #22964 in crates/natives/src/desktop/mod.rs",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
@@ -122992,8 +122965,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#21900",
-     "#22964",
      "#19531"
     ],
     "needs": [],
