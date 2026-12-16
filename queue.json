@@ -115707,13 +115707,13 @@
    "needs": [],
    "base": "88de534fc309697ad4d0680dfc03772aa9090451",
    "body": "bodies/codex-cache-evidence.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 23211,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-cache-evidence",
    "host": "MacBook-Pro",
    "added": "2026-12-16T22:02:42Z",
-   "updated": "2026-12-16T22:04:23Z",
+   "updated": "2026-12-16T22:07:46Z",
    "note": "",
    "built": [
     {
@@ -115776,7 +115776,8 @@
    ],
    "pair_reasons": {
     "19623": "Main, 2026-12-16: only generated RPC clients collide. Keep the Usage.cacheReadMissing field in content.ts and the account_switched event in events.ts; rerun bun run gen:rpc. Tested both definitions together and the generated-artifact check passed."
-   }
+   },
+   "opened": "2026-12-16T22:07:46Z"
   }
  ],
  "watch": {
