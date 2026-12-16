@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-16 17:14Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-16 17:44Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-16 16:42Z on goliath; groups below are from it, states from the manifest)
@@ -10,7 +10,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-16
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
-| factory-droid-1100-pin | feat(catalog): identify Factory Droid requests as droid 1.10.0 | factory-droid |  | 32d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-1100-pin) |
+| factory-droid-1100-pin | feat(catalog): identify Factory Droid requests as droid 1.10.0 | factory-droid |  | 33d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-1100-pin) |
 | devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog |  | 15d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 3d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
 
@@ -50,11 +50,11 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-16
 | encoded-prefix-count | fix(ai,agent,tui,coding-agent): count the system prompt and tools as the provider request encodes them | other |  | 43d | token-count-policy, wire-delta-count | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/encoded-prefix-count) |
 | act-look-prompt | docs(browser): teach acting and looking in one Eval cell without sleeps | browser | P2 | 35d | settle-reads ([#19633](https://github.com/can1357/oh-my-pi/pull/19633)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-act-look-prompt) |
 | observe-stable-ids | feat(browser): keep observe() ids stable across observations | browser | P2 | 35d | act-look-prompt | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-observe-stable-ids) |
-| factory-droid-1100-models | feat(catalog): add the Factory Droid models droid 1.10.0 serves | factory-droid |  | 32d | factory-droid-1100-pin | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-1100-models) |
-| cursor-window-placement | fix(natives): keep the Mac agent cursor behind windows covering its target | computer | P2 | 19h | cursor-target-feedback ([#22964](https://github.com/can1357/oh-my-pi/pull/22964)), cursor-canvas-occlusion ([#22965](https://github.com/can1357/oh-my-pi/pull/22965)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-window-placement) |
-| cursor-win-placement | fix(natives): keep the Windows agent cursor behind windows covering its target | computer | P1 | 19h | cursor-window-placement, cursor-win-annotation ([#23063](https://github.com/can1357/oh-my-pi/pull/23063)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-win-placement) |
-| cursor-agent-accent | feat(natives,coding-agent): colour the agent cursor's heel with the agent's theme colour | computer | P2 | 19h | cursor-flush-art ([#23064](https://github.com/can1357/oh-my-pi/pull/23064)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-agent-accent) |
-| cursor-x11-placement | fix(natives): keep the X11 agent cursor behind windows covering its target | computer | P1 | 19h | cursor-window-placement | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-x11-placement) |
+| factory-droid-1100-models | feat(catalog): add the Factory Droid models droid 1.10.0 serves | factory-droid |  | 33d | factory-droid-1100-pin | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-1100-models) |
+| cursor-window-placement | fix(natives): keep the Mac agent cursor behind windows covering its target | computer | P2 | 20h | cursor-target-feedback ([#22964](https://github.com/can1357/oh-my-pi/pull/22964)), cursor-canvas-occlusion ([#22965](https://github.com/can1357/oh-my-pi/pull/22965)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-window-placement) |
+| cursor-win-placement | fix(natives): keep the Windows agent cursor behind windows covering its target | computer | P1 | 20h | cursor-window-placement, cursor-win-annotation ([#23063](https://github.com/can1357/oh-my-pi/pull/23063)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-win-placement) |
+| cursor-agent-accent | feat(natives,coding-agent): colour the agent cursor's heel with the agent's theme colour | computer | P2 | 20h | cursor-flush-art ([#23064](https://github.com/can1357/oh-my-pi/pull/23064)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-agent-accent) |
+| cursor-x11-placement | fix(natives): keep the X11 agent cursor behind windows covering its target | computer | P1 | 20h | cursor-window-placement | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-x11-placement) |
 
 ## Held (20)
 
@@ -107,5 +107,5 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-16
 | [#22965](https://github.com/can1357/oh-my-pi/pull/22965) | cursor-canvas-occlusion | fix(natives): keep X11 window annotations visible under the agent cursor | computer | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-canvas-occlusion) |
 | [#22967](https://github.com/can1357/oh-my-pi/pull/22967) | relay-contact-sync | fix(browser-relay): keep the pointer on acknowledged presses and drags | browser | P1 | 1d | keep; tests-over: Main, 2026-12-15: four extra lines keep the independent transport regression requested in review. The real Pointer needs a reversible DOM and animation clock to check contact, release and cancelled hover. The bridge test catches stripping zero before it reaches that pointer; reverting each fix fails its own test. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-contact-sync) |
 | [#22964](https://github.com/can1357/oh-my-pi/pull/22964) | cursor-target-feedback | fix(natives): keep the agent cursor on the drag points sent to the desktop | computer | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-target-feedback) |
-| [#23064](https://github.com/can1357/oh-my-pi/pull/23064) | cursor-flush-art | feat(natives): give the agent cursor a white arrow with a cyan heel | computer | P2 | 19h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-flush-art) |
-| [#23063](https://github.com/can1357/oh-my-pi/pull/23063) | cursor-win-annotation | fix(natives): keep window annotations visible under the agent cursor on Windows | computer | P0 | 19h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-win-annotation) |
+| [#23064](https://github.com/can1357/oh-my-pi/pull/23064) | cursor-flush-art | feat(natives): give the agent cursor a white arrow with a cyan heel | computer | P2 | 20h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-flush-art) |
+| [#23063](https://github.com/can1357/oh-my-pi/pull/23063) | cursor-win-annotation | fix(natives): keep window annotations visible under the agent cursor on Windows | computer | P0 | 20h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-win-annotation) |
