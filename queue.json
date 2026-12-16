@@ -121554,14 +121554,65 @@
   }
  },
  "plan": {
-  "at": "2026-12-16T22:18:44.186040Z",
+  "at": "2026-12-16T22:49:23.714584Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 1,
-   "left": 7
+   "used": 2,
+   "left": 6
   },
   "rows": [
+   {
+    "id": "win-wpf-click",
+    "label": "#21900",
+    "number": 21900,
+    "state": "open",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): click WPF buttons behind other windows through their default action",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-05T20:26:10Z"
+   },
+   {
+    "id": "cursor-canvas-occlusion",
+    "label": "#22965",
+    "number": 22965,
+    "state": "open",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): keep X11 window annotations visible under the agent cursor",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-15T07:18:09Z"
+   },
+   {
+    "id": "relay-contact-sync",
+    "label": "#22967",
+    "number": 22967,
+    "state": "open",
+    "area": "browser",
+    "priority": "P1",
+    "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags",
+    "action": "keep",
+    "reasons": [],
+    "note": "tests-over: Main, 2026-12-15: four extra lines keep the independent transport regression requested in review. The real Pointer needs a reversible DOM and animation clock to check contact, release and cancelled hover. The bridge test catches stripping zero before it reaches that pointer; reverting each fix fails its own test.",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-15T07:41:34Z"
+   },
    {
     "id": "cursor-win-annotation",
     "label": "#23063",
@@ -121631,23 +121682,6 @@
     "created": "2026-12-05T18:19:08Z"
    },
    {
-    "id": "win-wpf-click",
-    "label": "#21900",
-    "number": 21900,
-    "state": "open",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): click WPF buttons behind other windows through their default action",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-05T20:26:10Z"
-   },
-   {
     "id": "subagent-list-reread",
     "label": "#21921",
     "number": 21921,
@@ -121682,40 +121716,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-15T07:13:02Z"
-   },
-   {
-    "id": "cursor-canvas-occlusion",
-    "label": "#22965",
-    "number": 22965,
-    "state": "open",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): keep X11 window annotations visible under the agent cursor",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-15T07:18:09Z"
-   },
-   {
-    "id": "relay-contact-sync",
-    "label": "#22967",
-    "number": 22967,
-    "state": "open",
-    "area": "browser",
-    "priority": "P1",
-    "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags",
-    "action": "keep",
-    "reasons": [],
-    "note": "tests-over: Main, 2026-12-15: four extra lines keep the independent transport regression requested in review. The real Pointer needs a reversible DOM and animation clock to check contact, release and cancelled hover. The bridge test catches stripping zero before it reaches that pointer; reverting each fix fails its own test.",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-15T07:41:34Z"
    },
    {
     "id": "codex-cache-evidence",
@@ -122056,7 +122056,8 @@
     "action": "wait",
     "reasons": [
      "needs #22964 (open), #22965 (open)",
-     "conflicts with #23064 in crates/natives/src/desktop/cursor/helper.m"
+     "conflicts with #23064 in crates/natives/src/desktop/cursor/helper.m",
+     "conflicts with main in crates/natives/src/desktop/cursor/x11.rs"
     ],
     "note": "",
     "over": [],
@@ -122760,15 +122761,13 @@
     "reasons": [
      "held: LinuxUpstream2, 2026-11-20: delta review ReviewHyprList (gpt-6.2-sol) on 50e036edcd6 needs-changes, 3 must-fixes in new code (positional j/clients rows accepted; Hyprland::detect connects at backend startup and caches a failed probe; accept-queue test hits the FD limit); parked for Main/Will",
      "conflicts with #22964 in crates/natives/src/desktop/mod.rs",
-     "conflicts with #22965 in crates/natives/src/desktop/linux/wayland/mod.rs",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/mod.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#22964",
-     "#22965"
+     "#22964"
     ],
     "needs": [],
     "created": "2026-11-20T18:38:26Z"
