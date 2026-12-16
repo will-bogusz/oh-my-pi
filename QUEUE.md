@@ -1,29 +1,30 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-16 22:04Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-16 22:05Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-16 22:02Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 3, conflict-held 20, stacked 13, held 20, parked 1, open PRs 18; merged 480, closed 54
+**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-16 22:04Z on MacBook-Pro; groups below are from it, states from the manifest)
+**Counts:** openable now 4, conflict-held 19, stacked 13, held 20, parked 1, open PRs 18; merged 480, closed 54
 
-## Openable now (3)
+## Openable now (4)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | factory-droid-1100-pin | feat(catalog): identify Factory Droid requests as droid 1.10.0 | factory-droid |  | 33d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-1100-pin) |
 | devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog |  | 16d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 3d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
+| codex-cache-evidence | fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit | coding-agent | P2 | 0h | open; accepted pair with #19623: Main, 2026-12-16: only generated RPC clients collide. Keep the Usage.cacheReadMissing field in content.ts and the account_switched event in events.ts; rerun bun run gen:rpc. Tested both definitions together and the generated-artifact check passed. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-cache-evidence) |
 
-## Conflict-held (20)
+## Conflict-held (19)
 
 | id | title | area | priority | age | blocked by | branch |
 |---|---|---|---|---|---|---|
 | r2/relay-own-only | fix(browser): attach only the relay tabs omp opened or borrowed | browser | P2 | 64d | [#22967](https://github.com/can1357/oh-my-pi/pull/22967), [#21661](https://github.com/can1357/oh-my-pi/pull/21661), [#21675](https://github.com/can1357/oh-my-pi/pull/21675), [#19633](https://github.com/can1357/oh-my-pi/pull/19633), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/r2/relay-own-only) |
 | factory-droid-web-search | feat(coding-agent): search the web through a Factory Droid login (web/factory) | web | P2 | 59d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-web-search) |
 | computer-ui-quiet | fix(computer): wait for the app to finish reacting before the next read or input | computer | P2 | 58d | [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-ui-quiet) |
-| compaction-trigger | feat(coding-agent): record what triggered each compaction | other |  | 56d | [#19623](https://github.com/can1357/oh-my-pi/pull/19623), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/compaction-trigger) |
+| compaction-trigger | feat(coding-agent): record what triggered each compaction | other |  | 56d | [#19623](https://github.com/can1357/oh-my-pi/pull/19623), codex-cache-evidence, main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/compaction-trigger) |
 | text-reader-usage-shift | fix(coding-agent): price a text-only fallback's archive text, not the failed request's frames, in the fit check | coding-agent |  | 46d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-reader-usage-shift) |
-| token-count-policy | feat(catalog,coding-agent): token-count framing policy in KDL | catalog |  | 43d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/token-count-policy) |
+| token-count-policy | feat(catalog,coding-agent): token-count framing policy in KDL | catalog |  | 43d | codex-cache-evidence, main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/token-count-policy) |
 | wire-delta-count | refactor(agent,ai): count the anchored delta from the reader's transformed wire messages | other |  | 43d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wire-delta-count) |
 | browser-action-outcome | feat(browser): print what each browser action did to the page | browser | P2 | 36d | [#21661](https://github.com/can1357/oh-my-pi/pull/21661), [#19633](https://github.com/can1357/oh-my-pi/pull/19633), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-action-outcome) |
 | computer-filter-types | fix(computer): say window and element filters take text when given a RegExp | computer | P2 | 35d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-filter-types) |
@@ -37,7 +38,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-16
 | win-wpf-set-background | fix(natives): set WPF text boxes, sliders and combo boxes behind other windows | computer |  | 26d | [#21900](https://github.com/can1357/oh-my-pi/pull/21900), [#22964](https://github.com/can1357/oh-my-pi/pull/22964), [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-set-background) |
 | secure-field-readback-mask | fix(natives): accept a macOS secure text field's own mask when setValue reads it back | computer |  | 12d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/secure-field-readback-mask) |
 | browser-doc-return-shapes | docs(coding-agent): say what browser screenshots and request(id) return | browser |  | 12d | [#21661](https://github.com/can1357/oh-my-pi/pull/21661), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-doc-return-shapes) |
-| codex-cache-evidence | fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit | coding-agent | P2 | 0h | [#19623](https://github.com/can1357/oh-my-pi/pull/19623) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-cache-evidence) |
 
 ## Stacked (13)
 
