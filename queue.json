@@ -115697,6 +115697,24 @@
    "added": "2026-12-15T21:38:54Z",
    "updated": "2026-12-15T21:38:59Z",
    "note": "XPlacement, 2026-12-15: exact target only. Separate popups cover their parent\u2019s cursor; missing or sandbox-mismatched X11 PIDs hide it, never fall back to display. Display actions remain topmost. Xvfb/Picom late restacks took up to 21 ms to settle in the probe, not a hard bound."
+  },
+  {
+   "id": "codex-cache-evidence",
+   "branch": "will/codex-cache-evidence",
+   "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
+   "area": "coding-agent",
+   "priority": "P2",
+   "needs": [],
+   "base": "88de534fc309697ad4d0680dfc03772aa9090451",
+   "body": "bodies/codex-cache-evidence.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-cache-evidence",
+   "host": "MacBook-Pro",
+   "added": "2026-12-16T22:02:42Z",
+   "updated": "2026-12-16T22:02:42Z",
+   "note": ""
   }
  ],
  "watch": {
