@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-16 23:20Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-16 23:25Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 1 of 8 ready events used in the hour before the last plan, 7 left (plan of 2026-12-16 23:19Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 3, conflict-held 19, stacked 13, held 20, parked 1, open PRs 19; merged 480, closed 54
+**Counts:** openable now 3, conflict-held 19, stacked 13, held 20, parked 1, open PRs 14; merged 485, closed 54
 
 ## Openable now (3)
 
@@ -87,7 +87,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-16
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 29d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (19)
+## Open PRs (14)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -102,11 +102,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-16
 | [#21661](https://github.com/can1357/oh-my-pi/pull/21661) | frame-url-substring | fix(coding-agent): find a browser frame by part of its URL | browser | P2 | 12d | rebase | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/frame-url-substring) |
 | [#21675](https://github.com/can1357/oh-my-pi/pull/21675) | text-selector-rendered | fix(coding-agent): match browser text/ selectors ignoring case and whitespace when the exact text matches nothing | browser | P2 | 12d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-rendered) |
 | [#21724](https://github.com/can1357/oh-my-pi/pull/21724) | hidden-control-names-label | fix(browser): name the label of a hidden checkbox or radio when its click times out | browser | P1 | 12d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/hidden-control-names-label) |
-| [#21900](https://github.com/can1357/oh-my-pi/pull/21900) | win-wpf-click | fix(natives): click WPF buttons behind other windows through their default action | computer | P1 | 11d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-click) |
 | [#21921](https://github.com/can1357/oh-my-pi/pull/21921) | subagent-list-reread | fix(coding-agent): stop re-reading the whole session file after each subagent finishes | other | P1 | 10d | rebase | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/subagent-list-reread) |
-| [#22965](https://github.com/can1357/oh-my-pi/pull/22965) | cursor-canvas-occlusion | fix(natives): keep X11 window annotations visible under the agent cursor | computer | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-canvas-occlusion) |
-| [#22967](https://github.com/can1357/oh-my-pi/pull/22967) | relay-contact-sync | fix(browser-relay): keep the pointer on acknowledged presses and drags | browser | P1 | 1d | keep; tests-over: Main, 2026-12-15: four extra lines keep the independent transport regression requested in review. The real Pointer needs a reversible DOM and animation clock to check contact, release and cancelled hover. The bridge test catches stripping zero before it reaches that pointer; reverting each fix fails its own test. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-contact-sync) |
-| [#22964](https://github.com/can1357/oh-my-pi/pull/22964) | cursor-target-feedback | fix(natives): keep the agent cursor on the drag points sent to the desktop | computer | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-target-feedback) |
 | [#23064](https://github.com/can1357/oh-my-pi/pull/23064) | cursor-flush-art | feat(natives): give the agent cursor a white arrow with a cyan heel | computer | P2 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-flush-art) |
-| [#23063](https://github.com/can1357/oh-my-pi/pull/23063) | cursor-win-annotation | fix(natives): keep window annotations visible under the agent cursor on Windows | computer | P0 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-win-annotation) |
 | [#23211](https://github.com/can1357/oh-my-pi/pull/23211) | codex-cache-evidence | fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit | coding-agent | P1 | 1h | keep; accepted pair with #19623: Main, 2026-12-16: only generated RPC clients collide. Keep the Usage.cacheReadMissing field in content.ts and the account_switched event in events.ts; rerun bun run gen:rpc. Tested both definitions together and the generated-artifact check passed. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-cache-evidence) |

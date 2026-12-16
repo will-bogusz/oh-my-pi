@@ -113094,13 +113094,13 @@
    "needs": [],
    "base": "2ae5030d624029db70fac3cafa5c45fb588b1b90",
    "body": "bodies/win-wpf-click.md",
-   "state": "open",
+   "state": "merged",
    "pr": 21900,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-wpf-click",
    "host": "MacBook-Pro",
    "added": "2026-12-05T19:43:54Z",
-   "updated": "2026-12-16T18:01:35Z",
+   "updated": "2026-12-16T23:25:23Z",
    "note": "dispatch-fence Windows click requests; every click send path marks its boundary (Codex 4813218165 on #21900)",
    "built": [
     {
@@ -113133,7 +113133,8 @@
    ],
    "opened": "2026-12-05T20:26:11Z",
    "readied": "2026-12-05T20:26:38Z",
-   "advanced": "2026-12-16T18:01:35Z"
+   "advanced": "2026-12-16T18:01:35Z",
+   "merged_by": "pr"
   },
   {
    "id": "win-takeover-held-release",
@@ -115275,13 +115276,13 @@
    "needs": [],
    "base": "3f8bb10314a384db288cd724e52bcb93b590217c",
    "body": "bodies/cursor-canvas-occlusion.md",
-   "state": "open",
+   "state": "merged",
    "pr": 22965,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-canvas-occlusion",
    "host": "MacBook-Pro",
    "added": "2026-12-15T06:12:20Z",
-   "updated": "2026-12-15T20:45:25Z",
+   "updated": "2026-12-16T23:25:23Z",
    "note": "",
    "built": [
     {
@@ -115353,7 +115354,8 @@
       ]
      }
     }
-   ]
+   ],
+   "merged_by": "pr"
   },
   {
    "id": "relay-contact-sync",
@@ -115364,13 +115366,13 @@
    "needs": [],
    "base": "3f8bb10314a384db288cd724e52bcb93b590217c",
    "body": "bodies/relay-contact-sync.md",
-   "state": "open",
+   "state": "merged",
    "pr": 22967,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/relay-contact-sync",
    "host": "MacBook-Pro",
    "added": "2026-12-15T06:30:48Z",
-   "updated": "2026-12-15T20:45:37Z",
+   "updated": "2026-12-16T23:25:23Z",
    "note": "",
    "advanced": "2026-12-15T20:45:37Z",
    "built": [
@@ -115416,7 +115418,8 @@
    "tests_over_override": {
     "reason": "Main, 2026-12-15: four extra lines keep the independent transport regression requested in review. The real Pointer needs a reversible DOM and animation clock to check contact, release and cancelled hover. The bridge test catches stripping zero before it reaches that pointer; reverting each fix fails its own test.",
     "at": "2026-12-15T07:59:49Z"
-   }
+   },
+   "merged_by": "pr"
   },
   {
    "id": "cursor-target-feedback",
@@ -115427,13 +115430,13 @@
    "needs": [],
    "base": "3f8bb10314a384db288cd724e52bcb93b590217c",
    "body": "bodies/cursor-target-feedback.md",
-   "state": "open",
+   "state": "merged",
    "pr": 22964,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-target-feedback",
    "host": "MacBook-Pro",
    "added": "2026-12-15T06:51:23Z",
-   "updated": "2026-12-15T20:45:05Z",
+   "updated": "2026-12-16T23:25:23Z",
    "note": "",
    "built": [
     {
@@ -115488,7 +115491,8 @@
      }
     }
    ],
-   "advanced": "2026-12-15T20:45:05Z"
+   "advanced": "2026-12-15T20:45:05Z",
+   "merged_by": "pr"
   },
   {
    "id": "cursor-flush-art",
@@ -115567,13 +115571,13 @@
    "needs": [],
    "base": "3f8bb10314a384db288cd724e52bcb93b590217c",
    "body": "bodies/cursor-win-annotation.md",
-   "state": "open",
+   "state": "merged",
    "pr": 23063,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-win-annotation",
    "host": "MacBook-Pro",
    "added": "2026-12-15T21:00:42Z",
-   "updated": "2026-12-15T21:15:54Z",
+   "updated": "2026-12-16T23:25:23Z",
    "note": "",
    "built": [
     {
@@ -115614,7 +115618,8 @@
     }
    ],
    "opened": "2026-12-15T21:15:26Z",
-   "readied": "2026-12-15T21:15:53Z"
+   "readied": "2026-12-15T21:15:53Z",
+   "merged_by": "pr"
   },
   {
    "id": "cursor-window-placement",
