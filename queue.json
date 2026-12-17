@@ -120908,6 +120908,11 @@
     "sha": "b32a6626df14f9f438e97e4e58334738897569c3",
     "at": "2026-12-17T20:43:20Z",
     "host": "goliath"
+   },
+   "windows": {
+    "sha": "b32a6626df14f9f438e97e4e58334738897569c3",
+    "at": "2026-12-17T20:44:01Z",
+    "host": "goliath"
    }
   },
   "8ef8caa412c2b89511da75bfca75a577e2d8ecec": {
