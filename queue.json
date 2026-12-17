@@ -115650,10 +115650,9 @@
    "area": "computer",
    "priority": "P1",
    "needs": [
-    "cursor-window-placement",
-    "cursor-win-annotation"
+    "cursor-window-placement"
    ],
-   "base": "d0fc0a55bfeb133cb8b847ee62f0b23cc52a5685",
+   "base": "b895147165a481900a924990f0b2e1927e755b6a",
    "body": "bodies/cursor-win-placement.md",
    "state": "queued",
    "pr": null,
@@ -115661,7 +115660,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-win-placement",
    "host": "MacBook-Pro",
    "added": "2026-12-15T21:36:17Z",
-   "updated": "2026-12-15T21:36:17Z",
+   "updated": "2026-12-17T20:29:06Z",
    "note": ""
   },
   {
