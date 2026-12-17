@@ -116502,13 +116502,6 @@
   ]
  },
  "rust_checks": {
-  "df367e6dd8788b594eb50f57bd6f7720e9516170": {
-   "linux": {
-    "sha": "905e43e26452b231517c5e8043a1b21a9da241a0",
-    "at": "2026-11-17T21:45:45Z",
-    "host": "goliath"
-   }
-  },
   "541f08ad47cbe529c431e845d9edc980360b9a04": {
    "macos": {
     "sha": "90d1820fb6c075c51314cf103e196f96502e502e",
@@ -120924,6 +120917,13 @@
     "sha": "cd4ceafa2ca812a18c78ee970e5bb64c813ea29a",
     "at": "2026-12-17T21:24:31Z",
     "host": "goliath"
+   }
+  },
+  "effa3e9e74063c5a7d6e774ff851377041a8164d": {
+   "macos": {
+    "sha": "f4a0de4cf1b2427813be001c8c05a309d7ce66bf",
+    "at": "2026-12-17T21:58:13Z",
+    "host": "MacBook-Pro"
    }
   }
  },
