@@ -115691,7 +115691,7 @@
    "needs": [
     "cursor-flush-art"
    ],
-   "base": "21cdfb8d597b7a4b1bd08917f60b8bcfcbaa209b",
+   "base": "b77b520f4dcd8d3a22126f95c312e58169b8e607",
    "body": "bodies/cursor-agent-accent.md",
    "state": "queued",
    "pr": null,
@@ -115699,7 +115699,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-agent-accent",
    "host": "MacBook-Pro",
    "added": "2026-12-15T21:38:09Z",
-   "updated": "2026-12-15T21:41:59Z",
+   "updated": "2026-12-17T20:45:13Z",
    "note": "Main, 2026-12-15: frame colour tested with Main and three subagents. On integration with cursor-window-placement, REFRESH and TINT need distinct opcodes and the same record width for every message. Preserve the placement clip before hotspot translation. In X11 include the display scope and default accent in the live test. Tested the combined Mac preview with REFRESH=3, TINT=4 and 44-byte records."
   },
   {
