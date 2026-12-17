@@ -115753,7 +115753,7 @@
    "needs": [
     "cursor-window-placement"
    ],
-   "base": "b895147165a481900a924990f0b2e1927e755b6a",
+   "base": "124d794431e6a04d0981988acceb1b976cdf7613",
    "body": "bodies/cursor-x11-placement.md",
    "state": "queued",
    "pr": null,
@@ -115761,7 +115761,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-x11-placement",
    "host": "MacBook-Pro",
    "added": "2026-12-15T21:38:54Z",
-   "updated": "2026-12-17T20:48:36Z",
+   "updated": "2026-12-17T22:34:55Z",
    "note": "XPlacement, 2026-12-15: exact target only. Separate popups cover their parent\u2019s cursor; missing or sandbox-mismatched X11 PIDs hide it, never fall back to display. Display actions remain topmost. Xvfb/Picom late restacks took up to 21 ms to settle in the probe, not a hard bound."
   },
   {
