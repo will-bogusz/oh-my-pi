@@ -116502,23 +116502,6 @@
   ]
  },
  "rust_checks": {
-  "c5eaea8495e7aa5a1f78ce9337b2b6d1e9f1fd3e": {
-   "macos": {
-    "sha": "eb91cc81e95dec723755801e1d3bb56d1181b32e",
-    "at": "2026-11-17T22:03:30Z",
-    "host": "MacBook-Pro"
-   },
-   "linux": {
-    "sha": "eb91cc81e95dec723755801e1d3bb56d1181b32e",
-    "at": "2026-11-17T22:05:02Z",
-    "host": "goliath"
-   },
-   "windows": {
-    "sha": "eb91cc81e95dec723755801e1d3bb56d1181b32e",
-    "at": "2026-11-17T22:06:31Z",
-    "host": "goliath"
-   }
-  },
   "57f3406653ae203dc30d55a255d6bd5c3e946474": {
    "macos": {
     "sha": "4523c71d4b109495ff02a52a4c210b8723591e94",
@@ -120921,6 +120904,11 @@
    "linux": {
     "sha": "f4a0de4cf1b2427813be001c8c05a309d7ce66bf",
     "at": "2026-12-17T22:04:23Z",
+    "host": "goliath"
+   },
+   "windows": {
+    "sha": "f4a0de4cf1b2427813be001c8c05a309d7ce66bf",
+    "at": "2026-12-17T22:06:38Z",
     "host": "goliath"
    }
   },
