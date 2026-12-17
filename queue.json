@@ -120993,8 +120993,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-17T22:27:37.837265Z",
-  "host": "goliath",
+  "at": "2026-12-17T22:35:00.261938Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 1,
@@ -121296,8 +121296,7 @@
     "title": "fix(natives): keep the Windows agent cursor behind windows covering its target",
     "action": "wait",
     "reasons": [
-     "needs #23298 (open)",
-     "conflicts with main in docs/tools/computer.md"
+     "needs #23298 (open)"
     ],
     "note": "",
     "over": [],
@@ -121318,8 +121317,7 @@
     "title": "fix(natives): keep the X11 agent cursor behind windows covering its target",
     "action": "wait",
     "reasons": [
-     "needs #23298 (open)",
-     "conflicts with main in crates/natives/src/desktop/presenter/mod.rs, docs/tools/computer.md"
+     "needs #23298 (open)"
     ],
     "note": "",
     "over": [],
@@ -122208,7 +122206,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
