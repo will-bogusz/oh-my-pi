@@ -196,7 +196,7 @@ impl Surface for Overlay {
 		let (anchor, bounds) = match scope {
 			Scope::Display => (None, None),
 			Scope::Hidden => return self.hide(),
-			Scope::Window { id, pid } => {
+			Scope::Window { id, pid, .. } => {
 				let Some((anchor, bounds)) = overlay::anchor(id, pid) else {
 					return self.hide();
 				};
@@ -362,7 +362,11 @@ mod tests {
 		target.show(&frame, Scope::Display, false).unwrap();
 		cursor.show(&frame, Scope::Display, false).unwrap();
 		let (window, hwnd) = (handle(&*target), handle(&*cursor));
-		let scope = Scope::Window { id: window.expose_provenance() as u64, pid: std::process::id() };
+		let scope = Scope::Window {
+			id:     window.expose_provenance() as u64,
+			pid:    std::process::id(),
+			origin: (0, 0),
+		};
 		// SAFETY: Both layered windows belong to this thread.
 		unsafe {
 			assert_ne!(GetWindowLongW(hwnd, GWL_EXSTYLE) as u32 & WS_EX_TOPMOST, 0);
