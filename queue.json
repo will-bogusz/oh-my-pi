@@ -115713,7 +115713,7 @@
    "needs": [
     "cursor-window-placement"
    ],
-   "base": "b895147165a481900a924990f0b2e1927e755b6a",
+   "base": "124d794431e6a04d0981988acceb1b976cdf7613",
    "body": "bodies/cursor-win-placement.md",
    "state": "queued",
    "pr": null,
@@ -115721,7 +115721,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-win-placement",
    "host": "MacBook-Pro",
    "added": "2026-12-15T21:36:17Z",
-   "updated": "2026-12-17T20:29:06Z",
+   "updated": "2026-12-17T22:34:51Z",
    "note": ""
   },
   {
