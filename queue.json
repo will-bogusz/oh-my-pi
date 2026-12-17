@@ -115810,10 +115810,14 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-17T19:39:44Z",
+  "checked": "2026-12-17T20:40:56Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
+   "cursor-window-placement": {
+    "since": "2026-12-17T20:40:56Z",
+    "title": "fix(natives): keep the Mac agent cursor behind windows covering its target"
+   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -116466,6 +116470,12 @@
     "number": 22967,
     "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags",
     "tag": "v19.7.1"
+   },
+   {
+    "at": "2026-12-17T20:40:56Z",
+    "kind": "openable",
+    "id": "cursor-window-placement",
+    "title": "fix(natives): keep the Mac agent cursor behind windows covering its target"
    }
   ]
  },
@@ -120907,8 +120917,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-17T20:35:53.807065Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-17T20:40:57.205441Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -122119,7 +122129,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
