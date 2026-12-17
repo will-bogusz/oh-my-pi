@@ -115626,7 +115626,7 @@
    "branch": "will/cursor-window-placement",
    "title": "fix(natives): keep the Mac agent cursor behind windows covering its target",
    "area": "computer",
-   "priority": "P2",
+   "priority": "P1",
    "needs": [],
    "base": "745aa29ba5db65fc6d744c539f344581a7f47d78",
    "body": "bodies/cursor-window-placement.md",
@@ -115636,7 +115636,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-window-placement",
    "host": "MacBook-Pro",
    "added": "2026-12-15T21:24:03Z",
-   "updated": "2026-12-17T20:54:40Z",
+   "updated": "2026-12-17T21:10:55Z",
    "note": "Main, 2026-12-17: #22964 and #22965 shipped. The Mac panel now clips independently of either arrow. Exact window only, temporary exposure up to 25 ms on a late insertion in ten trials. Keep refresh and tint distinct in the helper protocol when combining with the agent colours.",
    "advanced": "2026-12-17T20:35:49Z",
    "line_loss_overrides": [
