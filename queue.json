@@ -120934,8 +120934,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-17T20:40:57.205441Z",
-  "host": "goliath",
+  "at": "2026-12-17T20:49:08.028391Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -121239,8 +121239,7 @@
     "title": "fix(natives): keep the X11 agent cursor behind windows covering its target",
     "action": "wait",
     "reasons": [
-     "needs cursor-window-placement (queued)",
-     "conflicts with main in crates/natives/src/desktop/cursor/x11.rs"
+     "needs cursor-window-placement (queued)"
     ],
     "note": "",
     "over": [],
@@ -121782,8 +121781,7 @@
     "action": "wait",
     "reasons": [
      "needs #23064 (open)",
-     "conflicts with cursor-window-placement in crates/natives/src/desktop/cursor/darwin.rs, crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, crates/natives/src/desktop/cursor/x11.rs, docs/tools/computer.md",
-     "conflicts with main in crates/natives/src/desktop/cursor/x11.rs"
+     "conflicts with cursor-window-placement in crates/natives/src/desktop/cursor/darwin.rs, crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, crates/natives/src/desktop/cursor/x11.rs, docs/tools/computer.md"
     ],
     "note": "",
     "over": [],
@@ -122146,7 +122144,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
