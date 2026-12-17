@@ -115829,7 +115829,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-17T22:12:13Z",
+  "checked": "2026-12-17T22:27:37Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115847,6 +115847,13 @@
    }
   },
   "conflicts": {
+   "#19513": {
+    "since": "2026-12-17T22:27:37Z",
+    "title": "fix(ai,agent): say how far a request body uploaded when any provider's connection drops",
+    "files": [
+     "packages/ai/src/utils/transport-fetch.ts"
+    ]
+   },
    "#19700": {
     "since": "2026-12-02T13:40:44Z",
     "title": "feat(ai): reserve per usage limit in account policies",
@@ -115872,6 +115879,7 @@
     "since": "2026-12-09T07:57:50Z",
     "title": "feat(ai,coding-agent): let an account policy decide its own saved-reset spending",
     "files": [
+     "packages/ai/src/auth/resets.ts",
      "packages/coding-agent/src/cli/usage-cli.ts"
     ]
    },
@@ -115930,7 +115938,7 @@
       "path": "packages/coding-agent/src/tools/browser/tern/page-kit.ts",
       "end": 587,
       "url": "https://github.com/can1357/oh-my-pi/pull/18632#pullrequestreview-5833713075",
-      "addressed_by": null
+      "addressed_by": 18658
      },
      {
       "bot": "chatgpt-codex-connector",
@@ -115938,7 +115946,7 @@
       "path": "packages/coding-agent/src/tools/browser/query-handlers.ts",
       "end": 709,
       "url": "https://github.com/can1357/oh-my-pi/pull/18632#pullrequestreview-5833713075",
-      "addressed_by": null
+      "addressed_by": 18658
      }
     ]
    },
@@ -116499,6 +116507,15 @@
     "id": "cursor-window-placement",
     "title": "fix(natives): keep the Mac agent cursor behind windows covering its target",
     "why": "opened as #23298"
+   },
+   {
+    "at": "2026-12-17T22:27:37Z",
+    "kind": "conflict",
+    "label": "#19513",
+    "title": "fix(ai,agent): say how far a request body uploaded when any provider's connection drops",
+    "files": [
+     "packages/ai/src/utils/transport-fetch.ts"
+    ]
    }
   ]
  },
@@ -120956,7 +120973,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-17T22:12:13.803872Z",
+  "at": "2026-12-17T22:27:37.837265Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -120972,8 +120989,10 @@
     "area": "other",
     "priority": "P1",
     "title": "fix(ai,agent): say how far a request body uploaded when any provider's connection drops",
-    "action": "keep",
-    "reasons": [],
+    "action": "rebase",
+    "reasons": [
+     "conflicts with main in packages/ai/src/utils/transport-fetch.ts"
+    ],
     "note": "tests-over: Main, 2026-11-17: each test pins a distinct user-visible behaviour: upload progress named for bodies of 1 MiB or more (mid-body, after body, below threshold, Anthropic fetch fallback), resend semantics per redirect status (only the five real redirect codes resend; 300 returned), credentials dropped cross-origin, and redirected on the response and its clones; plus remote compaction retrying the new error",
     "over": [],
     "paired": [],
@@ -121195,7 +121214,7 @@
     "action": "requeue",
     "reasons": [
      "conflicts with #19623 in packages/ai/test/auth-storage-account-reclaim.test.ts",
-     "conflicts with main in packages/coding-agent/src/cli/usage-cli.ts"
+     "conflicts with main in packages/ai/src/auth/resets.ts, packages/coding-agent/src/cli/usage-cli.ts"
     ],
     "note": "accepted pair with #19700: Main, 2026-11-18: both add account-policy keys side by side in docs/auth-broker-gateway.md (table row), ai auth-broker/discover.ts (allowed keys) and cli/usage-cli.ts (diagnostics fields, base spread, policy-line prefix); the combined form keeps both: reservePctByLimit/scopedInsideReserve plus autoRedeem*, prefix with limit reserves then reclaim then auto-redeem",
     "over": [],
@@ -121901,7 +121920,8 @@
     "action": "held",
     "reasons": [
      "held: Main for Will, 2026-11-30: superseded by the client reserve PR; dollars cannot meter unpriced routes",
-     "conflicts with #21223 in docs/auth-broker-gateway.md, packages/ai/src/auth-gateway/clients.ts, packages/ai/src/auth-gateway/server.ts, packages/ai/test/auth-gateway-clients.test.ts"
+     "conflicts with #21223 in docs/auth-broker-gateway.md, packages/ai/src/auth-gateway/clients.ts, packages/ai/src/auth-gateway/server.ts, packages/ai/test/auth-gateway-clients.test.ts",
+     "conflicts with main in packages/ai/src/auth-gateway/server.ts"
     ],
     "note": "",
     "over": [],
