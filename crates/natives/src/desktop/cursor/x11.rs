@@ -276,7 +276,7 @@ impl Surface for Overlay {
 		let c = &self.conn;
 		let stack = match scope {
 			Scope::Display => ConfigureWindowAux::new().stack_mode(StackMode::ABOVE),
-			Scope::Window { id, pid } => {
+			Scope::Window { id, pid, .. } => {
 				let Some(stack) = self.stack(id, pid, x, y) else {
 					return self.hide();
 				};

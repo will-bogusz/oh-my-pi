@@ -349,6 +349,8 @@ impl Drop for RawCaptureGuard {
 	}
 }
 
+#[cfg(target_os = "linux")]
+pub(super) use platform::cursor_stack;
 #[cfg(target_os = "macos")]
 pub(super) use platform::{cursor_anchor, cursor_probe};
 

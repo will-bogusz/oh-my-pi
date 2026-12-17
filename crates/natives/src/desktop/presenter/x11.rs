@@ -739,7 +739,7 @@ mod tests {
 			.unwrap()
 			.check()
 			.unwrap();
-		let window = |pid| cursor::Scope::Window { id: client.into(), pid };
+		let window = |pid| cursor::Scope::Window { id: client.into(), pid, origin: (0, 0) };
 		let scope = window(std::process::id());
 		cursor.place(scope);
 		let tree = a.conn.query_tree(a.root).unwrap().reply().unwrap();
