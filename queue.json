@@ -115641,7 +115641,29 @@
    "added": "2026-12-15T21:24:03Z",
    "updated": "2026-12-17T20:23:16Z",
    "note": "Main, 2026-12-15: preserve the Mac panel clip before any hotspot translation when combining with the white-arrow style. Keep refresh and tint distinct on the 44-byte helper protocol when combining with agent colours. Native combined proof passed in a temporary checkout. Scope is exact target only; a late insertion took 8\u201342 ms to settle.",
-   "advanced": "2026-12-17T20:23:16Z"
+   "advanced": "2026-12-17T20:23:16Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-17T20:35:42Z",
+     "reason": "Main, 2026-12-17: panel frame now clips before either renderer paints, superseding NSRect clip and a setter in drawRect. Four edges, hotspot pixels, activation and target order checked with the actual Mac helper.",
+     "old": "3cd40e2dfd368962d312815f04464ab299e17ba9",
+     "new": "b895147165a481900a924990f0b2e1927e755b6a",
+     "dropped": {
+      "crates/natives/src/desktop/cursor/helper.m": [
+       "@property(nonatomic) NSRect clip;",
+       "\tif (!NSIsEmptyRect(self.clip)) NSRectClip(self.clip);",
+       "static void Position(CGRect sprite) {",
+       "\tNSPoint origin = NSMakePoint(sprite.origin.x, primary - CGRectGetMaxY(sprite));",
+       "\tif (!NSEqualPoints(panel.frame.origin, origin)) [panel setFrameOrigin:origin];",
+       "\tCGRect clip = CGRectOffset(CGRectIntersection(bounds, sprite), -sprite.origin.x, -sprite.origin.y);",
+       "\tif (!CGRectEqualToRect(view.clip, clip)) { view.clip = clip; view.needsDisplay = YES; }",
+       "\tBOOL placed = ClearToAnchor(above, n, sprite, &reorder);",
+       "\t\tPosition(sprite);",
+       "\t\tif (!NSIsEmptyRect(view.clip)) { view.clip = NSZeroRect; view.needsDisplay = YES; }"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "cursor-win-placement",
