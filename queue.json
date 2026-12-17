@@ -115636,7 +115636,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-window-placement",
    "host": "MacBook-Pro",
    "added": "2026-12-15T21:24:03Z",
-   "updated": "2026-12-17T22:32:54Z",
+   "updated": "2026-12-17T22:33:57Z",
    "note": "Main, 2026-12-17: #22964 and #22965 shipped. The Mac panel now clips independently of either arrow. Exact window only, temporary exposure up to 25 ms on a late insertion in ten trials. Keep refresh and tint distinct in the helper protocol when combining with the agent colours.",
    "advanced": "2026-12-17T22:32:54Z",
    "line_loss_overrides": [
@@ -115684,20 +115684,20 @@
    "built": [
     {
      "with": "#19531",
-     "code": "2f6da25a865f85a795900ece4d7d62fbc0e7297c",
+     "code": "07cddbe414e773b3f39e4a0f83eaac672d99cc78",
      "with_code": "478f10ee178e43d3db3e23fd100bd959f6cfd56c",
-     "tip": "cd4ceafa2ca812a18c78ee970e5bb64c813ea29a",
+     "tip": "124d794431e6a04d0981988acceb1b976cdf7613",
      "with_tip": "dba111eb72938eaa6aa68a1539f7bb7cd7df5d14",
-     "at": "2026-12-17T21:44:02Z",
+     "at": "2026-12-17T22:33:53Z",
      "host": "MacBook-Pro"
     },
     {
      "with": "#23064",
-     "code": "2f6da25a865f85a795900ece4d7d62fbc0e7297c",
+     "code": "07cddbe414e773b3f39e4a0f83eaac672d99cc78",
      "with_code": "c3b7a6bd09d707f013d0b7768e31a75b5e213503",
-     "tip": "cd4ceafa2ca812a18c78ee970e5bb64c813ea29a",
+     "tip": "124d794431e6a04d0981988acceb1b976cdf7613",
      "with_tip": "b77b520f4dcd8d3a22126f95c312e58169b8e607",
-     "at": "2026-12-17T21:44:06Z",
+     "at": "2026-12-17T22:33:57Z",
      "host": "MacBook-Pro"
     }
    ],
