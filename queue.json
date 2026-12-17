@@ -115501,7 +115501,7 @@
    "area": "computer",
    "priority": "P2",
    "needs": [],
-   "base": "3f8bb10314a384db288cd724e52bcb93b590217c",
+   "base": "745aa29ba5db65fc6d744c539f344581a7f47d78",
    "body": "bodies/cursor-flush-art.md",
    "state": "open",
    "pr": 23064,
@@ -115509,7 +115509,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-flush-art",
    "host": "MacBook-Pro",
    "added": "2026-12-15T20:58:52Z",
-   "updated": "2026-12-15T21:43:26Z",
+   "updated": "2026-12-17T20:22:35Z",
    "note": "",
    "built": [
     {
@@ -115560,7 +115560,7 @@
    ],
    "opened": "2026-12-15T21:17:11Z",
    "readied": "2026-12-15T21:17:35Z",
-   "advanced": "2026-12-15T21:39:42Z"
+   "advanced": "2026-12-17T20:22:35Z"
   },
   {
    "id": "cursor-win-annotation",
