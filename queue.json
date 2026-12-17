@@ -120907,8 +120907,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-17T20:10:45.519506Z",
-  "host": "goliath",
+  "at": "2026-12-17T20:35:53.807065Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -121191,8 +121191,7 @@
     "title": "fix(natives): keep the Windows agent cursor behind windows covering its target",
     "action": "wait",
     "reasons": [
-     "needs cursor-window-placement (queued)",
-     "its need cursor-window-placement conflicts with main in crates/natives/src/desktop/cursor/x11.rs"
+     "needs cursor-window-placement (queued)"
     ],
     "note": "",
     "over": [],
@@ -121214,7 +121213,7 @@
     "action": "wait",
     "reasons": [
      "needs cursor-window-placement (queued)",
-     "its need cursor-window-placement conflicts with main in crates/natives/src/desktop/cursor/x11.rs"
+     "conflicts with main in crates/natives/src/desktop/cursor/x11.rs"
     ],
     "note": "",
     "over": [],
@@ -121322,17 +121321,12 @@
     "area": "computer",
     "priority": "P2",
     "title": "fix(natives): keep the Mac agent cursor behind windows covering its target",
-    "action": "wait",
-    "reasons": [
-     "conflicts with #23064 in crates/natives/src/desktop/cursor/helper.m",
-     "conflicts with main in crates/natives/src/desktop/cursor/x11.rs"
-    ],
+    "action": "open",
+    "reasons": [],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#23064"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-12-15T21:24:03Z"
    },
@@ -121523,13 +121517,15 @@
     "action": "wait",
     "reasons": [
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with cursor-window-placement in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531"
+     "#19531",
+     "cursor-window-placement"
     ],
     "needs": [],
     "created": "2026-11-11T10:16:04Z"
@@ -121704,6 +121700,7 @@
      "held: Main for InputDiffFix, 2026-11-12: held; the fix round failed two Opus acceptance lines fixed beforehand (Finder steps 1.47x, Automator tokens 1.26x vs main); code branch stays local and unpushed; see note",
      "needs computer-ui-quiet (queued)",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
+     "conflicts with cursor-window-placement in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -121711,7 +121708,8 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531"
+     "#19531",
+     "cursor-window-placement"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -121730,6 +121728,7 @@
     "reasons": [
      "needs computer-ui-quiet (queued)",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with cursor-window-placement in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/pi-natives/src/desktop/backend.rs, docs/tools/computer.md, packages/natives/native/desktop-adapter.js"
     ],
@@ -121737,7 +121736,8 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531"
+     "#19531",
+     "cursor-window-placement"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -121755,12 +121755,15 @@
     "action": "wait",
     "reasons": [
      "needs #23064 (open)",
+     "conflicts with cursor-window-placement in crates/natives/src/desktop/cursor/darwin.rs, crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, crates/natives/src/desktop/cursor/x11.rs, docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/cursor/x11.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "cursor-window-placement"
+    ],
     "needs": [
      "cursor-flush-art"
     ],
@@ -121932,13 +121935,15 @@
     "reasons": [
      "held: Main, 2026-11-12: proposal; opens only after entry A merges and Will has seen the body",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with cursor-window-placement in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531"
+     "#19531",
+     "cursor-window-placement"
     ],
     "needs": [],
     "created": "2026-11-12T04:40:13Z"
@@ -122007,12 +122012,15 @@
     "action": "held",
     "reasons": [
      "held: LinuxUpstream2, 2026-11-20: delta review ReviewHyprList (gpt-6.2-sol) on 50e036edcd6 needs-changes, 3 must-fixes in new code (positional j/clients rows accepted; Hyprland::detect connects at backend startup and caches a failed probe; accept-queue test hits the FD limit); parked for Main/Will",
+     "conflicts with cursor-window-placement in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/mod.rs",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/mod.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "cursor-window-placement"
+    ],
     "needs": [],
     "created": "2026-11-20T18:38:26Z"
    },
@@ -122111,7 +122119,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
@@ -122194,13 +122202,15 @@
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C (f2d071a1915): needs new production code, since the cut removed what it used: it must carry the WM_NULL settle_activation fence and the interruptible bring_forward arrival loop itself, and a \"person input since the takeover started\" veto (on cut C alone only the polled last-input date, pointer moves veto too; activity::check() only with the listener + stop-on-press follow-up). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with cursor-window-placement in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531"
+     "#19531",
+     "cursor-window-placement"
     ],
     "needs": [],
     "created": "2026-11-20T13:55:57Z"
@@ -122216,13 +122226,15 @@
     "action": "wait",
     "reasons": [
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with cursor-window-placement in crates/natives/src/desktop/mod.rs, docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531"
+     "#19531",
+     "cursor-window-placement"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"
