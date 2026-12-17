@@ -115788,7 +115788,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-17T11:01:34Z",
+  "checked": "2026-12-17T11:32:31Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115904,12 +115904,6 @@
     "title": "fix(natives): click WPF buttons behind other windows through their default action",
     "merge_commit": "4170dc022a3e5de88d172b66711f515b995a3c2d",
     "merged_at": "2026-12-16T23:22:17Z",
-    "findings": []
-   },
-   "22950": {
-    "title": "fix(agent): trim oversized tool results before OpenAI tool and effort updates",
-    "merge_commit": "a8b83d30eddc1cb66fd62d19b026cb487cfb907b",
-    "merged_at": "2026-12-15T11:01:35Z",
     "findings": []
    },
    "22964": {
