@@ -115628,7 +115628,7 @@
    "area": "computer",
    "priority": "P1",
    "needs": [],
-   "base": "745aa29ba5db65fc6d744c539f344581a7f47d78",
+   "base": "5ce928e04655d6f912bb479c0a612fe44bcd773a",
    "body": "bodies/cursor-window-placement.md",
    "state": "open",
    "pr": 23298,
@@ -115636,9 +115636,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-window-placement",
    "host": "MacBook-Pro",
    "added": "2026-12-15T21:24:03Z",
-   "updated": "2026-12-17T21:44:07Z",
+   "updated": "2026-12-17T22:32:54Z",
    "note": "Main, 2026-12-17: #22964 and #22965 shipped. The Mac panel now clips independently of either arrow. Exact window only, temporary exposure up to 25 ms on a late insertion in ten trials. Keep refresh and tint distinct in the helper protocol when combining with the agent colours.",
-   "advanced": "2026-12-17T21:43:56Z",
+   "advanced": "2026-12-17T22:32:54Z",
    "line_loss_overrides": [
     {
      "at": "2026-12-17T20:35:42Z",
