@@ -115659,6 +115659,26 @@
        "\t\tif (!NSIsEmptyRect(view.clip)) { view.clip = NSZeroRect; view.needsDisplay = YES; }"
       ]
      }
+    },
+    {
+     "at": "2026-12-17T22:32:48Z",
+     "reason": "Replace the bare-target fallback with explicit local-target and unknown-placement cases. F_GETLK now only runs for unknown placement. Verified with a second local window and a separate process.",
+     "old": "cd4ceafa2ca812a18c78ee970e5bb64c813ea29a",
+     "new": "124d794431e6a04d0981988acceb1b976cdf7613",
+     "dropped": {
+      "crates/natives/src/desktop/cursor/helper.m": [
+       "\tif (!r.target || !r.anchor) return NO;",
+       "\tif (r.anchor != r.target) {",
+       "\t\t// A presenter in another process can outlive its input run. On",
+       "\t\t// Darwin F_GETLK sees its flock without taking a competing lock."
+      ],
+      "crates/natives/src/desktop/presenter/darwin.rs": [
+       "\t\t_ => id,",
+       "\t\t*PLACEMENT.lock() = a",
+       "\t\t\t.window",
+       "\t\t\t.map(|_| Placement { target: window, owner: pid, panel: 0 });"
+      ]
+     }
     }
    ],
    "built": [
