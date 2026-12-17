@@ -115631,7 +115631,7 @@
     "cursor-target-feedback",
     "cursor-canvas-occlusion"
    ],
-   "base": "b5d54f71abdeb0473dc3141ecbc180b361798184",
+   "base": "745aa29ba5db65fc6d744c539f344581a7f47d78",
    "body": "bodies/cursor-window-placement.md",
    "state": "queued",
    "pr": null,
@@ -115639,8 +115639,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-window-placement",
    "host": "MacBook-Pro",
    "added": "2026-12-15T21:24:03Z",
-   "updated": "2026-12-15T21:36:53Z",
-   "note": "Main, 2026-12-15: preserve the Mac panel clip before any hotspot translation when combining with the white-arrow style. Keep refresh and tint distinct on the 44-byte helper protocol when combining with agent colours. Native combined proof passed in a temporary checkout. Scope is exact target only; a late insertion took 8\u201342 ms to settle."
+   "updated": "2026-12-17T20:23:16Z",
+   "note": "Main, 2026-12-15: preserve the Mac panel clip before any hotspot translation when combining with the white-arrow style. Keep refresh and tint distinct on the 44-byte helper protocol when combining with agent colours. Native combined proof passed in a temporary checkout. Scope is exact target only; a late insertion took 8\u201342 ms to settle.",
+   "advanced": "2026-12-17T20:23:16Z"
   },
   {
    "id": "cursor-win-placement",
