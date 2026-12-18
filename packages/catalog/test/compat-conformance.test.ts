@@ -70,6 +70,7 @@ function collectReferencedProviders(): Map<string, string> {
 		behavior.excludeDiscoveryModes,
 		behavior.excludeModels,
 		behavior.planRequirements,
+		behavior.planCapacities,
 		behavior.retryResetTimezones,
 		behavior.pricingPeers,
 	];

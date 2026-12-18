@@ -141,6 +141,21 @@ behavior {
 			glob="gpt-6.2-sol*" glob="*/gpt-6.2-sol*" glob="gpt-6.3-astra*" glob="*/gpt-6.3-astra*"
 	}
 
+	// Included subscription usage per plan and usage limit, as a multiple of the
+	// provider's base plan, for pooling accounts on different plans in usage
+	// views. Anthropic publishes Max as 5x Pro per five hours and per week, and
+	// the former Max 20x (now Ultra; the profile's tier id is unchanged) as 10x
+	// Pro per week. Ultra's five-hour limit applies only to unverified accounts
+	// and, like the model-scoped weekly caps, has no published multiple, so it
+	// stays unlisted and its pool stays an equal mean
+	// (https://support.claude.com/en/articles/11049741 and
+	// https://support.claude.com/en/articles/17728952, 2026-12-18).
+	plan-capacity provider="anthropic" plan="Pro" limit="anthropic:5h" multiple=1
+	plan-capacity provider="anthropic" plan="Max 5x" limit="anthropic:5h" multiple=5
+	plan-capacity provider="anthropic" plan="Pro" limit="anthropic:7d" multiple=1
+	plan-capacity provider="anthropic" plan="Max 5x" limit="anthropic:7d" multiple=5
+	plan-capacity provider="anthropic" plan="Max 20x" limit="anthropic:7d" multiple=10
+
 	// Z.AI and Zhipu emit timezone-naive account-reset wall clocks in Beijing
 	// time. Custom provider IDs pointing at the Coding Plan endpoint inherit it.
 	retry-reset-timezone provider="zai" offset="+08:00"

@@ -116,6 +116,8 @@ import {
 	formatLimitTitle,
 	formatModelShares,
 	isCriticalAllowance,
+	type PooledUsage,
+	poolUsage,
 	shownWindowLabel,
 	summarizeUsageResetCredits,
 	usageUnavailable,
@@ -2710,14 +2712,9 @@ function resolveAggregateStatus(limits: UsageLimit[]): AggregateDisplayStatus {
 	return "exhausted";
 }
 
-function formatAggregateAmount(limits: UsageLimit[]): string {
-	const fractions = limits
-		.map(limit => resolveUsedFraction(limit))
-		.filter((value): value is number => value !== undefined);
-	if (fractions.length === limits.length && fractions.length > 0) {
-		const sum = fractions.reduce((total, value) => total + value, 0);
-		const avgRemaining = Math.max(0, ((limits.length - sum) / limits.length) * 100);
-		return `${formatNumber(avgRemaining)}% free`;
+function formatAggregateAmount(limits: UsageLimit[], pool: PooledUsage | undefined): string {
+	if (pool && limits.every(limit => resolveUsedFraction(limit) !== undefined)) {
+		return `${formatNumber(Math.max(0, ((pool.capacity - pool.used) / pool.capacity) * 100))}% free`;
 	}
 
 	const amounts = limits
@@ -3045,7 +3042,7 @@ export function renderUsageReports(
 				group,
 				sortedLimits,
 				sortedReports,
-				amountText: formatAggregateAmount(sortedLimits),
+				amountText: formatAggregateAmount(sortedLimits, poolUsage(entries)),
 			};
 		});
 

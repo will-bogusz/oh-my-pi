@@ -5,7 +5,9 @@ import {
 	type UsageReport,
 	type UsageResetCreditDetail,
 	type UsageResetCredits,
+	usageSubscriptionPlan,
 } from "@oh-my-pi/pi-ai";
+import { planCapacityFor } from "@oh-my-pi/pi-catalog/compat/behavior";
 import { sanitizeDisplayLine } from "../extensibility/inventory/display-text";
 import { previewLine, TRUNCATE_LENGTHS } from "../utils/render-utils";
 
@@ -248,6 +250,53 @@ export function bindExhaustedUsageWindows(reports: UsageReport[]): UsageReport[]
 		bound?.push(limits ? { ...report, limits } : report);
 	}
 	return bound ?? reports;
+}
+
+/** One account's copy of a quota: its limit and the report that carries the account's plan. */
+export interface AccountLimit {
+	report: Pick<UsageReport, "provider" | "metadata">;
+	limit: UsageLimit;
+}
+
+/** How much of one quota is used across accounts, out of how much, both in the unit {@link poolUsage} picks. */
+export interface PooledUsage {
+	used: number;
+	capacity: number;
+}
+
+/**
+ * One quota pooled over accounts. Accounts on different plans count by the
+ * usage each plan includes, in multiples of the provider's base plan, when the
+ * catalog lists it for every one of them: a spent small plan beside a fresh
+ * large one reads mostly free. Otherwise every account counts as one. Limits
+ * without a used fraction are left out; undefined when none has one.
+ */
+export function poolUsage(accounts: readonly AccountLimit[]): PooledUsage | undefined {
+	let count = 0;
+	let used = 0;
+	let rated = 0;
+	let ratedUsed = 0;
+	let ratedCapacity = 0;
+	let smallest = Number.POSITIVE_INFINITY;
+	let largest = 0;
+	for (const { report, limit } of accounts) {
+		const fraction = resolveUsedFraction(limit);
+		if (fraction === undefined) continue;
+		count++;
+		used += fraction;
+		const plan = usageSubscriptionPlan(report);
+		const multiple = plan === undefined ? undefined : planCapacityFor(report.provider, plan, limit.id);
+		if (multiple === undefined) continue;
+		rated++;
+		ratedUsed += multiple * fraction;
+		ratedCapacity += multiple;
+		smallest = Math.min(smallest, multiple);
+		largest = Math.max(largest, multiple);
+	}
+	if (count === 0) return undefined;
+	return rated === count && smallest < largest
+		? { used: ratedUsed, capacity: ratedCapacity }
+		: { used, capacity: count };
 }
 
 /** Collapse routing-specific copies of a shared quota for user-facing usage views. */

@@ -14,9 +14,11 @@ import type { UnavailableUsageAccount } from "../../../modes/view-model/overlays
 import { providerDisplayName } from "@oh-my-pi/pi-catalog/compat/auth";
 import { formatRemainingOnlyTotal, isUsedOnlyAbsoluteAmount } from "../../../slash-commands/helpers/usage-amounts";
 import {
+	type AccountLimit,
 	bindExhaustedUsageWindows,
 	collapseSharedUsageReports,
 	formatLimitTitle,
+	poolUsage,
 	summarizeUsageResetCredits,
 	type UsageResetSummary,
 } from "../../../session/usage-display";
@@ -36,14 +38,14 @@ export type LimitStatus = UsageLimit["status"];
 
 // ─── Provider cards ──────────────────────────────────────────────────────────
 
-/** One quota bucket of a provider: the mean across its accounts. */
+/** One quota bucket of a provider, pooled across its accounts. */
 export interface QuotaRow {
 	readonly label: string;
 	/** Account-level pooled allowance, never averaged across credentials. */
 	readonly allowance?: UsageLimit;
 	/** Short window tag (`5h`, `7d`, `mo`), kept only when sibling rows share the label. */
 	readonly windowTag?: string;
-	/** Mean used fraction (0..1, above 1 = overage); undefined when no account reports one. */
+	/** Pooled used fraction (0..1, above 1 = overage); undefined when no account reports one. */
 	readonly fraction: number | undefined;
 	readonly status: LimitStatus;
 	/** Countdown of the fullest account's reset, when in the future. */
@@ -171,7 +173,7 @@ function resetCreditsOf(reports: readonly UsageReport[], nowMs: number): ResetCr
 }
 
 /**
- * One card per provider: limits grouped into buckets (mean fraction across
+ * One card per provider: limits grouped into buckets (pooled fraction across
  * accounts, the fullest account's reset), declared order with the fullest
  * buckets leading; cards ordered fullest first, then by name.
  */
@@ -191,26 +193,27 @@ export function buildProviderCards(
 	const cards: { card: ProviderCard; fullest: number }[] = [];
 	for (const [provider, providerReports] of byProvider) {
 		const missing = unavailable.filter(account => account.provider === provider).map(account => account.label);
-		const buckets = new Map<string, { label: string; limits: UsageLimit[] }>();
+		const buckets = new Map<string, { label: string; accounts: AccountLimit[] }>();
 		for (const [index, report] of providerReports.entries()) {
 			for (const limit of report.limits) {
 				const label = formatLimitTitle(limit);
 				if (provider === "google-ai-ultra") {
 					buckets.set(String(index), {
 						label: `${label} · ${accountIdentity(report, index)}`,
-						limits: [limit],
+						accounts: [{ report, limit }],
 					});
 					continue;
 				}
 				const key = bucketKey(label, limit);
 				let bucket = buckets.get(key);
-				if (!bucket) buckets.set(key, (bucket = { label, limits: [] }));
-				bucket.limits.push(limit);
+				if (!bucket) buckets.set(key, (bucket = { label, accounts: [] }));
+				bucket.accounts.push({ report, limit });
 			}
 		}
-		const declared = [...buckets.values()].map(({ label, limits }) => {
-			const fractions = limits.map(resolveUsedFraction).filter((value): value is number => value !== undefined);
-			const fraction = fractions.length > 0 ? fractions.reduce((a, b) => a + b, 0) / fractions.length : undefined;
+		const declared = [...buckets.values()].map(({ label, accounts }) => {
+			const limits = accounts.map(account => account.limit);
+			const pool = poolUsage(accounts);
+			const fraction = pool && pool.used / pool.capacity;
 			let fullest = limits[0]!;
 			for (const limit of limits) {
 				if ((resolveUsedFraction(limit) ?? -1) > (resolveUsedFraction(fullest) ?? -1)) fullest = limit;

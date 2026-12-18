@@ -364,6 +364,7 @@ behavior {
     exclude-discovery-modes "embedding" "moderation" provider="litellm"
     exclude-models provider="nanogpt" substring="embed" substring="tts"
     plan-requirement provider="openai-codex" { tier "pro" substring="-spark" }
+    plan-capacity provider="anthropic" plan="Max 5x" limit="anthropic:7d" multiple=5
     retry-reset-timezone provider="zhipu-coding-plan" base-url="https://open.bigmodel.cn/api/coding/paas/v4" offset="+08:00"
     pricing-peer provider="xai-oauth" peers="xai" {
         alias "grok-4.20-multi-agent-0309" peer-id="grok-4.20-multi-agent-beta-latest"
@@ -376,6 +377,8 @@ behavior {
 ```
 
 `retry-reset-timezone` matches the provider ID first; `base-url` also applies its offset to custom IDs using the same upstream endpoint. An explicit timezone in the response overrides either assumption.
+
+`plan-capacity` states how much usage a subscription plan includes on one usage limit, as a positive integer multiple of the provider's base plan. `plan=` is the plan label the provider's usage report carries and `limit=` the usage limit id, both matched exactly. Usage views weight accounts by it when pooling one quota across accounts; a plan or limit with no row has no published multiple, and its pool stays an equal mean.
 
 `exclude-discovery-modes` takes one or more exact, case-sensitive upstream mode strings plus `provider=`; discovery mappers preserve missing, malformed, and unknown modes unless the provider policy explicitly lists them. Matcher properties on `route` / `exclude-models` / `tier` nodes are `exact=` / `prefix=` / `substring=` / `glob=`, repeatable. `strip-prefix=#true` on a prefix route strips the matched prefix off the wire id. Values are copied verbatim from the TS constants they replaced; runtime accessors live in `src/compat/behavior.ts`.
 

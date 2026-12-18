@@ -328,6 +328,16 @@ export interface CompiledPlanRequirement {
 	tiers: { tier: string; match: CompiledMatchList }[];
 }
 
+/** Included usage of one subscription plan on one usage limit, as a multiple of the provider's base plan. */
+export interface CompiledPlanCapacity {
+	provider: string;
+	/** Plan label as the provider's usage report names it. */
+	plan: string;
+	/** Usage limit id the multiple applies to. */
+	limit: string;
+	multiple: number;
+}
+
 /** Cross-provider pricing-peer aliases for one provider. */
 export interface CompiledPricingPeer {
 	provider: string;
@@ -360,6 +370,7 @@ export interface CompiledBehavior {
 	excludeDiscoveryModes: CompiledExcludeDiscoveryModes[];
 	excludeModels: CompiledExcludeModels[];
 	planRequirements: CompiledPlanRequirement[];
+	planCapacities: CompiledPlanCapacity[];
 	pricingPeers: CompiledPricingPeer[];
 	retryResetTimezones: CompiledRetryResetTimezone[];
 	retiredProviders: string[];

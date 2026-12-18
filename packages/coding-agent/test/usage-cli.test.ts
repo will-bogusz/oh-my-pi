@@ -11,6 +11,7 @@ import {
 } from "@oh-my-pi/pi-ai";
 import { AuthBrokerClient, RemoteAuthCredentialStore, startAuthBroker } from "@oh-my-pi/pi-ai/auth-broker";
 import { OAUTH_ORG_POLICY_BLOCK_SCOPE } from "@oh-my-pi/pi-ai/auth-storage";
+import { claudeProfilePlan } from "@oh-my-pi/pi-ai/usage/claude";
 import { closeModelCache } from "@oh-my-pi/pi-catalog/model-cache";
 import { __resetDirsFromEnvForTests, logger, setAgentDir, TempDir, withFileLock } from "@oh-my-pi/pi-utils";
 import {
@@ -235,6 +236,16 @@ describe("computeProviderWindowStats", () => {
 			makeLimit("copilot:premium", used, { provider: "github-copilot", tier, durationMs: 30 * DAY }),
 		]);
 	const codex = (...limits: UsageLimit[]) => [makeReport("openai-codex", "codex@example.test", limits)];
+	/** A Claude account labelled as its profile's organization type and rate-limit tier would be, with its week `weeklyUsed` spent. */
+	const claude = (type: string, tier: string, weeklyUsed: number) =>
+		makeReport(
+			"anthropic",
+			{
+				email: `${tier}@example.test`,
+				subscriptionPlan: claudeProfilePlan({ organization: { organization_type: type, rate_limit_tier: tier } }),
+			},
+			[makeLimit("anthropic:7d", weeklyUsed, { window: "7d", shared: true })],
+		);
 
 	it("counts a model's 100% share as part of one partly used monthly allowance", () => {
 		const provider = "google-ai-ultra";
@@ -305,6 +316,28 @@ describe("computeProviderWindowStats", () => {
 			"does not split one window by subscription plan",
 			[copilot("individual", 0.3), copilot("business", 0.5)],
 			[["30d", undefined, 2, expect.closeTo(0.8), expect.closeTo(1.2)]],
+		],
+		[
+			// Max 20x includes ten times Pro's weekly usage: the pool is (0.95 + 10 × 0.15) / 11 used.
+			"counts accounts on different plans by the usage each plan includes",
+			[claude("claude_pro", "default_claude_ai", 0.95), claude("claude_max", "default_claude_max_20x", 0.15)],
+			[["7d", undefined, 2, expect.closeTo(0.445), expect.closeTo(1.555)]],
+			["7d → 0.45/2 accounts used (1.55× quota left)"],
+		],
+		[
+			// A Team premium seat has no published size, so no account in its pool is weighted.
+			"counts accounts equally when one plan's included usage is unknown",
+			[claude("claude_team", "default_claude_max_5x", 0.95), claude("claude_max", "default_claude_max_20x", 0.15)],
+			[["7d", undefined, 2, expect.closeTo(1.1), expect.closeTo(0.9)]],
+		],
+		[
+			// 0.001 + 0.001 + 0.213 sums just under 0.215; averaging and scaling back would print 0.22.
+			"sums equal accounts without rounding the total up",
+			[0.001, 0.001, 0.213].map((used, index) =>
+				makeReport("openai-codex", `codex${index}@example.test`, [codexLimit("7d", used)]),
+			),
+			[["7d", "chat", 3, expect.closeTo(0.215), expect.closeTo(2.785)]],
+			["7d (Chat) → 0.21/3"],
 		],
 		[
 			"reports Spark-only capacity instead of dropping the meter",

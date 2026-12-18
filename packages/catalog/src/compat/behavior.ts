@@ -2,7 +2,7 @@
  * Typed accessors over the compiled runtime-behavior vocabulary
  * (`rules/runtime/behavior.kdl`): provider/model heuristics that run before
  * or outside exact bundled-model lookup — responses routing, API routing,
- * quota tiers, plan requirements, model limits, roster and discovery-mode
+ * quota tiers, plan requirements and capacities, model limits, roster and discovery-mode
  * exclusions, hosted defaults, pricing peers, and per-role default models.
  */
 import { globMatch } from "./cascade";
@@ -178,6 +178,16 @@ export function planRequirementFor(provider: string, model: string): string | un
 		if (matchesList(tier.match, model, lower)) return tier.tier;
 	}
 	return undefined;
+}
+
+/**
+ * A subscription plan's included usage on one usage limit, as a multiple of
+ * the provider's base plan. Undefined when the vendor publishes none for that
+ * plan and limit.
+ */
+export function planCapacityFor(provider: string, plan: string, limit: string): number | undefined {
+	return behavior.planCapacities.find(rule => rule.provider === provider && rule.plan === plan && rule.limit === limit)
+		?.multiple;
 }
 
 /** Cross-provider pricing-peer resolution for one provider model id. */

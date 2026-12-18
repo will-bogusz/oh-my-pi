@@ -4,7 +4,7 @@
  * Ports the o2 runtime-behavior grammar (openai-responses-heuristic,
  * model-operations, cursor-effort, cursor-model-parameter, quota-tiers,
  * hosted-default) and adds the pi-only nodes: api-routes, model-limits,
- * exclude-discovery-modes, exclude-models, plan-requirement, pricing-peer,
+ * exclude-discovery-modes, exclude-models, plan-requirement, plan-capacity, pricing-peer,
  * retry-reset-timezone, spotlight-models, and role-defaults.
  * Every node kind is optional; per-node shapes are strict.
  */
@@ -329,6 +329,7 @@ export function compileBehavior(source: { file: string; text: string } | undefin
 		retiredProviders: [],
 		referenceIsolatedProviders: [],
 		planRequirements: [],
+		planCapacities: [],
 		retryResetTimezones: [],
 		pricingPeers: [],
 		roleDefaults: {},
@@ -423,6 +424,28 @@ export function compileBehavior(source: { file: string; text: string } | undefin
 			case "plan-requirement":
 				behavior.planRequirements.push(parsePlanRequirement(node));
 				break;
+			case "plan-capacity": {
+				ensureLeaf(node, ["provider", "plan", "limit", "multiple"]);
+				const provider = requiredProp(node, "provider");
+				const plan = requiredProp(node, "plan");
+				const limit = requiredProp(node, "limit");
+				const multiple = propInt(node, "multiple");
+				if (
+					!provider ||
+					!plan ||
+					!limit ||
+					multiple === undefined ||
+					multiple <= 0 ||
+					node.args.length > 0 ||
+					behavior.planCapacities.some(
+						rule => rule.provider === provider && rule.plan === plan && rule.limit === limit,
+					)
+				) {
+					malformed(node);
+				}
+				behavior.planCapacities.push({ provider, plan, limit, multiple });
+				break;
+			}
 			case "retry-reset-timezone":
 				behavior.retryResetTimezones.push(parseRetryResetTimezone(node));
 				break;

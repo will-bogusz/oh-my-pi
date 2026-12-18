@@ -47,11 +47,13 @@ import {
 	withResetFence,
 } from "../session/reset-fence";
 import {
+	type AccountLimit,
 	collapseSharedUsageReports,
 	formatAllowance,
 	formatLimitTitle,
 	formatModelShares,
 	isCriticalAllowance,
+	poolUsage,
 	shownWindowLabel,
 	summarizeUsageResetCredits,
 	usageUnavailable,
@@ -500,7 +502,10 @@ export interface ProviderWindowStat {
 	meter?: string;
 	/** Accounts reporting a limit in this window. */
 	accounts: number;
-	/** Sum of each account's binding used fraction - accounts' worth of quota burned. */
+	/**
+	 * Accounts' worth of quota burned: the sum of each account's binding used fraction. Among
+	 * accounts on different plans of known size, one account's worth is the pool's average account.
+	 */
 	usedAccounts: number;
 	/** Accounts' worth of quota still available across reporting accounts. */
 	remainingAccounts: number;
@@ -533,9 +538,9 @@ function meterForLimit(report: UsageReport, limit: UsageLimit): string | undefin
  * Codex chat versus Spark, which can share a window duration.
  */
 export function computeProviderWindowStats(reports: UsageReport[]): ProviderWindowStat[] {
-	const buckets = new Map<string, { window: string; durationMs?: number; meter?: string; fractions: number[] }>();
+	const buckets = new Map<string, { window: string; durationMs?: number; meter?: string; accounts: AccountLimit[] }>();
 	for (const report of reports) {
-		const accountMax = new Map<string, number>();
+		const accountMax = new Map<string, { fraction: number; limit: UsageLimit }>();
 		for (const limit of report.limits) {
 			const fraction = resolveUsedFraction(limit);
 			if (fraction === undefined) continue;
@@ -545,16 +550,16 @@ export function computeProviderWindowStats(reports: UsageReport[]): ProviderWind
 			const meter = meterForLimit(report, limit);
 			const key = meter === undefined ? windowKey : `m:${meter}\0${windowKey}`;
 			const previous = accountMax.get(key);
-			if (previous === undefined || fraction > previous) accountMax.set(key, fraction);
+			if (previous === undefined || fraction > previous.fraction) accountMax.set(key, { fraction, limit });
 			if (!buckets.has(key)) {
 				const window =
 					durationMs !== undefined
 						? formatDuration(durationMs)
 						: (limit.window?.label ?? limit.scope.windowId ?? limit.label);
-				buckets.set(key, { window, durationMs, meter, fractions: [] });
+				buckets.set(key, { window, durationMs, meter, accounts: [] });
 			}
 		}
-		for (const [key, fraction] of accountMax) buckets.get(key)!.fractions.push(fraction);
+		for (const [key, { limit }] of accountMax) buckets.get(key)!.accounts.push({ report, limit });
 	}
 	return [...buckets.values()]
 		.sort((a, b) => {
@@ -562,14 +567,16 @@ export function computeProviderWindowStats(reports: UsageReport[]): ProviderWind
 			return duration !== 0 ? duration : (a.meter ?? "").localeCompare(b.meter ?? "");
 		})
 		.map(bucket => {
-			const usedAccounts = bucket.fractions.reduce((sum, fraction) => sum + fraction, 0);
+			const accounts = bucket.accounts.length;
+			const pool = poolUsage(bucket.accounts)!;
+			const usedAccounts = pool.used * (accounts / pool.capacity);
 			return {
 				window: bucket.window,
 				durationMs: bucket.durationMs,
 				...(bucket.meter === undefined ? {} : { meter: bucket.meter }),
-				accounts: bucket.fractions.length,
+				accounts,
 				usedAccounts,
-				remainingAccounts: Math.max(0, bucket.fractions.length - usedAccounts),
+				remainingAccounts: Math.max(0, accounts - usedAccounts),
 			};
 		});
 }

@@ -605,7 +605,7 @@ function Overview(props: { readonly model: UsageDashboardModel }): JSXNode {
 					<text
 						role="omp.usage.section.meta"
 						spans={dim(meta.join(" · "))}
-						title="Each quota shows the mean across a provider's accounts; it resets with the fullest one"
+						title="Each quota pools a provider's accounts, by plan size when known; it resets with the fullest one"
 					/>
 				)}
 			</SectionHead>
