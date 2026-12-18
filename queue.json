@@ -115916,8 +115916,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/usage-plan-weights",
    "host": "MacBook-Pro",
    "added": "2026-12-18T23:53:05Z",
-   "updated": "2026-12-18T23:53:05Z",
-   "note": ""
+   "updated": "2026-12-18T23:53:14Z",
+   "note": "",
+   "hold": "Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts"
   }
  ],
  "watch": {
