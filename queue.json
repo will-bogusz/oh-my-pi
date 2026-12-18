@@ -115922,10 +115922,18 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-18T23:23:20Z",
+  "checked": "2026-12-18T23:53:51Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
+   "snapcompact-async-results": {
+    "since": "2026-12-18T23:53:51Z",
+    "title": "fix(coding-agent): preserve background job results in SnapCompact archives"
+   },
+   "stencil-image-budget": {
+    "since": "2026-12-18T23:53:51Z",
+    "title": "fix(catalog): use measured image budgets for omp pass models"
+   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -116042,18 +116050,6 @@
       "addressed_by": 18658
      }
     ]
-   },
-   "22964": {
-    "title": "fix(natives): keep the agent cursor on the drag points sent to the desktop",
-    "merge_commit": "75583681bf2bee754685a3ec0221de1173ced908",
-    "merged_at": "2026-12-16T23:23:26Z",
-    "findings": []
-   },
-   "22967": {
-    "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags",
-    "merge_commit": "0141372b3a9400b9aef410900f29145080130e67",
-    "merged_at": "2026-12-16T23:23:41Z",
-    "findings": []
    }
   },
   "events": [
@@ -116472,6 +116468,18 @@
     "files": [
      "packages/ai/src/utils/transport-fetch.ts"
     ]
+   },
+   {
+    "at": "2026-12-18T23:53:51Z",
+    "kind": "openable",
+    "id": "snapcompact-async-results",
+    "title": "fix(coding-agent): preserve background job results in SnapCompact archives"
+   },
+   {
+    "at": "2026-12-18T23:53:51Z",
+    "kind": "openable",
+    "id": "stencil-image-budget",
+    "title": "fix(catalog): use measured image budgets for omp pass models"
    }
   ]
  },
@@ -120929,8 +120937,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-18T23:52:26.852099Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-18T23:53:51.994336Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -121528,6 +121536,25 @@
     ],
     "needs": [],
     "created": "2026-11-11T07:04:56Z"
+   },
+   {
+    "id": "usage-plan-weights",
+    "label": "usage-plan-weights",
+    "number": null,
+    "state": "queued",
+    "area": "catalog",
+    "priority": "P2",
+    "title": "fix(coding-agent,catalog): count pooled usage by each account's plan size",
+    "action": "held",
+    "reasons": [
+     "held: Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-18T23:53:05Z"
    },
    {
     "id": "win-ax-states",
@@ -122159,7 +122186,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
@@ -122368,8 +122395,10 @@
     "area": "usage",
     "priority": null,
     "title": "feat(ai,coding-agent): show Codex purchased credits in usage",
-    "action": "open",
-    "reasons": [],
+    "action": "wait",
+    "reasons": [
+     "conflicts with main in (branch missing on the fork)"
+    ],
     "note": "",
     "over": [],
     "paired": [],
@@ -122414,15 +122443,12 @@
     "action": "held",
     "reasons": [
      "held: Will, 2026-10-22: parked; reopens only when Will asks",
-     "conflicts with codex-credit-visibility in packages/coding-agent/src/modes/controllers/command-controller.ts",
      "conflicts with main in docs/provider-quirks.md, packages/ai/test/devin-router.test.ts, packages/coding-agent/src/modes/controllers/command-controller.ts, packages/coding-agent/src/modes/rpc/wire/state.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "codex-credit-visibility"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
    },
