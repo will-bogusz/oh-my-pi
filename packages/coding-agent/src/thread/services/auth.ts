@@ -30,6 +30,7 @@ import {
 	AuthBrokerError,
 	AuthBrokerStreamUnsupportedError,
 	ConfigurationError,
+	CreditSpendDeniedError,
 	LoginCancelledError,
 	MissingApiKeyError,
 	OAuthError,
@@ -446,6 +447,11 @@ function registerAuthErrors(): void {
 	registerRpcError("MissingApiKeyError", message => new MissingApiKeyError(undefined, message));
 	registerRpcError("OAuthRefreshUnavailableError", message => {
 		const error = new OAuthRefreshUnavailableError("", undefined);
+		error.message = message;
+		return error;
+	});
+	registerRpcError("CreditSpendDeniedError", message => {
+		const error = new CreditSpendDeniedError("", []);
 		error.message = message;
 		return error;
 	});

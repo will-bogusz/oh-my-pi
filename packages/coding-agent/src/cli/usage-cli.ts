@@ -9,6 +9,7 @@
  */
 import {
 	ANTHROPIC_OAUTH_GRANT_TTL_MS,
+	type AccountOverage,
 	type AuthAccountPolicy,
 	type AuthStorage,
 	type DisabledCredentialSummary,
@@ -731,6 +732,9 @@ export type UsagePolicyDiagnostics = {
 	reservePct: number;
 	reserveSource: "global" | "override";
 	reclaimAbovePct?: number;
+	/** Credit spending once included usage is spent, when the account policy sets it. */
+	overage?: AccountOverage;
+	creditFloor?: number;
 	/** Ids of exhausted limits outside the shared pool (a model-scoped weekly row); they gate only their own requests. */
 	scopedExhausted?: string[];
 } & (
@@ -775,6 +779,8 @@ function computePolicyDiagnostics(
 		reservePct,
 		reserveSource: configuredReservePct === undefined ? "global" : "override",
 		...(policy?.reclaimAbovePct === undefined ? {} : { reclaimAbovePct: policy.reclaimAbovePct }),
+		...(policy?.overage === undefined ? {} : { overage: policy.overage }),
+		...(policy?.creditFloor === undefined ? {} : { creditFloor: policy.creditFloor }),
 		...(scopedExhausted.length === 0 ? {} : { scopedExhausted }),
 	} as const;
 	if (usedFractions.length === 0) return { ...base, state: exhausted ? "exhausted" : "unknown" };
@@ -795,7 +801,9 @@ function computePolicyDiagnostics(
 
 function formatPolicyLine(policy: UsagePolicyDiagnostics, limits?: UsageLimit[]): string {
 	const reclaimLabel = policy.reclaimAbovePct === undefined ? "" : ` · reclaim above ${policy.reclaimAbovePct}%`;
-	const prefix = `policy: priority ${policy.priority} · reserve ${policy.reservePct}% (${policy.reserveSource})${reclaimLabel}`;
+	const overageLabel = policy.overage === undefined ? "" : ` · credits ${policy.overage}`;
+	const floorLabel = policy.creditFloor === undefined ? "" : ` · credit floor ${policy.creditFloor}`;
+	const prefix = `policy: priority ${policy.priority} · reserve ${policy.reservePct}% (${policy.reserveSource})${reclaimLabel}${overageLabel}${floorLabel}`;
 	const scopedLabel = (limits ?? [])
 		.filter(limit => policy.scopedExhausted?.includes(limit.id))
 		.map(limit => ` · ${limitTitle(limit)} exhausted`)

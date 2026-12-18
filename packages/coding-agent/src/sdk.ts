@@ -2857,9 +2857,18 @@ async function createAgentSessionScoped(options: CreateAgentSessionOptions): Pro
 	let toolRepoContext = initialActiveRepoContext;
 
 	let agent: Agent;
-	const effectiveGetApiKey =
-		options.getApiKey ?? (requestModel => modelRegistry.resolver(requestModel, agent.sessionId));
 	let session!: AgentSession;
+	// Only the session's own requests may ask before spending purchased credits; probes and
+	// side calls resolve without asking, so an `overage: "ask"` account is withheld from them.
+	const effectiveGetApiKey =
+		options.getApiKey ??
+		(requestModel =>
+			modelRegistry.resolver(requestModel.provider, {
+				sessionId: agent.sessionId,
+				baseUrl: requestModel.baseUrl,
+				modelId: requestModel.id,
+				approveCreditSpend: session?.creditSpendApprover(),
+			}));
 	let hasSession = false;
 	let hasRegistered = false;
 	const restrictToolNames = options.restrictToolNames === true;

@@ -65,6 +65,7 @@ import type {
 	AudioContent,
 	CodexCompactionContext,
 	Context,
+	CreditSpendRequest,
 	ImageContent,
 	Judge,
 	Message,
@@ -1694,6 +1695,8 @@ export class AgentSession implements SettingsScope, AgentViewSession {
 	/** Newest usage reports, cached by fetchUsageReports. */
 	#usageReports: UsageReport[] | undefined;
 	#usageFallbackConfirmer: UsageFallbackConfirmer | undefined;
+	/** Answers to `overage: "ask"` credit prompts by provider account; an approval holds for the session. */
+	#creditSpendAnswers = new Map<string, Promise<boolean>>();
 	#usagePreflightAbortControllers = new Set<AbortController>();
 	/** Custom and MCP prompt commands still running; abort() cancels them. */
 	#commandAbortControllers = new Set<AbortController>();
@@ -12193,7 +12196,11 @@ export class AgentSession implements SettingsScope, AgentViewSession {
 
 			// Validate API key; a provider without one walks the retry fallback chain first.
 			const apiKey = await logger.time("prompt:apiKey", () => this.#modelRegistry.getApiKey(model, this.sessionId));
-			if (!apiKey && !(await this.#recovery.applyMissingCredentialFallback(setupAbort.signal))) {
+			if (
+				!apiKey &&
+				!(await this.#recovery.applyMissingCredentialFallback(setupAbort.signal)) &&
+				!(await this.#approveCreditSpendForPrompt(model, setupAbort.signal))
+			) {
 				if (setupAbort.signal.aborted) return false;
 				throw new PromptPreflightError(
 					`No API key found for ${model.provider}.\n\n` +
@@ -15384,6 +15391,7 @@ export class AgentSession implements SettingsScope, AgentViewSession {
 			this.#planReferenceSent = false;
 			this.#planReferencePath = "local://PLAN.md";
 			this.#planReferenceApproved = false;
+			this.#creditSpendAnswers.clear();
 			this.#advisors.resetSessionState();
 			advisorRecordersDetached = false;
 			this.#reconnectToAgent(disconnectGeneration);
@@ -17777,7 +17785,10 @@ export class AgentSession implements SettingsScope, AgentViewSession {
 			// results would otherwise land in the resumed transcript. Cancelled after the cwd and
 			// model checks, so a rejected switch keeps them, and before hooks hear of the switch,
 			// so jobs they start belong to the resumed session. Deliveries are held until now.
-			if (switchingToDifferentSession) this.#cancelOwnAsyncJobs();
+			if (switchingToDifferentSession) {
+				this.#cancelOwnAsyncJobs();
+				this.#creditSpendAnswers.clear();
+			}
 			this.#maintenance.cancelSpeculation();
 			this.#maintenance.resetColdCompactionState();
 
@@ -19149,6 +19160,69 @@ export class AgentSession implements SettingsScope, AgentViewSession {
 		]);
 		return [...codex, ...claude, ...stencil];
 	}
+	/**
+	 * How this session's requests ask whether an `overage: "ask"` account may spend purchased
+	 * credits, or undefined when the host cannot prompt a human. Concurrent requests share one
+	 * prompt; an approval holds for the rest of the session, while a decline lets the next
+	 * request ask again.
+	 */
+	creditSpendApprover(): ((request: CreditSpendRequest) => Promise<boolean>) | undefined {
+		const runner = this.#extensionRunner;
+		if (!runner?.hasUI() || !this.#interactivePrompts) return undefined;
+		return request => {
+			const key = `${request.provider}\0${request.account}`;
+			const pending = this.#creditSpendAnswers.get(key);
+			if (pending) return pending;
+			const answer = this.#askCreditSpend(runner, request);
+			this.#creditSpendAnswers.set(key, answer);
+			void answer.then(approved => {
+				if (!approved) this.#creditSpendAnswers.delete(key);
+			});
+			return answer;
+		};
+	}
+
+	/**
+	 * With no key and no fallback model left, the model's provider may still have accounts its
+	 * credit policy withheld from the probe: ask about them now. True once one may serve; a
+	 * denial fails the prompt with its reasons.
+	 */
+	async #approveCreditSpendForPrompt(model: Model, signal: AbortSignal): Promise<boolean> {
+		try {
+			const resolved = await this.#modelRegistry.getApiKeyWithCredentialForProvider(model.provider, this.sessionId, {
+				baseUrl: model.baseUrl,
+				modelId: model.id,
+				signal,
+				approveCreditSpend: this.creditSpendApprover(),
+			});
+			return resolved !== undefined;
+		} catch (error) {
+			if (error instanceof AIError.CreditSpendDeniedError && !signal.aborted) {
+				throw new PromptPreflightError(error.message);
+			}
+			return false;
+		}
+	}
+
+	async #askCreditSpend(runner: ExtensionRunner, request: CreditSpendRequest): Promise<boolean> {
+		const balance = request.balance === null ? "balance not reported" : `${request.balance} credits left`;
+		const reset =
+			request.includedResetsAt === undefined
+				? ""
+				: ` Included usage resets in ${formatDuration(Math.max(0, request.includedResetsAt - Date.now()))}.`;
+		const question = `Spend purchased ${request.provider} credits on ${request.account}?\nIts included usage is spent (${balance}).${reset}`;
+		try {
+			const choice = await runner.getUIContext().select(question, [
+				{ label: "Don't spend credits", description: "Nothing is sent; this request fails." },
+				{ label: "Spend credits", description: "Use credits for this account until the session ends." },
+			]);
+			return choice === "Spend credits";
+		} catch (error) {
+			logger.warn("Credit spend prompt failed", { error: String(error) });
+			return false;
+		}
+	}
+
 	/**
 	 * Ask before spending resets whose governing window is unset and return the
 	 * confirmed actions. The answer is saved to every governing window key still

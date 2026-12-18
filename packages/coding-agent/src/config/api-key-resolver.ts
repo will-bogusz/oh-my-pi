@@ -18,6 +18,8 @@ export interface ApiKeyResolverOptions {
 	baseUrl?: string;
 	/** Provider model id forwarded to model-scoped usage ranking/backoff. */
 	modelId?: string;
+	/** Asks before an `overage: "ask"` account spends purchased credits; forwarded to every resolve and retry. */
+	approveCreditSpend?: AuthApiKeyOptions["approveCreditSpend"];
 }
 
 /**
@@ -58,7 +60,7 @@ export function createApiKeyResolver(
 	provider: string,
 	options: ApiKeyResolverOptions = {},
 ): ApiKeyResolver {
-	const { sessionId, baseUrl, modelId } = options;
+	const { sessionId, baseUrl, modelId, approveCreditSpend } = options;
 	// One resolver serves many requests, and they fail out of order, so the
 	// token a 401 rejected is looked up from the bearer that request sent.
 	const provenance = createOAuthProvenance();
@@ -66,6 +68,7 @@ export function createApiKeyResolver(
 		const resolved = await registry.getApiKeyWithCredentialForProvider(provider, sessionId, {
 			baseUrl,
 			modelId,
+			approveCreditSpend,
 			...request,
 		});
 		provenance.record(resolved);
