@@ -115846,6 +115846,24 @@
    "opened": "2026-12-16T22:07:46Z",
    "readied": "2026-12-16T22:09:22Z",
    "advanced": "2026-12-16T22:27:19Z"
+  },
+  {
+   "id": "codex-credit-visibility",
+   "branch": "will/codex-credit-visibility",
+   "title": "feat(ai,coding-agent): show Codex purchased credits in usage",
+   "area": "usage",
+   "priority": null,
+   "needs": [],
+   "base": "228372bd482b4e2fbcb127155fd364c497c9a782",
+   "body": "bodies/codex-credit-visibility.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-credit-visibility",
+   "host": "MacBook-Pro",
+   "added": "2026-12-18T23:50:17Z",
+   "updated": "2026-12-18T23:50:17Z",
+   "note": ""
   }
  ],
  "watch": {
