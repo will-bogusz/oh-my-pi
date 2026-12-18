@@ -115919,6 +115919,26 @@
    "updated": "2026-12-18T23:53:14Z",
    "note": "",
    "hold": "Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts"
+  },
+  {
+   "id": "codex-overage-policy",
+   "branch": "will/codex-overage-policy",
+   "title": "feat(ai,coding-agent): let account policies withhold purchased Codex credits",
+   "area": "broker",
+   "priority": null,
+   "needs": [
+    "codex-credit-visibility"
+   ],
+   "base": "c9a2e7b6a3b133b7c843b388c70df6113212110f",
+   "body": "bodies/codex-overage-policy.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-overage-policy",
+   "host": "MacBook-Pro",
+   "added": "2026-12-18T23:55:47Z",
+   "updated": "2026-12-18T23:55:47Z",
+   "note": ""
   }
  ],
  "watch": {
