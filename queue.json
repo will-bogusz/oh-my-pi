@@ -115862,8 +115862,55 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-credit-visibility",
    "host": "MacBook-Pro",
    "added": "2026-12-18T23:50:17Z",
-   "updated": "2026-12-18T23:50:17Z",
-   "note": ""
+   "updated": "2026-12-18T23:57:30Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#21881",
+     "code": "9879f73bdeedc01eccccddaeac39157ce7765557",
+     "with_code": "f5e3b3c4b7132187000e6cd457b94674c0ab3e0b",
+     "tip": "3b0d3fff00384449fa48d0da293f8dab9ee2b8da",
+     "with_tip": "ce2f3b836c8a57547df7e128364affe77283008b",
+     "at": "2026-12-18T23:57:25Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#23211",
+     "code": "9879f73bdeedc01eccccddaeac39157ce7765557",
+     "with_code": "564f6376ce2da2b117ec5f5715745432cfb1e0ba",
+     "tip": "3b0d3fff00384449fa48d0da293f8dab9ee2b8da",
+     "with_tip": "40f5037e5393d8378f6218bd8ec8a9553242785e",
+     "at": "2026-12-18T23:57:29Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21724",
+     "code": "9879f73bdeedc01eccccddaeac39157ce7765557",
+     "with_code": "c308284f6de4fc24aeef9f44b83a13c1900ece87",
+     "tip": "3b0d3fff00384449fa48d0da293f8dab9ee2b8da",
+     "with_tip": "3d7c8bdc716beb1ed6f0135f565b07b7f4c81188",
+     "at": "2026-12-18T23:57:29Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21675",
+     "code": "9879f73bdeedc01eccccddaeac39157ce7765557",
+     "with_code": "174e0c9eaad6404026ff9de17dbc867aa4976e85",
+     "tip": "3b0d3fff00384449fa48d0da293f8dab9ee2b8da",
+     "with_tip": "dc7fb60f8a1b9b00dbccdcf535e2adff990aa3e4",
+     "at": "2026-12-18T23:57:29Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19633",
+     "code": "9879f73bdeedc01eccccddaeac39157ce7765557",
+     "with_code": "5ee2f781610beefb3e401193acb251ed7b2e1173",
+     "tip": "3b0d3fff00384449fa48d0da293f8dab9ee2b8da",
+     "with_tip": "4073ec50b404adb1d1c55aeb73c2b02088268587",
+     "at": "2026-12-18T23:57:29Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   },
   {
    "id": "snapcompact-async-results",
