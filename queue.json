@@ -116054,6 +116054,24 @@
    "added": "2026-12-18T23:55:47Z",
    "updated": "2026-12-18T23:55:47Z",
    "note": ""
+  },
+  {
+   "id": "preferred-model-providers",
+   "branch": "will/preferred-model-providers",
+   "title": "feat(coding-agent): return from a usage fallback once the left model's usage recovers",
+   "area": "other",
+   "priority": "P2",
+   "needs": [],
+   "base": "228372bd482b4e2fbcb127155fd364c497c9a782",
+   "body": "bodies/preferred-model-providers.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/preferred-model-providers",
+   "host": "MacBook-Pro",
+   "added": "2026-12-18T23:57:47Z",
+   "updated": "2026-12-18T23:57:47Z",
+   "note": ""
   }
  ],
  "watch": {
