@@ -115849,7 +115849,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-18T22:21:53Z",
+  "checked": "2026-12-18T23:23:20Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -115970,34 +115970,16 @@
      }
     ]
    },
-   "21900": {
-    "title": "fix(natives): click WPF buttons behind other windows through their default action",
-    "merge_commit": "4170dc022a3e5de88d172b66711f515b995a3c2d",
-    "merged_at": "2026-12-16T23:22:17Z",
-    "findings": []
-   },
    "22964": {
     "title": "fix(natives): keep the agent cursor on the drag points sent to the desktop",
     "merge_commit": "75583681bf2bee754685a3ec0221de1173ced908",
     "merged_at": "2026-12-16T23:23:26Z",
     "findings": []
    },
-   "22965": {
-    "title": "fix(natives): keep X11 window annotations visible under the agent cursor",
-    "merge_commit": "d452c484169669151ff311d8726424fbd25fefc8",
-    "merged_at": "2026-12-16T23:23:12Z",
-    "findings": []
-   },
    "22967": {
     "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags",
     "merge_commit": "0141372b3a9400b9aef410900f29145080130e67",
     "merged_at": "2026-12-16T23:23:41Z",
-    "findings": []
-   },
-   "23063": {
-    "title": "fix(natives): keep window annotations visible under the agent cursor on Windows",
-    "merge_commit": "5d93dfbea6f49fa511dee2c9fd338f17ae697689",
-    "merged_at": "2026-12-16T23:22:54Z",
     "findings": []
    }
   },
@@ -120874,8 +120856,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-18T23:12:02.762903Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-18T23:23:20.688090Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -122087,7 +122069,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
