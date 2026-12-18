@@ -115882,6 +115882,24 @@
    "added": "2026-12-18T23:52:07Z",
    "updated": "2026-12-18T23:52:07Z",
    "note": ""
+  },
+  {
+   "id": "stencil-image-budget",
+   "branch": "will/stencil-image-budget",
+   "title": "fix(catalog): use measured image budgets for omp pass models",
+   "area": "catalog",
+   "priority": null,
+   "needs": [],
+   "base": "228372bd482b4e2fbcb127155fd364c497c9a782",
+   "body": "bodies/stencil-image-budget.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stencil-image-budget",
+   "host": "MacBook-Pro",
+   "added": "2026-12-18T23:52:16Z",
+   "updated": "2026-12-18T23:52:16Z",
+   "note": ""
   }
  ],
  "watch": {
