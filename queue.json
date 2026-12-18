@@ -122653,5 +122653,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "stencil-image-budget",
+  "token": "f86c33db2fdb4008ab42dcc606ee0187",
+  "host": "MacBook-Pro",
+  "at": "2026-12-18T23:56:44Z"
  }
 }
