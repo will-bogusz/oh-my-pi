@@ -115927,7 +115927,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-async-results",
    "host": "MacBook-Pro",
    "added": "2026-12-18T23:52:07Z",
-   "updated": "2026-12-18T23:59:21Z",
+   "updated": "2026-12-18T23:59:49Z",
    "note": "",
    "built": [
     {
@@ -115976,7 +115976,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-18T23:59:21Z"
+   "opened": "2026-12-18T23:59:21Z",
+   "readied": "2026-12-18T23:59:48Z"
   },
   {
    "id": "stencil-image-budget",
