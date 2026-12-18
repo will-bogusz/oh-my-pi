@@ -115849,7 +115849,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-18T13:43:08Z",
+  "checked": "2026-12-18T14:13:42Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -116002,13 +116002,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-11T14:03:41Z",
-    "kind": "unopenable",
-    "id": "gemini-4-hydrogen-1568",
-    "title": "fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen",
-    "why": "opened as #22549"
-   },
    {
     "at": "2026-12-11T15:05:01Z",
     "kind": "merged",
@@ -120971,7 +120964,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-18T13:12:18.622994Z",
+  "at": "2026-12-18T14:13:42.620965Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
