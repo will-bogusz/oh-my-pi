@@ -1,6 +1,6 @@
 ## What
 
-Once my Codex weekly allowance ran out, omp kept going on purchased credits without showing it anywhere; this brings the credit balance, and whether credits are paying, into the usage report and onto the usage screens.
+> I would think ideally omp would pull the details of credits to be able to infer off of, or even to present at all outside of what we are looking to accomplish
 
 Codex usage reports now carry the account's purchased credits: the exact balance, whether credits are paying for requests right now, and what stops them (an overage cap or the spend control), kept apart from saved resets.
 
@@ -32,7 +32,7 @@ credits?: {
 
 </details>
 
-Non-goals: account selection and routing are unchanged, and other providers are untouched. The one call for a maintainer is the `credits` shape above, which joins the broker wire contract.
+No routing change. The decision for review is the `credits` shape on the broker wire.
 
 ## Why
 
@@ -43,7 +43,7 @@ omp already keeps a plan-exhausted Codex account usable while credits fund it, b
 - The card and status line show credits only where they pay or a cap stops them, and the status line only for the active account's plan meter (not Spark).
 - The Codex usage cache version moves to 2 so reports cached without `credits` refetch.
 
-If Codex renames these fields, `credits` stops appearing and nothing else changes.
+Missing fields stay unknown, not zero.
 
 This carries #14795, stalled in conflicts, with its author credited: its field name, shape and review fixes, plus the funding verdict and the display. Related: #20473.
 
@@ -55,7 +55,7 @@ Live, with no real account or model request: `omp` from `main` and from this bra
 - Branch `auth-broker serve` and `auth-gateway serve`: `/v1/usage` carries `credits` without `raw`; a `main` client against that broker still validates it.
 - `/usage` in Tern (screenshots), in a plain-terminal PTY and over ACP, plus the status line, each show the credits.
 - `bun test` on the Codex usage, broker wire, gateway, usage cache, `usage-cli`, status-line and `/usage` dashboard tests: 277 pass; with the display change reverted, the new CLI and status-line cases fail.
-- `oxlint` and `oxfmt --check` pass; `bun run check:types` reports only the `session-move-notice.ts` error `main` has, so `bun check` stays unticked.
+- `oxlint` and `oxfmt --check` pass. The standalone package typecheck reported the same `session-move-notice.ts` error as `main`. On Linux the combined tree passed `bun run check:ts` and 618 tests across 13 files (one macOS-only skip). Full `bun check` not run.
 
 Review first: `parseCredits` and `creditFunding` in `usage/openai-codex.ts`, then `summarizeUsageCredits` in `session/usage-display.ts`.
 
