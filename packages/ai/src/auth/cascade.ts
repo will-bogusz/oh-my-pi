@@ -407,6 +407,10 @@ export class KeyCascade implements KeysApi {
 		try {
 			return (await this.#resolveForRequest(provider, sessionId, options))?.apiKey;
 		} catch (error) {
+			if (error instanceof AIError.CreditSpendDeniedError) {
+				logger.debug("API key probe found only accounts its credit policy withholds", { provider });
+				return undefined;
+			}
 			if (!(error instanceof AIError.OAuthRefreshUnavailableError)) throw error;
 			logger.debug("API key probe skipped transient OAuth refresh failure", { provider, error: error.message });
 			return undefined;
@@ -564,10 +568,11 @@ export class KeyCascade implements KeysApi {
 
 		// Precedence: a deliberate OAuth/login credential wins, then an explicit env var,
 		// then a stored static api_key (which may be a stale broker-migrated copy) as a last resort.
-		// A transient OAuth refresh failure still lets later sources serve the request; it is
-		// rethrown only when none can, so callers retry instead of reporting a missing key.
+		// A transient OAuth refresh failure or a credit-policy denial still lets later sources
+		// serve the request; it is rethrown only when none can, so callers retry or show why
+		// instead of reporting a missing key.
 		let oauthResolved: OAuthResolutionResult | undefined;
-		let oauthRefreshFailure: AIError.OAuthRefreshUnavailableError | undefined;
+		let oauthFailure: AIError.OAuthRefreshUnavailableError | AIError.CreditSpendDeniedError | undefined;
 		// A tier-preferring resolve may still hand the request to an API key, so
 		// the session pin is recorded once the choice is final.
 		const tierPreferring = options?.serviceTier !== undefined;
@@ -580,8 +585,13 @@ export class KeyCascade implements KeysApi {
 				tierPreferring ? { ...options, recordAffinity: false } : options,
 			);
 		} catch (error) {
-			if (!(error instanceof AIError.OAuthRefreshUnavailableError)) throw error;
-			oauthRefreshFailure = error;
+			if (
+				!(error instanceof AIError.OAuthRefreshUnavailableError) &&
+				!(error instanceof AIError.CreditSpendDeniedError)
+			) {
+				throw error;
+			}
+			oauthFailure = error;
 		}
 		if (oauthResolved) {
 			const serviceTierUnavailable = oauthResolved.serviceTierOffered === false;
@@ -604,7 +614,7 @@ export class KeyCascade implements KeysApi {
 			};
 		}
 		if (restricted) {
-			if (oauthRefreshFailure) throw oauthRefreshFailure;
+			if (oauthFailure) throw oauthFailure;
 			throw new AIError.MissingApiKeyError(
 				provider,
 				`No API key for provider: ${provider} (session ${sessionId} is restricted to its OAuth account pool and none of those accounts is available)`,
@@ -637,7 +647,7 @@ export class KeyCascade implements KeysApi {
 			credential => credential.source !== "login",
 		);
 		if (storedApiKey) return this.#useStoredApiKey(provider, sessionId, options, sessionBasis, storedApiKey);
-		if (oauthRefreshFailure) throw oauthRefreshFailure;
+		if (oauthFailure) throw oauthFailure;
 		return undefined;
 	}
 

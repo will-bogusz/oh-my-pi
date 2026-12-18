@@ -65,6 +65,33 @@ export interface AuthAccountPolicy {
 	readonly reservePct?: number;
 	/** Remaining quota percentage, above the reserve, at which this account takes back lower-priority warm pins. */
 	readonly reclaimAbovePct?: number;
+	/**
+	 * Whether a request may spend the account's purchased credits once its included usage is spent
+	 * (see {@link AccountOverage}). Unset behaves as `"allow"`.
+	 */
+	readonly overage?: AccountOverage;
+	/** Purchased credit balance the account keeps: credits pay for a request only while the balance is above it. */
+	readonly creditFloor?: number;
+}
+
+/**
+ * Credit spending for one account once its usage report says included usage is spent and purchased
+ * credits would pay: `allow` spends them, `never` withholds the account, `ask` spends only after
+ * {@link AuthApiKeyOptions.approveCreditSpend} approves (withheld when the caller cannot ask).
+ */
+export type AccountOverage = "allow" | "never" | "ask";
+
+/** One account whose next request would spend purchased credits, as put to {@link AuthApiKeyOptions.approveCreditSpend}. */
+export interface CreditSpendRequest {
+	provider: string;
+	/** Login email, else the provider account id. */
+	account: string;
+	/** Provider's exact credit balance; `null` when it reported none. */
+	balance: string | null;
+	/** The account's `creditFloor`, when set. */
+	creditFloor?: number;
+	/** Earliest reported reset of the spent included usage (epoch ms). */
+	includedResetsAt?: number;
 }
 
 /** Read-only set of per-account routing policies. */
@@ -540,6 +567,11 @@ export type AuthApiKeyOptions = {
 	rejectedAccessToken?: string;
 	/** When false, select as `sessionId` would without recording the choice as that session's sticky credential. */
 	recordAffinity?: boolean;
+	/**
+	 * Asks whether an `overage: "ask"` account may spend purchased credits on this request.
+	 * Without it such an account is withheld, as when this resolves false.
+	 */
+	approveCreditSpend?: (request: CreditSpendRequest) => Promise<boolean>;
 };
 
 /**

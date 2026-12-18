@@ -3,7 +3,7 @@ import * as AIError from "../error";
 import { getOAuthApiKey, getOAuthProvider } from "../registry/oauth";
 import type { Provider } from "../types";
 import type { CredentialRankingContext, CredentialRankingStrategy, PlanGate, UsageLimit, UsageReport } from "../usage";
-import { isWithinUsageReserve } from "../usage";
+import { isWithinUsageReserve, resolveUsedFraction } from "../usage";
 import type { RankingStrategyResolver } from "../usage/registry";
 import type { SessionAffinity, SessionCredential } from "./affinity";
 import { raceSignal } from "./abort";
@@ -44,6 +44,7 @@ import {
 	isUsageLimitReached,
 	normalizeUsageFraction,
 	remainingUsageFraction,
+	reserveUsageLimits,
 	scopedUsageLimits,
 	usageResetAtMs,
 	windowRequiredDrain,
@@ -79,6 +80,66 @@ type ServiceTierPreference = {
 	gate: PlanGate | undefined;
 };
 
+/**
+ * Credit-policy verdicts of one resolve: each account is decided, and asked about, at most once
+ * across the resolution passes, and the withheld ones explain a resolve that finds no account.
+ */
+type CreditPolicyRound = {
+	/** Whether each credential row may serve, by row id. */
+	verdicts: Map<number, boolean>;
+	withheld: AIError.CreditSpendWithheldAccount[];
+	/** Earliest moment a withheld account's spent included usage resets (epoch ms). */
+	includedResetsAt?: number;
+};
+
+/**
+ * What an account's next request spends, as far as its usage report says: `credits`
+ * when included usage is spent and purchased credits would pay, `unknown` when the
+ * report cannot tell, else `none` (no purchased credits would be spent).
+ */
+function creditSpendState(
+	report: UsageReport | null,
+	strategy: CredentialRankingStrategy | undefined,
+	rankingContext: CredentialRankingContext,
+	nowMs: number,
+): "none" | "credits" | "unknown" {
+	if (!report) return "unknown";
+	// A snapshot built from response headers alone carries no credit state.
+	if (!report.credits) return report.metadata?.source === "ratelimit-headers" ? "unknown" : "none";
+	// The verdict is as old as the full report, while response headers keep its windows current
+	// and windows that reset since are dropped; both can overtake the verdict.
+	const remaining = remainingUsageFraction(strategy, report, rankingContext, nowMs);
+	switch (report.credits.funding) {
+		case "credits":
+			// A credit-billed seat has no included verdict: credits are its plan, not overage. A
+			// request whose own windows are not spent (reset since, or a separate meter) spends none.
+			if (report.credits.includedUsageAllowed === undefined) return "none";
+			return remaining === 0 ? "credits" : "none";
+		case "included":
+			return remaining === 0 && report.metadata?.headersUpdatedAt !== undefined ? "credits" : "none";
+		case "blocked":
+			return "none";
+		case "unknown":
+			return remaining === undefined || remaining === 0 ? "unknown" : "none";
+	}
+}
+
+/** When an account's spent included usage comes back: the latest reset among its spent windows. */
+function includedUsageResetAtMs(
+	report: UsageReport,
+	strategy: CredentialRankingStrategy | undefined,
+	rankingContext: CredentialRankingContext,
+	nowMs: number,
+): number | undefined {
+	let resetAt: number | undefined;
+	for (const limit of reserveUsageLimits(strategy, report, rankingContext)) {
+		const resetsAt = limit.window?.resetsAt;
+		if ((resolveUsedFraction(limit) ?? 0) < 1 || resetsAt === undefined || resetsAt <= nowMs) continue;
+		resetAt = resetAt === undefined ? resetsAt : Math.max(resetAt, resetsAt);
+	}
+	return resetAt;
+}
+
 /** Options for CredentialSelector.tryOAuth when evaluating one OAuth credential. */
 export type TryOAuthOptions = {
 	checkUsage: boolean;
@@ -97,6 +158,8 @@ export type TryOAuthOptions = {
 	onTransientRefreshFailure?: (error: unknown) => void;
 	/** The session's sticky when selection began; see {@link SessionAffinity.recordSelection}. */
 	sessionBasis?: SessionCredential;
+	/** Request routing applies `auth.accountPolicies` credit spending in every pass through this round. */
+	creditPolicy?: CreditPolicyRound;
 };
 
 /** Services consulted by CredentialSelector for policy, usage, blocks, refresh, and session affinity. */
@@ -1157,6 +1220,7 @@ export class CredentialSelector {
 			? [explicitPin, ...candidates.filter(candidate => candidate !== explicitPin)]
 			: candidates;
 
+		const creditPolicy: CreditPolicyRound = { verdicts: new Map(), withheld: [] };
 		let checkPoolExhaustion = this.#deps.affinity.isRestricted(provider, sessionId);
 		for (const pass of passes) {
 			if (pass.allowBlocked && checkPoolExhaustion) {
@@ -1187,6 +1251,7 @@ export class CredentialSelector {
 					blockScopes,
 					onTransientRefreshFailure: recordTransientRefreshFailure,
 					sessionBasis: sessionCredential,
+					creditPolicy,
 				});
 				if (!resolved) continue;
 				// A dead grant makes `tryOAuth` re-resolve onto a sibling, whose own
@@ -1202,6 +1267,9 @@ export class CredentialSelector {
 
 		if (transientRefreshFailure !== undefined) {
 			throw new AIError.OAuthRefreshUnavailableError(provider, transientRefreshFailure);
+		}
+		if (creditPolicy.withheld.length > 0) {
+			throw new AIError.CreditSpendDeniedError(provider, creditPolicy.withheld, creditPolicy.includedResetsAt);
 		}
 		return undefined;
 	}
@@ -1267,6 +1335,68 @@ export class CredentialSelector {
 			await prepare(selected.id, { signal: options?.signal });
 		}
 		return this.#syncOAuthSelectionFromStore(provider, selection, selected.id);
+	}
+
+	/**
+	 * Whether the account's `auth.accountPolicies` credit spending lets it take the request.
+	 * Only a restricted account (`overage` other than `allow`, or a `creditFloor`) reads usage here;
+	 * a report that says it would spend credits, or cannot say, is re-read once with a refresh
+	 * before the account is withheld, and one still unknown withholds it.
+	 */
+	async #creditPolicyAllows(
+		provider: string,
+		credential: OAuthCredential,
+		credentialId: number | undefined,
+		options: AuthApiKeyOptions | undefined,
+		round: CreditPolicyRound,
+		strategy: CredentialRankingStrategy | undefined,
+		rankingContext: CredentialRankingContext,
+	): Promise<boolean> {
+		const policy = this.#deps.policies.forCredential(provider, credential);
+		const overage = policy?.overage ?? "allow";
+		if (overage === "allow" && policy?.creditFloor === undefined) return true;
+		const decided = credentialId === undefined ? undefined : round.verdicts.get(credentialId);
+		if (decided !== undefined) return decided;
+
+		let report = await this.#deps.usage.known(provider, credential, options);
+		let state = creditSpendState(report, strategy, rankingContext, Date.now());
+		if (state !== "none") {
+			report = await this.#deps.usage.known(provider, credential, { ...options, waitForRefresh: true });
+			state = creditSpendState(report, strategy, rankingContext, Date.now());
+		}
+		const account = credential.email ?? oauthAccountKey(credential) ?? `credential ${credentialId ?? "?"}`;
+		let withheld: AIError.CreditSpendWithheldAccount | undefined;
+		if (state === "unknown") {
+			withheld = { account, reason: "unknown" };
+		} else if (state === "credits" && report?.credits) {
+			const { balance, unlimited } = report.credits;
+			const floor = policy?.creditFloor;
+			if (overage === "never") {
+				withheld = { account, reason: "never" };
+			} else if (floor !== undefined && unlimited !== true && !(balance !== null && Number(balance) > floor)) {
+				withheld = { account, reason: "floor", balance, creditFloor: floor };
+			} else if (overage === "ask") {
+				const includedResetsAt = includedUsageResetAtMs(report, strategy, rankingContext, Date.now());
+				const approve = options?.approveCreditSpend;
+				const approved =
+					approve !== undefined &&
+					(await approve({
+						provider,
+						account,
+						balance,
+						...(floor === undefined ? {} : { creditFloor: floor }),
+						...(includedResetsAt === undefined ? {} : { includedResetsAt }),
+					}));
+				if (!approved) withheld = { account, reason: approve === undefined ? "unasked" : "declined" };
+			}
+		}
+		if (credentialId !== undefined) round.verdicts.set(credentialId, withheld === undefined);
+		if (withheld === undefined) return true;
+		round.withheld.push(withheld);
+		const resetsAt = report ? includedUsageResetAtMs(report, strategy, rankingContext, Date.now()) : undefined;
+		if (resetsAt !== undefined) round.includedResetsAt = Math.min(round.includedResetsAt ?? resetsAt, resetsAt);
+		logger.debug("Account credit policy withheld OAuth account", { provider, ...withheld });
+		return false;
 	}
 
 	/** Attempts to use a single OAuth credential, checking usage and refreshing token. */
@@ -1345,6 +1475,21 @@ export class CredentialSelector {
 				usageChecked = true;
 			}
 			if (rejectsUsage(usage)) return undefined;
+		}
+		// After the plan and exhaustion checks, so an account they turn away is never asked about.
+		if (
+			usageOptions.creditPolicy &&
+			!(await this.#creditPolicyAllows(
+				provider,
+				selection.credential,
+				credentialId,
+				options,
+				usageOptions.creditPolicy,
+				strategy ?? this.#deps.strategies(provider),
+				rankingContext ?? { modelId: options?.modelId },
+			))
+		) {
+			return undefined;
 		}
 
 		try {

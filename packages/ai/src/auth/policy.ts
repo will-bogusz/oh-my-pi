@@ -108,12 +108,23 @@ export class AccountPolicies {
 					);
 				}
 			}
+			if (
+				policy.overage !== undefined &&
+				policy.overage !== "allow" &&
+				policy.overage !== "never" &&
+				policy.overage !== "ask"
+			) {
+				throw new AIError.ConfigurationError(`${path}.overage must be "allow", "never" or "ask"`);
+			}
+			if (policy.creditFloor !== undefined && (!Number.isFinite(policy.creditFloor) || policy.creditFloor < 0)) {
+				throw new AIError.ConfigurationError(`${path}.creditFloor must be a finite number of at least 0`);
+			}
 		}
 	}
 
 	validateUsageCapability(provider: string, canFetchUsage: boolean): void {
 		if (canFetchUsage) return;
-		for (const field of ["reservePct", "reclaimAbovePct"] as const) {
+		for (const field of ["reservePct", "reclaimAbovePct", "overage", "creditFloor"] as const) {
 			const policyIndex = this.#accountPolicies.findIndex(
 				policy => policy.provider === provider && policy[field] !== undefined,
 			);

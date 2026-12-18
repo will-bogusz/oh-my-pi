@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { classifyGatewayError } from "@oh-my-pi/pi-ai/error";
+import { CreditSpendDeniedError, classifyGatewayError } from "@oh-my-pi/pi-ai/error";
 
 const withStatus = (status: number) => Object.assign(new Error("boom"), { status });
 const aborted = Object.assign(new Error("client gave up"), { name: "AbortError" });
@@ -48,6 +48,12 @@ describe("auth-gateway classifyGatewayError", () => {
 		[
 			"Codex's ChatGPT usage-limit message as 429",
 			new Error("You have hit your ChatGPT usage limit (pro plan). Try again in ~158 min."),
+			429,
+			"rate_limit_error",
+		],
+		[
+			"an account credit policy refusal as 429",
+			new CreditSpendDeniedError("openai-codex", [{ account: "a@example.com", reason: "never" }]),
 			429,
 			"rate_limit_error",
 		],

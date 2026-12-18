@@ -178,7 +178,9 @@ function parseAuthAccountPolicies(value: unknown): AuthAccountPolicies {
 				key !== "account" &&
 				key !== "priority" &&
 				key !== "reservePct" &&
-				key !== "reclaimAbovePct",
+				key !== "reclaimAbovePct" &&
+				key !== "overage" &&
+				key !== "creditFloor",
 		);
 		if (unknownPolicyFields.length > 0) {
 			throw new AIError.ConfigurationError(`${path} has unknown fields: ${unknownPolicyFields.join(", ")}`);
@@ -233,6 +235,20 @@ function parseAuthAccountPolicies(value: unknown): AuthAccountPolicies {
 		) {
 			throw new AIError.ConfigurationError(`${path}.reclaimAbovePct must be a finite number`);
 		}
+		if (
+			policy.overage !== undefined &&
+			policy.overage !== "allow" &&
+			policy.overage !== "never" &&
+			policy.overage !== "ask"
+		) {
+			throw new AIError.ConfigurationError(`${path}.overage must be "allow", "never" or "ask"`);
+		}
+		if (
+			policy.creditFloor !== undefined &&
+			(typeof policy.creditFloor !== "number" || !Number.isFinite(policy.creditFloor) || policy.creditFloor < 0)
+		) {
+			throw new AIError.ConfigurationError(`${path}.creditFloor must be a finite number of at least 0`);
+		}
 
 		return {
 			provider,
@@ -245,6 +261,8 @@ function parseAuthAccountPolicies(value: unknown): AuthAccountPolicies {
 			...(typeof policy.priority === "number" ? { priority: policy.priority } : {}),
 			...(typeof policy.reservePct === "number" ? { reservePct: policy.reservePct } : {}),
 			...(typeof policy.reclaimAbovePct === "number" ? { reclaimAbovePct: policy.reclaimAbovePct } : {}),
+			...(policy.overage !== undefined ? { overage: policy.overage } : {}),
+			...(typeof policy.creditFloor === "number" ? { creditFloor: policy.creditFloor } : {}),
 		};
 	});
 }

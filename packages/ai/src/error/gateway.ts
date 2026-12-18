@@ -1,3 +1,4 @@
+import { CreditSpendDeniedError } from "./auth";
 import { isPromptPolicyRefusal, isUsageLimit } from "./flags";
 
 /** A gateway-facing classification of an arbitrary upstream/internal error. */
@@ -34,6 +35,10 @@ export function classifyGatewayError(err: unknown): GatewayErrorClassification {
 	if (statusProp !== undefined) return bucketStatus(statusProp, message);
 
 	if (err instanceof Error && err.name === "AbortError") return { status: 499, type: "request_aborted", message };
+	// No account may take the request without spending credits its policy withholds: the
+	// client sees what it would for spent usage, so it switches account or model instead of
+	// retrying a refusal that nothing upstream produced.
+	if (err instanceof CreditSpendDeniedError) return { status: 429, type: "rate_limit_error", message };
 
 	// 2. Status code embedded in the message. Requires a contextual keyword
 	// (`HTTP`, `API error`, `status`, …) or a leading `(NNN)` token so we
