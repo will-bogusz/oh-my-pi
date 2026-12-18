@@ -115880,8 +115880,55 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-async-results",
    "host": "MacBook-Pro",
    "added": "2026-12-18T23:52:07Z",
-   "updated": "2026-12-18T23:52:07Z",
-   "note": ""
+   "updated": "2026-12-18T23:56:39Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#21724",
+     "code": "3f172b0b5bec13e202ca2e04db8186337ca955b4",
+     "with_code": "c308284f6de4fc24aeef9f44b83a13c1900ece87",
+     "tip": "e483cd6beebda329be4339973045c61309819e4b",
+     "with_tip": "3d7c8bdc716beb1ed6f0135f565b07b7f4c81188",
+     "at": "2026-12-18T23:56:34Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21881",
+     "code": "3f172b0b5bec13e202ca2e04db8186337ca955b4",
+     "with_code": "f5e3b3c4b7132187000e6cd457b94674c0ab3e0b",
+     "tip": "e483cd6beebda329be4339973045c61309819e4b",
+     "with_tip": "ce2f3b836c8a57547df7e128364affe77283008b",
+     "at": "2026-12-18T23:56:38Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#23211",
+     "code": "3f172b0b5bec13e202ca2e04db8186337ca955b4",
+     "with_code": "564f6376ce2da2b117ec5f5715745432cfb1e0ba",
+     "tip": "e483cd6beebda329be4339973045c61309819e4b",
+     "with_tip": "40f5037e5393d8378f6218bd8ec8a9553242785e",
+     "at": "2026-12-18T23:56:38Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#21675",
+     "code": "3f172b0b5bec13e202ca2e04db8186337ca955b4",
+     "with_code": "174e0c9eaad6404026ff9de17dbc867aa4976e85",
+     "tip": "e483cd6beebda329be4339973045c61309819e4b",
+     "with_tip": "dc7fb60f8a1b9b00dbccdcf535e2adff990aa3e4",
+     "at": "2026-12-18T23:56:38Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19633",
+     "code": "3f172b0b5bec13e202ca2e04db8186337ca955b4",
+     "with_code": "5ee2f781610beefb3e401193acb251ed7b2e1173",
+     "tip": "e483cd6beebda329be4339973045c61309819e4b",
+     "with_tip": "4073ec50b404adb1d1c55aeb73c2b02088268587",
+     "at": "2026-12-18T23:56:38Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   },
   {
    "id": "stencil-image-budget",
