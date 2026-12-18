@@ -115900,6 +115900,24 @@
    "added": "2026-12-18T23:52:16Z",
    "updated": "2026-12-18T23:52:16Z",
    "note": ""
+  },
+  {
+   "id": "usage-plan-weights",
+   "branch": "will/usage-plan-weights",
+   "title": "fix(coding-agent,catalog): count pooled usage by each account's plan size",
+   "area": "catalog",
+   "priority": "P2",
+   "needs": [],
+   "base": "228372bd482b4e2fbcb127155fd364c497c9a782",
+   "body": "bodies/usage-plan-weights.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/usage-plan-weights",
+   "host": "MacBook-Pro",
+   "added": "2026-12-18T23:53:05Z",
+   "updated": "2026-12-18T23:53:05Z",
+   "note": ""
   }
  ],
  "watch": {
