@@ -115898,8 +115898,28 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stencil-image-budget",
    "host": "MacBook-Pro",
    "added": "2026-12-18T23:52:16Z",
-   "updated": "2026-12-18T23:52:16Z",
-   "note": ""
+   "updated": "2026-12-18T23:56:29Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#21881",
+     "code": "00800a4ba488c0460b93f91d99493182e5770a1e",
+     "with_code": "f5e3b3c4b7132187000e6cd457b94674c0ab3e0b",
+     "tip": "0ac2e8f16ee77ee35b61f57c22b5949851fa069e",
+     "with_tip": "ce2f3b836c8a57547df7e128364affe77283008b",
+     "at": "2026-12-18T23:56:24Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#23211",
+     "code": "00800a4ba488c0460b93f91d99493182e5770a1e",
+     "with_code": "564f6376ce2da2b117ec5f5715745432cfb1e0ba",
+     "tip": "0ac2e8f16ee77ee35b61f57c22b5949851fa069e",
+     "with_tip": "40f5037e5393d8378f6218bd8ec8a9553242785e",
+     "at": "2026-12-18T23:56:28Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   },
   {
    "id": "usage-plan-weights",
