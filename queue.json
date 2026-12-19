@@ -116141,7 +116141,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/preferred-model-providers",
    "host": "MacBook-Pro",
    "added": "2026-12-18T23:57:47Z",
-   "updated": "2026-12-19T00:17:00Z",
+   "updated": "2026-12-19T00:18:18Z",
    "note": "",
    "built": [
     {
@@ -116246,7 +116246,8 @@
       ]
      }
     }
-   ]
+   ],
+   "advanced": "2026-12-19T00:18:18Z"
   }
  ],
  "watch": {
