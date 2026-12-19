@@ -116640,6 +116640,24 @@
    "added": "2026-12-19T03:43:04Z",
    "updated": "2026-12-19T03:43:04Z",
    "note": ""
+  },
+  {
+   "id": "darwin-process-exit",
+   "branch": "will/darwin-process-exit",
+   "title": "fix(shell): use the low byte of external exit codes on macOS",
+   "area": "other",
+   "priority": "P1",
+   "needs": [],
+   "base": "f9e5567dbd19cade4efd0bf4c0706cebb5b698b7",
+   "body": "bodies/darwin-process-exit.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/darwin-process-exit",
+   "host": "MacBook-Pro",
+   "added": "2026-12-19T03:43:22Z",
+   "updated": "2026-12-19T03:43:22Z",
+   "note": ""
   }
  ],
  "watch": {
