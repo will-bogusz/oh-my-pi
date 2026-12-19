@@ -115860,7 +115860,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-credit-visibility",
    "host": "MacBook-Pro",
    "added": "2026-12-18T23:50:17Z",
-   "updated": "2026-12-19T00:10:11Z",
+   "updated": "2026-12-19T00:12:43Z",
    "note": "",
    "built": [
     {
@@ -115909,15 +115909,6 @@
      "host": "MacBook-Pro"
     },
     {
-     "with": "#23394",
-     "code": "9879f73bdeedc01eccccddaeac39157ce7765557",
-     "with_code": "3f172b0b5bec13e202ca2e04db8186337ca955b4",
-     "tip": "3b0d3fff00384449fa48d0da293f8dab9ee2b8da",
-     "with_tip": "a1fea0f5d10849edeb15a3222fb28c04e224792b",
-     "at": "2026-12-19T00:02:01Z",
-     "host": "MacBook-Pro"
-    },
-    {
      "with": "preferred-model-providers",
      "code": "9879f73bdeedc01eccccddaeac39157ce7765557",
      "with_code": "29d4200ed7292bd10920e6e2a27f6bb176ebeffc",
@@ -115933,6 +115924,15 @@
      "tip": "3b0d3fff00384449fa48d0da293f8dab9ee2b8da",
      "with_tip": "2e21f7ae13550220bf003f87d0061b88aed66cd0",
      "at": "2026-12-19T00:08:29Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#23394",
+     "code": "9879f73bdeedc01eccccddaeac39157ce7765557",
+     "with_code": "d5fbbc32a653b6626c10bce23ee195e97fcfcd86",
+     "tip": "35956f08486c8c90e97dd6d462cb88c0d841b9e3",
+     "with_tip": "29f3e0434dc10b6613670370f91d43699e0ce17f",
+     "at": "2026-12-19T00:12:37Z",
      "host": "MacBook-Pro"
     }
    ],
