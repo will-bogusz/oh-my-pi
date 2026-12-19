@@ -116784,7 +116784,7 @@
    "branch": "will/web-search-excerpts",
    "title": "feat(coding-agent): saved full web_search excerpts behind a local:// range per shortened source",
    "area": "other",
-   "priority": "P1",
+   "priority": "P2",
    "needs": [],
    "base": "1da3f1ceaa8e274a0d70a59ef9d33373c72f010e",
    "body": "bodies/web-search-excerpts.md",
@@ -116794,7 +116794,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/web-search-excerpts",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:34:29Z",
-   "updated": "2026-12-19T04:08:09Z",
+   "updated": "2026-12-19T04:16:27Z",
    "note": "",
    "built": [
     {
@@ -116926,7 +116926,7 @@
    "branch": "will/edit-unicode-suggestion",
    "title": "fix(edit): score Unicode retry suggestions in characters",
    "area": "other",
-   "priority": "P1",
+   "priority": "P0",
    "needs": [],
    "base": "f9e5567dbd19cade4efd0bf4c0706cebb5b698b7",
    "body": "bodies/edit-unicode-suggestion.md",
@@ -116936,7 +116936,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/edit-unicode-suggestion",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:43:04Z",
-   "updated": "2026-12-19T04:05:46Z",
+   "updated": "2026-12-19T04:16:27Z",
    "note": "",
    "opened": "2026-12-19T04:05:21Z",
    "readied": "2026-12-19T04:05:45Z"
@@ -116946,7 +116946,7 @@
    "branch": "will/darwin-process-exit",
    "title": "fix(shell): use the low byte of external exit codes on macOS",
    "area": "other",
-   "priority": "P1",
+   "priority": "P0",
    "needs": [],
    "base": "f9e5567dbd19cade4efd0bf4c0706cebb5b698b7",
    "body": "bodies/darwin-process-exit.md",
@@ -116956,7 +116956,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/darwin-process-exit",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:43:22Z",
-   "updated": "2026-12-19T04:03:49Z",
+   "updated": "2026-12-19T04:16:27Z",
    "note": "",
    "opened": "2026-12-19T04:03:22Z",
    "readied": "2026-12-19T04:03:49Z"
@@ -116966,7 +116966,7 @@
    "branch": "will/tool-error-content-capture",
    "title": "fix(agent): keep returned tool errors out of span status without full capture",
    "area": "other",
-   "priority": "P0",
+   "priority": "P1",
    "needs": [],
    "base": "1da3f1ceaa8e274a0d70a59ef9d33373c72f010e",
    "body": "bodies/tool-error-content-capture.md",
@@ -116976,7 +116976,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/tool-error-content-capture",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:48:05Z",
-   "updated": "2026-12-19T04:03:58Z",
+   "updated": "2026-12-19T04:16:27Z",
    "note": "",
    "built": [
     {
@@ -117319,7 +117319,7 @@
    "branch": "will/spotlight-diff-identity",
    "title": "fix(spotlight): keep changes under their file headers in shortened Git diffs",
    "area": "other",
-   "priority": "P2",
+   "priority": "P1",
    "needs": [],
    "base": "f9e5567dbd19cade4efd0bf4c0706cebb5b698b7",
    "body": "bodies/spotlight-diff-identity.md",
@@ -117329,7 +117329,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/spotlight-diff-identity",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:48:51Z",
-   "updated": "2026-12-19T04:07:41Z",
+   "updated": "2026-12-19T04:16:27Z",
    "note": "",
    "built": [
     {
