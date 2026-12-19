@@ -116033,7 +116033,20 @@
     }
    ],
    "opened": "2026-12-18T23:57:43Z",
-   "readied": "2026-12-18T23:58:11Z"
+   "readied": "2026-12-18T23:58:11Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-19T00:05:53Z",
+     "reason": "Expanded the DeepSeek timeout comment to document why the newest-image exemption would weaken the hard 20 MB cap and what can still hit HTTP 413.",
+     "old": "97f59a2bc21b2a506e03fc1d18f37c3900052a3c",
+     "new": "2e21f7ae13550220bf003f87d0061b88aed66cd0",
+     "dropped": {
+      "packages/catalog/src/compat/rules/providers/stencil.kdl": [
+       "\t// completed but 60 MB stalled, so don't extend up to Cloud's body cap."
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "usage-plan-weights",
