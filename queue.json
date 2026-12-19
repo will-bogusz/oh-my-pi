@@ -116589,7 +116589,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-19T01:55:51Z",
+  "checked": "2026-12-19T02:56:22Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -116675,7 +116675,8 @@
    23393,
    23394,
    23395,
-   23397
+   23397,
+   23419
   ],
   "post_merge": {
    "18632": {
@@ -121608,12 +121609,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-19T02:35:11.722950Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-19T02:56:23.167815Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 0,
-   "left": 8
+   "used": 1,
+   "left": 7
   },
   "rows": [
    {
@@ -121943,6 +121944,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-19T00:10:10Z"
+   },
+   {
+    "id": "searchable-snap",
+    "label": "#23419",
+    "number": 23419,
+    "state": "open",
+    "area": "coding-agent",
+    "priority": "P2",
+    "title": "feat(coding-agent): recover shortened tool output after SnapCompact",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-19T02:39:27Z"
    },
    {
     "id": "cursor-win-placement",
@@ -122598,6 +122616,7 @@
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in packages/ai/src/auth/health.ts, packages/ai/test/auth-storage-model-usage-health.test.ts",
      "conflicts with #23395 in docs/settings.md, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts",
+     "conflicts with #23419 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
     ],
     "note": "",
@@ -122608,7 +122627,8 @@
      "#23394",
      "#19623",
      "#19700",
-     "#23395"
+     "#23395",
+     "#23419"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -122723,23 +122743,6 @@
     "created": "2026-11-17T21:24:43Z"
    },
    {
-    "id": "searchable-snap",
-    "label": "searchable-snap",
-    "number": null,
-    "state": "queued",
-    "area": "coding-agent",
-    "priority": "P2",
-    "title": "feat(coding-agent): recover shortened tool output after SnapCompact",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-19T02:29:50Z"
-   },
-   {
     "id": "win-type-insert",
     "label": "win-type-insert",
     "number": null,
@@ -122801,7 +122804,7 @@
      "conflicts with #23211 in packages/ai/src/providers/openai-codex-responses.ts, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23395 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with searchable-snap in packages/coding-agent/src/session/agent-session.ts",
+     "conflicts with #23419 in packages/coding-agent/src/session/agent-session.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
      "its need wire-delta-count conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/settings-stream-fn.ts",
      "conflicts with main in packages/agent/test/normalize-tools-prune.test.ts, packages/ai/src/providers/amazon-bedrock.ts, packages/ai/src/providers/anthropic.ts, packages/ai/src/providers/azure-openai-responses.ts, packages/ai/src/providers/google-gemini-cli.ts, packages/ai/src/providers/google-shared.ts, packages/ai/src/providers/openai-codex-responses.ts, packages/ai/src/providers/openai-responses.ts, packages/coding-agent/scripts/measure-prompt-tokens.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/context-usage.ts, packages/coding-agent/src/session/context-view.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/test/modes/context-usage.test.ts, packages/coding-agent/test/modes/context-view.test.ts, packages/coding-agent/test/status-line-context-cache.test.ts, packages/tui/src/status-line/component.ts, packages/tui/test/context-usage.test.ts"
@@ -122813,7 +122816,7 @@
      "#23211",
      "#19623",
      "#23395",
-     "searchable-snap"
+     "#23419"
     ],
     "needs": [
      "token-count-policy",
@@ -122939,7 +122942,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
@@ -123165,7 +123168,7 @@
      "conflicts with #23394 in docs/compaction.md, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19623 in packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23395 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with searchable-snap in docs/compaction.md, packages/coding-agent/src/session/agent-session.ts",
+     "conflicts with #23419 in docs/compaction.md, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with main in docs/compaction.md, packages/agent/src/compaction/messages.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-context.ts, packages/coding-agent/src/session/session-entries.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts, packages/tui/src/chat/compaction-summary-message.ts, packages/tui/test/compaction-divider.test.ts"
     ],
     "note": "",
@@ -123176,7 +123179,7 @@
      "#23394",
      "#19623",
      "#23395",
-     "searchable-snap"
+     "#23419"
     ],
     "needs": [],
     "created": "2026-10-20T23:41:41Z"
