@@ -117434,6 +117434,24 @@
    ],
    "opened": "2026-12-19T04:07:12Z",
    "readied": "2026-12-19T04:07:41Z"
+  },
+  {
+   "id": "cursor-pass-relay",
+   "branch": "will/cursor-pass-relay",
+   "title": "feat(browser-relay): show button presses and held drags with a pixel arrow",
+   "area": "browser",
+   "priority": "P2",
+   "needs": [],
+   "base": "f65d3e87e8c909e209a5a6643838ef4a9d412ced",
+   "body": "bodies/cursor-pass-relay.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-pass-relay",
+   "host": "MacBook-Pro",
+   "added": "2026-12-19T04:16:56Z",
+   "updated": "2026-12-19T04:16:56Z",
+   "note": ""
   }
  ],
  "watch": {
