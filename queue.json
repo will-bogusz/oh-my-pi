@@ -117627,14 +117627,14 @@
    ],
    "base": "e2db7c458e739cb7131ef17c64fb5651f9e3f236",
    "body": "bodies/cursor-pass-drag-relay.md",
-   "state": "queued",
+   "state": "closed",
    "pr": null,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-pass-drag-relay",
    "host": "MacBook-Pro",
    "added": "2026-12-19T06:14:39Z",
-   "updated": "2026-12-19T06:14:39Z",
-   "note": ""
+   "updated": "2026-12-19T16:17:15Z",
+   "note": "Will, 2026-12-19: consolidated into cursor-pass. Do not open separately."
   },
   {
    "id": "cursor-pass-signal",
