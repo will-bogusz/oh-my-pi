@@ -117474,7 +117474,7 @@
    "branch": "will/cursor-pass-native",
    "title": "feat(natives): show a held press with a pixel arrow that fills toward the tip",
    "area": "computer",
-   "priority": "P2",
+   "priority": "P0",
    "needs": [],
    "base": "f65d3e87e8c909e209a5a6643838ef4a9d412ced",
    "body": "bodies/cursor-pass-native.md",
@@ -117484,8 +117484,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-pass-native",
    "host": "MacBook-Pro",
    "added": "2026-12-19T04:17:09Z",
-   "updated": "2026-12-19T04:19:31Z",
-   "note": "",
+   "updated": "2026-12-19T04:23:46Z",
+   "note": "Will, 2026-12-18: prioritize cursor redesigns above our other PRs. P0 is our submission order, not a claim about upstream review rank.",
    "built": [
     {
      "with": "#19531",
