@@ -116594,7 +116594,7 @@
    "area": "other",
    "priority": "P2",
    "needs": [],
-   "base": "66b4ffa8b014c51b1b7c0e4ae6874bef80244b8b",
+   "base": "1da3f1ceaa8e274a0d70a59ef9d33373c72f010e",
    "body": "bodies/spotlight-search-passages.md",
    "state": "open",
    "pr": 23424,
@@ -116602,7 +116602,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/spotlight-search-passages",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:34:06Z",
-   "updated": "2026-12-19T03:48:48Z",
+   "updated": "2026-12-19T04:08:46Z",
    "note": "",
    "built": [
     {
@@ -116776,7 +116776,8 @@
       ]
      }
     }
-   ]
+   ],
+   "advanced": "2026-12-19T04:08:46Z"
   },
   {
    "id": "web-search-excerpts",
