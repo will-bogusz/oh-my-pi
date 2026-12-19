@@ -116589,7 +116589,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-19T02:56:22Z",
+  "checked": "2026-12-19T03:26:29Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -116652,6 +116652,13 @@
     "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes",
     "files": [
      "packages/coding-agent/src/registry/persisted-scan.ts"
+    ]
+   },
+   "#23211": {
+    "since": "2026-12-19T03:26:29Z",
+    "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
+    "files": [
+     "packages/coding-agent/src/session/agent-session.ts"
     ]
    }
   },
@@ -117152,6 +117159,15 @@
     "id": "factory-droid-1100-pin",
     "title": "feat(catalog): identify Factory Droid requests as droid 1.10.0",
     "why": "plan: wait (conflicts with main in packages/ai/test/fixtures/factory-droid-native-requests.json, packages/catalog/src/wire/factory-droid.ts)"
+   },
+   {
+    "at": "2026-12-19T03:26:29Z",
+    "kind": "conflict",
+    "label": "#23211",
+    "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
+    "files": [
+     "packages/coding-agent/src/session/agent-session.ts"
+    ]
    }
   ]
  },
@@ -121609,8 +121625,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-19T03:10:47.217934Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-19T03:26:29.777563Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 1,
@@ -121697,8 +121713,10 @@
     "area": "coding-agent",
     "priority": "P1",
     "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
-    "action": "keep",
-    "reasons": [],
+    "action": "rebase",
+    "reasons": [
+     "conflicts with main in packages/coding-agent/src/session/agent-session.ts"
+    ],
     "note": "accepted pair with #19623: Main, 2026-12-16: only generated RPC clients collide. Keep the Usage.cacheReadMissing field in content.ts and the account_switched event in events.ts; rerun bun run gen:rpc. Tested both definitions together and the generated-artifact check passed.",
     "over": [],
     "paired": [
@@ -122942,7 +122960,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
