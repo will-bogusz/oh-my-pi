@@ -117023,7 +117023,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/compaction-edit-ledger",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:48:38Z",
-   "updated": "2026-12-19T04:01:06Z",
+   "updated": "2026-12-19T04:01:47Z",
    "note": "",
    "built": [
     {
@@ -117135,7 +117135,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-19T04:01:06Z"
+   "opened": "2026-12-19T04:01:06Z",
+   "readied": "2026-12-19T04:01:46Z"
   },
   {
    "id": "spotlight-diff-identity",
