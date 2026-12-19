@@ -116884,7 +116884,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/ast-url-failed-read",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:48:22Z",
-   "updated": "2026-12-19T03:59:04Z",
+   "updated": "2026-12-19T03:59:31Z",
    "note": "",
    "built": [
     {
@@ -117005,7 +117005,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-19T03:59:04Z"
+   "opened": "2026-12-19T03:59:04Z",
+   "readied": "2026-12-19T03:59:31Z"
   },
   {
    "id": "compaction-edit-ledger",
