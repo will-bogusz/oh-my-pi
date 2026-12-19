@@ -116835,9 +116835,10 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/darwin-process-exit",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:43:22Z",
-   "updated": "2026-12-19T04:03:22Z",
+   "updated": "2026-12-19T04:03:49Z",
    "note": "",
-   "opened": "2026-12-19T04:03:22Z"
+   "opened": "2026-12-19T04:03:22Z",
+   "readied": "2026-12-19T04:03:49Z"
   },
   {
    "id": "tool-error-content-capture",
