@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 00:02Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 00:03Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-18 23:58Z on MacBook-Pro; groups below are from it, states from the manifest)
@@ -14,7 +14,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog |  | 18d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 6d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
 | codex-credit-visibility | feat(ai,coding-agent): show Codex purchased credits in usage | usage |  | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-credit-visibility) |
-| preferred-model-providers | feat(coding-agent): return from a usage fallback once the left model's usage recovers | other | P2 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/preferred-model-providers) |
+| preferred-model-providers | feat(coding-agent): return to the preferred model when its quota recovers | other | P2 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/preferred-model-providers) |
 
 ## Conflict-held (19)
 
@@ -37,7 +37,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | macos-web-type-background | fix(natives): type into a background macOS web page field without a takeover | computer | P2 | 34d | [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-web-type-background) |
 | deadline-ranking | feat(ai): rank an account priority by quota deadline | ai/auth | P2 | 31d | [#19623](https://github.com/can1357/oh-my-pi/pull/19623), [#19700](https://github.com/can1357/oh-my-pi/pull/19700), [#21223](https://github.com/can1357/oh-my-pi/pull/21223), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/deadline-ranking) |
 | win-wpf-set-background | fix(natives): set WPF text boxes, sliders and combo boxes behind other windows | computer |  | 28d | [#23298](https://github.com/can1357/oh-my-pi/pull/23298), [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-set-background) |
-| secure-field-readback-mask | fix(natives): accept a macOS secure text field's own mask when setValue reads it back | computer |  | 14d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/secure-field-readback-mask) |
+| secure-field-readback-mask | fix(natives): accept a macOS secure text field's own mask when setValue reads it back | computer |  | 15d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/secure-field-readback-mask) |
 | browser-doc-return-shapes | docs(coding-agent): say what browser screenshots and request(id) return | browser |  | 14d | [#21661](https://github.com/can1357/oh-my-pi/pull/21661), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-doc-return-shapes) |
 
 ## Stacked (13)

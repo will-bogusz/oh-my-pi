@@ -1,6 +1,6 @@
 ## What
 
-I run Astra on my Codex plan and let it fall back to another provider when the plan runs low, and omp should come back to Codex by itself once the plan resets instead of staying on the fallback until I re-pick it.
+> I want to use astra 6.3 … it would first use my codex plans, then fall back to stencil
 
 With `retry.usageAwareFallback` on, a session the usage preflight moved to a fallback now returns to the model it left (a `/switch` pick or a role model) once that model's usage reads healthy again, and says what it stands in for meanwhile.
 
@@ -28,7 +28,7 @@ Related: #17671, #20260, #17204, #5017, #16532.
 
 ## Testing
 
-`bun test test/agent-session-retry-fallback.test.ts test/sdk-model-selection.test.ts test/retry-fallback-reason.test.ts test/model-picker.test.ts` in `packages/coding-agent`: 318 pass. oxlint and oxfmt are clean; the type check reports one error, the same one `main` has in `session-move-notice.ts`.
+`bun test test/agent-session-retry-fallback.test.ts test/sdk-model-selection.test.ts test/retry-fallback-reason.test.ts test/model-picker.test.ts` in `packages/coding-agent`: 318 pass. oxlint and oxfmt are clean. The isolated package typecheck hit the same `session-move-notice.ts` error as `main`. The combined Linux tree passed `bun run check:ts` and 511 tests across eight files. Full `bun check` not run.
 
 Live, in a 170x48 tmux PTY with `retry.fallbackChains: {openai-codex/gpt-6.3-astra: [stencil/openai/gpt-6.3-astra]}` and an extension that stubs usage health (Codex depleted with a reset, then healthy) and aborts before every provider request, so no inference ran:
 

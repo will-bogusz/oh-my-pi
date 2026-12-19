@@ -116079,7 +116079,7 @@
   {
    "id": "preferred-model-providers",
    "branch": "will/preferred-model-providers",
-   "title": "feat(coding-agent): return from a usage fallback once the left model's usage recovers",
+   "title": "feat(coding-agent): return to the preferred model when its quota recovers",
    "area": "other",
    "priority": "P2",
    "needs": [],
@@ -116091,7 +116091,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/preferred-model-providers",
    "host": "MacBook-Pro",
    "added": "2026-12-18T23:57:47Z",
-   "updated": "2026-12-19T00:02:17Z",
+   "updated": "2026-12-19T00:03:12Z",
    "note": "",
    "built": [
     {
