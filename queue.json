@@ -117158,7 +117158,7 @@
    "area": "other",
    "priority": "P1",
    "needs": [],
-   "base": "c0219664d0718a82dc77926273938e9ae212ec65",
+   "base": "15fa4caa8e0e0d6ac55de904a615846b316f1ab0",
    "body": "bodies/compaction-edit-ledger.md",
    "state": "open",
    "pr": 23429,
@@ -117166,7 +117166,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/compaction-edit-ledger",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:48:38Z",
-   "updated": "2026-12-19T04:26:29Z",
+   "updated": "2026-12-19T04:54:34Z",
    "note": "",
    "built": [
     {
@@ -117339,7 +117339,7 @@
      }
     }
    ],
-   "advanced": "2026-12-19T04:26:29Z"
+   "advanced": "2026-12-19T04:54:34Z"
   },
   {
    "id": "spotlight-diff-identity",
@@ -117348,7 +117348,7 @@
    "area": "other",
    "priority": "P1",
    "needs": [],
-   "base": "c0219664d0718a82dc77926273938e9ae212ec65",
+   "base": "15fa4caa8e0e0d6ac55de904a615846b316f1ab0",
    "body": "bodies/spotlight-diff-identity.md",
    "state": "open",
    "pr": 23432,
@@ -117356,7 +117356,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/spotlight-diff-identity",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:48:51Z",
-   "updated": "2026-12-19T04:29:11Z",
+   "updated": "2026-12-19T04:54:34Z",
    "note": "",
    "built": [
     {
@@ -117497,7 +117497,7 @@
      }
     }
    ],
-   "advanced": "2026-12-19T04:29:11Z"
+   "advanced": "2026-12-19T04:54:34Z"
   },
   {
    "id": "cursor-pass-relay",
