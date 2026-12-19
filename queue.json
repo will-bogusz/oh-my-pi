@@ -117471,6 +117471,28 @@
        "\t\t\tif (line.startsWith(\"@@ \")) {"
       ]
      }
+    },
+    {
+     "at": "2026-12-19T04:29:04Z",
+     "reason": "Final review showed the fixed suffix split lost distinguishing directory names, and exact length comparison broke normal capped simulation output. Replaced both with budgeted path fragments and prefix matching for ordinary caps. 134 tests passed plus real Git and normalized trace controls.",
+     "old": "4fd5c98575b77a82537de7087692cba74bf544d5",
+     "new": "bf76f7c7554f00a78992fa0d192e55eeedf83e5c",
+     "dropped": {
+      "packages/coding-agent/src/spotlight/shape/align.ts": [
+       "/** A capped line may keep a path suffix after the marker. Both pieces stand for one original line. */",
+       "const CAPPED = / \u2026\\[\\+([\\d,]+) chars: line \\d+\\](.*)$/;",
+       "\tconst tail = capped[2];",
+       "\tconst length = head.length + Number(capped[1].replaceAll(\",\", \"\")) + tail.length;",
+       "\tfor (let j = from; j < end; j++) {",
+       "\t\tif (base[j].length === length && base[j].startsWith(head) && base[j].endsWith(tail)) return j;"
+      ],
+      "packages/coding-agent/src/spotlight/shape/shape.ts": [
+       "\t\t\t\t// Leave room for a slash and a 255-character filename after a long shared directory.",
+       "\t\t\t\tconst head = header && i <= header.end ? LINE_KEEP - 256 : LINE_KEEP;",
+       "\t\t\t\tconst gap = l.length - LINE_KEEP;",
+       "\t\t\t\tout.push(`${l.slice(0, head)} \u2026[+${gap.toLocaleString(\"en-US\")} chars: line ${at}]${l.slice(head + gap)}`);"
+      ]
+     }
     }
    ],
    "advanced": "2026-12-19T04:18:02Z"
