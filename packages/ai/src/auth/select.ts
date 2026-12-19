@@ -104,21 +104,24 @@ function creditSpendState(
 	nowMs: number,
 ): "none" | "credits" | "unknown" {
 	if (!report) return "unknown";
-	// A snapshot built from response headers alone carries no credit state.
-	if (!report.credits) return report.metadata?.source === "ratelimit-headers" ? "unknown" : "none";
+	// An older broker can return a spent plan as allowed without saying that credits pay.
+	// A header-only snapshot can also omit a spent window.
+	if (!report.credits && report.metadata?.source === "ratelimit-headers") return "unknown";
 	// The verdict is as old as the full report, while response headers keep its windows current
 	// and windows that reset since are dropped; both can overtake the verdict.
 	const remaining = remainingUsageFraction(strategy, report, rankingContext, nowMs);
-	switch (report.credits.funding) {
+	switch (report.credits?.funding) {
 		case "credits":
 			// A credit-billed seat has no included verdict: credits are its plan, not overage. A
 			// request whose own windows are not spent (reset since, or a separate meter) spends none.
 			if (report.credits.includedUsageAllowed === undefined) return "none";
+			if (remaining === undefined) return "unknown";
 			return remaining === 0 ? "credits" : "none";
 		case "included":
 			return remaining === 0 && report.metadata?.headersUpdatedAt !== undefined ? "credits" : "none";
 		case "blocked":
 			return "none";
+		case undefined:
 		case "unknown":
 			return remaining === undefined || remaining === 0 ? "unknown" : "none";
 	}

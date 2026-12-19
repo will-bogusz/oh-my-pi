@@ -148,6 +148,20 @@ describe("accountPolicies overage", () => {
 		{ label: "no report", report: () => usage.set("a", null) },
 		{ label: "a header-only snapshot", report: () => setReport("a", 1, undefined, { source: "ratelimit-headers" }) },
 		{
+			label: "an older broker allowing a spent window without reporting credits",
+			report: () =>
+				usage.set("a", {
+					provider: P,
+					fetchedAt: base,
+					limits: [window("secondary", 1, true)],
+					metadata: { accountId: "a", allowed: true, limitReached: false },
+				}),
+		},
+		{
+			label: "a credit-funded plan with no current window",
+			report: () => usage.set("a", { provider: P, fetchedAt: base, limits: [], credits: spentOnCredits() }),
+		},
+		{
 			label: "no included verdict nor measured window",
 			report: () =>
 				usage.set("a", {
