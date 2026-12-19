@@ -116422,6 +116422,24 @@
     }
    ],
    "advanced": "2026-12-19T00:55:11Z"
+  },
+  {
+   "id": "searchable-snap",
+   "branch": "will/searchable-snap",
+   "title": "feat(coding-agent): recover shortened tool output after SnapCompact",
+   "area": "coding-agent",
+   "priority": "P2",
+   "needs": [],
+   "base": "a3e556145bbb85976bb95614df20246837f68926",
+   "body": "bodies/searchable-snap.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/searchable-snap",
+   "host": "MacBook-Pro",
+   "added": "2026-12-19T02:29:50Z",
+   "updated": "2026-12-19T02:29:50Z",
+   "note": ""
   }
  ],
  "watch": {
