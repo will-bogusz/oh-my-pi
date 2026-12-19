@@ -122485,12 +122485,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-19T05:58:56.517741Z",
-  "host": "goliath",
+  "at": "2026-12-19T06:14:46.370461Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 2,
-   "left": 6
+   "used": 0,
+   "left": 8
   },
   "rows": [
    {
@@ -123017,6 +123017,51 @@
      "cursor-pass-relay"
     ],
     "created": "2026-12-19T04:19:09Z"
+   },
+   {
+    "id": "cursor-pass-drag-native",
+    "label": "cursor-pass-drag-native",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P0",
+    "title": "feat(natives): trace the last stretch of an agent drag on the desktop",
+    "action": "wait",
+    "reasons": [
+     "needs cursor-pass-colors (queued)",
+     "conflicts with #23298 in crates/natives/src/desktop/cursor/darwin.rs, crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, crates/natives/src/desktop/cursor/x11.rs, crates/natives/src/desktop/gesture.rs"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [
+     "#23298"
+    ],
+    "needs": [
+     "cursor-pass-colors"
+    ],
+    "created": "2026-12-19T06:14:30Z"
+   },
+   {
+    "id": "cursor-pass-drag-relay",
+    "label": "cursor-pass-drag-relay",
+    "number": null,
+    "state": "queued",
+    "area": "browser",
+    "priority": "P0",
+    "title": "feat(browser-relay): trace the last stretch of an agent drag in Chrome",
+    "action": "wait",
+    "reasons": [
+     "needs cursor-pass-colors (queued)"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [
+     "cursor-pass-colors"
+    ],
+    "created": "2026-12-19T06:14:39Z"
    },
    {
     "id": "cursor-win-placement",
@@ -124009,7 +124054,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
