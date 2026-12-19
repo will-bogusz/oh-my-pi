@@ -117635,6 +117635,26 @@
    "added": "2026-12-19T06:14:39Z",
    "updated": "2026-12-19T06:14:39Z",
    "note": ""
+  },
+  {
+   "id": "cursor-pass-signal",
+   "branch": "will/cursor-pass-signal",
+   "title": "feat(browser-relay): replace cursor labels with keycaps and scroll arrows",
+   "area": "browser",
+   "priority": "P0",
+   "needs": [
+    "cursor-pass-drag-relay"
+   ],
+   "base": "395a0dcf400ced47a8dee67fb061d01681dff8de",
+   "body": "bodies/cursor-pass-signal.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-pass-signal",
+   "host": "MacBook-Pro",
+   "added": "2026-12-19T15:25:39Z",
+   "updated": "2026-12-19T15:25:39Z",
+   "note": ""
   }
  ],
  "watch": {
