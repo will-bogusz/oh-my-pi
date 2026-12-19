@@ -116847,13 +116847,13 @@
    "needs": [],
    "base": "f9e5567dbd19cade4efd0bf4c0706cebb5b698b7",
    "body": "bodies/tool-error-content-capture.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 23427,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/tool-error-content-capture",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:48:05Z",
-   "updated": "2026-12-19T03:55:00Z",
+   "updated": "2026-12-19T03:57:04Z",
    "note": "",
    "built": [
     {
@@ -116865,7 +116865,8 @@
      "at": "2026-12-19T03:54:55Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-19T03:57:04Z"
   },
   {
    "id": "ast-url-failed-read",
