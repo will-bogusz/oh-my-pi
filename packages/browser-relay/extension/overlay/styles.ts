@@ -126,7 +126,7 @@ button:hover>.tip,button:focus-visible>.tip{opacity:1;transform:translateX(-50%)
 .pill button:hover{background:rgba(255,255,255,.08);color:var(--ink)}
 .toast{bottom:88px;padding:8px 14px;border-radius:18px;transform:translateY(6px);transition-duration:.2s,.2s,0s;transition-delay:0s,0s,.2s}
 
-/* ---- arrow, chip, ring ---- */
+/* ---- arrow, input symbols, ring ---- */
 .cursors{position:absolute;inset:0;forced-color-adjust:none}
 .cursor{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .2s linear}
 .cursor.on{opacity:1;transition-duration:.12s}
@@ -143,14 +143,8 @@ button:hover>.tip,button:focus-visible>.tip{opacity:1;transform:translateX(-50%)
 @keyframes omp-press{to{object-position:0 100%}}
 @keyframes omp-release{from{object-position:0 100%}}
 .cursor.rest .arrow{opacity:.55}
-.chip{
-	position:absolute;left:0;top:0;height:22px;max-width:220px;padding:3px 8px;
-	font:500 12px/16px var(--font);color:#fff;background:#c42596;box-shadow:0 1px 3px rgba(0,0,0,.18);
-	white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:3px 10px 10px 10px;
-	opacity:0;transition:opacity .2s linear;
-}
-.chip.flip{border-radius:10px 3px 10px 10px}
-.chip.on{opacity:1;transition-duration:.08s}
+.signal{position:absolute;left:0;top:0;image-rendering:pixelated;opacity:0;transition:opacity .12s linear}
+.signal.on{opacity:1;transition-duration:.05s}
 .ring{
 	left:-18px;top:-18px;width:36px;height:36px;
 	animation:omp-ring .42s steps(24) both;
@@ -201,7 +195,7 @@ kbd{
 	.lean:has(>.pressed){object-position:0 100%}
 	.comet{display:none}
 	.scrim{animation:none}
-	.tag,.ask,.pill,.toast,.tip,.outline,.move .icon,.arrow{transition-duration:0s!important;transition-delay:0s!important}
+	.tag,.ask,.pill,.toast,.tip,.outline,.move .icon,.arrow,.signal{transition-duration:0s!important;transition-delay:0s!important}
 	.tag,.tag[data-edge=bottom],.ask,.ask[data-edge=bottom],.pill,.toast{transform:none}
 	.tip,button:hover>.tip,button:focus-visible>.tip{transform:translateX(-50%)}
 	button:active{transform:none}

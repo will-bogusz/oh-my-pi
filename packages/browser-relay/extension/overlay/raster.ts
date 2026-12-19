@@ -101,12 +101,16 @@ function ramp(colors: readonly string[], stops: number[]) {
 	return (t: number) => table[Math.round(t * 31)];
 }
 
+function middle(face: readonly string[], caps: readonly string[]): string[] {
+	return face.map(
+		(color, i) => `color-mix(in srgb, ${color} 75%, ${caps[Math.round((i * (caps.length - 1)) / 2)]})`,
+	);
+}
+
 /** The face sheds sparks and the caps shed embers. The trail cools from the heel back to the first cap. */
 export function dragColors(fill: OverlayAppearance["fill"]) {
 	const { fill: face, caps } = palette(fill);
-	const mid = face.map(
-		(color, i) => `color-mix(in srgb, ${color} 75%, ${caps[Math.round((i * (caps.length - 1)) / 2)]})`,
-	);
+	const mid = middle(face, caps);
 	return {
 		ink: INK,
 		highlight: HIGHLIGHT,
@@ -117,6 +121,57 @@ export function dragColors(fill: OverlayAppearance["fill"]) {
 			caps.map((_, i) => i / (caps.length - 1)),
 		),
 		cool: ramp([mid[2], mid[1], mid[0], caps[0]], [0, 0.38, 0.74, 1]),
+	};
+}
+
+/** The same three keycaps for all keyboard input. The struck cap never encodes the actual key. */
+export function signalPainter(appearance?: OverlayAppearance) {
+	const { fill, caps } = palette(appearance?.fill);
+	const hot = ramp(fill, [0, 0.52, 1]);
+	const center = ramp(middle(fill, caps), [0, 0.52, 1])(0.5);
+	const paper = appearance?.dark ? HIGHLIGHT : PAPER;
+	return (canvas: HTMLCanvasElement, kind: "key" | "wheel", strike: number | null): void => {
+		const keys = kind === "key";
+		const width = keys ? 18 : 11;
+		const height = keys ? 9 : 15;
+		const resize = canvas.width !== width;
+		if (resize) {
+			canvas.width = width;
+			canvas.height = height;
+		}
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		if (!resize) ctx.clearRect(0, 0, width, height);
+
+		// Paint all outlines first so neighbouring cells can't cover each other's faces.
+		for (const edge of [1, 0]) {
+			if (keys) {
+				for (let i = 0; i < 3; i++) {
+					const x = 1 + 6 * i;
+					const y = i === strike ? 2 : 1;
+					ctx.fillStyle = edge ? OUTLINE : hot(i / 2);
+					ctx.fillRect(x - edge, y - edge, 4 + 2 * edge, 5 + 2 * edge);
+					if (!edge && i !== strike) {
+						ctx.fillStyle = paper;
+						ctx.fillRect(x, y, 4, 4);
+					}
+				}
+			} else {
+				// A wheel report has no direction. Kick both chevrons out together.
+				const inset = strike === null ? 2 : 1;
+				const side = 1 + 2 * edge;
+				for (let x = 0; x < 7; x++) {
+					const y = inset + Math.abs(x - 3);
+					const length = x === 0 || x === 6 ? side : side + 1;
+					ctx.fillStyle = edge ? OUTLINE : strike === null ? paper : hot(x / 6);
+					ctx.fillRect(2 + x - edge, y - edge, side, length);
+					ctx.fillStyle = edge ? OUTLINE : strike === null ? paper : hot(1 - x / 6);
+					ctx.fillRect(2 + x - edge, 15 - y + edge - length, side, length);
+				}
+				ctx.fillStyle = edge ? OUTLINE : center;
+				ctx.fillRect(4 - edge, 7 - edge, 3 + 2 * edge, side);
+			}
+		}
 	};
 }
 

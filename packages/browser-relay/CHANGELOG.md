@@ -4,6 +4,7 @@
 
 ### Changed
 
+- The Chrome relay now shows keycaps and scroll arrows beside the cursor instead of a text label on every action.
 - The Chrome relay lights the cursor’s rim during a drag and leaves a short, fading trail along its path. With reduced motion, only the rim appears.
 - The cursor and click ring now show the colors of the agent acting in the tab, even when another agent opened it.
 - The Chrome relay now shows a pixel arrow that fills toward its tip on press and stays pressed through a drag. A warm ring marks the press point ([#23436](https://github.com/can1357/oh-my-pi/pull/23436) by [@will-bogusz](https://github.com/will-bogusz))

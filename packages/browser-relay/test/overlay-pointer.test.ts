@@ -86,7 +86,6 @@ it("interrupts a glide at press and follows the held pointer through release bef
 		vi.advanceTimersByTime(80);
 		expect(arrow.classList.contains("pressed")).toBe(false);
 		expect(playing.has(cursor)).toBe(true);
-		expect(pointer.layer.querySelector(".chip")?.textContent).toBe("Moving");
 		pointer.input({ kind: "move", x: 360, y: 200 });
 		expect(playing.has(cursor)).toBe(true);
 		// A button held whose press was never drawn is a drag: it interrupts the glide too.
@@ -96,6 +95,47 @@ it("interrupts a glide at press and follows the held pointer through release bef
 		expect(arrow.classList.contains("pressed")).toBe(true);
 		pointer.clear();
 		expect(arrow.classList.contains("pressed")).toBe(false);
+	} finally {
+		restore();
+	}
+});
+
+it("keeps keycaps at the last pointer location and cancels the old strike when the wheel takes over", () => {
+	const paints: number[] = [];
+	const restore = mountDom(canvas => {
+		if (!canvas.classList.contains("signal")) return null;
+		return {
+			clearRect() {},
+			fillRect() {
+				paints.push(canvas.width);
+			},
+		};
+	});
+	try {
+		const pointer = new Pointer(() => {});
+		const signal = pointer.layer.querySelector<HTMLCanvasElement>(".signal")!;
+		pointer.input({ kind: "press", x: 799, y: 599, button: "left", clickCount: 1 });
+		expect(signal.classList.contains("on")).toBe(false);
+		pointer.input({ kind: "key" });
+		expect(signal.classList.contains("on")).toBe(true);
+		expect(signal.style.getPropertyValue("transform")).toBe("translate(-22px, -11px)");
+		const keyWidth = paints.at(-1);
+		vi.advanceTimersByTime(50);
+		pointer.input({ kind: "wheel", x: 799, y: 599 });
+		const wheelWidth = paints.at(-1);
+		expect(wheelWidth).not.toBe(keyWidth);
+		paints.length = 0;
+		vi.advanceTimersByTime(40);
+		expect(paints).toEqual([]);
+		vi.advanceTimersByTime(50);
+		expect(paints.at(-1)).toBe(wheelWidth);
+		vi.advanceTimersByTime(600);
+		expect(signal.classList.contains("on")).toBe(true);
+		vi.advanceTimersByTime(10);
+		expect(signal.classList.contains("on")).toBe(false);
+		pointer.input({ kind: "key" });
+		pointer.input({ kind: "move", x: 799, y: 599 });
+		expect(signal.classList.contains("on")).toBe(false);
 	} finally {
 		restore();
 	}
@@ -120,6 +160,8 @@ it("keeps the last bend of a sparse drag through an immediate drop but never ref
 		pointer.input({ kind: "press", x: 10, y: 100, button: "left", clickCount: 1 });
 		pointer.input({ kind: "move", x: 13, y: 100 });
 		expect(pointer.layer.querySelector(".grip")).toBeNull();
+		pointer.input({ kind: "wheel", x: 13, y: 100 });
+		pointer.input({ kind: "key" });
 		pointer.input({ kind: "move", x: 500, y: 100 });
 		vi.advanceTimersByTime(10);
 		// A single jump must trace from the press, even without a second move.
