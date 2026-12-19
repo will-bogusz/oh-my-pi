@@ -136,6 +136,18 @@ it("keeps keycaps at the last pointer location and cancels the old strike when t
 		pointer.input({ kind: "key" });
 		pointer.input({ kind: "move", x: 799, y: 599 });
 		expect(signal.classList.contains("on")).toBe(false);
+		// The wheel arrives while the arrow is still in the middle of the page. Its chevrons
+		// need to switch sides during the glide, without another wheel event.
+		pointer.input({ kind: "release", x: 400, y: 300 });
+		const flight = { currentTime: 0, cancel() {} };
+		for (const node of pointer.layer.querySelectorAll(".cursor, .lean")) {
+			Object.assign(node, { animate: () => flight });
+		}
+		pointer.input({ kind: "wheel", x: 795, y: 595 });
+		expect(signal.style.getPropertyValue("transform")).toBe("translate(16px, 16px)");
+		flight.currentTime = 400;
+		vi.advanceTimersByTime(10);
+		expect(signal.style.getPropertyValue("transform")).toBe("translate(-15px, -13px)");
 	} finally {
 		restore();
 	}
