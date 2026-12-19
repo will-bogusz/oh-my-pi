@@ -117813,10 +117813,14 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-19T16:08:05Z",
+  "checked": "2026-12-19T16:38:59Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
+   "cursor-pass": {
+    "since": "2026-12-19T16:38:59Z",
+    "title": "feat(browser-relay,coding-agent,natives): unify agent cursors and keep Mac clicks behind covering windows"
+   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -117901,7 +117905,6 @@
    21881,
    21921,
    23211,
-   23298,
    23393,
    23394,
    23395,
@@ -117914,9 +117917,7 @@
    23429,
    23430,
    23431,
-   23432,
-   23435,
-   23436
+   23432
   ],
   "post_merge": {
    "18632": {
@@ -117944,86 +117945,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-12T16:35:04Z",
-    "kind": "merged",
-    "number": 22660,
-    "title": "fix(natives): refuse Windows native value writes behind a disabled window",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-12T16:35:04Z",
-    "kind": "merged",
-    "number": 22654,
-    "title": "fix(natives): refuse a macOS press on a web page's control behind its window's sheet",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-12T16:35:04Z",
-    "kind": "merged",
-    "number": 22658,
-    "title": "fix(natives): confirm a macOS text write into a field named by its own text",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-12T16:35:04Z",
-    "kind": "merged",
-    "number": 22655,
-    "title": "fix(natives): say when a macOS background drag's outcome was not checked",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-12T16:35:04Z",
-    "kind": "merged",
-    "number": 22653,
-    "title": "fix(coding-agent): seed omp's profile preferences for a Chromium started from a path",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-12T16:35:04Z",
-    "kind": "merged",
-    "number": 22652,
-    "title": "fix(coding-agent): print observe() states right after the role",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-12T16:35:04Z",
-    "kind": "merged",
-    "number": 22651,
-    "title": "fix(natives): report where an X11 takeover left the active window",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-12T16:35:04Z",
-    "kind": "merged",
-    "number": 22650,
-    "title": "fix(natives): refuse a Linux press or value write on a control a person could not operate",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-12T16:35:04Z",
-    "kind": "merged",
-    "number": 22642,
-    "title": "fix(catalog): keep more snapcompact history on Codex Astra and Sol",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-12T16:35:04Z",
-    "kind": "merged",
-    "number": 22549,
-    "title": "fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
    {
     "at": "2026-12-12T22:42:12Z",
     "kind": "openable",
@@ -118336,6 +118257,12 @@
     "id": "cursor-pass-relay",
     "title": "feat(browser-relay): show button presses and held drags with a pixel arrow",
     "why": "opened as #23436"
+   },
+   {
+    "at": "2026-12-19T16:38:59Z",
+    "kind": "openable",
+    "id": "cursor-pass",
+    "title": "feat(browser-relay,coding-agent,natives): unify agent cursors and keep Mac clicks behind covering windows"
    }
   ]
  },
@@ -122437,8 +122364,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-19T16:25:50.827765Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-19T16:39:00.508494Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -123940,7 +123867,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
