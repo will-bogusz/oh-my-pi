@@ -117587,14 +117587,14 @@
    ],
    "base": "f5f84ba7021a3213b1837da3a01407b745024c61",
    "body": "bodies/cursor-pass-colors.md",
-   "state": "queued",
+   "state": "closed",
    "pr": null,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-pass-colors",
    "host": "MacBook-Pro",
    "added": "2026-12-19T04:19:09Z",
-   "updated": "2026-12-19T05:49:37Z",
-   "note": "Will, 2026-12-18: prioritize cursor redesigns above our other PRs. P0 is our submission order, not a claim about upstream review rank."
+   "updated": "2026-12-19T16:17:24Z",
+   "note": "Will, 2026-12-19: consolidated into cursor-pass. Do not open separately."
   },
   {
    "id": "cursor-pass-drag-native",
