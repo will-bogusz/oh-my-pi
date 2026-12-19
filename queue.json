@@ -122274,7 +122274,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-19T04:19:20.876088Z",
+  "at": "2026-12-19T04:23:54.448247Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -122664,23 +122664,6 @@
     "created": "2026-12-01T03:30:30Z"
    },
    {
-    "id": "cursor-flush-art",
-    "label": "#23064",
-    "number": 23064,
-    "state": "open",
-    "area": "computer",
-    "priority": "P2",
-    "title": "feat(natives): give the agent cursor a white arrow with a cyan heel",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-15T21:17:09Z"
-   },
-   {
     "id": "preferred-model-providers",
     "label": "#23395",
     "number": 23395,
@@ -122747,6 +122730,66 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-19T03:48:07Z"
+   },
+   {
+    "id": "cursor-pass-colors",
+    "label": "cursor-pass-colors",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P0",
+    "title": "feat(coding-agent,browser-relay,natives): show the acting agent\u2019s colors on desktop and in Chrome",
+    "action": "wait",
+    "reasons": [
+     "needs cursor-pass-native (queued), cursor-pass-relay (queued)",
+     "conflicts with #23298 in crates/natives/src/desktop/cursor/darwin.rs, crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, crates/natives/src/desktop/cursor/x11.rs, docs/tools/computer.md",
+     "conflicts with main in crates/natives/src/desktop/cursor/sprite.rs"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [
+     "#23298"
+    ],
+    "needs": [
+     "cursor-pass-native",
+     "cursor-pass-relay"
+    ],
+    "created": "2026-12-19T04:19:09Z"
+   },
+   {
+    "id": "cursor-pass-native",
+    "label": "cursor-pass-native",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P0",
+    "title": "feat(natives): show a held press with a pixel arrow that fills toward the tip",
+    "action": "next-hour",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-19T04:17:09Z"
+   },
+   {
+    "id": "cursor-pass-relay",
+    "label": "cursor-pass-relay",
+    "number": null,
+    "state": "queued",
+    "area": "browser",
+    "priority": "P0",
+    "title": "feat(browser-relay): show button presses and held drags with a pixel arrow",
+    "action": "next-hour",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-19T04:16:56Z"
    },
    {
     "id": "cursor-win-placement",
@@ -123328,85 +123371,22 @@
     "action": "held",
     "reasons": [
      "held: Will, 2026-12-18: replaced the cyan-heel direction with Pass gradients in cursor-pass-colors; do not open the old accent proposal.",
-     "needs #23064 (open)",
-     "conflicts with #23298 in crates/natives/src/desktop/cursor/darwin.rs, crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, crates/natives/src/desktop/cursor/x11.rs, docs/tools/computer.md"
-    ],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [
-     "#23298"
-    ],
-    "needs": [
-     "cursor-flush-art"
-    ],
-    "created": "2026-12-15T21:38:09Z"
-   },
-   {
-    "id": "cursor-pass-colors",
-    "label": "cursor-pass-colors",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": "P2",
-    "title": "feat(coding-agent,browser-relay,natives): show the acting agent\u2019s colors on desktop and in Chrome",
-    "action": "wait",
-    "reasons": [
-     "needs cursor-pass-native (queued), cursor-pass-relay (queued)",
+     "needs #23064 (closed)",
      "conflicts with #23298 in crates/natives/src/desktop/cursor/darwin.rs, crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, crates/natives/src/desktop/cursor/x11.rs, docs/tools/computer.md",
-     "conflicts with #23064 in crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/sprite.rs",
-     "conflicts with main in crates/natives/src/desktop/cursor/sprite.rs"
+     "conflicts with cursor-pass-native in crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/sprite.rs",
+     "conflicts with main in crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/sprite.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
      "#23298",
-     "#23064"
+     "cursor-pass-native"
     ],
     "needs": [
-     "cursor-pass-native",
-     "cursor-pass-relay"
+     "cursor-flush-art"
     ],
-    "created": "2026-12-19T04:19:09Z"
-   },
-   {
-    "id": "cursor-pass-native",
-    "label": "cursor-pass-native",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": "P2",
-    "title": "feat(natives): show a held press with a pixel arrow that fills toward the tip",
-    "action": "wait",
-    "reasons": [
-     "conflicts with #23064 in crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/sprite.rs"
-    ],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [
-     "#23064"
-    ],
-    "needs": [],
-    "created": "2026-12-19T04:17:09Z"
-   },
-   {
-    "id": "cursor-pass-relay",
-    "label": "cursor-pass-relay",
-    "number": null,
-    "state": "queued",
-    "area": "browser",
-    "priority": "P2",
-    "title": "feat(browser-relay): show button presses and held drags with a pixel arrow",
-    "action": "next-hour",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-19T04:16:56Z"
+    "created": "2026-12-15T21:38:09Z"
    },
    {
     "id": "deadline-ranking",
