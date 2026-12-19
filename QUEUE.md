@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 
 **Opening:** not paused
 **Ready budget:** 9 of 8 ready events used in the hour before the last plan, 0 left (plan of 2026-12-19 04:17Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 3, conflict-held 22, stacked 13, held 21, parked 1, open PRs 27, queued since the last plan 1; merged 485, closed 54
+**Counts:** openable now 3, conflict-held 22, stacked 12, held 22, parked 1, open PRs 27, queued since the last plan 1; merged 485, closed 54
 
 ## Openable now (3)
 
@@ -41,7 +41,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | browser-doc-return-shapes | docs(coding-agent): say what browser screenshots and request(id) return | browser |  | 15d | [#21661](https://github.com/can1357/oh-my-pi/pull/21661), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-doc-return-shapes) |
 | cursor-pass-native | feat(natives): show a held press with a pixel arrow that fills toward the tip | computer | P2 | 0h | [#23064](https://github.com/can1357/oh-my-pi/pull/23064) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-native) |
 
-## Stacked (13)
+## Stacked (12)
 
 | id | title | area | priority | age | needs | branch |
 |---|---|---|---|---|---|---|
@@ -55,11 +55,10 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | observe-stable-ids | feat(browser): keep observe() ids stable across observations | browser | P2 | 38d | act-look-prompt | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-observe-stable-ids) |
 | factory-droid-1100-models | feat(catalog): add the Factory Droid models droid 1.10.0 serves | factory-droid |  | 35d | factory-droid-1100-pin | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-1100-models) |
 | cursor-win-placement | fix(natives): keep the Windows agent cursor behind windows covering its target | computer | P1 | 3d | cursor-window-placement ([#23298](https://github.com/can1357/oh-my-pi/pull/23298)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-win-placement) |
-| cursor-agent-accent | feat(natives,coding-agent): colour the agent cursor's heel with the agent's theme colour | computer | P2 | 3d | cursor-flush-art ([#23064](https://github.com/can1357/oh-my-pi/pull/23064)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-agent-accent) |
 | cursor-x11-placement | fix(natives): keep the X11 agent cursor behind windows covering its target | computer | P1 | 3d | cursor-window-placement ([#23298](https://github.com/can1357/oh-my-pi/pull/23298)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-x11-placement) |
 | codex-overage-policy | feat(ai,coding-agent): let account policies withhold purchased Codex credits | broker |  | 4h | codex-credit-visibility ([#23397](https://github.com/can1357/oh-my-pi/pull/23397)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-overage-policy) |
 
-## Held (21)
+## Held (22)
 
 | id | title | area | priority | age | hold | branch |
 |---|---|---|---|---|---|---|
@@ -83,6 +82,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | selector-count-busy-page | fix(browser): say the page did not answer when a timed-out action's match count gets no reply | browser |  | 15d | Main, 2026-12-04: built and reviewed, not opened. Harness A/B on a page with a busy main thread (Chromium): Haiku 9 paired runs, 9/9 pass both arms, cells -0.11 [-0.33, 0.00], no evaluate/clickAt fallback on either arm; Sol leg lost to Codex capacity. No measurable change. Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-count-busy-page/harness/runs/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/selector-count-busy-page) |
 | computer-guide-first-reply | feat(coding-agent): send the computer guide with the first computer call | computer | P2 | 13d | Main, 2026-12-05: not opened. (1) The September case (a wasted first step reading the doc) is gone, since main inlines the guide; what is left is a token trade. (2) Arm B: without a new model-facing line the first call fails 9/10 on Haiku, so the description carries load, and the fix rests on one sentence sampled on one model at n=10. (3) Cost goes the wrong way for sessions that use the tool (~1.5x on a short desktop task: a cache write per conversation vs a shared cached prefix); the saving for sessions that never call computer is cache-read tokens. (4) A default change with a Breaking line and a P2 forecast is the shape that waits. Reopen only if a maintainer moves the computer guide to the first-call channel or asks for it, then with Sol and Gemini samples and the post-review fixes re-reviewed. A/B: ~/tmp/oh-my-pi/queuesixtyfive/GuideFirstUse/ab/RESULTS.md | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-guide-first-reply) |
 | browser-dialog-notes | feat(coding-agent): print the browser dialogs omp answers on its own | browser | P2 | 6d | Main, 2026-12-12: separate review of the new output and extra WebKit event read before opening; act and expect still drop notices. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-dialog-notes) |
+| cursor-agent-accent | feat(natives,coding-agent): colour the agent cursor's heel with the agent's theme colour | computer | P2 | 3d | Will, 2026-12-18: replaced the cyan-heel direction with Pass gradients in cursor-pass-colors; do not open the old accent proposal. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-agent-accent) |
 | usage-plan-weights | fix(coding-agent,catalog): count pooled usage by each account's plan size | catalog | P2 | 4h | Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/usage-plan-weights) |
 
 ## Parked (1)
