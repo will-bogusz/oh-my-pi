@@ -116251,18 +116251,10 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-18T23:53:51Z",
+  "checked": "2026-12-19T00:24:55Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
-   "snapcompact-async-results": {
-    "since": "2026-12-18T23:53:51Z",
-    "title": "fix(coding-agent): preserve background job results in SnapCompact archives"
-   },
-   "stencil-image-budget": {
-    "since": "2026-12-18T23:53:51Z",
-    "title": "fix(catalog): use measured image budgets for omp pass models"
-   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -116305,14 +116297,6 @@
      "sdk/rust/omp-rpc/src/wire.rs"
     ]
    },
-   "#19701": {
-    "since": "2026-12-09T07:57:50Z",
-    "title": "feat(ai,coding-agent): let an account policy decide its own saved-reset spending",
-    "files": [
-     "packages/ai/src/auth/resets.ts",
-     "packages/coding-agent/src/cli/usage-cli.ts"
-    ]
-   },
    "#21223": {
     "since": "2026-12-03T01:56:44Z",
     "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
@@ -116345,7 +116329,6 @@
    19623,
    19633,
    19700,
-   19701,
    21223,
    21661,
    21675,
@@ -116354,7 +116337,11 @@
    21921,
    23064,
    23211,
-   23298
+   23298,
+   23393,
+   23394,
+   23395,
+   23397
   ],
   "post_merge": {
    "18632": {
@@ -116809,6 +116796,20 @@
     "kind": "openable",
     "id": "stencil-image-budget",
     "title": "fix(catalog): use measured image budgets for omp pass models"
+   },
+   {
+    "at": "2026-12-19T00:24:55Z",
+    "kind": "unopenable",
+    "id": "snapcompact-async-results",
+    "title": "fix(coding-agent): preserve background job results in SnapCompact archives",
+    "why": "opened as #23394"
+   },
+   {
+    "at": "2026-12-19T00:24:55Z",
+    "kind": "unopenable",
+    "id": "stencil-image-budget",
+    "title": "fix(catalog): use measured image budgets for omp pass models",
+    "why": "opened as #23393"
    }
   ]
  },
@@ -121266,12 +121267,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-19T00:04:10.360621Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-19T00:24:55.634343Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 2,
-   "left": 6
+   "used": 4,
+   "left": 4
   },
   "rows": [
    {
@@ -121520,39 +121521,14 @@
     "reasons": [
      "conflicts with main in docs/auth-broker-gateway.md, packages/ai/src/auth/health.ts, packages/ai/src/auth/usage-report.ts"
     ],
-    "note": "accepted pair with #19701: Main, 2026-11-18: both add account-policy keys side by side in docs/auth-broker-gateway.md (table row), ai auth-broker/discover.ts (allowed keys) and cli/usage-cli.ts (diagnostics fields, base spread, policy-line prefix); the combined form keeps both: reservePctByLimit/scopedInsideReserve plus autoRedeem*, prefix with limit reserves then reclaim then auto-redeem; accepted pair with #21223: Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it",
+    "note": "accepted pair with #21223: Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it",
     "over": [],
     "paired": [
-     "#19701",
      "#21223"
     ],
     "blocked_by": [],
     "needs": [],
     "created": "2026-11-18T18:34:38Z"
-   },
-   {
-    "id": "reset-consent-per-account",
-    "label": "#19701",
-    "number": 19701,
-    "state": "open",
-    "area": "broker",
-    "priority": "P2",
-    "title": "feat(ai,coding-agent): let an account policy decide its own saved-reset spending",
-    "action": "requeue",
-    "reasons": [
-     "conflicts with #19623 in packages/ai/test/auth-storage-account-reclaim.test.ts",
-     "conflicts with main in packages/ai/src/auth/resets.ts, packages/coding-agent/src/cli/usage-cli.ts"
-    ],
-    "note": "accepted pair with #19700: Main, 2026-11-18: both add account-policy keys side by side in docs/auth-broker-gateway.md (table row), ai auth-broker/discover.ts (allowed keys) and cli/usage-cli.ts (diagnostics fields, base spread, policy-line prefix); the combined form keeps both: reservePctByLimit/scopedInsideReserve plus autoRedeem*, prefix with limit reserves then reclaim then auto-redeem",
-    "over": [],
-    "paired": [
-     "#19700"
-    ],
-    "blocked_by": [
-     "#19623"
-    ],
-    "needs": [],
-    "created": "2026-11-18T18:40:21Z"
    },
    {
     "id": "gateway-client-reserve",
@@ -121592,6 +121568,40 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-15T21:17:09Z"
+   },
+   {
+    "id": "preferred-model-providers",
+    "label": "#23395",
+    "number": 23395,
+    "state": "open",
+    "area": "other",
+    "priority": "P2",
+    "title": "feat(coding-agent): return to the preferred model when its quota recovers",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-19T00:05:27Z"
+   },
+   {
+    "id": "codex-credit-visibility",
+    "label": "#23397",
+    "number": 23397,
+    "state": "open",
+    "area": "usage",
+    "priority": "P2",
+    "title": "feat(ai,coding-agent): show Codex purchased credits in usage",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-19T00:10:10Z"
    },
    {
     "id": "cursor-win-placement",
@@ -121910,12 +121920,15 @@
     "title": "fix(coding-agent,catalog): count pooled usage by each account's plan size",
     "action": "held",
     "reasons": [
-     "held: Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts"
+     "held: Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts",
+     "conflicts with #23397 in packages/coding-agent/src/ui/overlays/panels/usage-dashboard-model.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "#23397"
+    ],
     "needs": [],
     "created": "2026-12-18T23:53:05Z"
    },
@@ -122243,6 +122256,7 @@
      "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in packages/ai/src/auth/health.ts, packages/ai/test/auth-storage-model-usage-health.test.ts",
+     "conflicts with #23395 in docs/settings.md, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/retry-fallback-chains.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
     ],
     "note": "",
@@ -122252,7 +122266,8 @@
      "#23211",
      "#23394",
      "#19623",
-     "#19700"
+     "#19700",
+     "#23395"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -122309,23 +122324,6 @@
     "created": "2026-11-10T18:57:15Z"
    },
    {
-    "id": "preferred-model-providers",
-    "label": "preferred-model-providers",
-    "number": null,
-    "state": "queued",
-    "area": "other",
-    "priority": "P2",
-    "title": "feat(coding-agent): return to the preferred model when its quota recovers",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-18T23:57:47Z"
-   },
-   {
     "id": "r2/page-waiting",
     "label": "r2/page-waiting",
     "number": null,
@@ -122356,6 +122354,32 @@
      "r2/relay-own-only"
     ],
     "created": "2026-10-13T21:47:19Z"
+   },
+   {
+    "id": "reset-consent-per-account",
+    "label": "reset-consent-per-account",
+    "number": null,
+    "state": "queued",
+    "area": "broker",
+    "priority": "P2",
+    "title": "feat(ai,coding-agent): let an account policy decide its own saved-reset spending",
+    "action": "wait",
+    "reasons": [
+     "conflicts with #19623 in packages/ai/test/auth-storage-account-reclaim.test.ts",
+     "conflicts with #19700 in docs/auth-broker-gateway.md, packages/ai/src/auth-broker/discover.ts, packages/ai/test/auth-broker-config-discovery.test.ts, packages/coding-agent/src/cli/usage-cli.ts",
+     "conflicts with #23397 in packages/coding-agent/src/cli/usage-cli.ts",
+     "conflicts with main in packages/ai/src/auth/resets.ts, packages/coding-agent/src/cli/usage-cli.ts"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [
+     "#19623",
+     "#19700",
+     "#23397"
+    ],
+    "needs": [],
+    "created": "2026-11-17T21:24:43Z"
    },
    {
     "id": "win-type-insert",
@@ -122418,7 +122442,7 @@
      "needs token-count-policy (queued), wire-delta-count (queued)",
      "conflicts with #23211 in packages/ai/src/providers/openai-codex-responses.ts, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with preferred-model-providers in packages/coding-agent/src/session/agent-session.ts",
+     "conflicts with #23395 in packages/coding-agent/src/session/agent-session.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
      "its need wire-delta-count conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/settings-stream-fn.ts",
      "conflicts with main in packages/agent/test/normalize-tools-prune.test.ts, packages/ai/src/providers/amazon-bedrock.ts, packages/ai/src/providers/anthropic.ts, packages/ai/src/providers/azure-openai-responses.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/google-gemini-cli.ts, packages/ai/src/providers/google-shared.ts, packages/ai/src/providers/openai-codex-responses.ts, packages/ai/src/providers/openai-responses.ts, packages/coding-agent/scripts/measure-prompt-tokens.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/context-usage.ts, packages/coding-agent/src/session/context-view.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/test/modes/context-usage.test.ts, packages/coding-agent/test/modes/context-view.test.ts, packages/coding-agent/test/status-line-context-cache.test.ts, packages/tui/src/status-line/component.ts, packages/tui/test/context-usage.test.ts"
@@ -122429,7 +122453,7 @@
     "blocked_by": [
      "#23211",
      "#19623",
-     "preferred-model-providers"
+     "#23395"
     ],
     "needs": [
      "token-count-policy",
@@ -122555,7 +122579,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
@@ -122728,7 +122752,7 @@
     "action": "wait",
     "reasons": [
      "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
-     "conflicts with preferred-model-providers in packages/coding-agent/src/sdk.ts",
+     "conflicts with #23395 in packages/coding-agent/src/sdk.ts",
      "conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/settings-stream-fn.ts"
     ],
     "note": "",
@@ -122736,27 +122760,10 @@
     "paired": [],
     "blocked_by": [
      "#23394",
-     "preferred-model-providers"
+     "#23395"
     ],
     "needs": [],
     "created": "2026-11-03T01:33:54Z"
-   },
-   {
-    "id": "codex-credit-visibility",
-    "label": "codex-credit-visibility",
-    "number": null,
-    "state": "queued",
-    "area": "usage",
-    "priority": null,
-    "title": "feat(ai,coding-agent): show Codex purchased credits in usage",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-18T23:50:17Z"
    },
    {
     "id": "codex-overage-policy",
@@ -122768,7 +122775,7 @@
     "title": "feat(ai,coding-agent): let account policies withhold purchased Codex credits",
     "action": "wait",
     "reasons": [
-     "needs codex-credit-visibility (queued)",
+     "needs #23397 (open)",
      "conflicts with #19700 in docs/auth-broker-gateway.md, packages/ai/src/auth-broker/discover.ts, packages/ai/src/auth/policy.ts, packages/ai/src/auth/select.ts, packages/coding-agent/src/cli/usage-cli.ts",
      "conflicts with #21223 in docs/auth-broker-gateway.md, packages/ai/src/auth/select.ts, packages/coding-agent/src/thread/services/auth.ts"
     ],
@@ -122797,7 +122804,7 @@
      "conflicts with #23211 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23394 in docs/compaction.md, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19623 in packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with preferred-model-providers in packages/coding-agent/src/session/agent-session.ts",
+     "conflicts with #23395 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with main in docs/compaction.md, packages/agent/src/compaction/messages.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-context.ts, packages/coding-agent/src/session/session-entries.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts, packages/tui/src/chat/compaction-summary-message.ts, packages/tui/test/compaction-divider.test.ts"
     ],
     "note": "",
@@ -122807,7 +122814,7 @@
      "#23211",
      "#23394",
      "#19623",
-     "preferred-model-providers"
+     "#23395"
     ],
     "needs": [],
     "created": "2026-10-20T23:41:41Z"
@@ -122823,14 +122830,14 @@
     "action": "held",
     "reasons": [
      "held: Will, 2026-10-22: parked; reopens only when Will asks",
-     "conflicts with codex-credit-visibility in packages/coding-agent/src/modes/controllers/command-controller.ts",
+     "conflicts with #23397 in packages/coding-agent/src/modes/controllers/command-controller.ts",
      "conflicts with main in docs/provider-quirks.md, packages/ai/test/devin-router.test.ts, packages/coding-agent/src/modes/controllers/command-controller.ts, packages/coding-agent/src/modes/rpc/wire/state.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "codex-credit-visibility"
+     "#23397"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -122928,6 +122935,7 @@
     "action": "wait",
     "reasons": [
      "conflicts with #23211 in packages/catalog/src/compat/rules/README.md, packages/catalog/src/types.ts",
+     "conflicts with #23393 in packages/catalog/src/compat/rules/README.md",
      "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts"
     ],
@@ -122936,6 +122944,7 @@
     "paired": [],
     "blocked_by": [
      "#23211",
+     "#23393",
      "#23394"
     ],
     "needs": [],
