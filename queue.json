@@ -123260,5 +123260,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "searchable-snap",
+  "token": "fe227af82b2042098725ef487aca31ed",
+  "host": "MacBook-Pro",
+  "at": "2026-12-19T02:37:56Z"
  }
 }
