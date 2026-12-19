@@ -117452,6 +117452,24 @@
    "added": "2026-12-19T04:16:56Z",
    "updated": "2026-12-19T04:16:56Z",
    "note": ""
+  },
+  {
+   "id": "cursor-pass-native",
+   "branch": "will/cursor-pass-native",
+   "title": "feat(natives): show a held press with a pixel arrow that fills toward the tip",
+   "area": "computer",
+   "priority": "P2",
+   "needs": [],
+   "base": "f65d3e87e8c909e209a5a6643838ef4a9d412ced",
+   "body": "bodies/cursor-pass-native.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-pass-native",
+   "host": "MacBook-Pro",
+   "added": "2026-12-19T04:17:09Z",
+   "updated": "2026-12-19T04:17:09Z",
+   "note": ""
   }
  ],
  "watch": {
