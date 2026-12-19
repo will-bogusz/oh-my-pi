@@ -1,9 +1,9 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 00:55Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 00:56Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 4 of 8 ready events used in the hour before the last plan, 4 left (plan of 2026-12-19 00:31Z on MacBook-Pro; groups below are from it, states from the manifest)
+**Ready budget:** 4 of 8 ready events used in the hour before the last plan, 4 left (plan of 2026-12-19 00:54Z on goliath; groups below are from it, states from the manifest)
 **Counts:** openable now 2, conflict-held 21, stacked 13, held 21, parked 1, open PRs 18; merged 485, closed 54
 
 ## Openable now (2)
@@ -55,7 +55,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | cursor-win-placement | fix(natives): keep the Windows agent cursor behind windows covering its target | computer | P1 | 3d | cursor-window-placement ([#23298](https://github.com/can1357/oh-my-pi/pull/23298)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-win-placement) |
 | cursor-agent-accent | feat(natives,coding-agent): colour the agent cursor's heel with the agent's theme colour | computer | P2 | 3d | cursor-flush-art ([#23064](https://github.com/can1357/oh-my-pi/pull/23064)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-agent-accent) |
 | cursor-x11-placement | fix(natives): keep the X11 agent cursor behind windows covering its target | computer | P1 | 3d | cursor-window-placement ([#23298](https://github.com/can1357/oh-my-pi/pull/23298)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-x11-placement) |
-| codex-overage-policy | feat(ai,coding-agent): let account policies withhold purchased Codex credits | broker |  | 0h | codex-credit-visibility ([#23397](https://github.com/can1357/oh-my-pi/pull/23397)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-overage-policy) |
+| codex-overage-policy | feat(ai,coding-agent): let account policies withhold purchased Codex credits | broker |  | 1h | codex-credit-visibility ([#23397](https://github.com/can1357/oh-my-pi/pull/23397)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-overage-policy) |
 
 ## Held (21)
 
@@ -109,5 +109,5 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | [#23211](https://github.com/can1357/oh-my-pi/pull/23211) | codex-cache-evidence | fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit | coding-agent | P1 | 2d | keep; accepted pair with #19623: Main, 2026-12-16: only generated RPC clients collide. Keep the Usage.cacheReadMissing field in content.ts and the account_switched event in events.ts; rerun bun run gen:rpc. Tested both definitions together and the generated-artifact check passed. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-cache-evidence) |
 | [#23397](https://github.com/can1357/oh-my-pi/pull/23397) | codex-credit-visibility | feat(ai,coding-agent): show Codex purchased credits in usage | usage | P2 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-credit-visibility) |
 | [#23394](https://github.com/can1357/oh-my-pi/pull/23394) | snapcompact-async-results | fix(coding-agent): preserve background job results in SnapCompact archives | coding-agent | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-async-results) |
-| [#23393](https://github.com/can1357/oh-my-pi/pull/23393) | stencil-image-budget | fix(catalog): use measured image budgets for omp pass models | catalog | P1 | 0h | rebase | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/stencil-image-budget) |
+| [#23393](https://github.com/can1357/oh-my-pi/pull/23393) | stencil-image-budget | fix(catalog): use measured image budgets for omp pass models | catalog | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/stencil-image-budget) |
 | [#23395](https://github.com/can1357/oh-my-pi/pull/23395) | preferred-model-providers | feat(coding-agent): return to the preferred model when its quota recovers | other | P2 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/preferred-model-providers) |

@@ -116425,17 +116425,13 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-19T00:24:55Z",
+  "checked": "2026-12-19T00:54:53Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
-   },
-   "factory-droid-1100-pin": {
-    "since": "2026-11-17T00:39:57Z",
-    "title": "feat(catalog): identify Factory Droid requests as droid 1.10.0"
    },
    "task-session-item": {
     "since": "2026-12-12T22:42:12Z",
@@ -116984,6 +116980,13 @@
     "id": "stencil-image-budget",
     "title": "fix(catalog): use measured image budgets for omp pass models",
     "why": "opened as #23393"
+   },
+   {
+    "at": "2026-12-19T00:54:53Z",
+    "kind": "unopenable",
+    "id": "factory-droid-1100-pin",
+    "title": "feat(catalog): identify Factory Droid requests as droid 1.10.0",
+    "why": "plan: wait (conflicts with main in packages/ai/test/fixtures/factory-droid-native-requests.json, packages/catalog/src/wire/factory-droid.ts)"
    }
   ]
  },
@@ -121441,8 +121444,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-19T00:31:14.349280Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-19T00:54:53.965514Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 4,
@@ -121565,10 +121568,8 @@
     "area": "catalog",
     "priority": "P1",
     "title": "fix(catalog): use measured image budgets for omp pass models",
-    "action": "rebase",
-    "reasons": [
-     "conflicts with main in packages/catalog/src/compat/rules/README.md"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "",
     "over": [],
     "paired": [],
@@ -122755,7 +122756,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
