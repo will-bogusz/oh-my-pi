@@ -117485,6 +117485,27 @@
    "added": "2026-12-19T04:17:09Z",
    "updated": "2026-12-19T04:17:09Z",
    "note": ""
+  },
+  {
+   "id": "cursor-pass-colors",
+   "branch": "will/cursor-pass-colors",
+   "title": "feat(coding-agent,browser-relay,natives): show the acting agent\u2019s colors on desktop and in Chrome",
+   "area": "computer",
+   "priority": "P2",
+   "needs": [
+    "cursor-pass-native",
+    "cursor-pass-relay"
+   ],
+   "base": "44e25ecd2990791e58d20835106a55f809061cd3",
+   "body": "bodies/cursor-pass-colors.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-pass-colors",
+   "host": "MacBook-Pro",
+   "added": "2026-12-19T04:19:09Z",
+   "updated": "2026-12-19T04:19:09Z",
+   "note": ""
   }
  ],
  "watch": {

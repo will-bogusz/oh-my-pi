@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 04:18Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 04:19Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 9 of 8 ready events used in the hour before the last plan, 0 left (plan of 2026-12-19 04:17Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 3, conflict-held 22, stacked 13, held 21, parked 1, open PRs 27; merged 485, closed 54
+**Counts:** openable now 3, conflict-held 22, stacked 13, held 21, parked 1, open PRs 27, queued since the last plan 1; merged 485, closed 54
 
 ## Openable now (3)
 
@@ -122,3 +122,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | [#23428](https://github.com/can1357/oh-my-pi/pull/23428) | ast-url-failed-read | fix(coding-agent): report failed URL fetches in AST searches | other | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/ast-url-failed-read) |
 | [#23429](https://github.com/can1357/oh-my-pi/pull/23429) | compaction-edit-ledger | fix(agent,coding-agent): track applied patch files in compaction and handoffs | other | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/compaction-edit-ledger) |
 | [#23432](https://github.com/can1357/oh-my-pi/pull/23432) | spotlight-diff-identity | fix(spotlight): keep changes under their file headers in shortened Git diffs | other | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-diff-identity) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| cursor-pass-colors | feat(coding-agent,browser-relay,natives): show the acting agent’s colors on desktop and in Chrome | computer | P2 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-colors) |
