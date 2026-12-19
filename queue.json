@@ -116430,7 +116430,7 @@
    "area": "coding-agent",
    "priority": "P2",
    "needs": [],
-   "base": "a3e556145bbb85976bb95614df20246837f68926",
+   "base": "66b4ffa8b014c51b1b7c0e4ae6874bef80244b8b",
    "body": "bodies/searchable-snap.md",
    "state": "open",
    "pr": 23419,
@@ -116438,7 +116438,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/searchable-snap",
    "host": "MacBook-Pro",
    "added": "2026-12-19T02:29:50Z",
-   "updated": "2026-12-19T02:40:24Z",
+   "updated": "2026-12-19T02:57:03Z",
    "note": "",
    "built": [
     {
@@ -116584,7 +116584,8 @@
       ]
      }
     }
-   ]
+   ],
+   "advanced": "2026-12-19T02:57:03Z"
   }
  ],
  "watch": {
