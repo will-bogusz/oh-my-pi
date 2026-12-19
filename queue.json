@@ -122257,7 +122257,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-19T04:17:23.876254Z",
+  "at": "2026-12-19T04:19:20.876088Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -123308,8 +123308,9 @@
     "area": "computer",
     "priority": "P2",
     "title": "feat(natives,coding-agent): colour the agent cursor's heel with the agent's theme colour",
-    "action": "wait",
+    "action": "held",
     "reasons": [
+     "held: Will, 2026-12-18: replaced the cyan-heel direction with Pass gradients in cursor-pass-colors; do not open the old accent proposal.",
      "needs #23064 (open)",
      "conflicts with #23298 in crates/natives/src/desktop/cursor/darwin.rs, crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, crates/natives/src/desktop/cursor/x11.rs, docs/tools/computer.md"
     ],
@@ -123323,6 +123324,34 @@
      "cursor-flush-art"
     ],
     "created": "2026-12-15T21:38:09Z"
+   },
+   {
+    "id": "cursor-pass-colors",
+    "label": "cursor-pass-colors",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P2",
+    "title": "feat(coding-agent,browser-relay,natives): show the acting agent\u2019s colors on desktop and in Chrome",
+    "action": "wait",
+    "reasons": [
+     "needs cursor-pass-native (queued), cursor-pass-relay (queued)",
+     "conflicts with #23298 in crates/natives/src/desktop/cursor/darwin.rs, crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, crates/natives/src/desktop/cursor/x11.rs, docs/tools/computer.md",
+     "conflicts with #23064 in crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/sprite.rs",
+     "conflicts with main in crates/natives/src/desktop/cursor/sprite.rs"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [
+     "#23298",
+     "#23064"
+    ],
+    "needs": [
+     "cursor-pass-native",
+     "cursor-pass-relay"
+    ],
+    "created": "2026-12-19T04:19:09Z"
    },
    {
     "id": "cursor-pass-native",
