@@ -122414,8 +122414,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-19T14:37:05.350349Z",
-  "host": "goliath",
+  "at": "2026-12-19T15:25:56.347218Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -122991,6 +122991,27 @@
      "cursor-pass-colors"
     ],
     "created": "2026-12-19T06:14:39Z"
+   },
+   {
+    "id": "cursor-pass-signal",
+    "label": "cursor-pass-signal",
+    "number": null,
+    "state": "queued",
+    "area": "browser",
+    "priority": "P0",
+    "title": "feat(browser-relay): replace cursor labels with keycaps and scroll arrows",
+    "action": "wait",
+    "reasons": [
+     "needs cursor-pass-drag-relay (queued)"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [
+     "cursor-pass-drag-relay"
+    ],
+    "created": "2026-12-19T15:25:39Z"
    },
    {
     "id": "cursor-win-placement",
@@ -123983,7 +124004,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
