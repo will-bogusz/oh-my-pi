@@ -122268,8 +122268,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-19T15:38:01.568301Z",
-  "host": "goliath",
+  "at": "2026-12-19T16:17:51.670630Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -122743,129 +122743,25 @@
     "created": "2026-12-19T03:53:45Z"
    },
    {
-    "id": "cursor-pass-native",
-    "label": "#23435",
-    "number": 23435,
-    "state": "open",
-    "area": "computer",
-    "priority": "P2",
-    "title": "feat(natives): show a held press with a pixel arrow that fills toward the tip",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-19T05:00:44Z"
-   },
-   {
-    "id": "cursor-pass-relay",
-    "label": "#23436",
-    "number": 23436,
-    "state": "open",
-    "area": "browser",
-    "priority": "P2",
-    "title": "feat(browser-relay): show button presses and held drags with a pixel arrow",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-19T05:03:14Z"
-   },
-   {
-    "id": "cursor-pass-colors",
-    "label": "cursor-pass-colors",
+    "id": "cursor-pass",
+    "label": "cursor-pass",
     "number": null,
     "state": "queued",
     "area": "computer",
     "priority": "P0",
-    "title": "feat(coding-agent,browser-relay,natives): show the acting agent\u2019s colors on desktop and in Chrome",
+    "title": "feat(browser-relay,coding-agent,natives): show agent actions with the same pixel cursor on desktop and Chrome",
     "action": "wait",
     "reasons": [
-     "needs #23435 (open), #23436 (open)",
-     "conflicts with #23298 in crates/natives/src/desktop/cursor/darwin.rs, crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, crates/natives/src/desktop/cursor/x11.rs, docs/tools/computer.md"
-    ],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [
-     "#23298"
-    ],
-    "needs": [
-     "cursor-pass-native",
-     "cursor-pass-relay"
-    ],
-    "created": "2026-12-19T04:19:09Z"
-   },
-   {
-    "id": "cursor-pass-drag-native",
-    "label": "cursor-pass-drag-native",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": "P0",
-    "title": "feat(natives): trace the last stretch of an agent drag on the desktop",
-    "action": "wait",
-    "reasons": [
-     "needs cursor-pass-colors (queued)",
-     "conflicts with #23298 in crates/natives/src/desktop/cursor/darwin.rs, crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, crates/natives/src/desktop/cursor/x11.rs, crates/natives/src/desktop/gesture.rs"
-    ],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [
-     "#23298"
-    ],
-    "needs": [
-     "cursor-pass-colors"
-    ],
-    "created": "2026-12-19T06:14:30Z"
-   },
-   {
-    "id": "cursor-pass-drag-relay",
-    "label": "cursor-pass-drag-relay",
-    "number": null,
-    "state": "queued",
-    "area": "browser",
-    "priority": "P0",
-    "title": "feat(browser-relay): trace the last stretch of an agent drag in Chrome",
-    "action": "wait",
-    "reasons": [
-     "needs cursor-pass-colors (queued)"
+     "needs #23298 (open)"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [],
     "needs": [
-     "cursor-pass-colors"
+     "cursor-window-placement"
     ],
-    "created": "2026-12-19T06:14:39Z"
-   },
-   {
-    "id": "cursor-pass-signal",
-    "label": "cursor-pass-signal",
-    "number": null,
-    "state": "queued",
-    "area": "browser",
-    "priority": "P0",
-    "title": "feat(browser-relay): replace cursor labels with keycaps and scroll arrows",
-    "action": "wait",
-    "reasons": [
-     "needs cursor-pass-drag-relay (queued)"
-    ],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [
-     "cursor-pass-drag-relay"
-    ],
-    "created": "2026-12-19T15:25:39Z"
+    "created": "2026-12-19T16:16:44Z"
    },
    {
     "id": "cursor-win-placement",
@@ -123449,15 +123345,13 @@
      "held: Will, 2026-12-18: replaced the cyan-heel direction with Pass gradients in cursor-pass-colors; do not open the old accent proposal.",
      "needs #23064 (closed)",
      "conflicts with #23298 in crates/natives/src/desktop/cursor/darwin.rs, crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, crates/natives/src/desktop/cursor/x11.rs, docs/tools/computer.md",
-     "conflicts with #23435 in crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/sprite.rs",
      "conflicts with main in crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/sprite.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#23298",
-     "#23435"
+     "#23298"
     ],
     "needs": [
      "cursor-flush-art"
@@ -123858,7 +123752,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],

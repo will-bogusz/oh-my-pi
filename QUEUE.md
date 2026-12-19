@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 16:17Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 16:19Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-19 15:38Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 21, stacked 12, held 22, parked 1, open PRs 28, queued since the last plan 1; merged 485, closed 59
+**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-19 16:17Z on MacBook-Pro; groups below are from it, states from the manifest)
+**Counts:** openable now 2, conflict-held 21, stacked 13, held 22, parked 1, open PRs 28; merged 485, closed 59
 
 ## Openable now (2)
 
@@ -39,7 +39,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | secure-field-readback-mask | fix(natives): accept a macOS secure text field's own mask when setValue reads it back | computer |  | 15d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/secure-field-readback-mask) |
 | browser-doc-return-shapes | docs(coding-agent): say what browser screenshots and request(id) return | browser |  | 15d | [#21661](https://github.com/can1357/oh-my-pi/pull/21661), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-doc-return-shapes) |
 
-## Stacked (12)
+## Stacked (13)
 
 | id | title | area | priority | age | needs | branch |
 |---|---|---|---|---|---|---|
@@ -55,6 +55,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | cursor-win-placement | fix(natives): keep the Windows agent cursor behind windows covering its target | computer | P1 | 3d | cursor-window-placement ([#23298](https://github.com/can1357/oh-my-pi/pull/23298)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-win-placement) |
 | cursor-x11-placement | fix(natives): keep the X11 agent cursor behind windows covering its target | computer | P1 | 3d | cursor-window-placement ([#23298](https://github.com/can1357/oh-my-pi/pull/23298)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-x11-placement) |
 | codex-overage-policy | feat(ai,coding-agent): let account policies withhold purchased Codex credits | broker |  | 16h | codex-credit-visibility ([#23397](https://github.com/can1357/oh-my-pi/pull/23397)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-overage-policy) |
+| cursor-pass | feat(browser-relay,coding-agent,natives): show agent actions with the same pixel cursor on desktop and Chrome | computer | P0 | 0h | cursor-window-placement ([#23298](https://github.com/can1357/oh-my-pi/pull/23298)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass) |
 
 ## Held (22)
 
@@ -119,11 +120,5 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | [#23428](https://github.com/can1357/oh-my-pi/pull/23428) | ast-url-failed-read | fix(coding-agent): report failed URL fetches in AST searches | other | P1 | 12h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/ast-url-failed-read) |
 | [#23429](https://github.com/can1357/oh-my-pi/pull/23429) | compaction-edit-ledger | fix(agent,coding-agent): track applied patch files in compaction and handoffs | other | P1 | 12h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/compaction-edit-ledger) |
 | [#23432](https://github.com/can1357/oh-my-pi/pull/23432) | spotlight-diff-identity | fix(spotlight): keep changes under their file headers in shortened Git diffs | other | P1 | 12h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-diff-identity) |
-| [#23436](https://github.com/can1357/oh-my-pi/pull/23436) | cursor-pass-relay | feat(browser-relay): show button presses and held drags with a pixel arrow | browser | P2 | 11h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-relay) |
-| [#23435](https://github.com/can1357/oh-my-pi/pull/23435) | cursor-pass-native | feat(natives): show a held press with a pixel arrow that fills toward the tip | computer | P2 | 11h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-native) |
-
-## Queued since the last plan (1)
-
-| id | title | area | priority | age | branch |
-|---|---|---|---|---|---|
-| cursor-pass | feat(browser-relay,coding-agent,natives): show agent actions with the same pixel cursor on desktop and Chrome | computer | P0 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass) |
+| [#23436](https://github.com/can1357/oh-my-pi/pull/23436) | cursor-pass-relay | feat(browser-relay): show button presses and held drags with a pixel arrow | browser | P2 | 11h |  | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-relay) |
+| [#23435](https://github.com/can1357/oh-my-pi/pull/23435) | cursor-pass-native | feat(natives): show a held press with a pixel arrow that fills toward the tip | computer | P2 | 11h |  | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-native) |
