@@ -1,17 +1,17 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 05:23Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 05:24Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 7 of 8 ready events used in the hour before the last plan, 1 left (plan of 2026-12-19 04:58Z on goliath; groups below are from it, states from the manifest)
+**Ready budget:** 3 of 8 ready events used in the hour before the last plan, 5 left (plan of 2026-12-19 05:23Z on MacBook-Pro; groups below are from it, states from the manifest)
 **Counts:** openable now 2, conflict-held 21, stacked 13, held 22, parked 1, open PRs 28; merged 485, closed 55
 
 ## Openable now (2)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
-| devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog |  | 18d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
-| task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 6d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
+| devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog |  | 18d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
+| task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 6d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
 
 ## Conflict-held (21)
 
@@ -120,5 +120,5 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | [#23428](https://github.com/can1357/oh-my-pi/pull/23428) | ast-url-failed-read | fix(coding-agent): report failed URL fetches in AST searches | other | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/ast-url-failed-read) |
 | [#23429](https://github.com/can1357/oh-my-pi/pull/23429) | compaction-edit-ledger | fix(agent,coding-agent): track applied patch files in compaction and handoffs | other | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/compaction-edit-ledger) |
 | [#23432](https://github.com/can1357/oh-my-pi/pull/23432) | spotlight-diff-identity | fix(spotlight): keep changes under their file headers in shortened Git diffs | other | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-diff-identity) |
-| [#23436](https://github.com/can1357/oh-my-pi/pull/23436) | cursor-pass-relay | feat(browser-relay): show button presses and held drags with a pixel arrow | browser | P0 | 1h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-relay) |
-| [#23435](https://github.com/can1357/oh-my-pi/pull/23435) | cursor-pass-native | feat(natives): show a held press with a pixel arrow that fills toward the tip | computer | P0 | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-native) |
+| [#23436](https://github.com/can1357/oh-my-pi/pull/23436) | cursor-pass-relay | feat(browser-relay): show button presses and held drags with a pixel arrow | browser | P2 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-relay) |
+| [#23435](https://github.com/can1357/oh-my-pi/pull/23435) | cursor-pass-native | feat(natives): show a held press with a pixel arrow that fills toward the tip | computer | P2 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-native) |

@@ -122388,12 +122388,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-19T04:58:15.770895Z",
-  "host": "goliath",
+  "at": "2026-12-19T05:23:10.483303Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 7,
-   "left": 1
+   "used": 3,
+   "left": 5
   },
   "rows": [
    {
@@ -122863,6 +122863,40 @@
     "created": "2026-12-19T03:53:45Z"
    },
    {
+    "id": "cursor-pass-native",
+    "label": "#23435",
+    "number": 23435,
+    "state": "open",
+    "area": "computer",
+    "priority": "P2",
+    "title": "feat(natives): show a held press with a pixel arrow that fills toward the tip",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-19T05:00:44Z"
+   },
+   {
+    "id": "cursor-pass-relay",
+    "label": "#23436",
+    "number": 23436,
+    "state": "open",
+    "area": "browser",
+    "priority": "P2",
+    "title": "feat(browser-relay): show button presses and held drags with a pixel arrow",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-19T05:03:14Z"
+   },
+   {
     "id": "cursor-pass-colors",
     "label": "cursor-pass-colors",
     "number": null,
@@ -122872,7 +122906,7 @@
     "title": "feat(coding-agent,browser-relay,natives): show the acting agent\u2019s colors on desktop and in Chrome",
     "action": "wait",
     "reasons": [
-     "needs cursor-pass-native (queued), cursor-pass-relay (queued)",
+     "needs #23435 (open), #23436 (open)",
      "conflicts with #23298 in crates/natives/src/desktop/cursor/darwin.rs, crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, crates/natives/src/desktop/cursor/x11.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -122886,40 +122920,6 @@
      "cursor-pass-relay"
     ],
     "created": "2026-12-19T04:19:09Z"
-   },
-   {
-    "id": "cursor-pass-native",
-    "label": "cursor-pass-native",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": "P0",
-    "title": "feat(natives): show a held press with a pixel arrow that fills toward the tip",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-19T04:17:09Z"
-   },
-   {
-    "id": "cursor-pass-relay",
-    "label": "cursor-pass-relay",
-    "number": null,
-    "state": "queued",
-    "area": "browser",
-    "priority": "P0",
-    "title": "feat(browser-relay): show button presses and held drags with a pixel arrow",
-    "action": "next-hour",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-19T04:16:56Z"
    },
    {
     "id": "cursor-win-placement",
@@ -123503,7 +123503,7 @@
      "held: Will, 2026-12-18: replaced the cyan-heel direction with Pass gradients in cursor-pass-colors; do not open the old accent proposal.",
      "needs #23064 (closed)",
      "conflicts with #23298 in crates/natives/src/desktop/cursor/darwin.rs, crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, crates/natives/src/desktop/cursor/x11.rs, docs/tools/computer.md",
-     "conflicts with cursor-pass-native in crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/sprite.rs",
+     "conflicts with #23435 in crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/sprite.rs",
      "conflicts with main in crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/sprite.rs"
     ],
     "note": "",
@@ -123511,7 +123511,7 @@
     "paired": [],
     "blocked_by": [
      "#23298",
-     "cursor-pass-native"
+     "#23435"
     ],
     "needs": [
      "cursor-flush-art"
@@ -123912,7 +123912,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
@@ -124065,7 +124065,7 @@
     "area": "catalog",
     "priority": null,
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
@@ -124255,7 +124255,7 @@
     "area": "other",
     "priority": null,
     "title": "feat(coding-agent): record the parent task index in child sessions",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
