@@ -117456,7 +117456,7 @@
    "branch": "will/cursor-pass-relay",
    "title": "feat(browser-relay): show button presses and held drags with a pixel arrow",
    "area": "browser",
-   "priority": "P2",
+   "priority": "P0",
    "needs": [],
    "base": "f65d3e87e8c909e209a5a6643838ef4a9d412ced",
    "body": "bodies/cursor-pass-relay.md",
@@ -117466,8 +117466,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-pass-relay",
    "host": "MacBook-Pro",
    "added": "2026-12-19T04:16:56Z",
-   "updated": "2026-12-19T04:16:56Z",
-   "note": ""
+   "updated": "2026-12-19T04:23:41Z",
+   "note": "Will, 2026-12-18: prioritize cursor redesigns above our other PRs. P0 is our submission order, not a claim about upstream review rank."
   },
   {
    "id": "cursor-pass-native",
