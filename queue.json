@@ -116929,7 +116929,7 @@
    "area": "other",
    "priority": "P0",
    "needs": [],
-   "base": "f9e5567dbd19cade4efd0bf4c0706cebb5b698b7",
+   "base": "15fa4caa8e0e0d6ac55de904a615846b316f1ab0",
    "body": "bodies/edit-unicode-suggestion.md",
    "state": "open",
    "pr": 23431,
@@ -116937,10 +116937,11 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/edit-unicode-suggestion",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:43:04Z",
-   "updated": "2026-12-19T04:16:27Z",
+   "updated": "2026-12-19T04:53:33Z",
    "note": "",
    "opened": "2026-12-19T04:05:21Z",
-   "readied": "2026-12-19T04:05:45Z"
+   "readied": "2026-12-19T04:05:45Z",
+   "advanced": "2026-12-19T04:53:33Z"
   },
   {
    "id": "darwin-process-exit",
@@ -116949,7 +116950,7 @@
    "area": "other",
    "priority": "P0",
    "needs": [],
-   "base": "f9e5567dbd19cade4efd0bf4c0706cebb5b698b7",
+   "base": "15fa4caa8e0e0d6ac55de904a615846b316f1ab0",
    "body": "bodies/darwin-process-exit.md",
    "state": "open",
    "pr": 23430,
@@ -116957,10 +116958,11 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/darwin-process-exit",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:43:22Z",
-   "updated": "2026-12-19T04:16:27Z",
+   "updated": "2026-12-19T04:53:33Z",
    "note": "",
    "opened": "2026-12-19T04:03:22Z",
-   "readied": "2026-12-19T04:03:49Z"
+   "readied": "2026-12-19T04:03:49Z",
+   "advanced": "2026-12-19T04:53:33Z"
   },
   {
    "id": "tool-error-content-capture",
@@ -116969,7 +116971,7 @@
    "area": "other",
    "priority": "P1",
    "needs": [],
-   "base": "1da3f1ceaa8e274a0d70a59ef9d33373c72f010e",
+   "base": "15fa4caa8e0e0d6ac55de904a615846b316f1ab0",
    "body": "bodies/tool-error-content-capture.md",
    "state": "open",
    "pr": 23427,
@@ -116977,7 +116979,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/tool-error-content-capture",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:48:05Z",
-   "updated": "2026-12-19T04:16:27Z",
+   "updated": "2026-12-19T04:53:33Z",
    "note": "",
    "built": [
     {
@@ -117007,7 +117009,7 @@
      }
     }
    ],
-   "advanced": "2026-12-19T04:03:58Z"
+   "advanced": "2026-12-19T04:53:33Z"
   },
   {
    "id": "ast-url-failed-read",
@@ -117016,7 +117018,7 @@
    "area": "other",
    "priority": "P1",
    "needs": [],
-   "base": "1da3f1ceaa8e274a0d70a59ef9d33373c72f010e",
+   "base": "15fa4caa8e0e0d6ac55de904a615846b316f1ab0",
    "body": "bodies/ast-url-failed-read.md",
    "state": "open",
    "pr": 23428,
@@ -117024,7 +117026,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/ast-url-failed-read",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:48:22Z",
-   "updated": "2026-12-19T04:14:26Z",
+   "updated": "2026-12-19T04:53:33Z",
    "note": "",
    "built": [
     {
@@ -117147,7 +117149,7 @@
    ],
    "opened": "2026-12-19T03:59:04Z",
    "readied": "2026-12-19T03:59:31Z",
-   "advanced": "2026-12-19T04:14:26Z"
+   "advanced": "2026-12-19T04:53:33Z"
   },
   {
    "id": "compaction-edit-ledger",
