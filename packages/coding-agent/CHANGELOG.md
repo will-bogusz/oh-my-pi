@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Computer use and the Chrome relay now color the arrow and click ring by acting agent. Choose a light or dark arrow with `tools.agentCursorStyle`.
+
 ## [19.8.3] - 2026-12-19
 
 ### Breaking Changes

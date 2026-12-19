@@ -5,7 +5,8 @@
 // stdin: records of 8 little-endian floats [op, x, y, opacity, press, r0, r1, r2]
 // in global display points (top-left origin of the primary display). op 1
 // shows the frame, op 2 hides and acknowledges one byte once the panel is off
-// screen. A ripple below 0 is absent. EOF or the parent's exit ends the helper.
+// screen. A ripple below 0 is absent. Op 4 sets [op, dark, a, b, c, ...] with
+// three 0xRRGGBB stops or -1 for Pass. EOF or the parent's exit ends the helper.
 // stdout: five ready bytes after launch (flags: bit 1 the user asked for
 // reduced motion, bit 2 ScreenCaptureKit display capture; then the panel's
 // window number), then one byte per hide.
@@ -37,6 +38,56 @@ static uint32_t Mix(uint32_t a, uint32_t b, CGFloat t) {
 // extending the outermost pixel to the image bounds at fractional scales.
 enum { FaceWidth = 22, FaceHeight = 26, FaceTip = 2 };
 
+// One helper per overlay. Only the main thread reads or replaces its art.
+static BOOL dark, tinted;
+static const uint32_t Paper = 0xfffffaf2, Ink = 0x1c1523, Highlight = 0xfff3d6;
+static const uint32_t Pass[] = {0xffb46e, 0xff929c, 0xff7bef};
+static uint32_t tint[3], tickShadows[3], orbitColors[3];
+static CGImageRef images[5];
+static CGGradientRef glow;
+
+static void SetAppearance(const float *r) {
+	dark = r[1] != 0;
+	tinted = r[2] >= 0;
+	if (tinted) {
+		for (int i = 0; i < 3; i++) {
+			tint[i] = (uint32_t)r[2 + i];
+			tickShadows[i] = Mix(tint[i], Ink, 0.4);
+			orbitColors[i] = Mix(tint[i], Ink, 0.1);
+		}
+	}
+	for (int i = 0; i < 5; i++) {
+		if (images[i]) CGImageRelease(images[i]);
+		images[i] = NULL;
+	}
+	if (glow) CGGradientRelease(glow);
+	glow = NULL;
+}
+
+// Lift dark rim cells to 7:1 against #110d18, matching canvas byte rounding.
+static uint32_t GuardRim(uint32_t fill) {
+	static double linear[256];
+	static dispatch_once_t once;
+	dispatch_once(&once, ^{
+		for (int i = 0; i < 256; i++) {
+			double c = i / 255.;
+			linear[i] = c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4);
+		}
+	});
+	uint32_t pixel = fill;
+	for (int step = 1; step <= 32; step++) {
+		double luminance = 0.2126 * linear[(pixel >> 16) & 255] +
+			0.7152 * linear[(pixel >> 8) & 255] + 0.0722 * linear[pixel & 255];
+		if (luminance >= 0.3331076403646408) break;
+		pixel = 0xff000000;
+		for (int shift = 0; shift < 24; shift += 8) {
+			int from = (fill >> shift) & 255, to = (Paper >> shift) & 255;
+			pixel |= (uint32_t)nearbyint(from + (to - from) * step / 32.) << shift;
+		}
+	}
+	return pixel;
+}
+
 static CGImageRef Face(int press) {
 	static const char *const rows[] = {
 		"##", "###", "####", "######", "#######", "########", "##########",
@@ -46,32 +97,57 @@ static CGImageRef Face(int press) {
 		"........#####", "........#####", ".........#####"
 	};
 	static const int order[] = {0,8,2,10, 12,4,14,6, 3,11,1,9, 15,7,13,5};
-	// The view draws only on the main thread. Keep the five tiny images and
-	// their backing pixels for the lifetime of the helper.
-	static CGImageRef images[5];
-	static uint32_t pixels[5][FaceHeight][FaceWidth];
 	if (images[press]) return images[press];
-	uint32_t (*face)[FaceWidth] = pixels[press];
+	// The image provider owns these pixels even if the palette changes
+	// while Core Graphics is still using the previous image.
+	NSMutableData *pixels = [NSMutableData dataWithLength:FaceHeight * FaceWidth * sizeof(uint32_t)];
+	uint32_t (*face)[FaceWidth] = pixels.mutableBytes;
+	BOOL mask[FaceHeight][FaceWidth] = {};
+	const uint32_t *fill = tinted ? tint : Pass;
+	static const uint32_t shadows[] = {0xc65a32, 0xb73c62, 0xb83e8d, 0x7e357d};
 	CGFloat k = 1 - 0.13 * press / 4;
 	int w = round(18 * k) - 1, h = round(22 * k) - 1;
 	for (int j = 0; j < 22; j++) {
 		for (int i = 0; rows[j][i]; i++) {
 			if (rows[j][i] != '#') continue;
 			int x = round(i * w / 17.0), y = round(j * h / 21.0);
+			mask[y + 1][x + 1] = YES;
 			// Outline after compression so no edge drops out at 1x.
 			for (int dy = y + FaceTip - 1; dy <= y + FaceTip + 1; dy++)
 				for (int dx = x + FaceTip - 1; dx <= x + FaceTip + 1; dx++)
-					if (!face[dy][dx]) face[dy][dx] = 0xff110d18;
+					face[dy][dx] = 0xff110d18;
+		}
+	}
+	for (int y = 0; y <= h; y++) {
+		for (int x = 0; x <= w; x++) {
+			if (!mask[y + 1][x + 1]) continue;
 			CGFloat u = 17.0 * x / w, v = 21.0 * y / h;
 			CGFloat front = v + 0.71 * u - 0.018 * u * u - 16.55 + 1.2 * press;
 			CGFloat grain = (order[(y % 4) * 4 + x % 4] + 0.5) / 16;
 			CGFloat s = fmin(1, fmax(0, (u + 0.214 * v - 3.4) / 14.6));
-			face[y + FaceTip][x + FaceTip] = front + (0.5 - grain) * 8 < 0 ? 0xfffffaf2 :
-				s < 0.52 ? Mix(0xffb46e, 0xff929c, s / 0.52) : Mix(0xff929c, 0xff7bef, (s - 0.52) / 0.48);
+			CGFloat d = front + (0.5 - grain) * 8;
+			uint32_t *pixel = &face[y + FaceTip][x + FaceTip];
+			if (dark ? y + 1 + 0.58 * (x + 1) <= 7.5 : d < 0) {
+				*pixel = Paper;
+				continue;
+			}
+			*pixel = s < 0.52 ? Mix(fill[0], fill[1], s / 0.52) : Mix(fill[1], fill[2], (s - 0.52) / 0.48);
+			if (!dark) continue;
+			BOOL rim = NO;
+			for (int j = y; j <= y + 2; j++)
+				for (int i = x; i <= x + 2; i++)
+					if (!mask[j][i]) rim = YES;
+			if (rim) {
+				*pixel = v < 7 ? (0xff000000 | Highlight) : GuardRim(*pixel);
+			} else if (d <= -2.6) {
+				*pixel = 0xff000000 | Ink;
+			} else if (d < 2) {
+				*pixel = tinted ? Mix(*pixel, Ink, 0.4) : (0xff000000 | shadows[MIN(3, (int)u / 4)]);
+			}
 		}
 	}
 	CGColorSpaceRef space = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
-	CGDataProviderRef provider = CGDataProviderCreateWithData(NULL, face, sizeof pixels[press], NULL);
+	CGDataProviderRef provider = CGDataProviderCreateWithCFData((__bridge CFDataRef)pixels);
 	images[press] = CGImageCreate(FaceWidth, FaceHeight, 8, 32, sizeof face[0], space,
 		kCGBitmapByteOrder32Little | kCGImageAlphaPremultipliedFirst, provider, NULL, false, kCGRenderingIntentDefault);
 	CGDataProviderRelease(provider);
@@ -80,14 +156,21 @@ static CGImageRef Face(int press) {
 }
 
 static void Color(CGContextRef c, uint32_t rgb) {
-	CGContextSetRGBFillColor(c, (rgb >> 16) / 255., ((rgb >> 8) & 255) / 255., (rgb & 255) / 255., 1);
+	CGContextSetRGBFillColor(c, ((rgb >> 16) & 255) / 255., ((rgb >> 8) & 255) / 255., (rgb & 255) / 255., 1);
 }
 
 static void Corona(CGContextRef c, CGFloat t) {
-	static CGGradientRef glow;
 	if (!glow) {
 		CGColorSpaceRef space = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
-		const CGFloat stops[] = {1,133/255.,44/255.,0, 1,118/255.,89/255.,131/255., 1,118/255.,185/255.,0};
+		static const uint32_t halo[] = {0xff852c, 0xff7659, 0xff76b9};
+		CGFloat stops[12];
+		for (int i = 0; i < 3; i++) {
+			uint32_t rgb = tinted ? tint[i] : halo[i];
+			stops[i * 4] = (rgb >> 16) / 255.;
+			stops[i * 4 + 1] = ((rgb >> 8) & 255) / 255.;
+			stops[i * 4 + 2] = (rgb & 255) / 255.;
+			stops[i * 4 + 3] = i == 1 ? 131/255. : 0;
+		}
 		glow = CGGradientCreateWithColorComponents(space, stops, NULL, 3);
 		CGColorSpaceRelease(space);
 	}
@@ -100,8 +183,9 @@ static void Corona(CGContextRef c, CGFloat t) {
 		if (i % 9 == 0 || (i % 2 && i / 37.0 < t)) continue;
 		CGFloat a = i * M_PI / 18, d = radius + (i % 3 == 1);
 		CGFloat x = floor(cos(a) * d + 0.5), y = floor(sin(a) * d + 0.5);
-		int band = round((x + 9 + (y + 5) * 0.18) * 5 / 19);
-		Color(c, orbit[MAX(0, MIN(5, band))]);
+		int last = tinted ? 2 : 5;
+		int band = round((x + 9 + (y + 5) * 0.18) * last / 19);
+		Color(c, (tinted ? orbitColors : orbit)[MAX(0, MIN(last, band))]);
 		CGContextFillRect(c, CGRectMake(x, y, 1, 1));
 		if (i % 3 == 1)
 			CGContextFillRect(c, CGRectMake(floor(cos(a) * (d + 2) + 0.5), floor(sin(a) * (d + 2) + 0.5), 1, 1));
@@ -113,9 +197,10 @@ static void Corona(CGContextRef c, CGFloat t) {
 	CGFloat y = -radius - ceil(length / 2.0);
 	CGContextRotateCTM(c, -M_PI_2);
 	for (int i = 0; i < 3; i++) {
+		uint32_t shadow = tinted ? tickShadows[i] : shadows[i], tick = tinted ? tint[i] : ticks[i];
 		// Each cell gets the fade once, including the two caps.
 		for (int step = 0; step < length; step++) {
-			Color(c, step == 0 ? shadows[i] : step == length - 1 && t < 0.52 ? 0xfff3d6 : ticks[i]);
+			Color(c, step == 0 ? shadow : step == length - 1 && t < 0.52 ? Highlight : tick);
 			CGContextFillRect(c, CGRectMake(-1, y + step, 2, 1));
 		}
 		CGContextRotateCTM(c, M_PI_2);
@@ -161,9 +246,12 @@ static void Show(const float *r) {
 	NSPoint origin = NSMakePoint(round(r[1] - Hotspot), round(primary - (r[2] - Hotspot) - Side));
 	[panel setFrameOrigin:origin];
 	panel.alphaValue = r[3];
-	view.press = r[4];
-	view.r0 = r[5]; view.r1 = r[6]; view.r2 = r[7];
-	view.needsDisplay = YES;
+	if (!panel.visible || round(view.press * 4) != round(r[4] * 4) ||
+		view.r0 != r[5] || view.r1 != r[6] || view.r2 != r[7]) {
+		view.press = r[4];
+		view.r0 = r[5]; view.r1 = r[6]; view.r2 = r[7];
+		view.needsDisplay = YES;
+	}
 	if (!panel.visible) [panel orderFrontRegardless]; // never makeKey: no activation
 }
 
@@ -233,20 +321,21 @@ int main(int argc, char **argv) {
 		dispatch_source_set_event_handler(watch, ^{ if (getppid() != parent) Exit(); });
 		dispatch_resume(watch);
 		[NSThread detachNewThreadWithBlock:^{
-			float record[8];
 			for (;;) {
+				Record record;
 				size_t got = 0;
 				while (got < sizeof record) {
-					ssize_t n = read(STDIN_FILENO, (char *)record + got, sizeof record - got);
+					ssize_t n = read(STDIN_FILENO, (char *)&record + got, sizeof record - got);
 					if (n <= 0) Exit();
 					got += (size_t)n;
 				}
-				Record copy;
-				memcpy(copy.v, record, sizeof copy.v);
 				dispatch_async(dispatch_get_main_queue(), ^{
-					if (copy.v[0] == 1) Show(copy.v);
-					else if (copy.v[0] == 2) Hide();
-					else Exit();
+					if (record.v[0] == 1) Show(record.v);
+					else if (record.v[0] == 2) Hide();
+					else if (record.v[0] == 4) {
+						SetAppearance(record.v);
+						view.needsDisplay = YES;
+					} else Exit();
 				});
 			}
 		}];

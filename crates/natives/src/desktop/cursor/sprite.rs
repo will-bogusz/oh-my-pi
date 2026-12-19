@@ -1,9 +1,7 @@
 //! The Windows and X11 cursor bitmap. Keep the pixel grid and colors
 //! in sync with the standalone macOS cursor in helper.m.
 
-use std::sync::LazyLock;
-
-use super::motion::Frame;
+use super::{Appearance, motion::Frame};
 
 /// Overlay side and hotspot offset from its top-left corner, in points. The
 /// arrow and the widest ripple both fit inside.
@@ -17,7 +15,42 @@ pub(super) fn side(scale: f64) -> u32 {
 
 type Pixel = [u8; 4]; // Premultiplied BGRA
 type Face = [[Pixel; 20]; 24];
-static FACES: LazyLock<[Face; 5]> = LazyLock::new(|| std::array::from_fn(face));
+const PAPER: Pixel = 0xfffffaf2u32.to_le_bytes();
+const INK: u32 = 0x1c1523;
+const HIGHLIGHT: u32 = 0xfff3d6;
+
+/// Only the current session palette and its five press steps stay resident.
+#[derive(Default)]
+pub(super) struct Sprite {
+	appearance: Appearance,
+	faces:      [Option<Face>; 5],
+	drawn:      Option<(Frame, f64)>,
+	pub pixels: Vec<u8>,
+}
+
+impl Sprite {
+	pub(super) const fn invalidate(&mut self) {
+		self.drawn = None;
+	}
+
+	/// Return whether the overlay needs to upload new pixels. Position and
+	/// sub-step press changes do not affect the bitmap.
+	pub(super) fn render(&mut self, frame: &Frame, scale: f64, appearance: Appearance) -> bool {
+		let step = (frame.press * 4.0).round();
+		let key = (Frame { x: 0.0, y: 0.0, press: step * 0.25, ..*frame }, scale);
+		if self.appearance != appearance {
+			self.appearance = appearance;
+			self.faces = [None; 5];
+		} else if self.drawn == Some(key) {
+			return false;
+		}
+		let index = step as usize;
+		let face = self.faces[index].get_or_insert_with(|| face(index, appearance));
+		draw(frame, scale, face, appearance.fill, &mut self.pixels);
+		self.drawn = Some(key);
+		true
+	}
+}
 
 fn mix(a: u32, b: u32, t: f64) -> Pixel {
 	let from = (a | 0xff000000).to_le_bytes();
@@ -28,7 +61,41 @@ fn mix(a: u32, b: u32, t: f64) -> Pixel {
 	})
 }
 
-fn face(press: usize) -> Face {
+/// Lift only the dark rim to 7:1 against the #110d18 outline. As on the
+/// canvas, take the first of 32 steps toward paper, rounding ties to even.
+fn guard_rim(fill: Pixel) -> Pixel {
+	static LINEAR: std::sync::LazyLock<[f64; 256]> = std::sync::LazyLock::new(|| {
+		std::array::from_fn(|i| {
+			let c = i as f64 / 255.0;
+			if c <= 0.04045 {
+				c / 12.92
+			} else {
+				((c + 0.055) / 1.055).powf(2.4)
+			}
+		})
+	});
+	let linear = &*LINEAR;
+	let mut pixel = fill;
+	for step in 1..=32 {
+		let [b, g, r, _] = pixel;
+		let luminance = 0.2126f64.mul_add(
+			linear[r as usize],
+			0.7152f64.mul_add(linear[g as usize], 0.0722 * linear[b as usize]),
+		);
+		if luminance >= 0.333_107_640_364_640_8 {
+			break;
+		}
+		for i in 0..3 {
+			let from = f64::from(fill[i]);
+			pixel[i] = (f64::from(PAPER[i]) - from)
+				.mul_add(f64::from(step) / 32.0, from)
+				.round_ties_even() as u8;
+		}
+	}
+	pixel
+}
+
+fn face(press: usize, appearance: Appearance) -> Face {
 	const ROWS: [&str; 22] = [
 		"##",
 		"###",
@@ -55,6 +122,7 @@ fn face(press: usize) -> Face {
 	];
 	const ORDER: [u8; 16] = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 	let mut pixels = [[[0; 4]; 20]; 24];
+	let mut mask = [[false; 20]; 24];
 	let shrink = 1.0 - 0.13 * press as f64 / 4.0;
 	let last_x = (18.0 * shrink).round() - 1.0;
 	let last_y = (22.0 * shrink).round() - 1.0;
@@ -65,13 +133,18 @@ fn face(press: usize) -> Face {
 			}
 			let x = (source_x as f64 * last_x / 17.0).round() as usize;
 			let y = (source_y as f64 * last_y / 21.0).round() as usize;
+			mask[y + 1][x + 1] = true;
 			// Outline after compression so no edge drops out at 1x.
 			for line in &mut pixels[y..y + 3] {
-				for p in &mut line[x..x + 3] {
-					if p[3] == 0 {
-						*p = 0xff110d18u32.to_le_bytes();
-					}
-				}
+				line[x..x + 3].fill(0xff110d18u32.to_le_bytes());
+			}
+		}
+	}
+	let [left, mid, right] = appearance.fill.unwrap_or([0xffb46e, 0xff929c, 0xff7bef]);
+	for y in 0..=last_y as usize {
+		for x in 0..=last_x as usize {
+			if !mask[y + 1][x + 1] {
+				continue;
 			}
 			// Move the fill up the uncompressed blade, keeping the dither
 			// anchored to the screen grid as the silhouette shrinks.
@@ -81,12 +154,42 @@ fn face(press: usize) -> Face {
 			let front = 1.2f64.mul_add(press as f64, curve - 16.55);
 			let grain = (f64::from(ORDER[(y % 4) * 4 + x % 4]) + 0.5) / 16.0;
 			let shade = ((0.214f64.mul_add(v, u) - 3.4) / 14.6).clamp(0.0, 1.0);
-			pixels[y + 1][x + 1] = if (0.5 - grain).mul_add(8.0, front) < 0.0 {
-				0xfffffaf2u32.to_le_bytes()
-			} else if shade < 0.52 {
-				mix(0xffb46e, 0xff929c, shade / 0.52)
+			let distance = (0.5 - grain).mul_add(8.0, front);
+			let pixel = &mut pixels[y + 1][x + 1];
+			let paper = if appearance.dark {
+				// On the 20×24 grid the first interior cell is (1,1).
+				0.58f64.mul_add((x + 1) as f64, (y + 1) as f64) <= 7.5
 			} else {
-				mix(0xff929c, 0xff7bef, (shade - 0.52) / 0.48)
+				distance < 0.0
+			};
+			if paper {
+				*pixel = PAPER;
+				continue;
+			}
+			let fill = if shade < 0.52 {
+				mix(left, mid, shade / 0.52)
+			} else {
+				mix(mid, right, (shade - 0.52) / 0.48)
+			};
+			let rim = appearance.dark
+				&& mask[y..y + 3]
+					.iter()
+					.any(|row| row[x..x + 3].contains(&false));
+			*pixel = if rim {
+				if v < 7.0 {
+					(0xff000000 | HIGHLIGHT).to_le_bytes()
+				} else {
+					guard_rim(fill)
+				}
+			} else if !appearance.dark || distance >= 2.0 {
+				fill
+			} else if distance <= -2.6 {
+				(0xff000000 | INK).to_le_bytes()
+			} else if appearance.fill.is_some() {
+				mix(u32::from_le_bytes(fill), INK, 0.4)
+			} else {
+				let shadow = [0xc65a32, 0xb73c62, 0xb83e8d, 0x7e357d][(u as usize / 4).min(3)];
+				(0xff000000u32 | shadow).to_le_bytes()
 			};
 		}
 	}
@@ -101,7 +204,8 @@ fn over(dst: &mut Pixel, src: Pixel, alpha: f32) {
 	}
 }
 
-fn corona(out: &mut [Pixel], scale: f64, stride: usize, progress: f32) {
+fn corona(out: &mut [Pixel], scale: f64, stride: usize, progress: f32, fill: Option<[u32; 3]>) {
+	let [inner, middle, outer] = fill.unwrap_or([0xff852c, 0xff7659, 0xff76b9]);
 	let alpha = 1.0 - progress;
 	let t = f64::from(progress);
 	let glow_radius = (-10.0f64).mul_add((1.0 - t).powi(3), 14.0);
@@ -116,9 +220,9 @@ fn corona(out: &mut [Pixel], scale: f64, stride: usize, progress: f32) {
 			let d = (x.hypot(y) - glow_radius) / 3.0;
 			if d.abs() < 1.0 {
 				let glow = if d < 0.0 {
-					mix(0xff7659, 0xff852c, -d)
+					mix(middle, inner, -d)
 				} else {
-					mix(0xff7659, 0xff76b9, d)
+					mix(middle, outer, d)
 				};
 				over(
 					&mut out[row * stride + col],
@@ -136,6 +240,10 @@ fn corona(out: &mut [Pixel], scale: f64, stride: usize, progress: f32) {
 		}
 	};
 	const ORBIT: [u32; 6] = [0xf1a461, 0xed8b67, 0xed797c, 0xed7199, 0xed6ab1, 0xdf68cc];
+	let orbit = fill.map(|colors| colors.map(|rgb| u32::from_le_bytes(mix(rgb, INK, 0.1))));
+	let colors = orbit
+		.as_ref()
+		.map_or(ORBIT.as_slice(), <[u32; 3]>::as_slice);
 	let radius = glow_radius.round() as i32;
 	for i in 0..36 {
 		if i % 9 == 0 || (i % 2 == 1 && f64::from(i) / 37.0 < t) {
@@ -145,8 +253,8 @@ fn corona(out: &mut [Pixel], scale: f64, stride: usize, progress: f32) {
 		let d = f64::from(radius + i32::from(i % 3 == 1));
 		let x = cos.mul_add(d, 0.5).floor() as i32;
 		let y = sin.mul_add(d, 0.5).floor() as i32;
-		let band = (f64::from(y + 5).mul_add(0.18, f64::from(x + 9)) * 5.0 / 19.0).round();
-		let color = ORBIT[band.clamp(0.0, 5.0) as usize];
+		let band = (f64::from(y + 5).mul_add(0.18, f64::from(x + 9)) / 19.0).clamp(0.0, 1.0);
+		let color = colors[(band * (colors.len() - 1) as f64).round() as usize];
 		dot(x, y, color);
 		if i % 3 == 1 {
 			dot(
@@ -157,6 +265,10 @@ fn corona(out: &mut [Pixel], scale: f64, stride: usize, progress: f32) {
 		}
 	}
 	// Left, top and right marks straddle the ring. Shade just their ends.
+	let ticks = fill.unwrap_or([0xffbd71, 0xff78bd, 0xff79e6]);
+	let shadows = fill.map_or([0xc65a32, 0xb73c62, 0xb83e8d], |colors| {
+		colors.map(|rgb| u32::from_le_bytes(mix(rgb, INK, 0.4)))
+	});
 	let length = (3.0 * (1.0 - t)).round() as i32 + 1;
 	let outer = radius + (length + 1) / 2;
 	for offset in -1..=0 {
@@ -168,11 +280,11 @@ fn corona(out: &mut [Pixel], scale: f64, stride: usize, progress: f32) {
 		// Paint each cell once: overlaying a cap would apply the fade twice.
 		for step in 0..length {
 			let colors = if step == 0 {
-				[0xc65a32, 0xb73c62, 0xb83e8d]
+				shadows
 			} else if step == length - 1 && t < 0.52 {
-				[0xfff3d6; 3]
+				[HIGHLIGHT; 3]
 			} else {
-				[0xffbd71, 0xff78bd, 0xff79e6]
+				ticks
 			};
 			marks(outer - step, colors);
 		}
@@ -180,19 +292,18 @@ fn corona(out: &mut [Pixel], scale: f64, stride: usize, progress: f32) {
 }
 
 /// Render the overlay as premultiplied BGRA rows of [`side`] pixels at `scale`.
-pub(super) fn render(frame: &Frame, scale: f64, out: &mut Vec<u8>) {
+fn draw(frame: &Frame, scale: f64, face: &Face, fill: Option<[u32; 3]>, out: &mut Vec<u8>) {
 	let stride = side(scale) as usize;
 	out.clear();
 	out.resize(stride * stride * 4, 0);
 	let pixels = out.as_chunks_mut::<4>().0;
 	for &progress in frame.ripples.iter().flatten() {
-		corona(pixels, scale, stride, progress);
+		corona(pixels, scale, stride, progress, fill);
 	}
 	// Snap shared cell edges, not widths, so fractional DPI leaves no seams.
 	// Cell (1,1) starts at the same rounded hotspot as the overlay.
 	let edges: [usize; 25] =
 		std::array::from_fn(|i| ((HOTSPOT - 1.0 + i as f64) * scale).round() as usize);
-	let face = &FACES[(frame.press * 4.0).round() as usize];
 	for (y, line) in face.iter().enumerate() {
 		for (x, &color) in line.iter().enumerate() {
 			if color[3] != 0 {
@@ -228,18 +339,19 @@ mod tests {
 
 	#[test]
 	fn pressing_fills_toward_a_fixed_tip_even_at_fractional_scale() {
-		let mut out = Vec::new();
+		let mut sprite = Sprite::default();
 		let mut warm = 0;
 		for step in 0..=4 {
-			render(&frame(step as f32 / 4.0, [None; 3]), 1.25, &mut out);
+			sprite.render(&frame(step as f32 / 4.0, [None; 3]), 1.25, Appearance::default());
+			let out = &sprite.pixels;
 			assert_eq!(out.len(), 70 * 70 * 4);
-			let tip = pixel(&out, 1.25, (0.0, 0.0));
+			let tip = pixel(out, 1.25, (0.0, 0.0));
 			assert!(tip[..3].iter().all(|&c| c > 230) && tip[3] == 255, "light tip: {tip:?}");
-			let rim = pixel(&out, 1.25, (-0.5, 0.0));
+			let rim = pixel(out, 1.25, (-0.5, 0.0));
 			assert!(rim[..3].iter().all(|&c| c < 40) && rim[3] == 255, "dark rim: {rim:?}");
-			assert_eq!(pixel(&out, 1.25, (-2.0, 0.0)), [0; 4]);
+			assert_eq!(pixel(out, 1.25, (-2.0, 0.0)), [0; 4]);
 			if step == 0 {
-				assert_eq!(pixel(&out, 1.25, (8.5, 20.5))[3], 255, "tail at 1.25×");
+				assert_eq!(pixel(out, 1.25, (8.5, 20.5))[3], 255, "tail at 1.25×");
 			}
 			// Count only the upper blade (first 12 points below the tip);
 			// the heel loses pixels as the entire arrow contracts.
@@ -257,10 +369,11 @@ mod tests {
 
 	#[test]
 	fn pressing_shrinks_the_arrow_toward_its_tip_and_ripples_ring_the_hotspot() {
-		let mut rest = Vec::new();
-		let mut pressed = Vec::new();
-		render(&frame(0.0, [None; 3]), 1.0, &mut rest);
-		render(&frame(1.0, [Some(0.0), None, None]), 1.0, &mut pressed);
+		let mut sprite = Sprite::default();
+		sprite.render(&frame(0.0, [None; 3]), 1.0, Appearance::default());
+		let rest = sprite.pixels.clone();
+		sprite.render(&frame(1.0, [Some(0.0), None, None]), 1.0, Appearance::default());
+		let pressed = sprite.pixels;
 		let tail = (8.5, 20.5);
 		assert_eq!(pixel(&rest, 1.0, tail)[3], 255);
 		assert_eq!(pixel(&pressed, 1.0, tail)[3], 0, "tail pulled in while pressed");
@@ -270,25 +383,50 @@ mod tests {
 	}
 
 	#[test]
+	fn switching_appearance_repaints_a_stationary_cursor_and_its_ripple() {
+		let mut sprite = Sprite::default();
+		let f = frame(0.0, [Some(0.0), None, None]);
+		let dark = Appearance { dark: true, fill: None };
+		assert!(sprite.render(&f, 1.0, dark));
+		let pass = sprite.pixels.clone();
+		assert_eq!(pixel(&pass, 1.0, (1.0, 5.0)), PAPER);
+		assert_eq!(pixel(&pass, 1.0, (3.0, 6.0)), (0xff000000 | INK).to_le_bytes());
+		assert_eq!(pixel(&pass, 1.0, (0.0, 6.0)), (0xff000000 | HIGHLIGHT).to_le_bytes());
+		let blue = Appearance { fill: Some([0x44cfff, 0x3e99ff, 0x3b6cff]), ..dark };
+		assert!(sprite.render(&f, 1.0, blue));
+		assert_eq!(pixel(&sprite.pixels, 1.0, (-5.0, 0.0)), [255, 207, 68, 255]);
+		// The exposed corner reaches 7:1 on the tenth step toward paper.
+		assert_eq!(pixel(&sprite.pixels, 1.0, (17.0, 12.0)), [251, 152, 120, 255]);
+		assert!(!sprite.render(&Frame { x: 30.0, ..f }, 1.0, blue));
+		sprite.invalidate();
+		assert!(sprite.render(&f, 1.0, blue), "upload again after remapping");
+		assert!(sprite.render(&f, 1.0, Appearance { dark: false, ..blue }));
+		assert_eq!(pixel(&sprite.pixels, 1.0, (3.0, 6.0)), [242, 250, 255, 255]);
+		assert!(sprite.render(&f, 1.0, dark));
+		assert_eq!(sprite.pixels, pass);
+	}
+
+	#[test]
 	fn fading_tick_caps_have_the_same_coverage_as_the_middle() {
-		let mut out = Vec::new();
-		render(&frame(1.0, [Some(0.5), None, None]), 1.0, &mut out);
+		let mut sprite = Sprite::default();
+		sprite.render(&frame(1.0, [Some(0.5), None, None]), 1.0, Appearance::default());
 		// Half opacity over a glow of at most 0.5 × 131/255. A second
 		// application of the tick would take the alpha to at least 191.
 		for y in -15..=-13 {
-			let alpha = pixel(&out, 1.0, (0.0, f64::from(y)))[3];
+			let alpha = pixel(&sprite.pixels, 1.0, (0.0, f64::from(y)))[3];
 			assert!((127..=161).contains(&alpha), "tick at {y}: {alpha}");
 		}
 	}
 
 	#[test]
 	fn opacity_scales_premultiplied_channels() {
-		let mut full = Vec::new();
-		let mut half = Vec::new();
-		render(&frame(0.0, [None; 3]), 1.0, &mut full);
+		let mut sprite = Sprite::default();
 		let mut f = frame(0.0, [None; 3]);
+		sprite.render(&f, 1.0, Appearance::default());
+		let full = sprite.pixels.clone();
 		f.opacity = 0.5;
-		render(&f, 1.0, &mut half);
+		sprite.render(&f, 1.0, Appearance::default());
+		let half = sprite.pixels;
 		let (a, b) = (pixel(&full, 1.0, (3.0, 9.0)), pixel(&half, 1.0, (3.0, 9.0)));
 		assert_eq!(b[3], 128);
 		assert!(b.iter().zip(a).all(|(h, f)| *h <= f), "{b:?} vs {a:?}");

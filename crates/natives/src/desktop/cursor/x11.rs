@@ -19,7 +19,7 @@ use x11rb::{
 	wrapper::ConnectionExt as _,
 };
 
-use super::{CoreResult, Frame, Surface, WINDOWS, sprite};
+use super::{Appearance, CoreResult, Frame, Surface, WINDOWS, sprite};
 use crate::desktop::{DesktopError, viewer};
 
 /// The X server's compositor repaints asynchronously after an unmap; give it
@@ -147,7 +147,15 @@ fn create(conn: RustConnection, root: u32, visual: u32) -> CoreResult<Overlay> {
 		.map_err(xerr)?
 		.check()
 		.map_err(xerr)?;
-	Ok(Overlay { conn, window, colormap, gc, side, pixels: Vec::new(), drawn: None, mapped: false })
+	Ok(Overlay {
+		conn,
+		window,
+		colormap,
+		gc,
+		side,
+		sprite: sprite::Sprite::default(),
+		mapped: false,
+	})
 }
 
 struct Overlay {
@@ -156,8 +164,7 @@ struct Overlay {
 	colormap: u32,
 	gc:       u32,
 	side:     u16,
-	pixels:   Vec<u8>,
-	drawn:    Option<Frame>,
+	sprite:   sprite::Sprite,
 	mapped:   bool,
 }
 
@@ -229,7 +236,7 @@ impl Overlay {
 }
 
 impl Surface for Overlay {
-	fn show(&mut self, frame: &Frame) -> CoreResult<()> {
+	fn show(&mut self, frame: &Frame, appearance: Appearance) -> CoreResult<()> {
 		let offset = sprite::HOTSPOT.round() as i32;
 		let c = &self.conn;
 		c.configure_window(
@@ -243,15 +250,9 @@ impl Surface for Overlay {
 		if !self.mapped {
 			c.map_window(self.window).map_err(xerr)?;
 			self.mapped = true;
-			self.drawn = None;
+			self.sprite.invalidate();
 		}
-		let unchanged = self.drawn.is_some_and(|drawn| {
-			drawn.press == frame.press
-				&& drawn.ripples == frame.ripples
-				&& drawn.opacity == frame.opacity
-		});
-		if !unchanged {
-			sprite::render(frame, 1.0, &mut self.pixels);
+		if self.sprite.render(frame, 1.0, appearance) {
 			c.put_image(
 				ImageFormat::Z_PIXMAP,
 				self.window,
@@ -262,10 +263,9 @@ impl Surface for Overlay {
 				0,
 				0,
 				32,
-				&self.pixels,
+				&self.sprite.pixels,
 			)
 			.map_err(xerr)?;
-			self.drawn = Some(*frame);
 		}
 		c.flush().map_err(xerr)
 	}
@@ -348,15 +348,14 @@ pub(super) mod tests {
 	pub(in crate::desktop) fn mapped_cursor(server: &str, root: u32, visual: u32) -> MappedCursor {
 		let (conn, _) = x11rb::connect(Some(server)).unwrap();
 		let mut cursor = create(conn, root, visual).unwrap();
-		cursor
-			.show(&Frame {
-				x:       50.,
-				y:       50.,
-				opacity: 1.,
-				press:   0.,
-				ripples: Default::default(),
-			})
-			.unwrap();
+		let frame = Frame {
+			x:       50.,
+			y:       50.,
+			opacity: 1.,
+			press:   0.,
+			ripples: Default::default(),
+		};
+		cursor.show(&frame, Appearance::default()).unwrap();
 		cursor.conn.get_input_focus().unwrap().reply().unwrap();
 		MappedCursor(cursor)
 	}

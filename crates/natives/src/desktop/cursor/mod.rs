@@ -60,11 +60,18 @@ mod platform {
 	}
 }
 
+/// A missing fill selects the signature Pass palette. Stops are packed sRGB.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(super) struct Appearance {
+	pub dark: bool,
+	pub fill: Option<[u32; 3]>,
+}
+
 /// A native overlay showing [`Frame`]s. Created, used and dropped on the
 /// cursor's own thread.
 trait Surface {
 	/// Show `frame`, moving and redrawing the overlay as needed.
-	fn show(&mut self, frame: &Frame) -> CoreResult<()>;
+	fn show(&mut self, frame: &Frame, appearance: Appearance) -> CoreResult<()>;
 	/// Take the overlay off screen; returns once it no longer shows.
 	fn hide(&mut self) -> CoreResult<()>;
 	/// The system asks for reduced motion.
@@ -172,12 +179,13 @@ enum Command {
 	Conceal(mpsc::SyncSender<()>),
 }
 
-/// State the cursor thread publishes to the session worker.
+/// State shared by the session, its worker and the cursor thread.
 #[derive(Default)]
-struct Shared {
-	failed:   AtomicBool,
-	excluded: AtomicBool,
-	visible:  AtomicBool,
+pub(super) struct Shared {
+	pub appearance: parking_lot::Mutex<Appearance>,
+	failed:         AtomicBool,
+	excluded:       AtomicBool,
+	visible:        AtomicBool,
 }
 
 struct Driver {
@@ -208,7 +216,7 @@ pub(super) struct AgentCursor {
 impl Default for AgentCursor {
 	/// A disabled cursor.
 	fn default() -> Self {
-		Self::with_opener(false, Arc::new(platform::open))
+		Self::new(false, Arc::default())
 	}
 }
 
@@ -237,12 +245,12 @@ impl Drop for Pressed {
 impl AgentCursor {
 	/// The session's cursor, shown when `enabled` and the platform has an
 	/// overlay.
-	pub(super) fn new(enabled: bool) -> Self {
-		Self::with_opener(enabled, Arc::new(platform::open))
+	pub(super) fn new(enabled: bool, shared: Arc<Shared>) -> Self {
+		Self::with_opener(enabled, Arc::new(platform::open), shared)
 	}
 
-	fn with_opener(enabled: bool, open: Opener) -> Self {
-		Self { enabled, open, shared: Arc::default(), driver: None }
+	fn with_opener(enabled: bool, open: Opener, shared: Arc<Shared>) -> Self {
+		Self { enabled, open, shared, driver: None }
 	}
 
 	/// Whether this session shows the cursor on the `backend` desktop: enabled,
@@ -372,7 +380,10 @@ impl AgentCursor {
 /// Hides the overlay on any error, recording the failure for the session.
 fn render(surface: &mut dyn Surface, motion: &mut Motion, shared: &Shared, now: Instant) -> bool {
 	let result = match motion.frame(now) {
-		Some(frame) => surface.show(&frame).map(|()| true),
+		Some(frame) => {
+			let appearance = *shared.appearance.lock();
+			surface.show(&frame, appearance).map(|()| true)
+		},
 		None if shared.visible.load(Ordering::Acquire) => surface.hide().map(|()| false),
 		None => Ok(false),
 	};
@@ -468,7 +479,7 @@ pub(super) type Shown = Arc<parking_lot::Mutex<Vec<((f64, f64), bool)>>>;
 pub(super) fn recording() -> (AgentCursor, Shown) {
 	struct Recorder(Shown);
 	impl Surface for Recorder {
-		fn show(&mut self, f: &Frame) -> CoreResult<()> {
+		fn show(&mut self, f: &Frame, _: Appearance) -> CoreResult<()> {
 			self.0.lock().push(((f.x, f.y), f.ripples[0].is_some()));
 			Ok(())
 		}
@@ -490,6 +501,7 @@ pub(super) fn recording() -> (AgentCursor, Shown) {
 	let cursor = AgentCursor::with_opener(
 		true,
 		Arc::new(move || Ok(Box::new(Recorder(Arc::clone(&log))) as Box<dyn Surface>)),
+		Arc::default(),
 	);
 	(cursor, shown)
 }
@@ -503,7 +515,7 @@ mod tests {
 
 	#[derive(Clone, Debug, PartialEq)]
 	enum Event {
-		Show(Frame),
+		Show(Frame, Appearance),
 		Hide,
 	}
 
@@ -521,11 +533,11 @@ mod tests {
 	}
 
 	impl Surface for Fake {
-		fn show(&mut self, frame: &Frame) -> CoreResult<()> {
+		fn show(&mut self, frame: &Frame, appearance: Appearance) -> CoreResult<()> {
 			if self.fail {
 				return Err(DesktopError::window_unavailable("overlay gone"));
 			}
-			self.log.events.lock().push(Event::Show(*frame));
+			self.log.events.lock().push(Event::Show(*frame, appearance));
 			Ok(())
 		}
 
@@ -557,6 +569,7 @@ mod tests {
 				*log.opened.lock() += 1;
 				Ok(Box::new(Fake { log: Arc::clone(&log), excluded, fail }) as Box<dyn Surface>)
 			}),
+			Arc::default(),
 		)
 	}
 
@@ -571,10 +584,27 @@ mod tests {
 			.lock()
 			.iter()
 			.filter_map(|e| match e {
-				Event::Show(f) => Some(*f),
+				Event::Show(f, _) => Some(*f),
 				Event::Hide => None,
 			})
 			.collect()
+	}
+
+	#[test]
+	fn a_stationary_overlay_follows_the_sessions_palette_and_reset() {
+		let session = crate::desktop::DesktopSession::new(None).unwrap();
+		let now = Instant::now();
+		let mut motion = Motion::new(now);
+		motion.lead((10.0, 10.0), MAX_LEAD, now);
+		let mut surface = Fake { log: Arc::default(), excluded: true, fail: false };
+		let tint = Appearance { dark: true, fill: Some([0x123456, 0x789abc, 0xdef012]) };
+		for look in [tint, Appearance::default()] {
+			session.set_agent_cursor_appearance(look.dark, look.fill.map(Into::into));
+			assert!(render(&mut surface, &mut motion, &session.core.cursor_state, now));
+			assert!(
+				matches!(surface.log.events.lock().pop(), Some(Event::Show(_, actual)) if actual == look)
+			);
+		}
 	}
 
 	#[test]
@@ -654,6 +684,7 @@ mod tests {
 				*opened.opened.lock() += 1;
 				Err(DesktopError::unsupported("no overlay"))
 			}),
+			Arc::default(),
 		);
 		c.lead((1.0, 1.0), &token);
 		c.lead((2.0, 1.0), &token);
@@ -685,6 +716,7 @@ mod tests {
 				Ok(Box::new(Fake { log: Arc::clone(&opened), excluded: true, fail: false })
 					as Box<dyn Surface>)
 			}),
+			Arc::default(),
 		);
 		let (_source, token) = token();
 		c.lead((1.0, 1.0), &token);
@@ -720,16 +752,19 @@ mod tests {
 		let mac = Command::new(exe).output().unwrap();
 		assert!(mac.status.success());
 
-		let mut bitmap = Vec::new();
+		let mut bitmap = sprite::Sprite::default();
 		for (i, press) in [0.0, 1.0].into_iter().enumerate() {
 			let frame = Frame { x: 0.0, y: 0.0, opacity: 1.0, press, ripples: [None; 3] };
-			sprite::render(&frame, 1.0, &mut bitmap);
-			let start = i * bitmap.len();
-			assert!(mac.stdout[start..start + bitmap.len()] == bitmap, "arrow at press {press}");
+			bitmap.render(&frame, 1.0, Appearance::default());
+			let start = i * bitmap.pixels.len();
+			assert!(
+				mac.stdout[start..start + bitmap.pixels.len()] == bitmap.pixels,
+				"arrow at press {press}"
+			);
 		}
 		// The third frame has a half-faded ring. Its glow rasterizes
 		// differently in Core Graphics, but neither cap should be opaque.
-		let ring = &mac.stdout[2 * bitmap.len()..];
+		let ring = &mac.stdout[2 * bitmap.pixels.len()..];
 		let tip = sprite::HOTSPOT as usize;
 		for y in tip - 15..=tip - 13 {
 			let alpha = ring[4 * (y * sprite::side(1.0) as usize + tip) + 3];

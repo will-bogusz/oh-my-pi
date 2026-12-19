@@ -1,25 +1,43 @@
 import { expect, it, vi } from "bun:test";
-import { parseHTML } from "@oh-my-pi/pi-utils/dom";
+import { Event, parseHTML } from "@oh-my-pi/pi-utils/dom";
 import { Pointer } from "../extension/overlay/pointer";
 
-it("interrupts a glide at press and follows the held pointer through release before gliding again", () => {
+/**
+ * Install a DOM fixture whose canvases answer `getContext` with `context(canvas)`; returns what restores the globals.
+ * `reducedMotion` skips the glides, which the fixture cannot animate.
+ */
+function mountDom(context: (canvas: HTMLCanvasElement) => unknown, reducedMotion = false): () => void {
 	const { document } = parseHTML("<html></html>");
-	// The DOM fixture doesn't implement canvas. Exercise the gesture and animation state without a drawing context.
+	// The DOM fixture doesn't implement canvas.
 	const create = document.createElement.bind(document);
 	vi.spyOn(document, "createElement").mockImplementation(tag => {
 		const node = create(tag);
-		if (tag === "canvas") Object.assign(node, { getContext: () => null });
+		if (tag === "canvas") Object.assign(node, { getContext: () => context(node as unknown as HTMLCanvasElement) });
 		return node;
 	});
 	vi.useFakeTimers();
 	const globals = {
 		document,
 		window: { innerWidth: 800, innerHeight: 600, setTimeout },
-		matchMedia: () => ({ matches: false }),
+		matchMedia: () => ({ matches: reducedMotion }),
 	};
 	const saved = Object.keys(globals).map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)] as const);
+	Object.assign(globalThis, globals);
+	return () => {
+		vi.restoreAllMocks();
+		vi.clearAllTimers();
+		vi.useRealTimers();
+		for (const [key, descriptor] of saved) {
+			if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+			else Reflect.deleteProperty(globalThis, key);
+		}
+	};
+}
+
+it("interrupts a glide at press and follows the held pointer through release before gliding again", () => {
+	// Exercise the gesture and animation state without a drawing context.
+	const restore = mountDom(() => null);
 	try {
-		Object.assign(globalThis, globals);
 		const pointer = new Pointer(() => {});
 		const cursor = pointer.layer.querySelector<HTMLElement>(".cursor")!;
 		const arrow = cursor.querySelector(".arrow")!;
@@ -77,12 +95,91 @@ it("interrupts a glide at press and follows the held pointer through release bef
 		pointer.clear();
 		expect(arrow.classList.contains("pressed")).toBe(false);
 	} finally {
-		vi.restoreAllMocks();
-		vi.clearAllTimers();
-		vi.useRealTimers();
-		for (const [key, descriptor] of saved) {
-			if (descriptor) Object.defineProperty(globalThis, key, descriptor);
-			else Reflect.deleteProperty(globalThis, key);
-		}
+		restore();
+	}
+});
+
+it("paints the arrow and each ring in the appearance of the input that drew them", () => {
+	/** Every color each canvas was painted with, one list per paint. */
+	const paints = new Map<HTMLCanvasElement, string[][]>();
+	const restore = mountDom(canvas => {
+		const colors: string[] = [];
+		paints.set(canvas, [...(paints.get(canvas) ?? []), colors]);
+		const gradient = { addColorStop: (_: number, color: string) => colors.push(color) };
+		return {
+			canvas,
+			fillStyle: "" as unknown,
+			fillRect(this: { fillStyle: unknown }) {
+				if (typeof this.fillStyle === "string") colors.push(this.fillStyle);
+			},
+			createRadialGradient: () => gradient,
+			getImageData: (_x: number, _y: number, w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4) }),
+			putImageData() {},
+			translate() {},
+			rotate() {},
+			setTransform() {},
+		};
+	}, true);
+	try {
+		const pointer = new Pointer(() => {});
+		const arrow = pointer.layer.querySelector<HTMLCanvasElement>(".arrow")!;
+		const ring = (index: number) => [...pointer.layer.querySelectorAll<HTMLCanvasElement>(".ring")].at(index)!;
+		/** The colors of `canvas`'s latest paint, and how often it was painted. */
+		const painted = (canvas: HTMLCanvasElement) => {
+			const all = paints.get(canvas) ?? [];
+			return { count: all.length, colors: all.at(-1)?.join(" ") ?? "" };
+		};
+		const press = (x: number, appearance?: { dark: boolean; fill?: [number, number, number] }) =>
+			pointer.input({ kind: "press", x, y: 10, button: "left", clickCount: 1, appearance });
+		const blue = { dark: false, fill: [0x6972ff, 0x4465ff, 0x005bfb] as [number, number, number] };
+
+		// An input with no appearance, or the light one, keeps the arrow omp painted at the start.
+		expect(painted(arrow)).toMatchObject({ count: 1 });
+		expect(painted(arrow).colors).toContain("#ffb46e");
+		pointer.input({ kind: "move", x: 5, y: 5, appearance: { dark: false } });
+		expect(painted(arrow).count).toBe(1);
+
+		press(10, blue);
+		expect(painted(arrow).count).toBe(2);
+		expect(painted(arrow).colors).toContain("#6972ff");
+		expect(painted(arrow).colors).not.toContain("#ffb46e");
+		const blueRing = ring(0);
+		expect(painted(blueRing).colors).toContain("#6972ff");
+		// The held drag and release by the same agent repaint nothing.
+		pointer.input({ kind: "move", x: 40, y: 10, buttons: 1, appearance: blue });
+		pointer.input({ kind: "release", x: 40, y: 10, appearance: blue });
+		expect(painted(arrow).count).toBe(2);
+
+		// Main presses while the blue ring still fades: the new ring is omp's, the blue one keeps its colors.
+		press(80);
+		expect(painted(arrow).colors).toContain("#ffb46e");
+		expect(painted(ring(0)).colors).toContain("#ffbd71");
+		expect(painted(blueRing)).toEqual({ count: 1, colors: expect.stringContaining("#6972ff") });
+
+		// The dark face: an ink center with Main's dusk band, or the agent's stops darkened.
+		pointer.input({ kind: "key", appearance: { dark: true } });
+		expect(painted(arrow).colors).toContain("#1c1523");
+		expect(painted(arrow).colors).toContain("#c65a32");
+		pointer.input({ kind: "key", appearance: { ...blue, dark: true } });
+		expect(painted(arrow).colors).toContain("#1c1523");
+		expect(painted(arrow).colors).not.toContain("#c65a32");
+		expect(painted(arrow).colors).toMatch(
+			/color-mix\(in srgb, color-mix\(in srgb, #6972ff [\d.]+%, #4465ff\) 60%, #1c1523\)/,
+		);
+
+		// A ring that finished is reused, repainted only when the next press is another agent's.
+		const mainRing = ring(0);
+		const end = (canvas: HTMLCanvasElement) =>
+			canvas.dispatchEvent(new Event("animationend") as unknown as globalThis.Event);
+		end(blueRing);
+		press(120, blue);
+		expect(ring(0)).toBe(blueRing);
+		expect(painted(blueRing).count).toBe(1);
+		end(mainRing);
+		press(160, blue);
+		expect(ring(0)).toBe(mainRing);
+		expect(painted(mainRing)).toEqual({ count: 2, colors: expect.stringContaining("#6972ff") });
+	} finally {
+		restore();
 	}
 });

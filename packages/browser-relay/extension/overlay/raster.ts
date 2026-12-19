@@ -1,3 +1,5 @@
+import type { OverlayAppearance } from "../messages";
+
 /** Vertical sprite strips for the arrow and its press ring. Each cell has the same hotspot. */
 const BLADE = [
 	"##",
@@ -26,25 +28,119 @@ const BLADE = [
 // Two clear rows between poses keep Chrome from sampling the next tip at fractional zoom.
 const ARROW_STRIDE = 26;
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-const FILL = ["#ffb46e", "#ff929c", "#ff7bef"];
+const OUTLINE = "#110d18";
+const PAPER = "#fffaf2";
+const INK = "#1c1523";
+const HIGHLIGHT = "#fff3d6";
 const HEAT = ["#ffbd71", "#ffa568", "#ff8d85", "#ff829d", "#ff78bd", "#ff79e6"];
 const SHADOW = ["#c65a32", "#b73c62", "#b83e8d", "#7e357d"];
-const TICKS = [HEAT[0], HEAT[4], HEAT[5]];
-const ORBIT = HEAT.map((color, i) => `color-mix(in srgb, ${color} 75%, ${SHADOW[Math.round((i * 3) / 5)]})`);
 
-function shade(u: number, v: number): string {
-	const s = Math.max(0, Math.min(1, (u + 0.214 * v - 3.4) / 14.6));
-	const i = s < 0.52 ? 0 : 1;
-	const weight = i === 0 ? 1 - s / 0.52 : (1 - s) / 0.48;
-	return `color-mix(in srgb, ${FILL[i]} ${weight * 100}%, ${FILL[i + 1]})`;
+/** What one appearance paints in color; paper, ink and the outline are the same for every agent. */
+interface Palette {
+	/** The face's gradient, three stops along its diagonal. */
+	fill: readonly string[];
+	/** The ring's glow, inside to outside, as `#rrggbb`. */
+	halo: readonly string[];
+	/** The ring's dots, left to right. */
+	orbit: readonly string[];
+	/** The ring's three ticks, and the dark cap on each. */
+	ticks: readonly string[];
+	caps: readonly string[];
+	/** The dark face's band between gradient and ink, in face column `u` whose gradient color is `color`. */
+	dusk(u: number, color: string): string;
 }
 
-/** Five poses, each with a one-pixel outline around an 18×22 face. The tip stays at (1, 1). */
-export function paintArrow(canvas: HTMLCanvasElement): void {
+/** omp's own colors, amber to pink: Main's arrow, and every arrow an older omp draws. */
+const PASS: Palette = {
+	fill: ["#ffb46e", "#ff929c", "#ff7bef"],
+	halo: ["#ff852c", "#ff7659", "#ff76b9"],
+	orbit: HEAT.map((color, i) => `color-mix(in srgb, ${color} 75%, ${SHADOW[Math.round((i * 3) / 5)]})`),
+	ticks: [HEAT[0], HEAT[4], HEAT[5]],
+	caps: SHADOW,
+	dusk: u => SHADOW[Math.min(3, Math.floor(u / 4))],
+};
+
+/** `color` darkened toward ink: an agent's marks, and its dark face's step from gradient to ink. */
+function darken(color: string): string {
+	return `color-mix(in srgb, ${color} 60%, ${INK})`;
+}
+
+/** Another agent's colors: its three stops make the gradient, the glow, the ticks and the dots. */
+function palette(fill: OverlayAppearance["fill"]): Palette {
+	if (!fill) return PASS;
+	const stops = fill.map(rgb => `#${rgb.toString(16).padStart(6, "0")}`);
+	const caps = stops.map(darken);
+	return {
+		fill: stops,
+		halo: stops,
+		orbit: stops.map((color, i) => `color-mix(in srgb, ${color} 75%, ${caps[i]})`),
+		ticks: stops,
+		caps,
+		dusk: (_, color) => darken(color),
+	};
+}
+
+/** WCAG relative luminance of one sRGB pixel. */
+function luminance(r: number, g: number, b: number): number {
+	const linear = (v: number) => (v < 11 ? v / 3294.6 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+	return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+}
+
+/**
+ * Keep the dark face legible on dark pages, cell by cell: paper across the tip, and each rim pixel below row 3 that is
+ * darker than 7:1 against the outline lifted toward paper by the first of 32 steps that reaches that contrast.
+ */
+function guard(ctx: CanvasRenderingContext2D): void {
+	const { width, height } = ctx.canvas;
+	const image = ctx.getImageData(0, 0, width, height);
+	const p = image.data;
+	const [[or, og, ob], paper] = [OUTLINE, PAPER].map(hex =>
+		[1, 3, 5].map(i => Number.parseInt(hex.slice(i, i + 2), 16)),
+	);
+	const floor = (luminance(or, og, ob) + 0.05) * 7 - 0.05;
+	const outline = (i: number) => p[i] === or && p[i + 1] === og && p[i + 2] === ob;
+	const neighbors = [-width - 1, -width, -width + 1, -1, 1, width - 1, width, width + 1].map(d => d * 4);
+	for (let row = 0; row < height; row++) {
+		const y = row % ARROW_STRIDE;
+		if (y < 1 || y > 22) continue;
+		for (let x = 1; x < width - 1; x++) {
+			const i = (row * width + x) * 4;
+			if (!p[i + 3] || outline(i)) continue;
+			if (y + 0.58 * x <= 7.5) {
+				p.set(paper, i);
+				continue;
+			}
+			if (y <= 3 || luminance(p[i], p[i + 1], p[i + 2]) >= floor) continue;
+			if (!neighbors.some(d => outline(i + d))) continue;
+			const from = [p[i], p[i + 1], p[i + 2]];
+			for (let n = 1; n <= 32; n++) {
+				for (let k = 0; k < 3; k++) p[i + k] = from[k] + ((paper[k] - from[k]) * n) / 32;
+				if (luminance(p[i], p[i + 1], p[i + 2]) >= floor) break;
+			}
+		}
+	}
+	ctx.putImageData(image, 0, 0);
+}
+
+/**
+ * Five poses, each with a one-pixel outline around an 18×22 face. The tip stays at (1, 1). The light face fills from
+ * the heel over paper; the dark one keeps a paper tip and a bright inside rim around an ink center, guarded against
+ * dark pages.
+ */
+export function paintArrow(canvas: HTMLCanvasElement, appearance?: OverlayAppearance): void {
+	// Sizing the canvas also clears it, so a new appearance paints from scratch.
 	canvas.width = 20;
 	canvas.height = 24 + 4 * ARROW_STRIDE;
 	const ctx = canvas.getContext("2d");
 	if (!ctx) return;
+	const { fill, dusk } = palette(appearance?.fill);
+	const dark = appearance?.dark === true;
+	const shade = (u: number, v: number): string => {
+		const s = Math.max(0, Math.min(1, (u + 0.214 * v - 3.4) / 14.6));
+		const i = s < 0.52 ? 0 : 1;
+		const weight = i === 0 ? 1 - s / 0.52 : (1 - s) / 0.48;
+		return `color-mix(in srgb, ${fill[i]} ${weight * 100}%, ${fill[i + 1]})`;
+	};
 	for (let press = 0; press <= 4; press++) {
 		const scale = 1 - (0.13 * press) / 4;
 		const w = Math.round(18 * scale);
@@ -55,8 +151,9 @@ export function paintArrow(canvas: HTMLCanvasElement): void {
 				if (row[x] === "#") mask.add(Math.round((y * (h - 1)) / 21) * w + Math.round((x * (w - 1)) / 17));
 			}
 		}
+		const neighbors = [-w - 1, -w, -w + 1, -1, 1, w - 1, w, w + 1];
 		// Outline after compression: shrinking an outlined bitmap drops whole edges at 1×.
-		ctx.fillStyle = "#110d18";
+		ctx.fillStyle = OUTLINE;
 		for (const i of mask) ctx.fillRect(i % w, Math.floor(i / w), 3, 3);
 		for (const i of mask) {
 			const x = i % w;
@@ -65,24 +162,31 @@ export function paintArrow(canvas: HTMLCanvasElement): void {
 			const u = (17 * x) / (w - 1);
 			const v = (21 * y) / (h - 1);
 			const front = v + 0.71 * u - 0.018 * u * u - 16.55 + 1.2 * press;
-			const grain = (BAYER[(x & 3) + (y & 3) * 4] + 0.5) / 16;
-			ctx.fillStyle = front + (0.5 - grain) * 8 >= 0 ? shade(u, v) : "#fffaf2";
+			const d = front + (0.5 - (BAYER[(x & 3) + (y & 3) * 4] + 0.5) / 16) * 8;
+			if (!dark) ctx.fillStyle = d >= 0 ? shade(u, v) : PAPER;
+			else if (v < 3) ctx.fillStyle = PAPER;
+			else if (x === 0 || x === w - 1 || neighbors.some(n => !mask.has(i + n))) {
+				ctx.fillStyle = v < 7 ? HIGHLIGHT : shade(u, v);
+			} else if (d >= 2) ctx.fillStyle = shade(u, v);
+			else ctx.fillStyle = d > -2.6 ? dusk(u, shade(u, v)) : INK;
 			ctx.fillRect(x + 1, y + 1, 1, 1);
 		}
 		ctx.translate(0, ARROW_STRIDE);
 	}
+	if (dark) guard(ctx);
 }
 
 /** The corona expands about the contact point. Its three ticks shorten into the ring itself. */
-function corona(ctx: CanvasRenderingContext2D, t: number): void {
+function corona(ctx: CanvasRenderingContext2D, t: number, colors: Palette): void {
 	const r = 4 + 10 * (1 - (1 - t) ** 3);
 	const glow = ctx.createRadialGradient(0, 0, r - 3, 0, 0, r + 3);
-	glow.addColorStop(0, "#ff852c00");
-	glow.addColorStop(0.5, "#ff765983");
-	glow.addColorStop(1, "#ff76b900");
+	glow.addColorStop(0, `${colors.halo[0]}00`);
+	glow.addColorStop(0.5, `${colors.halo[1]}83`);
+	glow.addColorStop(1, `${colors.halo[2]}00`);
 	ctx.fillStyle = glow;
 	ctx.fillRect(-18, -18, 36, 36);
 	const radius = Math.round(r);
+	const { orbit } = colors;
 	for (let i = 0; i < 36; i++) {
 		if (i % 9 === 0 || (i % 2 && i / 37 < t)) continue;
 		const angle = (i * Math.PI) / 18;
@@ -90,34 +194,35 @@ function corona(ctx: CanvasRenderingContext2D, t: number): void {
 		const x = Math.round(Math.cos(angle) * d);
 		const y = Math.round(Math.sin(angle) * d);
 		const s = Math.max(0, Math.min(1, (x + 9 + (y + 5) * 0.18) / 19));
-		ctx.fillStyle = ORBIT[Math.round(s * (ORBIT.length - 1))];
+		ctx.fillStyle = orbit[Math.round(s * (orbit.length - 1))];
 		ctx.fillRect(x, y, 1, 1);
 		if (i % 3 === 1) ctx.fillRect(Math.round((d + 2) * Math.cos(angle)), Math.round((d + 2) * Math.sin(angle)), 1, 1);
 	}
 	const length = Math.round(3 * (1 - t)) + 1;
 	const top = -radius - Math.ceil(length / 2);
 	ctx.rotate(Math.PI);
-	for (const [i, color] of TICKS.entries()) {
+	for (const [i, color] of colors.ticks.entries()) {
 		ctx.rotate(Math.PI / 2);
 		ctx.fillStyle = color;
 		ctx.fillRect(-1, top, 2, length);
-		ctx.fillStyle = SHADOW[i];
+		ctx.fillStyle = colors.caps[i];
 		ctx.fillRect(-1, top, 2, 1);
 		if (t < 0.52) {
-			ctx.fillStyle = "#fff3d6";
+			ctx.fillStyle = HIGHLIGHT;
 			ctx.fillRect(-1, top + length - 1, 2, 1);
 		}
 	}
 }
 
-/** One 36×36 cell per step of the ring animation, including its endpoints. */
-export function paintRing(canvas: HTMLCanvasElement): void {
+/** One 36×36 cell per step of the ring animation, including its endpoints. Both faces share the ring of `fill`. */
+export function paintRing(canvas: HTMLCanvasElement, fill?: OverlayAppearance["fill"]): void {
 	canvas.width = 36;
 	canvas.height = 36 * 25;
 	const ctx = canvas.getContext("2d");
 	if (!ctx) return;
+	const colors = palette(fill);
 	for (let frame = 0; frame <= 24; frame++) {
 		ctx.setTransform(1, 0, 0, 1, 18, 18 + frame * 36);
-		corona(ctx, frame / 24);
+		corona(ctx, frame / 24, colors);
 	}
 }

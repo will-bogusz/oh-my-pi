@@ -7,12 +7,13 @@ use std::{
 	process::{Child, ChildStdin, ChildStdout, Command, Stdio},
 };
 
-use super::{CoreResult, Frame, Surface};
+use super::{Appearance, CoreResult, Frame, Surface};
 use crate::desktop::{DesktopError, native_helper::HelperDirectory};
 
 const HELPER: &[u8] = include_bytes!(env!("OMP_AGENT_CURSOR_DARWIN_HELPER"));
 const SHOW: f32 = 1.0;
 const HIDE: f32 = 2.0;
+const APPEARANCE: f32 = 4.0;
 
 pub(super) const fn available(_: Option<&str>) -> bool {
 	!HELPER.is_empty()
@@ -33,7 +34,15 @@ pub(super) fn open() -> CoreResult<Box<dyn Surface>> {
 		let _ = child.wait();
 		return Err(DesktopError::internal("agent cursor pipes unavailable"));
 	};
-	let mut helper = Helper { child, input, output, flags: 0, window: 0, _directory: directory };
+	let mut helper = Helper {
+		child,
+		input,
+		output,
+		flags: 0,
+		window: 0,
+		appearance: Appearance::default(),
+		_directory: directory,
+	};
 	helper.wait_readable(2000)?;
 	let mut ready = [0u8; 5];
 	helper
@@ -57,6 +66,7 @@ struct Helper {
 	output:     ChildStdout,
 	flags:      u8,
 	window:     u32,
+	appearance: Appearance,
 	_directory: HelperDirectory,
 }
 
@@ -95,7 +105,16 @@ impl Helper {
 }
 
 impl Surface for Helper {
-	fn show(&mut self, f: &Frame) -> CoreResult<()> {
+	fn show(&mut self, f: &Frame, appearance: Appearance) -> CoreResult<()> {
+		if self.appearance != appearance {
+			// Each 24-bit sRGB stop fits exactly in a float. Negative means Pass.
+			let [left, mid, right] = appearance
+				.fill
+				.map_or([-1.0; 3], |rgb| rgb.map(|v| v as f32));
+			let dark = if appearance.dark { 1.0 } else { 0.0 };
+			self.send([APPEARANCE, dark, left, mid, right, 0.0, 0.0, 0.0])?;
+			self.appearance = appearance;
+		}
 		let [r0, r1, r2] = f.ripples.map(|r| r.unwrap_or(-1.0));
 		self.send([SHOW, f.x as f32, f.y as f32, f.opacity, f.press, r0, r1, r2])
 	}

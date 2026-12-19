@@ -1,8 +1,9 @@
 /**
  * The agent arrow with its press ring and action chip. It draws only what the relay reports as acknowledged input,
- * so a ring always means “omp pressed here”, and it never waits on or delays that input.
+ * so a ring always means “omp pressed here”, and it never waits on or delays that input. Each input carries the
+ * appearance of the agent that sent it; one without draws omp's own light arrow.
  */
-import type { OverlayInput } from "../messages";
+import type { OverlayAppearance, OverlayInput } from "../messages";
 import { type Gesture, NO_GESTURE, nameInput, placeChip, type Verb } from "./chip";
 import { el, skipMotion } from "./dom";
 import { type Point, planTrip, TRIP, type Trip, tripPointAt } from "./motion";
@@ -52,6 +53,8 @@ export class Pointer {
 	#trip: { plan: Trip; run: Animation } | null = null;
 	#leaning: Animation | null = null;
 	#chipWidths = new Map<Verb, number>();
+	/** What the arrow is painted in now: its face, then its agent's fill stops (none for omp's own). */
+	#look = "light ";
 	#spareRing: HTMLCanvasElement | undefined;
 	#releaseTimer: number | undefined;
 	#chipTimer: number | undefined;
@@ -76,6 +79,11 @@ export class Pointer {
 
 	/** Draw one acknowledged input. */
 	input(input: OverlayInput): void {
+		const look = `${input.appearance?.dark === true ? "dark" : "light"} ${input.appearance?.fill?.join() ?? ""}`;
+		if (look !== this.#look) {
+			this.#look = look;
+			paintArrow(this.#arrow, input.appearance);
+		}
 		const { gesture, verb } = nameInput(this.#gesture, input);
 		this.#lastInputAt = performance.now();
 		if (gesture.pressedAt && !this.#gesture.pressedAt) {
@@ -107,7 +115,7 @@ export class Pointer {
 				this.#lastInputAt - last.at < MULTI_CLICK_MS &&
 				Math.hypot(input.x - last.x, input.y - last.y) < 2;
 			this.#lastPress = { x: input.x, y: input.y, at: this.#lastInputAt };
-			if (!repeat) this.#ring(input);
+			if (!repeat) this.#ring(input, input.appearance);
 		}
 		this.#label(verb);
 		this.#onAim(target);
@@ -227,16 +235,21 @@ export class Pointer {
 		this.#arrow.classList.add("released");
 	}
 
-	#ring(point: Point): void {
+	/** Ring the press at `point` in the colors of the agent that pressed; rings still fading keep theirs. */
+	#ring(point: Point, appearance: OverlayAppearance | undefined): void {
 		const ring = this.#spareRing ?? this.#makeRing();
 		this.#spareRing = undefined;
+		const colors = appearance?.fill?.join() ?? "";
+		if (ring.dataset.colors !== colors) {
+			ring.dataset.colors = colors;
+			paintRing(ring, appearance?.fill);
+		}
 		ring.style.setProperty("translate", `${point.x.toFixed(2)}px ${point.y.toFixed(2)}px`);
 		this.layer.prepend(ring);
 	}
 
 	#makeRing(): HTMLCanvasElement {
 		const ring = el("canvas", "ring");
-		paintRing(ring);
 		const remove = () => {
 			ring.remove();
 			this.#spareRing = ring;
