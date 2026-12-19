@@ -18,6 +18,27 @@ I wanted the same arrow on the desktop and in the Chrome relay. Here's the same 
 | Drag | Chrome can still say “Dragging” after the drop | A short trail fades when the pointer stops. The rim stays lit until release. |
 | Keyboard and scroll in Chrome | Pink labels, including “Typing” for Tab | Three keycaps or paired scroll arrows beside the pointer |
 | Agent handoff | Same cursor | Main stays orange to pink. Six gradients follow the agents sending input. |
+| Covered Mac window | A click behind another app looks like a click on that app | The arrow and trail stay with the target window. |
+
+<details><summary>macOS · click a button behind another window</summary>
+
+I wanted the cursor to stay with the window the agent is actually working in so it doesn't look like it's clicking on my stuff in front of it.
+
+This recording isolates placement with the original blue arrow. Watch the counter on the left. Apply receives both clicks on each side, even when the button is covered.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (min-width: 1244px)" srcset="https://github.com/user-attachments/assets/7710267d-9936-40ba-9e22-d1344209b312">
+  <source media="(prefers-reduced-motion: reduce)" width="440" srcset="https://github.com/user-attachments/assets/3c882ce4-ae60-453a-bfe7-0d142385466e">
+  <source media="(min-width: 1244px)" srcset="https://github.com/user-attachments/assets/6e5e3998-0334-4490-a0a6-db524597a01e">
+  <source width="440" srcset="https://github.com/user-attachments/assets/b131f368-4169-4d40-9ae7-6b3ab10d5f9d">
+  <img width="780" alt="Both Mac windows count the covered click. Before, the blue pointer appears on the cover. Here it passes behind." src="https://github.com/user-attachments/assets/6e5e3998-0334-4490-a0a6-db524597a01e" />
+</picture>
+
+The placement commits come first. They clip the cursor to the target window and keep it above a local annotation. If another process owns an annotation, the cursor can hide rather than dismiss it. Desktop and display actions still draw over the screen.
+
+Window order isn't atomic. A window moving under a parked arrow can briefly show it until the next check.
+
+</details>
 
 <details><summary>Desktop · drag, pause, release and reduced motion</summary>
 
@@ -81,9 +102,13 @@ The arrow can show a press and a drag without putting a label over the work. A l
 
 I'd make Raster the default. Choose Umbra under Agent Cursor Style in `/settings` for a darker center with the same bright tip. Neither choice turns a hidden cursor on. The keycaps show activity, never what was typed or which field has focus.
 
+On Mac a background click shouldn't look like a click on the app in front. The placement check covers the whole trail, not just the tip.
+
 Related: #22964, #22967, #23298.
 
 ## Testing
+
+The Mac placement run covered a click through another window, a slider drag and a click with a highlight up. Neither app took focus. In a separate two-process check the highlight survived the click until dismissal.
 
 Drove two agents through one tab in isolated Chrome, switched back to Main, restarted the worker and repeated with the old relay. Checked the settings switch, capture hiding and all five press poses in both styles. The part I'd look at first is a change of agent during a drag: the next agent shouldn't inherit the trail.
 

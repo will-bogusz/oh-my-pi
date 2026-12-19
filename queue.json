@@ -117659,13 +117659,11 @@
   {
    "id": "cursor-pass",
    "branch": "will/cursor-pass",
-   "title": "feat(browser-relay,coding-agent,natives): show agent actions with the same pixel cursor on desktop and Chrome",
+   "title": "feat(browser-relay,coding-agent,natives): unify agent cursors and keep Mac clicks behind covering windows",
    "area": "computer",
    "priority": "P0",
-   "needs": [
-    "cursor-window-placement"
-   ],
-   "base": "0cdf547c9c1871540dd68cf643b16ca0f2681cd0",
+   "needs": [],
+   "base": "44bb9bd724f0c26b70091c0ba072cb61fa5a81b0",
    "body": "bodies/cursor-pass.md",
    "state": "queued",
    "pr": null,
@@ -117673,8 +117671,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-pass",
    "host": "MacBook-Pro",
    "added": "2026-12-19T16:16:44Z",
-   "updated": "2026-12-19T16:17:05Z",
-   "note": "Will, 2026-12-19: prioritize the consolidated cursor redesign above our other submissions. P0 is ordering only. Replaces the two artwork PRs and four queued follow-ons. After Mac placement merges, advance this entry, verify the sibling build and open. Verify public access to all 18 attachments after opening."
+   "updated": "2026-12-19T16:25:07Z",
+   "note": "Will, 2026-12-19: include Mac placement and all six redesigns together, open as a single PR. P0 is submission priority only. Check all 22 media variants after opening."
   }
  ],
  "watch": {

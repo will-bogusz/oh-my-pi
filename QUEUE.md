@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 16:24Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 16:25Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-19 16:17Z on MacBook-Pro; groups below are from it, states from the manifest)
@@ -55,7 +55,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | cursor-win-placement | fix(natives): keep the Windows agent cursor behind windows covering its target | computer | P1 | 3d | cursor-window-placement ([#23298](https://github.com/can1357/oh-my-pi/pull/23298)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-win-placement) |
 | cursor-x11-placement | fix(natives): keep the X11 agent cursor behind windows covering its target | computer | P1 | 3d | cursor-window-placement ([#23298](https://github.com/can1357/oh-my-pi/pull/23298)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-x11-placement) |
 | codex-overage-policy | feat(ai,coding-agent): let account policies withhold purchased Codex credits | broker |  | 16h | codex-credit-visibility ([#23397](https://github.com/can1357/oh-my-pi/pull/23397)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-overage-policy) |
-| cursor-pass | feat(browser-relay,coding-agent,natives): show agent actions with the same pixel cursor on desktop and Chrome | computer | P0 | 0h | cursor-window-placement ([#23298](https://github.com/can1357/oh-my-pi/pull/23298)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass) |
+| cursor-pass | feat(browser-relay,coding-agent,natives): unify agent cursors and keep Mac clicks behind covering windows | computer | P0 | 0h | cursor-window-placement ([#23298](https://github.com/can1357/oh-my-pi/pull/23298)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass) |
 
 ## Held (22)
 
