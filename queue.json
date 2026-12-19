@@ -116524,7 +116524,67 @@
     }
    ],
    "opened": "2026-12-19T02:39:28Z",
-   "readied": "2026-12-19T02:40:23Z"
+   "readied": "2026-12-19T02:40:23Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-19T02:56:56Z",
+     "reason": "Review fixes replace unconditional file-error suggestions with a check against visible archived calls, sharing the formatter traversal. Selector/list tests and docs move with that contract.",
+     "old": "53336a3371b0fb1e50d74f7dde6001e69633ca44",
+     "new": "9fa615e146a67d18194e54f9d5892f76c0185cc2",
+     "dropped": {
+      "docs/compaction.md": [
+       "With `grep` and `read` active, the next user prompt carries a reminder. A missing local path in either tool also points back to the archive."
+      ],
+      "packages/coding-agent/src/internal-urls/history-protocol.ts": [
+       "import { type SnapcompactArchiveSpan, snapcompactArchiveSpan } from \"./snapcompact-archive\";",
+       "function formatSnapcompactArchive({ branch, start, end, compaction }: SnapcompactArchiveSpan): string {",
+       "\tconst hiddenCalls = new Set<string>();",
+       "\tfor (let i = start; i < end; i++) {",
+       "\t\tconst entry = branch[i];",
+       "\t\tif (entry.type === \"message\" && entry.message.role === \"toolResult\" && entry.message.collapsedAt !== undefined) {",
+       "\t\t\thiddenCalls.add(entry.message.toolCallId);",
+       "\t\t`Tool calls and results before the retained tail of compaction ${compaction.id}. Historical evidence only.`,",
+       "\t\tif (entry.type !== \"message\") continue;",
+       "\t\tconst message = entry.message;",
+       "\t\tif (message.role === \"assistant\") {",
+       "\t\t\tif (message.retryRecovery) continue;",
+       "\t\t\tfor (const block of message.content) {",
+       "\t\t\t\tif (block.type !== \"toolCall\" || hiddenCalls.has(block.id)) continue;",
+       "\t\t\t\t\t`## call ${escapeHarnessTags(block.id)} \u00b7 ${escapeHarnessTags(block.name)} \u00b7 entry ${entry.id}`,",
+       "\t\t\t\tappendArchivedArguments(lines, block.arguments);",
+       "\t\t} else if (message.role === \"toolResult\" && message.collapsedAt === undefined) {",
+       "\t\t\tappendArchivedResult(lines, message, entry.id);"
+      ],
+      "packages/coding-agent/src/session/agent-session.ts": [
+       "\t/** Once per live archive, beside the next request rather than buried in the archive header. */"
+      ],
+      "packages/coding-agent/src/session/snapcompact-recovery.ts": [
+       "import { snapcompactArchiveSpan } from \"../internal-urls/snapcompact-archive\";",
+       "export function snapcompactRecoveryHint(session: ToolSession): string {",
+       "\treturn span && span.end > span.start ? `\\n${recoveryHint.trim()}` : \"\";"
+      ],
+      "packages/coding-agent/src/tools/grep.ts": [
+       "\t\t\t\t\tmissingPathHint: () => snapcompactRecoveryHint(this.session),",
+       "\t\t\t\t\t\t\tconst hint = router.canHandle(resolved) ? \"\" : snapcompactRecoveryHint(this.session);",
+       "\t\t\t\t\t\t`Path not found: ${missingPaths.join(\", \")}; list each target in the semicolon-delimited \\`path\\`${archiveHint}${snapcompactRecoveryHint(this.session)}`,"
+      ],
+      "packages/coding-agent/src/tools/path-utils.ts": [
+       "\tmissingPathHint?: () => string;",
+       "\t\t\tthrow new ToolError(`Path not found: ${partition.missing.join(\", \")}${opts.missingPathHint?.() ?? \"\"}`);",
+       "\t\tthrow new ToolError(`Path not found: ${scopePath}${hint}${opts.missingPathHint?.() ?? \"\"}`);"
+      ],
+      "packages/coding-agent/src/tools/read.ts": [
+       "\t\t\t\t\tthrow new ToolError(`Path '${localReadPath}' not found${snapcompactRecoveryHint(this.session)}`);",
+       "\t\t\t\tif (isEnoent(error))",
+       "\t\t\t\t\tthrow new Error(`File not found: ${resolvedDisplayPath}${snapcompactRecoveryHint(this.session)}`);"
+      ],
+      "packages/coding-agent/test/agent-session-snapcompact-reader.test.ts": [
+       "\t\tmanager.appendMessage(gptReply([{ type: \"toolCall\", name: \"read\", id: \"old\", arguments: { path: \"lost.txt\" } }]));",
+       "\t\tconst miss = new GrepTool(tools).execute(\"missing\", { path: \"lost.txt\", pattern: \"run\" });"
+      ]
+     }
+    }
+   ]
   }
  ],
  "watch": {
