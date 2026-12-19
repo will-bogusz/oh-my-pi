@@ -116103,7 +116103,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/preferred-model-providers",
    "host": "MacBook-Pro",
    "added": "2026-12-18T23:57:47Z",
-   "updated": "2026-12-19T00:05:28Z",
+   "updated": "2026-12-19T00:08:23Z",
    "note": "",
    "built": [
     {
@@ -116167,6 +116167,15 @@
      "tip": "0c51bb33d3be65a715cceeef799d824aafdb67f6",
      "with_tip": "3b0d3fff00384449fa48d0da293f8dab9ee2b8da",
      "at": "2026-12-19T00:02:16Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#23393",
+     "code": "29d4200ed7292bd10920e6e2a27f6bb176ebeffc",
+     "with_code": "37392f716d6007035ebd4e13bbb084496f576745",
+     "tip": "af75f6a4915acf300e314f4afc147b39c9b95a08",
+     "with_tip": "2e21f7ae13550220bf003f87d0061b88aed66cd0",
+     "at": "2026-12-19T00:08:19Z",
      "host": "MacBook-Pro"
     }
    ],
