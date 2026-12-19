@@ -116178,6 +116178,17 @@
        "\t// completed but 60 MB stalled, so don't extend up to Cloud's body cap."
       ]
      }
+    },
+    {
+     "at": "2026-12-19T00:53:42Z",
+     "reason": "Upstream removed Factory Droid. Reconciled the budget docs with its removal and regenerated the catalog from the rebased KDL, preserving Stencil rules.",
+     "old": "29ff95562fc37c9e3ecab53d68d432ddf75bf8db",
+     "new": "ae5f2dd4d2a0f99014acc86c04327b543861745a",
+     "dropped": {
+      "packages/catalog/src/compat/rules/README.md": [
+       "`inline-image-byte-budget` caps retained base64 image characters for a deployment's request body. It leaves room for tool schemas and text beneath the provider's body-size limit; the coding agent reads it through `resolveInlineImageByteBudget` before sending live history, and snapcompact gives its archive frames half of it (`frameDataBytesBudget`). The budget applies only while the request reaches the host the rules describe (the Anthropic API, first-party OpenAI, the Codex backend at its default URL, DeepSeek's API, Factory Droid's own global or EU API host, or Stencil Cloud for the measured omp pass models). Callers decide this with pi-ai's `reachesBudgetedHost`: the catalog host for deployments with `catalog-endpoint-budgets`, otherwise `compat.officialEndpoint` for the configured `baseUrl`, for first-party Anthropic models also the `ANTHROPIC_BASE_URL` or Foundry `FOUNDRY_BASE_URL` reroute applied at request time, and for Factory Droid models the `baseUrl` origin. A custom or rerouted endpoint imposes its own body limit."
+      ]
+     }
     }
    ],
    "advanced": "2026-12-19T00:18:34Z"
