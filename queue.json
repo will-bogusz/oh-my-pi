@@ -103920,7 +103920,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/reset-consent-per-account",
    "host": "MacBook-Pro",
    "added": "2026-11-17T21:24:43Z",
-   "updated": "2026-12-06T00:07:09Z",
+   "updated": "2026-12-19T00:05:44Z",
    "note": "Will, 2026-11-17: go-ahead to open",
    "kind": "proposal",
    "line_loss_overrides": [
@@ -104121,7 +104121,8 @@
     }
    ],
    "opened": "2026-11-18T18:40:22Z",
-   "readied": "2026-11-18T18:41:11Z"
+   "readied": "2026-11-18T18:41:11Z",
+   "requeue": 19701
   },
   {
    "id": "qt-filler-windows",
