@@ -117517,7 +117517,21 @@
    "updated": "2026-12-19T05:28:27Z",
    "note": "Will, 2026-12-18: prioritize cursor redesigns above our other PRs. P0 is our submission order, not a claim about upstream review rank.",
    "opened": "2026-12-19T05:03:15Z",
-   "readied": "2026-12-19T05:03:49Z"
+   "readied": "2026-12-19T05:03:49Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-19T05:48:57Z",
+     "reason": "The two 24-row strip calculations are replaced by a 26-row stride between unchanged 24-row arrow poses. Isolated Chrome showed 56/108 positions with bleed before, 0/108 after.",
+     "old": "07f58fac01b85060a9e21c44c0b91da17495f750",
+     "new": "44543f7cf76374f501d480d9b7108cd6598b2576",
+     "dropped": {
+      "packages/browser-relay/extension/overlay/raster.ts": [
+       "\tcanvas.height = 24 * 5;",
+       "\t\tctx.translate(0, 24);"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "cursor-pass-native",
