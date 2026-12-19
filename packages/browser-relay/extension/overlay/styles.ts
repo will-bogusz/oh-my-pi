@@ -131,10 +131,15 @@ button:hover>.tip,button:focus-visible>.tip{opacity:1;transform:translateX(-50%)
 .cursor{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .2s linear}
 .cursor.on{opacity:1;transition-duration:.12s}
 .lean{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
-.arrow,.ring{position:absolute;image-rendering:pixelated;object-fit:cover;object-position:0 0}
+.arrow,.grip,.comet,.ring{position:absolute;image-rendering:pixelated;object-fit:cover;object-position:0 0}
 .arrow{left:-1px;top:-1px;width:20px;height:24px;transition:opacity .2s ease-out}
-.arrow.pressed{animation:omp-press .06s steps(4) both}
-.arrow.released{animation:omp-release .14s steps(4) both}
+.grip{left:-2px;top:-2px;width:22px;height:26px}
+.comet{left:0;top:0;translate:-50% -50%}
+/* A rim added mid-press inherits the exact pose without reading layout or starting another animation. */
+.lean{object-position:0 0}
+.arrow,.grip{object-position:inherit}
+.lean:has(>.pressed){animation:omp-press .06s steps(4) both}
+.lean:has(>.released){animation:omp-release .14s steps(4) both}
 @keyframes omp-press{to{object-position:0 100%}}
 @keyframes omp-release{from{object-position:0 100%}}
 .cursor.rest .arrow{opacity:.55}
@@ -192,8 +197,9 @@ kbd{
 @media (prefers-reduced-motion:reduce){
 	.glow.on::before,.on>.dot,.on>.dot::after{animation:none}
 	.ring{animation:omp-ring-still .6s var(--ease) both;object-position:0 50%}
-	.arrow.pressed,.arrow.released{animation:none}
-	.arrow.pressed{object-position:0 100%}
+	.lean:has(>.pressed),.lean:has(>.released){animation:none}
+	.lean:has(>.pressed){object-position:0 100%}
+	.comet{display:none}
 	.scrim{animation:none}
 	.tag,.ask,.pill,.toast,.tip,.outline,.move .icon,.arrow{transition-duration:0s!important;transition-delay:0s!important}
 	.tag,.tag[data-edge=bottom],.ask,.ask[data-edge=bottom],.pill,.toast{transform:none}

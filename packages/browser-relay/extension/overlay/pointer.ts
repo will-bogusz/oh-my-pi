@@ -6,6 +6,7 @@
 import type { OverlayAppearance, OverlayInput } from "../messages";
 import { type Gesture, NO_GESTURE, nameInput, placeChip, type Verb } from "./chip";
 import { el, skipMotion } from "./dom";
+import { Drag } from "./drag";
 import { type Point, planTrip, TRIP, type Trip, tripPointAt } from "./motion";
 import { paintArrow, paintRing } from "./raster";
 
@@ -49,6 +50,7 @@ export class Pointer {
 	#lastInputAt = 0;
 	#lastPress: (Point & { at: number }) | null = null;
 	#gesture: Gesture = NO_GESTURE;
+	#drag: Drag | null = null;
 	/** The trip being played, with the animation playing it. */
 	#trip: { plan: Trip; run: Animation } | null = null;
 	#leaning: Animation | null = null;
@@ -80,12 +82,21 @@ export class Pointer {
 	/** Draw one acknowledged input. */
 	input(input: OverlayInput): void {
 		const look = `${input.appearance?.dark === true ? "dark" : "light"} ${input.appearance?.fill?.join() ?? ""}`;
-		if (look !== this.#look) {
+		const changed = look !== this.#look;
+		if (changed) {
 			this.#look = look;
 			paintArrow(this.#arrow, input.appearance);
 		}
 		const { gesture, verb } = nameInput(this.#gesture, input);
 		this.#lastInputAt = performance.now();
+		// Never carry a dropped trail into a glide, bridge two presses, or recolor another agent's path.
+		const dropping = input.kind === "release" && this.#gesture.dragging;
+		if (this.#drag && (changed || (!gesture.dragging && !dropping && input.kind !== "key"))) this.#stopDrag();
+		if (gesture.dragging && gesture.pressedAt && input.kind === "move" && !this.#drag) {
+			const from = changed || this.#gesture.dragging ? input : gesture.pressedAt;
+			this.#drag = new Drag(this.#lean, from, this.#lastInputAt, input.appearance?.fill);
+		}
+		if (this.#drag && input.kind !== "key") this.#drag.move(input, this.#lastInputAt);
 		if (gesture.pressedAt && !this.#gesture.pressedAt) {
 			clearTimeout(this.#releaseTimer);
 			this.#arrow.classList.remove("released");
@@ -138,6 +149,7 @@ export class Pointer {
 		clearTimeout(this.#clearTimer);
 		clearTimeout(this.#releaseTimer);
 		this.#arrow.classList.remove("pressed", "released");
+		this.#stopDrag();
 		this.#gesture = NO_GESTURE;
 		this.#lastAim = null;
 		this.#lastPress = null;
@@ -150,6 +162,13 @@ export class Pointer {
 			this.#land();
 			this.#cursor.classList.remove("rest");
 		}, FADE_OUT_MS);
+	}
+
+	/** The layer is leaving the document; don't let a release, flight or fade outlive it. */
+	dispose(): void {
+		this.#shown = false;
+		this.clear();
+		this.#land();
 	}
 
 	/** The viewport changed size: a parked arrow follows its corner, and chips are measured afresh. */
@@ -179,6 +198,7 @@ export class Pointer {
 			this.#restTimer = window.setTimeout(() => this.#rest(), REST_AFTER_MS);
 			return;
 		}
+		this.#stopDrag();
 		this.#gesture = NO_GESTURE;
 		this.#arrow.classList.remove("pressed", "released");
 		this.#chip.classList.remove("on");
@@ -230,9 +250,15 @@ export class Pointer {
 		this.#leaning = null;
 	}
 
+	#stopDrag(): void {
+		this.#drag?.stop();
+		this.#drag = null;
+	}
+
 	#release(): void {
 		this.#arrow.classList.remove("pressed");
 		this.#arrow.classList.add("released");
+		this.#drag?.release();
 	}
 
 	/** Ring the press at `point` in the colors of the agent that pressed; rings still fading keep theirs. */

@@ -20,6 +20,8 @@ function mountDom(context: (canvas: HTMLCanvasElement) => unknown, reducedMotion
 		document,
 		window: { innerWidth: 800, innerHeight: 600, setTimeout },
 		matchMedia: () => ({ matches: reducedMotion }),
+		requestAnimationFrame: (draw: FrameRequestCallback) => setTimeout(() => draw(performance.now()), 10),
+		cancelAnimationFrame: clearTimeout,
 	};
 	const saved = Object.keys(globals).map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)] as const);
 	Object.assign(globalThis, globals);
@@ -99,6 +101,50 @@ it("interrupts a glide at press and follows the held pointer through release bef
 	}
 });
 
+it("keeps the last bend of a sparse drag through an immediate drop but never refreshes a stationary trail", () => {
+	const marks: { x: number; y: number }[] = [];
+	const restore = mountDom(canvas => {
+		if (canvas.className !== "grip" && canvas.className !== "comet") return null;
+		return {
+			canvas,
+			clearRect() {
+				if (canvas.className === "comet") marks.length = 0;
+			},
+			fillRect(x: number, y: number) {
+				if (canvas.className === "comet") marks.push({ x: x - canvas.width / 2, y: y - canvas.height / 2 });
+			},
+		};
+	});
+	try {
+		const pointer = new Pointer(() => {});
+		pointer.input({ kind: "press", x: 10, y: 100, button: "left", clickCount: 1 });
+		pointer.input({ kind: "move", x: 13, y: 100 });
+		expect(pointer.layer.querySelector(".grip")).toBeNull();
+		pointer.input({ kind: "move", x: 500, y: 100 });
+		vi.advanceTimersByTime(500);
+		pointer.input({ kind: "move", x: 500, y: 100 });
+		vi.advanceTimersByTime(200);
+		expect(marks).toHaveLength(0);
+		expect(pointer.layer.querySelector(".grip")).not.toBeNull();
+
+		pointer.input({ kind: "move", x: 100, y: 100 });
+		pointer.input({ kind: "release", x: 100, y: 120 });
+		pointer.input({ kind: "key" });
+		vi.advanceTimersByTime(10);
+		// The fresh horizontal and vertical legs, not a chord or a line all the way to the start.
+		expect(marks.some(p => p.x > 15 && Math.abs(p.y + 20) < 2)).toBe(true);
+		expect(marks.some(p => Math.abs(p.x) < 2 && Math.abs(p.y + 8) < 2)).toBe(true);
+		expect(marks.some(p => p.x > 110)).toBe(false);
+		vi.advanceTimersByTime(130);
+		expect(pointer.layer.querySelector(".grip")).toBeNull();
+		expect(marks.some(p => p.x > 10)).toBe(true);
+		vi.advanceTimersByTime(560);
+		expect(marks).toHaveLength(0);
+	} finally {
+		restore();
+	}
+});
+
 it("paints the arrow and each ring in the appearance of the input that drew them", () => {
 	/** Every color each canvas was painted with, one list per paint. */
 	const paints = new Map<HTMLCanvasElement, string[][]>();
@@ -115,6 +161,7 @@ it("paints the arrow and each ring in the appearance of the input that drew them
 			createRadialGradient: () => gradient,
 			getImageData: (_x: number, _y: number, w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4) }),
 			putImageData() {},
+			clearRect() {},
 			translate() {},
 			rotate() {},
 			setTransform() {},
@@ -145,9 +192,12 @@ it("paints the arrow and each ring in the appearance of the input that drew them
 		expect(painted(arrow).colors).not.toContain("#ffb46e");
 		const blueRing = ring(0);
 		expect(painted(blueRing).colors).toContain("#6972ff");
-		// The held drag and release by the same agent repaint nothing.
+		// Reduced motion lights the rim immediately without a trail or a repaint of the arrow.
 		pointer.input({ kind: "move", x: 40, y: 10, buttons: 1, appearance: blue });
+		expect(painted(pointer.layer.querySelector<HTMLCanvasElement>(".grip")!).colors).toContain("#6972ff");
+		expect(pointer.layer.querySelector(".comet")).toBeNull();
 		pointer.input({ kind: "release", x: 40, y: 10, appearance: blue });
+		expect(pointer.layer.querySelector(".grip")).toBeNull();
 		expect(painted(arrow).count).toBe(2);
 
 		// Main presses while the blue ring still fades: the new ring is omp's, the blue one keeps its colors.

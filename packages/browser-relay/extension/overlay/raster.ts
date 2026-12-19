@@ -80,6 +80,46 @@ function palette(fill: OverlayAppearance["fill"]): Palette {
 	};
 }
 
+/** Ordered dither, fixed to the pixel grid so moving marks don't shimmer. */
+export function grain(x: number, y: number): number {
+	return (BAYER[(x & 3) + (y & 3) * 4] + 0.5) / 16;
+}
+
+function diagonal(x: number, y: number): number {
+	return Math.max(0, Math.min(1, (x + 0.214 * y - 3.4) / 14.6));
+}
+
+/** Sample a gradient once, not a new CSS color for every speck of every frame. */
+function ramp(colors: readonly string[], stops: number[]) {
+	const table = Array.from({ length: 32 }, (_, n) => {
+		const t = n / 31;
+		let i = 0;
+		while (i < stops.length - 2 && t > stops[i + 1]) i++;
+		const weight = (stops[i + 1] - t) / (stops[i + 1] - stops[i]);
+		return `color-mix(in srgb, ${colors[i]} ${weight * 100}%, ${colors[i + 1]})`;
+	});
+	return (t: number) => table[Math.round(t * 31)];
+}
+
+/** The face sheds sparks and the caps shed embers. The trail cools from the heel back to the first cap. */
+export function dragColors(fill: OverlayAppearance["fill"]) {
+	const { fill: face, caps } = palette(fill);
+	const mid = face.map(
+		(color, i) => `color-mix(in srgb, ${color} 75%, ${caps[Math.round((i * (caps.length - 1)) / 2)]})`,
+	);
+	return {
+		ink: INK,
+		highlight: HIGHLIGHT,
+		hot: ramp(face, [0, 0.52, 1]),
+		mid: ramp(mid, [0, 0.52, 1]),
+		deep: ramp(
+			caps,
+			caps.map((_, i) => i / (caps.length - 1)),
+		),
+		cool: ramp([mid[2], mid[1], mid[0], caps[0]], [0, 0.38, 0.74, 1]),
+	};
+}
+
 /** WCAG relative luminance of one sRGB pixel. */
 function luminance(r: number, g: number, b: number): number {
 	const linear = (v: number) => (v < 11 ? v / 3294.6 : ((v / 255 + 0.055) / 1.055) ** 2.4);
@@ -122,6 +162,80 @@ function guard(ctx: CanvasRenderingContext2D): void {
 	ctx.putImageData(image, 0, 0);
 }
 
+function blade(press: number) {
+	const scale = 1 - (0.13 * press) / 4;
+	const w = Math.round(18 * scale);
+	const h = Math.round(22 * scale);
+	const mask = new Set<number>();
+	for (const [y, row] of BLADE.entries()) {
+		for (let x = 0; x < row.length; x++) {
+			if (row[x] === "#") mask.add(Math.round((y * (h - 1)) / 21) * w + Math.round((x * (w - 1)) / 17));
+		}
+	}
+	return { w, h, mask };
+}
+
+/** One pixel beyond the outline of each pose. The extra pixel on every side makes each cell 22×26. */
+interface GripPixel {
+	x: number;
+	y: number;
+	close: number;
+	grain: number;
+	shade: number;
+}
+
+const GRIP_STRIDE = 28;
+export const GRIP_HEIGHT = 26 + 4 * GRIP_STRIDE;
+
+function rims(): GripPixel[] {
+	const pixels: GripPixel[] = [];
+	for (let press = 0; press <= 4; press++) {
+		const { w, mask } = blade(press);
+		const outline = new Set<number>();
+		const rim = new Set<number>();
+		for (const i of mask) {
+			const center = (Math.floor(i / w) + 2) * 22 + (i % w) + 2;
+			for (let y = -2; y <= 2; y++) {
+				for (let x = -2; x <= 2; x++) {
+					const at = center + y * 22 + x;
+					if (Math.abs(x) < 2 && Math.abs(y) < 2) outline.add(at);
+					else rim.add(at);
+				}
+			}
+		}
+		for (const i of rim) {
+			if (outline.has(i)) continue;
+			const x = (i % 22) - 2;
+			const y = Math.floor(i / 22) - 2;
+			pixels.push({
+				x: x + 2,
+				y: press * GRIP_STRIDE + y + 2,
+				close: (x + 1.1 * y + 4) / 44,
+				grain: grain(x, y),
+				shade: diagonal(x, y),
+			});
+		}
+	}
+	return pixels;
+}
+
+let gripPixels: GripPixel[] | undefined;
+
+/** The same press animation selects a cell in both the arrow and the rim. */
+export function paintGrip(
+	ctx: CanvasRenderingContext2D,
+	mid: (t: number) => string,
+	closed: number,
+	live: number,
+): void {
+	ctx.clearRect(0, 0, 22, GRIP_HEIGHT);
+	for (const pixel of (gripPixels ??= rims())) {
+		if (pixel.close > closed || pixel.grain >= live) continue;
+		ctx.fillStyle = mid(pixel.shade);
+		ctx.fillRect(pixel.x, pixel.y, 1, 1);
+	}
+}
+
 /**
  * Five poses, each with a one-pixel outline around an 18×22 face. The tip stays at (1, 1). The light face fills from
  * the heel over paper; the dark one keeps a paper tip and a bright inside rim around an ink center, guarded against
@@ -136,21 +250,13 @@ export function paintArrow(canvas: HTMLCanvasElement, appearance?: OverlayAppear
 	const { fill, dusk } = palette(appearance?.fill);
 	const dark = appearance?.dark === true;
 	const shade = (u: number, v: number): string => {
-		const s = Math.max(0, Math.min(1, (u + 0.214 * v - 3.4) / 14.6));
+		const s = diagonal(u, v);
 		const i = s < 0.52 ? 0 : 1;
 		const weight = i === 0 ? 1 - s / 0.52 : (1 - s) / 0.48;
 		return `color-mix(in srgb, ${fill[i]} ${weight * 100}%, ${fill[i + 1]})`;
 	};
 	for (let press = 0; press <= 4; press++) {
-		const scale = 1 - (0.13 * press) / 4;
-		const w = Math.round(18 * scale);
-		const h = Math.round(22 * scale);
-		const mask = new Set<number>();
-		for (const [y, row] of BLADE.entries()) {
-			for (let x = 0; x < row.length; x++) {
-				if (row[x] === "#") mask.add(Math.round((y * (h - 1)) / 21) * w + Math.round((x * (w - 1)) / 17));
-			}
-		}
+		const { w, h, mask } = blade(press);
 		const neighbors = [-w - 1, -w, -w + 1, -1, 1, w - 1, w, w + 1];
 		// Outline after compression: shrinking an outlined bitmap drops whole edges at 1×.
 		ctx.fillStyle = OUTLINE;
@@ -162,7 +268,7 @@ export function paintArrow(canvas: HTMLCanvasElement, appearance?: OverlayAppear
 			const u = (17 * x) / (w - 1);
 			const v = (21 * y) / (h - 1);
 			const front = v + 0.71 * u - 0.018 * u * u - 16.55 + 1.2 * press;
-			const d = front + (0.5 - (BAYER[(x & 3) + (y & 3) * 4] + 0.5) / 16) * 8;
+			const d = front + (0.5 - grain(x, y)) * 8;
 			if (!dark) ctx.fillStyle = d >= 0 ? shade(u, v) : PAPER;
 			else if (v < 3) ctx.fillStyle = PAPER;
 			else if (x === 0 || x === w - 1 || neighbors.some(n => !mask.has(i + n))) {
