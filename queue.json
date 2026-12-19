@@ -117812,7 +117812,35 @@
    ],
    "opened": "2026-12-19T16:42:41Z",
    "readied": "2026-12-19T16:43:31Z",
-   "advanced": "2026-12-19T16:59:34Z"
+   "advanced": "2026-12-19T16:59:34Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-19T17:06:36Z",
+     "reason": "Review fixes in 2695433bad: replace next.is_none() with batch movement tracking, record refresh in the test surface, and replace the eight-line cast workaround with a typed relay command. Regression fails on prior loop, 339 Bun and 184 Mac tests pass.",
+     "old": "221cf8d0fa551522c30c7f56bde5e2935e60ebaa",
+     "new": "2695433bad4eecfbea59a262f64bd07fc31d3727",
+     "dropped": {
+      "crates/natives/src/desktop/cursor/mod.rs": [
+       "\t\tlet refresh = next.is_none();",
+       "\t\tShow(Frame, Appearance),",
+       "\t\t\t_: bool,",
+       "\t\t\tself.log.events.lock().push(Event::Show(*frame, appearance));",
+       "\t\t\t\tEvent::Show(f, _) => Some(*f),",
+       "\t\t\t\tmatches!(surface.log.events.lock().pop(), Some(Event::Show(_, actual)) if actual == look)"
+      ],
+      "packages/coding-agent/src/tools/browser/tab-worker.ts": [
+       "\t\tconst connection = browserConnection(this.#browser);",
+       "\t\t// Puppeteer's protocol map cannot express the relay-private method; the send signature is otherwise identical.",
+       "\t\tconst send = connection.send as unknown as (",
+       "\t\t\tthis: typeof connection,",
+       "\t\t\tmethod: string,",
+       "\t\t\tparams: Record<string, unknown>,",
+       "\t\t) => Promise<unknown>;",
+       "\t\tsend.call(connection, \"OMP.setCursorAppearance\", { appearance: session.cursor }).catch(() => {"
+      ]
+     }
+    }
+   ]
   }
  ],
  "watch": {
