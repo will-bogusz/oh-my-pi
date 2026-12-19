@@ -117844,7 +117844,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-19T22:15:25Z",
+  "checked": "2026-12-19T22:45:47Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -117973,12 +117973,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-12T22:42:12Z",
-    "kind": "openable",
-    "id": "task-session-item",
-    "title": "feat(coding-agent): record the parent task index in child sessions"
-   },
    {
     "at": "2026-12-13T00:12:48Z",
     "kind": "released",
