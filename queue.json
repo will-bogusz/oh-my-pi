@@ -115628,14 +115628,14 @@
    "needs": [],
    "base": "44bb9bd724f0c26b70091c0ba072cb61fa5a81b0",
    "body": "bodies/cursor-window-placement.md",
-   "state": "open",
+   "state": "closed",
    "pr": 23298,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-window-placement",
    "host": "MacBook-Pro",
    "added": "2026-12-15T21:24:03Z",
-   "updated": "2026-12-19T15:47:33Z",
-   "note": "Main, 2026-12-17: #22964 and #22965 shipped. The Mac panel now clips independently of either arrow. Exact window only, temporary exposure up to 25 ms on a late insertion in ten trials. Keep refresh and tint distinct in the helper protocol when combining with the agent colours.",
+   "updated": "2026-12-19T16:25:45Z",
+   "note": "Will, 2026-12-19: included in cursor-pass as the first commits, including the placement-only demo. Both placement follow-ups now need cursor-pass.",
    "advanced": "2026-12-19T15:47:33Z",
    "line_loss_overrides": [
     {
