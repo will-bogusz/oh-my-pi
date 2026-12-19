@@ -5,6 +5,8 @@
 
 int main(void) {
 	@autoreleasepool {
+		extentLeft = extentTop = -Hotspot;
+		extentRight = extentBottom = Side - Hotspot;
 		NSRect rect = NSMakeRect(0, 0, Side, Side);
 		CursorView *cursor = [[CursorView alloc] initWithFrame:rect];
 		cursor.r0 = cursor.r1 = cursor.r2 = -1;

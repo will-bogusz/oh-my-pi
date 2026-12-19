@@ -6,7 +6,11 @@
 // in global display points (top-left origin of the primary display). op 1
 // shows the frame, op 2 hides and acknowledges one byte once the panel is off
 // screen. A ripple below 0 is absent. Op 4 sets [op, dark, a, b, c, ...] with
-// three 0xRRGGBB stops or -1 for Pass. EOF or the parent's exit ends the helper.
+// three 0xRRGGBB stops or -1 for Pass. Op 5 sets a drag's marks:
+// [op, count, left, top, right, bottom, ...] then count 8-byte marks (int16 x,
+// int16 y in points from the hotspot, uint32 0xAARRGGBB straight alpha), drawn
+// in order over the rings and under the arrow; the panel spans left..right by
+// top..bottom around the hotspot. EOF or the parent's exit ends the helper.
 // stdout: five ready bytes after launch (flags: bit 1 the user asked for
 // reduced motion, bit 2 ScreenCaptureKit display capture; then the panel's
 // window number), then one byte per hide.
@@ -45,6 +49,15 @@ static const uint32_t Pass[] = {0xffb46e, 0xff929c, 0xff7bef};
 static uint32_t tint[3], tickShadows[3], orbitColors[3];
 static CGImageRef images[5];
 static CGGradientRef glow;
+// The drag's marks and the panel's bounds around the hotspot, in points.
+enum { MaxMarks = 4096 };
+static NSData *marks;
+static CGFloat extentLeft, extentTop, extentRight, extentBottom;
+
+static void SetMarks(const float *r, NSData *data) {
+	marks = data;
+	extentLeft = r[2]; extentTop = r[3]; extentRight = r[4]; extentBottom = r[5];
+}
 
 static void SetAppearance(const float *r) {
 	dark = r[1] != 0;
@@ -218,11 +231,17 @@ static void Corona(CGContextRef c, CGFloat t) {
 - (void)drawRect:(NSRect)dirty {
 	CGContextRef c = NSGraphicsContext.currentContext.CGContext;
 	CGContextSaveGState(c);
-	CGContextTranslateCTM(c, Hotspot, Hotspot);
+	CGContextTranslateCTM(c, -extentLeft, -extentTop);
 	CGContextSetShouldAntialias(c, false);
 	CGFloat ripples[] = {self.r0, self.r1, self.r2};
 	for (int i = 0; i < 3; i++)
 		if (ripples[i] >= 0) Corona(c, ripples[i]);
+	const uint8_t *mark = marks.bytes;
+	for (NSUInteger i = 0; i < marks.length / 8; i++, mark += 8) {
+		int16_t x = (int16_t)(mark[0] | mark[1] << 8), y = (int16_t)(mark[2] | mark[3] << 8);
+		CGContextSetRGBFillColor(c, mark[6] / 255., mark[5] / 255., mark[4] / 255., mark[7] / 255.);
+		CGContextFillRect(c, CGRectMake(x, y, 1, 1));
+	}
 	// The first interior pixel stays at the hotspot. CGImage rows run
 	// opposite the flipped view, and the outline extends one point past it.
 	CGContextScaleCTM(c, 1, -1);
@@ -240,11 +259,24 @@ static CursorView *view;
 
 static void Exit(void) { _exit(0); }
 
+static void ReadAll(void *buffer, size_t size) {
+	size_t got = 0;
+	while (got < size) {
+		ssize_t n = read(STDIN_FILENO, (char *)buffer + got, size - got);
+		if (n <= 0) Exit();
+		got += (size_t)n;
+	}
+}
+
 static void Show(const float *r) {
 	CGFloat primary = CGDisplayBounds(CGMainDisplayID()).size.height;
+	CGFloat width = extentRight - extentLeft, height = extentBottom - extentTop;
 	// Cocoa's y axis grows up from the primary display's lower edge.
-	NSPoint origin = NSMakePoint(round(r[1] - Hotspot), round(primary - (r[2] - Hotspot) - Side));
-	[panel setFrameOrigin:origin];
+	NSPoint origin = NSMakePoint(round(r[1] + extentLeft), round(primary - (r[2] + extentTop) - height));
+	if (panel.frame.size.width != width || panel.frame.size.height != height)
+		[panel setFrame:NSMakeRect(origin.x, origin.y, width, height) display:NO];
+	else
+		[panel setFrameOrigin:origin];
 	panel.alphaValue = r[3];
 	if (!panel.visible || round(view.press * 4) != round(r[4] * 4) ||
 		view.r0 != r[5] || view.r1 != r[6] || view.r2 != r[7]) {
@@ -303,6 +335,9 @@ int main(int argc, char **argv) {
 		panel.collectionBehavior = behavior;
 		// Just below the real pointer, above menus and full-screen apps.
 		panel.level = CGWindowLevelForKey(kCGCursorWindowLevelKey) - 1;
+		// Until a drag grows it, the panel is the arrow's own cell.
+		extentLeft = extentTop = -Hotspot;
+		extentRight = extentBottom = Side - Hotspot;
 		view = [[CursorView alloc] initWithFrame:NSMakeRect(0, 0, Side, Side)];
 		view.r0 = view.r1 = view.r2 = -1;
 		panel.contentView = view;
@@ -321,19 +356,25 @@ int main(int argc, char **argv) {
 		dispatch_source_set_event_handler(watch, ^{ if (getppid() != parent) Exit(); });
 		dispatch_resume(watch);
 		[NSThread detachNewThreadWithBlock:^{
-			for (;;) {
+			// This loop never returns to the thread's own pool: drain per record.
+			for (;;) @autoreleasepool {
 				Record record;
-				size_t got = 0;
-				while (got < sizeof record) {
-					ssize_t n = read(STDIN_FILENO, (char *)&record + got, sizeof record - got);
-					if (n <= 0) Exit();
-					got += (size_t)n;
+				ReadAll(&record, sizeof record);
+				NSMutableData *payload = nil;
+				if (record.v[0] == 5) {
+					float count = record.v[1];
+					if (!(count >= 0 && count <= MaxMarks)) Exit();
+					payload = [[NSMutableData alloc] initWithLength:(NSUInteger)count * 8];
+					ReadAll(payload.mutableBytes, payload.length);
 				}
 				dispatch_async(dispatch_get_main_queue(), ^{
 					if (record.v[0] == 1) Show(record.v);
 					else if (record.v[0] == 2) Hide();
 					else if (record.v[0] == 4) {
 						SetAppearance(record.v);
+						view.needsDisplay = YES;
+					} else if (record.v[0] == 5) {
+						SetMarks(record.v, payload);
 						view.needsDisplay = YES;
 					} else Exit();
 				});

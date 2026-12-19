@@ -1,10 +1,22 @@
-//! The Windows and X11 cursor bitmap. Keep the pixel grid and colors
-//! in sync with the standalone macOS cursor in helper.m.
+//! The Windows and X11 cursor bitmap, and the arrow's shape Grip traces on
+//! every platform. Keep the pixel grid and colors in sync with the
+//! standalone macOS cursor in helper.m.
+#![cfg_attr(
+	target_os = "macos",
+	allow(
+		dead_code,
+		reason = "the macOS helper paints its own bitmap; Grip reads only the arrow's cells"
+	)
+)]
 
-use super::{Appearance, motion::Frame};
+use super::{
+	Appearance,
+	drag::{Extent, Mark, Marks},
+	motion::Frame,
+};
 
-/// Overlay side and hotspot offset from its top-left corner, in points. The
-/// arrow and the widest ripple both fit inside.
+/// Side of the sprite's cell and the hotspot's offset from its top-left
+/// corner, in points. The arrow and the widest ripple both fit inside.
 pub(super) const SIDE: f64 = 56.0;
 pub(super) const HOTSPOT: f64 = 24.0;
 
@@ -13,11 +25,53 @@ pub(super) fn side(scale: f64) -> u32 {
 	(SIDE * scale).round().max(1.0) as u32
 }
 
+/// Device-pixel geometry of an overlay showing `extent` at `scale`: its size
+/// and where the sprite's cell starts inside it.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(super) struct Layout {
+	pub width:  u32,
+	pub height: u32,
+	pub left:   u32,
+	pub top:    u32,
+}
+
+impl Layout {
+	pub(super) fn new(extent: Extent, scale: f64) -> Self {
+		let px = |points: i32| (f64::from(points) * scale).round() as u32;
+		let base = Extent::BASE;
+		let (left, top) = (px(base.left - extent.left), px(base.top - extent.top));
+		let side = side(scale);
+		Self {
+			width: left + side + px(extent.right - base.right),
+			height: top + side + px(extent.bottom - base.bottom),
+			left,
+			top,
+		}
+	}
+
+	/// The hotspot pixel, from the overlay's top-left corner. Growing the
+	/// overlay never moves the sprite relative to it.
+	pub(super) fn hotspot(self, scale: f64) -> (i32, i32) {
+		let offset = (HOTSPOT * scale).round() as u32;
+		((self.left + offset) as i32, (self.top + offset) as i32)
+	}
+}
+
 type Pixel = [u8; 4]; // Premultiplied BGRA
 type Face = [[Pixel; 20]; 24];
+/// The arrow's interior on the face grid: blade cell `(x, y)` is
+/// `[y + 1][x + 1]`, and the outline covers every pixel next to one.
+pub(super) type Blade = [[bool; 20]; 24];
 const PAPER: Pixel = 0xfffffaf2u32.to_le_bytes();
-const INK: u32 = 0x1c1523;
-const HIGHLIGHT: u32 = 0xfff3d6;
+const OUTLINE: Pixel = 0xff110d18u32.to_le_bytes();
+pub(super) const INK: u32 = 0x1c1523;
+pub(super) const HIGHLIGHT: u32 = 0xfff3d6;
+/// The Pass gradient's stops, and the dusk shades the dark face lays under
+/// them.
+pub(super) const PASS: [u32; 3] = [0xffb46e, 0xff929c, 0xff7bef];
+pub(super) const DUSK: [u32; 4] = [0xc65a32, 0xb73c62, 0xb83e8d, 0x7e357d];
+/// Ordered dither, indexed `(y % 4) * 4 + x % 4`.
+pub(super) const ORDER: [u8; 16] = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
 /// Only the current session palette and its five press steps stay resident.
 #[derive(Default)]
@@ -25,6 +79,7 @@ pub(super) struct Sprite {
 	appearance: Appearance,
 	faces:      [Option<Face>; 5],
 	drawn:      Option<(Frame, f64)>,
+	marks:      Vec<Mark>,
 	pub pixels: Vec<u8>,
 }
 
@@ -33,26 +88,50 @@ impl Sprite {
 		self.drawn = None;
 	}
 
-	/// Return whether the overlay needs to upload new pixels. Position and
-	/// sub-step press changes do not affect the bitmap.
-	pub(super) fn render(&mut self, frame: &Frame, scale: f64, appearance: Appearance) -> bool {
+	/// Return whether the overlay needs to upload new pixels, laid out as
+	/// [`Layout::new`] gives for the marks' extent. Position and sub-step
+	/// press changes do not affect the bitmap.
+	pub(super) fn render(
+		&mut self,
+		frame: &Frame,
+		marks: &Marks,
+		scale: f64,
+		appearance: Appearance,
+	) -> bool {
 		let step = (frame.press * 4.0).round();
 		let key = (Frame { x: 0.0, y: 0.0, press: step * 0.25, ..*frame }, scale);
 		if self.appearance != appearance {
 			self.appearance = appearance;
 			self.faces = [None; 5];
-		} else if self.drawn == Some(key) {
+		} else if self.drawn == Some(key) && self.marks == marks.dots() {
 			return false;
 		}
 		let index = step as usize;
 		let face = self.faces[index].get_or_insert_with(|| face(index, appearance));
-		draw(frame, scale, face, appearance.fill, &mut self.pixels);
+		let layout = Layout::new(marks.extent(), scale);
+		draw(frame, marks.dots(), layout, scale, face, appearance.fill, &mut self.pixels);
 		self.drawn = Some(key);
+		self.marks.clear();
+		self.marks.extend_from_slice(marks.dots());
 		true
 	}
 }
 
-fn mix(a: u32, b: u32, t: f64) -> Pixel {
+/// The overlay's pixels, addressed from the top-left of the sprite's cell.
+struct Canvas<'a> {
+	pixels: &'a mut [Pixel],
+	stride: usize,
+	left:   usize,
+	top:    usize,
+}
+
+impl Canvas<'_> {
+	const fn at(&mut self, col: usize, row: usize) -> &mut Pixel {
+		&mut self.pixels[(row + self.top) * self.stride + col + self.left]
+	}
+}
+
+pub(super) fn mix(a: u32, b: u32, t: f64) -> Pixel {
 	let from = (a | 0xff000000).to_le_bytes();
 	let to = (b | 0xff000000).to_le_bytes();
 	std::array::from_fn(|i| {
@@ -95,7 +174,9 @@ fn guard_rim(fill: Pixel) -> Pixel {
 	pixel
 }
 
-fn face(press: usize, appearance: Appearance) -> Face {
+/// The blade's interior at press step `press` (0 to 4), and its last interior
+/// column and row.
+pub(super) fn blade(press: usize) -> (Blade, f64, f64) {
 	const ROWS: [&str; 22] = [
 		"##",
 		"###",
@@ -120,27 +201,34 @@ fn face(press: usize, appearance: Appearance) -> Face {
 		"........#####",
 		".........#####",
 	];
-	const ORDER: [u8; 16] = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-	let mut pixels = [[[0; 4]; 20]; 24];
 	let mut mask = [[false; 20]; 24];
 	let shrink = 1.0 - 0.13 * press as f64 / 4.0;
 	let last_x = (18.0 * shrink).round() - 1.0;
 	let last_y = (22.0 * shrink).round() - 1.0;
 	for (source_y, row) in ROWS.iter().enumerate() {
 		for (source_x, cell) in row.bytes().enumerate() {
-			if cell != b'#' {
-				continue;
-			}
-			let x = (source_x as f64 * last_x / 17.0).round() as usize;
-			let y = (source_y as f64 * last_y / 21.0).round() as usize;
-			mask[y + 1][x + 1] = true;
-			// Outline after compression so no edge drops out at 1x.
-			for line in &mut pixels[y..y + 3] {
-				line[x..x + 3].fill(0xff110d18u32.to_le_bytes());
+			if cell == b'#' {
+				let x = (source_x as f64 * last_x / 17.0).round() as usize;
+				let y = (source_y as f64 * last_y / 21.0).round() as usize;
+				mask[y + 1][x + 1] = true;
 			}
 		}
 	}
-	let [left, mid, right] = appearance.fill.unwrap_or([0xffb46e, 0xff929c, 0xff7bef]);
+	(mask, last_x, last_y)
+}
+
+fn face(press: usize, appearance: Appearance) -> Face {
+	let (mask, last_x, last_y) = blade(press);
+	let mut pixels = [[[0; 4]; 20]; 24];
+	// Outline after compression so no edge drops out at 1x.
+	for (y, row) in mask.iter().enumerate() {
+		for (x, _) in row.iter().enumerate().filter(|(_, interior)| **interior) {
+			for line in &mut pixels[y - 1..=y + 1] {
+				line[x - 1..=x + 1].fill(OUTLINE);
+			}
+		}
+	}
+	let [left, mid, right] = appearance.fill.unwrap_or(PASS);
 	for y in 0..=last_y as usize {
 		for x in 0..=last_x as usize {
 			if !mask[y + 1][x + 1] {
@@ -188,8 +276,7 @@ fn face(press: usize, appearance: Appearance) -> Face {
 			} else if appearance.fill.is_some() {
 				mix(u32::from_le_bytes(fill), INK, 0.4)
 			} else {
-				let shadow = [0xc65a32, 0xb73c62, 0xb83e8d, 0x7e357d][(u as usize / 4).min(3)];
-				(0xff000000u32 | shadow).to_le_bytes()
+				(0xff000000u32 | DUSK[(u as usize / 4).min(3)]).to_le_bytes()
 			};
 		}
 	}
@@ -204,7 +291,7 @@ fn over(dst: &mut Pixel, src: Pixel, alpha: f32) {
 	}
 }
 
-fn corona(out: &mut [Pixel], scale: f64, stride: usize, progress: f32, fill: Option<[u32; 3]>) {
+fn corona(out: &mut Canvas, scale: f64, progress: f32, fill: Option<[u32; 3]>) {
 	let [inner, middle, outer] = fill.unwrap_or([0xff852c, 0xff7659, 0xff76b9]);
 	let alpha = 1.0 - progress;
 	let t = f64::from(progress);
@@ -224,18 +311,14 @@ fn corona(out: &mut [Pixel], scale: f64, stride: usize, progress: f32, fill: Opt
 				} else {
 					mix(middle, outer, d)
 				};
-				over(
-					&mut out[row * stride + col],
-					glow,
-					alpha * (1.0 - d.abs() as f32) * (131.0 / 255.0),
-				);
+				over(out.at(col, row), glow, alpha * (1.0 - d.abs() as f32) * (131.0 / 255.0));
 			}
 		}
 	}
 	let mut dot = |x: i32, y: i32, rgb: u32| {
 		for row in edge(y)..edge(y + 1) {
 			for col in edge(x)..edge(x + 1) {
-				over(&mut out[row * stride + col], (rgb | 0xff000000).to_le_bytes(), alpha);
+				over(out.at(col, row), (rgb | 0xff000000).to_le_bytes(), alpha);
 			}
 		}
 	};
@@ -291,16 +374,43 @@ fn corona(out: &mut [Pixel], scale: f64, stride: usize, progress: f32, fill: Opt
 	}
 }
 
-/// Render the overlay as premultiplied BGRA rows of [`side`] pixels at `scale`.
-fn draw(frame: &Frame, scale: f64, face: &Face, fill: Option<[u32; 3]>, out: &mut Vec<u8>) {
-	let stride = side(scale) as usize;
+/// Render the overlay as premultiplied BGRA rows at `scale`: ripples, then the
+/// drag's marks in order, then the face.
+fn draw(
+	frame: &Frame,
+	marks: &[Mark],
+	layout: Layout,
+	scale: f64,
+	face: &Face,
+	fill: Option<[u32; 3]>,
+	out: &mut Vec<u8>,
+) {
+	let stride = layout.width as usize;
 	out.clear();
-	out.resize(stride * stride * 4, 0);
+	out.resize(stride * layout.height as usize * 4, 0);
 	let pixels = out.as_chunks_mut::<4>().0;
+	let mut canvas = Canvas { pixels, stride, left: layout.left as usize, top: layout.top as usize };
 	for &progress in frame.ripples.iter().flatten() {
-		corona(pixels, scale, stride, progress, fill);
+		corona(&mut canvas, scale, progress, fill);
 	}
 	// Snap shared cell edges, not widths, so fractional DPI leaves no seams.
+	// Point p from the hotspot spans these pixels of the overlay.
+	let span = |p: i16, origin: u32, limit: u32| {
+		let edge = |p: f64| {
+			(((HOTSPOT + p) * scale).round() as i64 + i64::from(origin)).clamp(0, i64::from(limit))
+				as usize
+		};
+		edge(f64::from(p))..edge(f64::from(p) + 1.0)
+	};
+	for m in marks {
+		let [b, g, r, a] = m.argb.to_le_bytes();
+		let alpha = f32::from(a) / 255.0;
+		for row in span(m.y, layout.top, layout.height) {
+			for col in span(m.x, layout.left, layout.width) {
+				over(&mut canvas.pixels[row * stride + col], [b, g, r, 255], alpha);
+			}
+		}
+	}
 	// Cell (1,1) starts at the same rounded hotspot as the overlay.
 	let edges: [usize; 25] =
 		std::array::from_fn(|i| ((HOTSPOT - 1.0 + i as f64) * scale).round() as usize);
@@ -308,8 +418,8 @@ fn draw(frame: &Frame, scale: f64, face: &Face, fill: Option<[u32; 3]>, out: &mu
 		for (x, &color) in line.iter().enumerate() {
 			if color[3] != 0 {
 				for row in edges[y]..edges[y + 1] {
-					let start = row * stride;
-					pixels[start + edges[x]..start + edges[x + 1]].fill(color);
+					let start = (row + canvas.top) * stride + canvas.left;
+					canvas.pixels[start + edges[x]..start + edges[x + 1]].fill(color);
 				}
 			}
 		}
@@ -342,7 +452,12 @@ mod tests {
 		let mut sprite = Sprite::default();
 		let mut warm = 0;
 		for step in 0..=4 {
-			sprite.render(&frame(step as f32 / 4.0, [None; 3]), 1.25, Appearance::default());
+			sprite.render(
+				&frame(step as f32 / 4.0, [None; 3]),
+				&Marks::default(),
+				1.25,
+				Appearance::default(),
+			);
 			let out = &sprite.pixels;
 			assert_eq!(out.len(), 70 * 70 * 4);
 			let tip = pixel(out, 1.25, (0.0, 0.0));
@@ -370,9 +485,14 @@ mod tests {
 	#[test]
 	fn pressing_shrinks_the_arrow_toward_its_tip_and_ripples_ring_the_hotspot() {
 		let mut sprite = Sprite::default();
-		sprite.render(&frame(0.0, [None; 3]), 1.0, Appearance::default());
+		sprite.render(&frame(0.0, [None; 3]), &Marks::default(), 1.0, Appearance::default());
 		let rest = sprite.pixels.clone();
-		sprite.render(&frame(1.0, [Some(0.0), None, None]), 1.0, Appearance::default());
+		sprite.render(
+			&frame(1.0, [Some(0.0), None, None]),
+			&Marks::default(),
+			1.0,
+			Appearance::default(),
+		);
 		let pressed = sprite.pixels;
 		let tail = (8.5, 20.5);
 		assert_eq!(pixel(&rest, 1.0, tail)[3], 255);
@@ -387,29 +507,34 @@ mod tests {
 		let mut sprite = Sprite::default();
 		let f = frame(0.0, [Some(0.0), None, None]);
 		let dark = Appearance { dark: true, fill: None };
-		assert!(sprite.render(&f, 1.0, dark));
+		assert!(sprite.render(&f, &Marks::default(), 1.0, dark));
 		let pass = sprite.pixels.clone();
 		assert_eq!(pixel(&pass, 1.0, (1.0, 5.0)), PAPER);
 		assert_eq!(pixel(&pass, 1.0, (3.0, 6.0)), (0xff000000 | INK).to_le_bytes());
 		assert_eq!(pixel(&pass, 1.0, (0.0, 6.0)), (0xff000000 | HIGHLIGHT).to_le_bytes());
 		let blue = Appearance { fill: Some([0x44cfff, 0x3e99ff, 0x3b6cff]), ..dark };
-		assert!(sprite.render(&f, 1.0, blue));
+		assert!(sprite.render(&f, &Marks::default(), 1.0, blue));
 		assert_eq!(pixel(&sprite.pixels, 1.0, (-5.0, 0.0)), [255, 207, 68, 255]);
 		// The exposed corner reaches 7:1 on the tenth step toward paper.
 		assert_eq!(pixel(&sprite.pixels, 1.0, (17.0, 12.0)), [251, 152, 120, 255]);
-		assert!(!sprite.render(&Frame { x: 30.0, ..f }, 1.0, blue));
+		assert!(!sprite.render(&Frame { x: 30.0, ..f }, &Marks::default(), 1.0, blue));
 		sprite.invalidate();
-		assert!(sprite.render(&f, 1.0, blue), "upload again after remapping");
-		assert!(sprite.render(&f, 1.0, Appearance { dark: false, ..blue }));
+		assert!(sprite.render(&f, &Marks::default(), 1.0, blue), "upload again after remapping");
+		assert!(sprite.render(&f, &Marks::default(), 1.0, Appearance { dark: false, ..blue }));
 		assert_eq!(pixel(&sprite.pixels, 1.0, (3.0, 6.0)), [242, 250, 255, 255]);
-		assert!(sprite.render(&f, 1.0, dark));
+		assert!(sprite.render(&f, &Marks::default(), 1.0, dark));
 		assert_eq!(sprite.pixels, pass);
 	}
 
 	#[test]
 	fn fading_tick_caps_have_the_same_coverage_as_the_middle() {
 		let mut sprite = Sprite::default();
-		sprite.render(&frame(1.0, [Some(0.5), None, None]), 1.0, Appearance::default());
+		sprite.render(
+			&frame(1.0, [Some(0.5), None, None]),
+			&Marks::default(),
+			1.0,
+			Appearance::default(),
+		);
 		// Half opacity over a glow of at most 0.5 × 131/255. A second
 		// application of the tick would take the alpha to at least 191.
 		for y in -15..=-13 {
@@ -422,10 +547,10 @@ mod tests {
 	fn opacity_scales_premultiplied_channels() {
 		let mut sprite = Sprite::default();
 		let mut f = frame(0.0, [None; 3]);
-		sprite.render(&f, 1.0, Appearance::default());
+		sprite.render(&f, &Marks::default(), 1.0, Appearance::default());
 		let full = sprite.pixels.clone();
 		f.opacity = 0.5;
-		sprite.render(&f, 1.0, Appearance::default());
+		sprite.render(&f, &Marks::default(), 1.0, Appearance::default());
 		let half = sprite.pixels;
 		let (a, b) = (pixel(&full, 1.0, (3.0, 9.0)), pixel(&half, 1.0, (3.0, 9.0)));
 		assert_eq!(b[3], 128);

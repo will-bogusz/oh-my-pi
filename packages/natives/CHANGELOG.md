@@ -4,6 +4,7 @@
 
 ### Changed
 
+- On macOS, Windows and X11, a short trail fades behind the agent cursor during a drag. With reduced motion on Mac or Windows, only the rim lights up.
 - The desktop cursor can now use a dark face and a different gradient for each agent.
 - On macOS, Windows and X11, the agent cursor is now a pixel arrow whose orange-to-pink fill rises toward its tip while pressed or dragging. A dotted ring marks each click ([#23435](https://github.com/can1357/oh-my-pi/pull/23435) by [@will-bogusz](https://github.com/will-bogusz))
 

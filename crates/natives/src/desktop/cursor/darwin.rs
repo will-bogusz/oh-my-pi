@@ -7,13 +7,16 @@ use std::{
 	process::{Child, ChildStdin, ChildStdout, Command, Stdio},
 };
 
-use super::{Appearance, CoreResult, Frame, Surface};
+use super::{Appearance, CoreResult, Frame, Marks, Surface, drag::Mark};
 use crate::desktop::{DesktopError, native_helper::HelperDirectory};
 
 const HELPER: &[u8] = include_bytes!(env!("OMP_AGENT_CURSOR_DARWIN_HELPER"));
 const SHOW: f32 = 1.0;
 const HIDE: f32 = 2.0;
 const APPEARANCE: f32 = 4.0;
+/// `[5, count, left, top, right, bottom, 0, 0]`, then `count` marks of 8
+/// bytes: `i16` x and y in points from the hotspot, `u32` 0xAARRGGBB.
+const MARKS: f32 = 5.0;
 
 pub(super) const fn available(_: Option<&str>) -> bool {
 	!HELPER.is_empty()
@@ -41,6 +44,8 @@ pub(super) fn open() -> CoreResult<Box<dyn Surface>> {
 		flags: 0,
 		window: 0,
 		appearance: Appearance::default(),
+		marks: Vec::new(),
+		out: Vec::new(),
 		_directory: directory,
 	};
 	helper.wait_readable(2000)?;
@@ -67,19 +72,24 @@ struct Helper {
 	flags:      u8,
 	window:     u32,
 	appearance: Appearance,
+	/// The marks the helper holds; their extent follows from them.
+	marks:      Vec<Mark>,
+	/// Records queued for one write.
+	out:        Vec<u8>,
 	_directory: HelperDirectory,
 }
 
 impl Helper {
-	fn send(&mut self, record: [f32; 8]) -> CoreResult<()> {
-		let mut bytes = [0u8; 32];
-		for (chunk, value) in bytes.as_chunks_mut::<4>().0.iter_mut().zip(record) {
-			*chunk = value.to_le_bytes();
+	fn record(&mut self, record: [f32; 8]) {
+		for value in record {
+			self.out.extend_from_slice(&value.to_le_bytes());
 		}
-		self
-			.input
-			.write_all(&bytes)
-			.map_err(|e| DesktopError::window_unavailable(format!("agent cursor closed: {e}")))
+	}
+
+	fn flush(&mut self) -> CoreResult<()> {
+		let sent = self.input.write_all(&self.out);
+		self.out.clear();
+		sent.map_err(|e| DesktopError::window_unavailable(format!("agent cursor closed: {e}")))
 	}
 
 	fn wait_readable(&self, timeout_ms: i32) -> CoreResult<()> {
@@ -105,22 +115,38 @@ impl Helper {
 }
 
 impl Surface for Helper {
-	fn show(&mut self, f: &Frame, appearance: Appearance) -> CoreResult<()> {
+	fn show(&mut self, f: &Frame, marks: &Marks, appearance: Appearance) -> CoreResult<()> {
 		if self.appearance != appearance {
 			// Each 24-bit sRGB stop fits exactly in a float. Negative means Pass.
 			let [left, mid, right] = appearance
 				.fill
 				.map_or([-1.0; 3], |rgb| rgb.map(|v| v as f32));
 			let dark = if appearance.dark { 1.0 } else { 0.0 };
-			self.send([APPEARANCE, dark, left, mid, right, 0.0, 0.0, 0.0])?;
+			self.record([APPEARANCE, dark, left, mid, right, 0.0, 0.0, 0.0]);
 			self.appearance = appearance;
 		}
+		let dots = marks.dots();
+		if self.marks != dots {
+			let e = marks.extent();
+			let count = dots.len() as f32;
+			let bounds = [e.left, e.top, e.right, e.bottom].map(|v| v as f32);
+			self.record([MARKS, count, bounds[0], bounds[1], bounds[2], bounds[3], 0.0, 0.0]);
+			for m in dots {
+				self.out.extend_from_slice(&m.x.to_le_bytes());
+				self.out.extend_from_slice(&m.y.to_le_bytes());
+				self.out.extend_from_slice(&m.argb.to_le_bytes());
+			}
+			self.marks.clear();
+			self.marks.extend_from_slice(dots);
+		}
 		let [r0, r1, r2] = f.ripples.map(|r| r.unwrap_or(-1.0));
-		self.send([SHOW, f.x as f32, f.y as f32, f.opacity, f.press, r0, r1, r2])
+		self.record([SHOW, f.x as f32, f.y as f32, f.opacity, f.press, r0, r1, r2]);
+		self.flush()
 	}
 
 	fn hide(&mut self) -> CoreResult<()> {
-		self.send([HIDE, 0.0, 0.0, 0.0, 0.0, -1.0, -1.0, -1.0])?;
+		self.record([HIDE, 0.0, 0.0, 0.0, 0.0, -1.0, -1.0, -1.0]);
+		self.flush()?;
 		self.reply(1000).map(drop)
 	}
 

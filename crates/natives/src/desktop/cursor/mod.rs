@@ -1,8 +1,9 @@
 //! The agent cursor: an animated pointer, separate from the user's, that shows
 //! where agent input lands. Before each pointer action it glides from its last
 //! spot to the target (Skydive's logarithmic timing, at most [`MAX_LEAD`]),
-//! pulses and ripples on clicks, follows drags and gesture steps, and fades
-//! after idling.
+//! pulses and ripples on clicks, follows drags and gesture steps (leaving a
+//! fading trail and a lit rim while the button is down), and fades after
+//! idling.
 //!
 //! The overlay is click-through, never activates or takes focus, never moves
 //! the real pointer and stays out of screen capture where the platform allows
@@ -10,8 +11,8 @@
 //! failure turns it off for the session ([`AgentCursor::available`]) and never
 //! fails or blocks the input it announces.
 
+mod drag;
 mod motion;
-#[cfg(any(windows, target_os = "linux", test))]
 mod sprite;
 
 use std::{
@@ -25,6 +26,7 @@ use std::{
 	time::{Duration, Instant},
 };
 
+use drag::Marks;
 use motion::{Frame, MAX_LEAD, Motion, Point};
 
 use super::{CoreResult, OperationToken, backend::PointerEvent};
@@ -70,8 +72,15 @@ pub(super) struct Appearance {
 /// A native overlay showing [`Frame`]s. Created, used and dropped on the
 /// cursor's own thread.
 trait Surface {
-	/// Show `frame`, moving and redrawing the overlay as needed.
-	fn show(&mut self, frame: &Frame, appearance: Appearance) -> CoreResult<()>;
+	/// Desktop input units per artwork point at the hotspot. Only Windows
+	/// reports physical pixels instead of points on a scaled display.
+	fn input_scale(&self, _frame: &Frame) -> f64 {
+		1.0
+	}
+	/// Show `frame` with the drag's `marks`, moving, resizing to the marks'
+	/// extent and redrawing the overlay as needed. The hotspot stays at the
+	/// frame's point whatever the extent.
+	fn show(&mut self, frame: &Frame, marks: &Marks, appearance: Appearance) -> CoreResult<()>;
 	/// Take the overlay off screen; returns once it no longer shows.
 	fn hide(&mut self) -> CoreResult<()>;
 	/// The system asks for reduced motion.
@@ -378,11 +387,19 @@ impl AgentCursor {
 }
 
 /// Hides the overlay on any error, recording the failure for the session.
-fn render(surface: &mut dyn Surface, motion: &mut Motion, shared: &Shared, now: Instant) -> bool {
+fn render(
+	surface: &mut dyn Surface,
+	motion: &mut Motion,
+	marks: &mut Marks,
+	shared: &Shared,
+	now: Instant,
+) -> bool {
 	let result = match motion.frame(now) {
 		Some(frame) => {
 			let appearance = *shared.appearance.lock();
-			surface.show(&frame, appearance).map(|()| true)
+			marks.input_scale = surface.input_scale(&frame);
+			motion.decorate(&frame, now, appearance, marks);
+			surface.show(&frame, marks, appearance).map(|()| true)
 		},
 		None if shared.visible.load(Ordering::Acquire) => surface.hide().map(|()| false),
 		None => Ok(false),
@@ -416,6 +433,7 @@ fn run(
 		.store(surface.capture_excluded(), Ordering::Release);
 	let mut motion = Motion::new(Instant::now());
 	motion.set_reduced(surface.reduced_motion());
+	let mut marks = Marks::default();
 	let mut next = Some(first);
 	loop {
 		let now = Instant::now();
@@ -430,7 +448,7 @@ fn run(
 				Command::Click(count) => motion.click(count, now),
 				Command::Conceal(reply) => {
 					motion.conceal();
-					let hidden = render(&mut *surface, &mut motion, shared, now);
+					let hidden = render(&mut *surface, &mut motion, &mut marks, shared, now);
 					let _ = reply.try_send(());
 					if !hidden {
 						break;
@@ -443,7 +461,7 @@ fn run(
 				continue;
 			}
 		}
-		if !render(&mut *surface, &mut motion, shared, now) {
+		if !render(&mut *surface, &mut motion, &mut marks, shared, now) {
 			break;
 		}
 		surface.pump();
@@ -479,7 +497,7 @@ pub(super) type Shown = Arc<parking_lot::Mutex<Vec<((f64, f64), bool)>>>;
 pub(super) fn recording() -> (AgentCursor, Shown) {
 	struct Recorder(Shown);
 	impl Surface for Recorder {
-		fn show(&mut self, f: &Frame, _: Appearance) -> CoreResult<()> {
+		fn show(&mut self, f: &Frame, _: &Marks, _: Appearance) -> CoreResult<()> {
 			self.0.lock().push(((f.x, f.y), f.ripples[0].is_some()));
 			Ok(())
 		}
@@ -533,7 +551,7 @@ mod tests {
 	}
 
 	impl Surface for Fake {
-		fn show(&mut self, frame: &Frame, appearance: Appearance) -> CoreResult<()> {
+		fn show(&mut self, frame: &Frame, _: &Marks, appearance: Appearance) -> CoreResult<()> {
 			if self.fail {
 				return Err(DesktopError::window_unavailable("overlay gone"));
 			}
@@ -600,7 +618,13 @@ mod tests {
 		let tint = Appearance { dark: true, fill: Some([0x123456, 0x789abc, 0xdef012]) };
 		for look in [tint, Appearance::default()] {
 			session.set_agent_cursor_appearance(look.dark, look.fill.map(Into::into));
-			assert!(render(&mut surface, &mut motion, &session.core.cursor_state, now));
+			assert!(render(
+				&mut surface,
+				&mut motion,
+				&mut Marks::default(),
+				&session.core.cursor_state,
+				now
+			));
 			assert!(
 				matches!(surface.log.events.lock().pop(), Some(Event::Show(_, actual)) if actual == look)
 			);
@@ -755,7 +779,7 @@ mod tests {
 		let mut bitmap = sprite::Sprite::default();
 		for (i, press) in [0.0, 1.0].into_iter().enumerate() {
 			let frame = Frame { x: 0.0, y: 0.0, opacity: 1.0, press, ripples: [None; 3] };
-			bitmap.render(&frame, 1.0, Appearance::default());
+			bitmap.render(&frame, &Marks::default(), 1.0, Appearance::default());
 			let start = i * bitmap.pixels.len();
 			assert!(
 				mac.stdout[start..start + bitmap.pixels.len()] == bitmap.pixels,
