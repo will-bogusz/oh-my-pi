@@ -117433,7 +117433,21 @@
     }
    ],
    "opened": "2026-12-19T04:07:12Z",
-   "readied": "2026-12-19T04:07:41Z"
+   "readied": "2026-12-19T04:07:41Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-19T04:17:55Z",
+     "reason": "Both roboomp findings: replace head-only abbreviation with suffix-aware path caps and exact alignment, and bind the Git binary patch blocks to their file. 127 focused tests, real Git, budget and boundary controls pass.",
+     "old": "f0f4792fcf8adc58a7cac9ac05106cefbe3295f9",
+     "new": "4fd5c98575b77a82537de7087692cba74bf544d5",
+     "dropped": {
+      "packages/coding-agent/src/spotlight/shape/window.ts": [
+       "\t\t\tif (lines[end + 1]?.startsWith(\"Binary files \")) end++;",
+       "\t\t\tif (line.startsWith(\"@@ \")) {"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "cursor-pass-relay",
