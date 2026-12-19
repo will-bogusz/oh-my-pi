@@ -121,7 +121,10 @@ it("keeps the last bend of a sparse drag through an immediate drop but never ref
 		pointer.input({ kind: "move", x: 13, y: 100 });
 		expect(pointer.layer.querySelector(".grip")).toBeNull();
 		pointer.input({ kind: "move", x: 500, y: 100 });
-		vi.advanceTimersByTime(500);
+		vi.advanceTimersByTime(10);
+		// A single jump must trace from the press, even without a second move.
+		expect(marks.some(p => p.x < -15 && Math.abs(p.y) < 3)).toBe(true);
+		vi.advanceTimersByTime(490);
 		pointer.input({ kind: "move", x: 500, y: 100 });
 		vi.advanceTimersByTime(200);
 		expect(marks).toHaveLength(0);
