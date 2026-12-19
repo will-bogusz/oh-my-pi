@@ -117321,7 +117321,7 @@
    "area": "other",
    "priority": "P1",
    "needs": [],
-   "base": "f9e5567dbd19cade4efd0bf4c0706cebb5b698b7",
+   "base": "1da3f1ceaa8e274a0d70a59ef9d33373c72f010e",
    "body": "bodies/spotlight-diff-identity.md",
    "state": "open",
    "pr": 23432,
@@ -117329,7 +117329,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/spotlight-diff-identity",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:48:51Z",
-   "updated": "2026-12-19T04:16:27Z",
+   "updated": "2026-12-19T04:18:02Z",
    "note": "",
    "built": [
     {
@@ -117447,7 +117447,8 @@
       ]
      }
     }
-   ]
+   ],
+   "advanced": "2026-12-19T04:18:02Z"
   },
   {
    "id": "cursor-pass-relay",
