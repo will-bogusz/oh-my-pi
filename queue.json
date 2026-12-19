@@ -116714,7 +116714,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/web-search-excerpts",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:34:29Z",
-   "updated": "2026-12-19T03:53:46Z",
+   "updated": "2026-12-19T03:54:20Z",
    "note": "",
    "built": [
     {
@@ -116799,7 +116799,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-19T03:53:46Z"
+   "opened": "2026-12-19T03:53:46Z",
+   "readied": "2026-12-19T03:54:20Z"
   },
   {
    "id": "edit-unicode-suggestion",
