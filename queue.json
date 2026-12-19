@@ -116003,7 +116003,34 @@
     }
    ],
    "opened": "2026-12-18T23:59:21Z",
-   "readied": "2026-12-18T23:59:48Z"
+   "readied": "2026-12-18T23:59:48Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-19T00:10:46Z",
+     "reason": "Replaced the batch-wide tool result and its raw live notice with per-source bounded reports, true batch fixtures and updated documentation for both roboomp findings.",
+     "old": "a1fea0f5d10849edeb15a3222fb28c04e224792b",
+     "new": "29f3e0434dc10b6613670370f91d43699e0ce17f",
+     "dropped": {
+      "docs/compaction.md": [
+       "- Serialization keeps the archive conversation-dense: tool results, delivered background job results and `notify` matches from jobs and services are truncated head+tail (default 2,000 chars at a 0.6 head ratio), tool-call argument values are capped per value (500) and per call (2,000), and tool output is printed in dim gray ink so conversation reads louder than tool noise. All budgets and the dimming are configurable via `SerializeOptions` (`toolResultMaxChars`, `toolArgMaxChars`, `toolCallMaxChars`, `truncateHeadRatio`, `dimToolResults`)."
+      ],
+      "packages/coding-agent/src/session/session-maintenance.ts": [
+       " * A delivered job report is output, not an instruction. Project it as a standalone",
+       " * result only for the archive: the normal conversion makes it a developer notice,",
+       " * which SnapCompact omits. Both callers pass a fresh concatenation of the two spans.",
+       "\tfor (let i = 0; i < messages.length; i++) {",
+       "\t\tmessages[i] = {",
+       "\t\t\tcontent: typeof m.content === \"string\" ? [{ type: \"text\", text: m.content }] : m.content,"
+      ],
+      "packages/coding-agent/test/agent-session-snapcompact-budget.test.ts": [
+       "\t\tsessionManager.appendCustomMessageEntry(\"async-result\", \"lint finished: no errors\", true);",
+       "\t\tsessionManager.appendCustomMessageEntry(\"async-notify\", \"worker listening on port 8181\", true);",
+       "\t\t\t[{ type: \"text\", text: `build log: ${\"x\".repeat(3000)}exit code 17` }],",
+       "\t\texpect(text).toContain(\"exit code 17\");"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "stencil-image-budget",
