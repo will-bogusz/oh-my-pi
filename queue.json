@@ -116351,6 +116351,74 @@
        "\t\t\t\t\t\t\t\tusageHold: { checkAfter: earliestUsageReset(usageFallbackReason.health, Date.now()) },"
       ]
      }
+    },
+    {
+     "at": "2026-12-19T00:55:03Z",
+     "reason": "Will approved simplifying quota recovery. Replace UsageHold and its duplicate health calls with the existing fallback record and one shared quota lookup. Keep the two final review regressions: session ownership and bare model selectors. 495 tests, real picker and RPC passed.",
+     "old": "5d851de1a4727d1cd1dddaca76279f20b3c43718",
+     "new": "8f1937ea334586861682b009cbc075489a9c4f27",
+     "dropped": {
+      "packages/coding-agent/src/sdk.ts": [
+       "\t\t\tlet usageSkips: Map<string, { from: string; health: ModelUsageHealth }> | undefined;",
+       "\t\t\t\t\t\t? { ...retryFallback, usageHold: { checkAfter: earliestUsageReset(primarySkip.health, Date.now()) } }",
+       "\t\t\t\t\t\tinitialRetryFallback?.usageHold !== undefined &&",
+       "\t\t\t\t\t\t\tgetRetryFallbackRevertPolicy(settings) === \"cooldown-expiry\","
+      ],
+      "packages/coding-agent/src/session/agent-session-types.ts": [
+       "import type { UsageHold } from \"./retry-fallback-chains\";",
+       "\t/** Set when startup selected this fallback from live usage health; see {@link UsageHold}. */",
+       "\tusageHold?: UsageHold;"
+      ],
+      "packages/coding-agent/src/session/retry-fallback-chains.ts": [
+       "\t/** Set when the usage preflight left the original model; restoring it waits for its usage to recover. */",
+       "\tusageHold?: UsageHold;",
+       " * A fallback the usage preflight chose. The original model comes back at a restore point",
+       " * only once its usage health reads healthy, which is checked no earlier than `checkAfter`.",
+       "export interface UsageHold {",
+       "\t/** Earliest reset (epoch ms) the original's accounts reported; unset when none did. */"
+      ],
+      "packages/coding-agent/src/session/turn-recovery.ts": [
+       "\ttype UsageHold,",
+       "\t\t\t\tpinned: false,",
+       "\t\tconst returns = !this.#activeRetryFallback && this.#getRetryFallbackRevertPolicy() === \"cooldown-expiry\";",
+       "\t\t\tusageHold: { checkAfter: earliestUsageReset(health, Date.now()) },",
+       "\t\t\t/** The usage preflight left the current model; see {@link UsageHold}. */",
+       "\t\t\tusageHold?: UsageHold;",
+       "\t\t\t\t...(options.usageHold ? { usageHold: options.usageHold } : {}),",
+       "\t\t// A usage hold belongs to the session it was made in, like the routing it records.",
+       "\t\t\tactive.usageHold &&",
+       "\t\t\t(!this.#fallbackRouted || !(await this.#usageRecovered(primaryModel, active.usageHold, signal)))",
+       "\t\tif (active.usageHold) {",
+       "\t * Whether `model`, which a usage fallback left, reads healthy again. Checked no earlier than the",
+       "\t * hold's reported reset; any other answer moves the next check to the reset that answer reports.",
+       "\tasync #usageRecovered(model: Model, hold: UsageHold, signal: AbortSignal | undefined): Promise<boolean> {",
+       "\t\tconst now = Date.now();",
+       "\t\tif (hold.checkAfter !== undefined && now < hold.checkAfter) return false;",
+       "\t\t\thealth = await this.#host.modelRegistry.authStorage.health.model(model.provider, {",
+       "\t\t\t// The run's abort ends the turn as that abort, like the key lookup that follows.",
+       "\t\t\tlogger.debug(\"Usage recovery check failed; keeping the fallback\", {",
+       "\t\t\t\tprovider: model.provider,",
+       "\t\t\t\tmodel: model.id,",
+       "\t\tif (health.state === \"healthy\") return true;",
+       "\t\thold.checkAfter = earliestUsageReset(health, now);",
+       "\t\tif (!active?.usageHold || !this.#fallbackRouted) return undefined;",
+       "\t\t\treturns: !active.pinned && this.#getRetryFallbackRevertPolicy() === \"cooldown-expiry\",",
+       "\t\t\tcheckAfter: active.usageHold.checkAfter,"
+      ],
+      "packages/coding-agent/test/agent-session-retry-fallback.test.ts": [
+       "\tit(\"leaves a usage fallback's hold behind in the session it was made in\", async () => {",
+       "\t\tawait turn(session, \"Stay on the new session's model\");"
+      ],
+      "packages/coding-agent/test/model-picker.test.ts": [
+       "\t\tconst native = () => (firstOfKind(picker.term.surface.layer()[0]!, \"picker\")!.props() as TspPickerProps).subtitle;",
+       "\t\texpect(native()).toEqual([{ s: \"warning\", t: standIn }]);",
+       "\t\texpect(native()).toBeUndefined();"
+      ],
+      "packages/coding-agent/test/sdk-model-selection.test.ts": [
+       "\ttest(\"keeps the role model a depleted startup skipped as the one the session returns to\", async () => {",
+       "\t\tconst reset = Date.now() + 60_000;"
+      ]
+     }
     }
    ],
    "advanced": "2026-12-19T00:18:18Z"
