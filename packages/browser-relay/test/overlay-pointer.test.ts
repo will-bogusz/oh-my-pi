@@ -20,7 +20,7 @@ function mountDom(context: (canvas: HTMLCanvasElement) => unknown, reducedMotion
 		document,
 		window: { innerWidth: 800, innerHeight: 600, setTimeout },
 		matchMedia: () => ({ matches: reducedMotion }),
-		requestAnimationFrame: (draw: FrameRequestCallback) => setTimeout(() => draw(performance.now()), 10),
+		requestAnimationFrame: (draw: () => void) => setTimeout(draw, 10),
 		cancelAnimationFrame: clearTimeout,
 	};
 	const saved = Object.keys(globals).map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)] as const);
