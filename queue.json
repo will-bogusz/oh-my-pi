@@ -116602,7 +116602,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/spotlight-search-passages",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:34:06Z",
-   "updated": "2026-12-19T03:48:08Z",
+   "updated": "2026-12-19T03:48:48Z",
    "note": "",
    "built": [
     {
@@ -116696,7 +116696,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-19T03:48:08Z"
+   "opened": "2026-12-19T03:48:08Z",
+   "readied": "2026-12-19T03:48:44Z"
   },
   {
    "id": "web-search-excerpts",
