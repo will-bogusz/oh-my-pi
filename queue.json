@@ -116889,6 +116889,24 @@
    "added": "2026-12-19T03:48:38Z",
    "updated": "2026-12-19T03:48:38Z",
    "note": ""
+  },
+  {
+   "id": "spotlight-diff-identity",
+   "branch": "will/spotlight-diff-identity",
+   "title": "fix(spotlight): keep changes under their file headers in shortened Git diffs",
+   "area": "other",
+   "priority": "P2",
+   "needs": [],
+   "base": "f9e5567dbd19cade4efd0bf4c0706cebb5b698b7",
+   "body": "bodies/spotlight-diff-identity.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/spotlight-diff-identity",
+   "host": "MacBook-Pro",
+   "added": "2026-12-19T03:48:51Z",
+   "updated": "2026-12-19T03:48:51Z",
+   "note": ""
   }
  ],
  "watch": {
