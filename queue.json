@@ -124245,5 +124245,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "cursor-pass-native",
+  "token": "fdcf53eb814e481c8457c6898f5bc19f",
+  "host": "MacBook-Pro",
+  "at": "2026-12-19T04:59:13Z"
  }
 }
