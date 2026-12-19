@@ -116697,7 +116697,86 @@
     }
    ],
    "opened": "2026-12-19T03:48:08Z",
-   "readied": "2026-12-19T03:48:44Z"
+   "readied": "2026-12-19T03:48:44Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-19T04:08:40Z",
+     "reason": "RoboOMP fixes 70c2fd01ba and 5ac2b42474 replace the inline trace assembly, passage picker and local cap with the shared journal, bounded ranking and SNIPPET_CHARS, add holdout and redaction coverage.",
+     "old": "4dea2afe2f1e48722b4ecca155962c260de7bba9",
+     "new": "c17c47650a1d3e0aa18958c4570fbfad0021c61c",
+     "dropped": {
+      "docs/settings.md": [
+       "**Search snippets.** An agent's own `web_search` call (not one made through eval's tool bridge or a tool command) ranks its snippets before formatting them. Each source snippet longer than 240 characters is split into passages (its lines, a long line broken at a space, short neighbours such as table rows joined), and Spotlight scores every passage of the call in one request against the call's intent, or its query when the call carries none. The source then shows its two best passages in snippet order, with `\u2026` marking skipped text, within 480 characters, in place of its 240-character head. Snippets pass the session's secret redaction before they are split. Short snippets, titles, URLs, source order, notes, the answer, citations and `details.response` are unchanged. A held-out call shows the heads; a score-free call, or one whose ranking fails (`stats.fallbacks`), picks the passages holding the most query and intent words, rarer words weighing more. A call with a long snippet journals one `spotlight:shape` entry with `steps: [\"passages\"]` (`inChars` sizes the whole snippets; its savings are negative, since passages are longer than heads) and is not shaped again when it returns; a call without one is shaped like any other tool."
+      ],
+      "docs/tools/web_search.md": [
+       "- `formatForLLM()` truncates source snippets and citation text to 240 chars (`packages/coding-agent/src/web/search/index.ts`); in a Spotlight experiment session, a longer source snippet shows its two most relevant passages instead, within 480 chars (`docs/settings.md`, *Search snippets*)."
+      ],
+      "packages/coding-agent/src/web/search/index.ts": [
+       "import { rankSnippets, SNIPPET_CHARS, type SnippetRankingCall } from \"./passages\";",
+       "\t\tconst snippet = snippets?.[i] ?? truncate(src.snippet ?? \"\", SNIPPET_CHARS);",
+       "\t\tif (snippet) {",
+       "\t\t\tparts.push(`    ${snippet}`);",
+       "\t\t\tconst text =",
+       "\t\t\t\t(await rankSnippets(options.spotlight, toolCallId, params, finalResponse.sources, render, signal)) ??",
+       "\t\t\t\trender();"
+      ],
+      "packages/coding-agent/src/web/search/passages.ts": [
+       " * them by the query's words instead. A held-out call shows the plain heads, and its journal entry records the",
+       " * would-be passages.",
+       "import { logger, truncate } from \"@oh-my-pi/pi-utils\";",
+       "import { shapingExperiment } from \"../../spotlight\";",
+       "import { countTokens } from \"../../spotlight/shape\";",
+       "import { SPOTLIGHT_ENTRY } from \"../../spotlight/types\";",
+       "/** Longest snippet the search result shows whole; a longer one shows its head, or its passages under Spotlight. */",
+       "export const SNIPPET_CHARS = 240;",
+       "\tsession: Pick<ToolSession, \"spotlight\" | \"isToolActive\" | \"getCallContext\" | \"getToolCallIntent\">;",
+       " * The {@link PASSAGES_PER_SOURCE} best-scored passages in snippet order (ties go to the earlier one), with `\u2026` where",
+       " * the snippet has text before, between, or after them.",
+       "function excerpt(passages: readonly string[], scores: readonly number[]): string {",
+       "\tconst chosen = passages",
+       "\t\t.map((_, i) => i)",
+       "\t\t.sort((a, b) => scores[b] - scores[a] || a - b)",
+       "\t\t.slice(0, PASSAGES_PER_SOURCE)",
+       "\t\t.sort((a, b) => a - b);",
+       "\tif (chosen[chosen.length - 1] < passages.length - 1) text += \" \u2026\";",
+       "\treturn truncate(text, EXCERPT_CHARS);",
+       " * The result text with Spotlight passages in place of the cut snippets (the plain text for a held-out call), or",
+       " * undefined when the call is not ranked and the caller renders it as usual. Ranks only the agent's own `web_search`",
+       " * calls in a session whose Spotlight experiment shapes `web_search`, under the gates the tool wrapper shapes results",
+       " * under; a call it ranks is claimed, so the wrapper does not shape it again, and journals one `spotlight:shape` entry",
+       " * (`steps: [\"passages\"]`). Snippets pass the session's secret redaction whole, before they are split, so neither",
+       " * Spotlight nor the model sees a secret cut across passages. Spotlight ranks for the call's intent, else its query.",
+       " * `format` renders the result with the given snippets in place of the cut ones. Never throws but on abort.",
+       "): Promise<string | undefined> {",
+       "\tif (items.length === 0 || !experiment.claimCall(toolCallId)) return undefined;",
+       "\t\tconst excerpts = passages.map(list => {",
+       "\t\t\tif (list.length === 0) return undefined;",
+       "\t\t\treturn excerpt(list, scores.slice(at - list.length, at));",
+       "\t\tconst plain = format();",
+       "\t\texperiment.log(SPOTLIGHT_ENTRY.shape, {",
+       "\t\t\ttoolCallId,",
+       "\t\t\toutTokens: countTokens(shown),",
+       "\t\t\tspotlight: { ...scorer.usage, costUsd: Number(scorer.usage.costUsd.toFixed(8)) },",
+       "\t\t\t\tsources: excerpts.filter(text => text !== undefined).length,",
+       "\t\t\tplainTokens: countTokens(plain),",
+       "\t\t\t...(coins.holdout ? { holdout: true } : {}),",
+       "\t\treturn coins.holdout ? plain : shown;",
+       "\t\tlogger.warn(\"spotlight: ranking search snippets failed; keeping their heads\", { error: String(error) });",
+       "\t\treturn undefined;"
+      ],
+      "packages/coding-agent/test/web/search/spotlight-passages.test.ts": [
+       "\t\t{ title: \"Codex rate card\", url: \"https://example.com/rate-card\", snippet: SNIPPET },",
+       "\t\t\t\treturn RESPONSE;",
+       "\tfunction setup(shares?: SpotlightExperimentOptions, mode: \"score\" | \"fail\" | \"abort\" = \"score\") {",
+       "\t\treturn { call, journal };",
+       "\t\tconst { call, journal } = setup({});",
+       "\tit(\"shows the head for a held-out call and journals the would-be passages\", async () => {",
+       "\t\tconst { call, journal } = setup({ holdout: 1 });",
+       "\t\tconst { text } = await call(\"s3\");"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "web-search-excerpts",
