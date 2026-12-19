@@ -116852,6 +116852,24 @@
    "added": "2026-12-19T03:48:05Z",
    "updated": "2026-12-19T03:48:05Z",
    "note": ""
+  },
+  {
+   "id": "ast-url-failed-read",
+   "branch": "will/ast-url-failed-read",
+   "title": "fix(coding-agent): report failed URL fetches in AST searches",
+   "area": "other",
+   "priority": "P1",
+   "needs": [],
+   "base": "f9e5567dbd19cade4efd0bf4c0706cebb5b698b7",
+   "body": "bodies/ast-url-failed-read.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/ast-url-failed-read",
+   "host": "MacBook-Pro",
+   "added": "2026-12-19T03:48:22Z",
+   "updated": "2026-12-19T03:48:22Z",
+   "note": ""
   }
  ],
  "watch": {
