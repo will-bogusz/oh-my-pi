@@ -1,9 +1,9 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 04:26Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 04:27Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 9 of 8 ready events used in the hour before the last plan, 0 left (plan of 2026-12-19 04:23Z on MacBook-Pro; groups below are from it, states from the manifest)
+**Ready budget:** 9 of 8 ready events used in the hour before the last plan, 0 left (plan of 2026-12-19 04:26Z on MacBook-Pro; groups below are from it, states from the manifest)
 **Counts:** openable now 4, conflict-held 21, stacked 13, held 22, parked 1, open PRs 27; merged 485, closed 54
 
 ## Openable now (4)

@@ -122298,7 +122298,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-19T04:23:54.448247Z",
+  "at": "2026-12-19T04:26:20.984749Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -122766,8 +122766,7 @@
     "action": "wait",
     "reasons": [
      "needs cursor-pass-native (queued), cursor-pass-relay (queued)",
-     "conflicts with #23298 in crates/natives/src/desktop/cursor/darwin.rs, crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, crates/natives/src/desktop/cursor/x11.rs, docs/tools/computer.md",
-     "conflicts with main in crates/natives/src/desktop/cursor/sprite.rs"
+     "conflicts with #23298 in crates/natives/src/desktop/cursor/darwin.rs, crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, crates/natives/src/desktop/cursor/x11.rs, docs/tools/computer.md"
     ],
     "note": "",
     "over": [],
