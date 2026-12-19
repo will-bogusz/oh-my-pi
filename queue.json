@@ -117615,6 +117615,26 @@
    "added": "2026-12-19T06:14:30Z",
    "updated": "2026-12-19T06:14:30Z",
    "note": ""
+  },
+  {
+   "id": "cursor-pass-drag-relay",
+   "branch": "will/cursor-pass-drag-relay",
+   "title": "feat(browser-relay): trace the last stretch of an agent drag in Chrome",
+   "area": "browser",
+   "priority": "P0",
+   "needs": [
+    "cursor-pass-colors"
+   ],
+   "base": "e2db7c458e739cb7131ef17c64fb5651f9e3f236",
+   "body": "bodies/cursor-pass-drag-relay.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-pass-drag-relay",
+   "host": "MacBook-Pro",
+   "added": "2026-12-19T06:14:39Z",
+   "updated": "2026-12-19T06:14:39Z",
+   "note": ""
   }
  ],
  "watch": {

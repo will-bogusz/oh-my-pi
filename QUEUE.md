@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 
 **Opening:** not paused
 **Ready budget:** 2 of 8 ready events used in the hour before the last plan, 6 left (plan of 2026-12-19 05:58Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 21, stacked 13, held 22, parked 1, open PRs 28, queued since the last plan 1; merged 485, closed 55
+**Counts:** openable now 2, conflict-held 21, stacked 13, held 22, parked 1, open PRs 28, queued since the last plan 2; merged 485, closed 55
 
 ## Openable now (2)
 
@@ -123,8 +123,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | [#23436](https://github.com/can1357/oh-my-pi/pull/23436) | cursor-pass-relay | feat(browser-relay): show button presses and held drags with a pixel arrow | browser | P2 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-relay) |
 | [#23435](https://github.com/can1357/oh-my-pi/pull/23435) | cursor-pass-native | feat(natives): show a held press with a pixel arrow that fills toward the tip | computer | P2 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-native) |
 
-## Queued since the last plan (1)
+## Queued since the last plan (2)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
 | cursor-pass-drag-native | feat(natives): trace the last stretch of an agent drag on the desktop | computer | P0 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-drag-native) |
+| cursor-pass-drag-relay | feat(browser-relay): trace the last stretch of an agent drag in Chrome | browser | P0 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-drag-relay) |
