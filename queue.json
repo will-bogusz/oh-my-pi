@@ -115945,7 +115945,92 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-19T00:10:11Z"
+   "opened": "2026-12-19T00:10:11Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-19T00:28:35Z",
+     "reason": "4e4efdb9 intentionally replaces duplicated cap tests, non-decimal passthrough and ambiguous one-line credit rendering to address all five review findings. Verified by 367 focused and 811 combined tests and a full-width PTY.",
+     "old": "35956f08486c8c90e97dd6d462cb88c0d841b9e3",
+     "new": "343c9bde161a1d726e25760d818e4ed19275a8dd",
+     "dropped": {
+      "packages/ai/src/usage.ts": [
+       " * not report them; `false` is a reported value.",
+       "\t/** Provider's exact decimal balance; `null` when the provider sent none (unknown, not zero). */",
+       "\t/** The workspace spend control is reached; credits cannot fund more requests. */"
+      ],
+      "packages/ai/src/usage/openai-codex.ts": [
+       "\tif (credits.overageLimitReached === true || credits.spendCapReached === true) return false;",
+       "\treturn !(spendCap && spendCap.reached === undefined && (spendCap.usedFraction ?? 0) >= 1);",
+       "\t\tif (!spendCap) return \"unknown\";",
+       "\t\tif (spendCap.reached === false) return \"credits\";",
+       "\t\treturn (spendCap.usedFraction ?? 0) >= 1 ? \"blocked\" : \"unknown\";",
+       " * `includedUsageAllowed` is the plan's own `rate_limit.allowed`, read before",
+       " * {@link buildPlanMeterState} folds credit funding into the account verdict,",
+       " * and `funding` carries the same overage decision (`overage`) that verdict takes.",
+       "\tconst balance =",
+       "\t\ttypeof block.balance === \"string\" && block.balance.trim()",
+       "\t\t\t? block.balance",
+       "\t\t\t: typeof block.balance === \"number\" && Number.isFinite(block.balance)",
+       "\t\t\t\t? String(block.balance)",
+       "\t\t\t\t: null;",
+       "\tconst spendCapReached = isRecord(payload.spend_control) ? toBoolean(payload.spend_control.reached) : undefined;",
+       "\tconst includedUsageAllowed = rateLimit ? toBoolean(rateLimit.allowed) : undefined;",
+       "\t\t...(spendCapReached !== undefined && { spendCapReached }),",
+       "\tconst overage = hasPlanCreditOverage(credits, planLimitReached, spendCap);"
+      ],
+      "packages/ai/test/openai-codex-usage.test.ts": [
+       "\t\tconst unreported = await report({ plan_type: \"enterprise\", rate_limit: null, credits: { unlimited: true } });",
+       "\t\t\texpect(r.credits?.funding).toBe(allowed ? \"credits\" : \"blocked\");"
+      ],
+      "packages/coding-agent/src/modes/interactive/status-quota.ts": [
+       "\t// Credits fund the plan meter alone, so a model's own meter (Spark) never shows them, and without",
+       "\t// an active identity only a single-account pool knows whose credits they are.",
+       "\tconst creditReport =",
+       "\t\tselected && selected.priority < 2"
+      ],
+      "packages/coding-agent/src/session/usage-display.ts": [
+       "\t/** `1,234.5 credits`, `unlimited credits`, `credits available`, `no credits` or `credit balance unknown`. */",
+       "function formatCreditBalance(balance: string): string {",
+       "\tconst value = Number(balance);",
+       "\treturn `${balance.trim() && Number.isFinite(value) ? CREDIT_FORMAT.format(value) : sanitizeDisplayLine(balance)} credits`;",
+       "\t\tcredits.unlimited === true ||",
+       "\t\tcredits.hasCredits === true ||",
+       "\t\t(balanceValue !== undefined && Number.isFinite(balanceValue) && balanceValue > 0);",
+       "\t\t\t: credits.balance !== null",
+       "\t\t\t\t? formatCreditBalance(credits.balance)"
+      ],
+      "packages/coding-agent/src/ui/overlays/panels/usage-dashboard-model.ts": [
+       "\t\t\treturn summary?.tone ? [{ account: accountIdentity(report, index), summary }] : [];"
+      ],
+      "packages/coding-agent/src/ui/overlays/panels/usage-dashboard.tsx": [
+       "\t\t\tk: [{ s: \"muted\", t: `Credits \u00b7 ${accountLabel(report, report.limits[0]?.scope.projectId, index)}` }],"
+      ],
+      "packages/coding-agent/src/ui/styles/panels/usage-dashboard.ts": [
+       "\t\tlines.push(indented(summary.tone ?? \"muted\", `${summary.short}${owner}`));"
+      ],
+      "packages/coding-agent/test/status-line-usage.test.ts": [
+       "\t\t\t\t\t...codexCreditReports[0],",
+       "\t\t\t\t\tlimits: [lim(\"7d\", 1, { accountId: \"paying\" }), lim(\"7d\", 0.3, { accountId: \"paying\", ...spark })],",
+       "\t\t\thas: [\"7d 30%\"],"
+      ],
+      "packages/coding-agent/test/ui/overlays/panels/usage-dashboard.test.tsx": [
+       "\tbuildProviderCards,",
+       "// A spend cap is no stop while included usage still covers the account, so only the paying account lands on the card.",
+       "it(\"lists on the card only the accounts credits pay for or a cap stops\", () => {",
+       "\tconst [card] = buildProviderCards(",
+       "\t\t[",
+       "\t\t\treport(\"openai-codex\", \"paying@test\", [limit(\"openai-codex\", \"7d\", \"7 days\", 1, \"warning\")], {",
+       "\t\t\t\tcredits: {",
+       "\t\t\treport(\"openai-codex\", \"covered@test\", [limit(\"openai-codex\", \"7d\", \"7 days\", 0.4, \"ok\")], {",
+       "\t\tNOW,",
+       "\t);",
+       "\texpect(card?.credits?.map(entry => [entry.account, entry.summary.short])).toEqual([",
+       "\t\t[\"paying@test\", \"20 credits \u00b7 paying\"],",
+       "\t]);"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "snapcompact-async-results",
