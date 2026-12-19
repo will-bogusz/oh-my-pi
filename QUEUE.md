@@ -1,9 +1,9 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 06:15Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 06:30Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-19 06:14Z on MacBook-Pro; groups below are from it, states from the manifest)
+**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-19 06:29Z on goliath; groups below are from it, states from the manifest)
 **Counts:** openable now 2, conflict-held 21, stacked 15, held 22, parked 1, open PRs 28; merged 485, closed 55
 
 ## Openable now (2)
@@ -55,7 +55,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | cursor-win-placement | fix(natives): keep the Windows agent cursor behind windows covering its target | computer | P1 | 3d | cursor-window-placement ([#23298](https://github.com/can1357/oh-my-pi/pull/23298)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-win-placement) |
 | cursor-x11-placement | fix(natives): keep the X11 agent cursor behind windows covering its target | computer | P1 | 3d | cursor-window-placement ([#23298](https://github.com/can1357/oh-my-pi/pull/23298)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-x11-placement) |
 | codex-overage-policy | feat(ai,coding-agent): let account policies withhold purchased Codex credits | broker |  | 6h | codex-credit-visibility ([#23397](https://github.com/can1357/oh-my-pi/pull/23397)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-overage-policy) |
-| cursor-pass-colors | feat(coding-agent,browser-relay,natives): show the acting agent’s colors on desktop and in Chrome | computer | P0 | 1h | cursor-pass-native ([#23435](https://github.com/can1357/oh-my-pi/pull/23435)), cursor-pass-relay ([#23436](https://github.com/can1357/oh-my-pi/pull/23436)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-colors) |
+| cursor-pass-colors | feat(coding-agent,browser-relay,natives): show the acting agent’s colors on desktop and in Chrome | computer | P0 | 2h | cursor-pass-native ([#23435](https://github.com/can1357/oh-my-pi/pull/23435)), cursor-pass-relay ([#23436](https://github.com/can1357/oh-my-pi/pull/23436)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-colors) |
 | cursor-pass-drag-native | feat(natives): trace the last stretch of an agent drag on the desktop | computer | P0 | 0h | cursor-pass-colors | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-drag-native) |
 | cursor-pass-drag-relay | feat(browser-relay): trace the last stretch of an agent drag in Chrome | browser | P0 | 0h | cursor-pass-colors | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-drag-relay) |
 
