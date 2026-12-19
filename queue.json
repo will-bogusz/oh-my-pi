@@ -117174,7 +117174,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/spotlight-diff-identity",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:48:51Z",
-   "updated": "2026-12-19T04:07:12Z",
+   "updated": "2026-12-19T04:07:41Z",
    "note": "",
    "built": [
     {
@@ -117277,7 +117277,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-19T04:07:12Z"
+   "opened": "2026-12-19T04:07:12Z",
+   "readied": "2026-12-19T04:07:41Z"
   }
  ],
  "watch": {
