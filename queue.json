@@ -116135,7 +116135,7 @@
    "area": "catalog",
    "priority": "P1",
    "needs": [],
-   "base": "228372bd482b4e2fbcb127155fd364c497c9a782",
+   "base": "f65d3e87e8c909e209a5a6643838ef4a9d412ced",
    "body": "bodies/stencil-image-budget.md",
    "state": "open",
    "pr": 23393,
@@ -116143,7 +116143,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stencil-image-budget",
    "host": "MacBook-Pro",
    "added": "2026-12-18T23:52:16Z",
-   "updated": "2026-12-19T00:24:51Z",
+   "updated": "2026-12-19T00:53:48Z",
    "note": "",
    "built": [
     {
@@ -116191,7 +116191,7 @@
      }
     }
    ],
-   "advanced": "2026-12-19T00:18:34Z"
+   "advanced": "2026-12-19T00:53:48Z"
   },
   {
    "id": "usage-plan-weights",
