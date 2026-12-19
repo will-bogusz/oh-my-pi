@@ -117514,9 +117514,10 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-pass-relay",
    "host": "MacBook-Pro",
    "added": "2026-12-19T04:16:56Z",
-   "updated": "2026-12-19T05:03:15Z",
+   "updated": "2026-12-19T05:03:50Z",
    "note": "Will, 2026-12-18: prioritize cursor redesigns above our other PRs. P0 is our submission order, not a claim about upstream review rank.",
-   "opened": "2026-12-19T05:03:15Z"
+   "opened": "2026-12-19T05:03:15Z",
+   "readied": "2026-12-19T05:03:49Z"
   },
   {
    "id": "cursor-pass-native",
