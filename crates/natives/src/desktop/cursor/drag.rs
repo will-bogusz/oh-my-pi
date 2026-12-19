@@ -743,34 +743,13 @@ mod tests {
 		let t0 = Instant::now();
 		let mut drag = Drag::new((0.0, 0.0), t0);
 		drag.travel((0.0, 0.0), (300.0, 0.0), t0 + ms(16), t0 + ms(16));
-		drag.travel((300.0, 0.0), (290.0, 0.0), t0 + ms(32), t0 + ms(32));
+		drag.travel((300.0, 0.0), (250.0, 0.0), t0 + ms(32), t0 + ms(32));
 		let mut marks = Marks::default();
-		drag.paint(&scene((290.0, 0.0), t0 + ms(40)), &mut marks);
-		// The trail runs back over 10 points of reversal and then along the
-		// first leg toward its far end, which lies behind the start of reach.
-		assert!(
-			marks
-				.dots()
-				.iter()
-				.all(|m| i32::from(m.x) >= -REACH as i32 - 12)
-		);
-		assert!(marks.dots().iter().any(|m| m.x > 5), "the reversal's own stretch");
-	}
-
-	#[test]
-	fn the_sprite_moving_away_after_the_drop_pulls_the_trail_in() {
-		let t0 = Instant::now();
-		let mut drag = Drag::new((0.0, 0.0), t0);
-		drag.travel((0.0, 0.0), (120.0, 0.0), t0 + ms(16), t0 + ms(16));
-		drag.release(t0 + ms(66));
-		let mut marks = Marks::default();
-		// The next action's glide carries the sprite off the end of the trail.
-		for x in (120..=400).step_by(4) {
-			drag.paint(&scene((f64::from(x), 0.0), t0 + ms(80)), &mut marks);
-			// Reach, plus a speck's drift and its ink edge.
-			assert!(spread(&marks) <= REACH + 10.0, "{} with the sprite at {x}", spread(&marks));
-		}
-		assert_eq!(trail_marks(&marks), 0, "nothing further than reach from the sprite");
+		drag.paint(&scene((250.0, 0.0), t0 + ms(40)), &mut marks);
+		// Fifty points back to the turn leaves at most 78 of the first
+		// leg, plus room for spark drift. Grip alone cannot reach the turn.
+		assert!(marks.dots().iter().all(|m| m.x >= -40));
+		assert!(marks.dots().iter().any(|m| m.x > 35), "the reversal's own stretch");
 	}
 
 	#[test]

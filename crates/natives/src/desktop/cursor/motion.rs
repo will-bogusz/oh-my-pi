@@ -264,6 +264,9 @@ impl Motion {
 		}
 		self.touched = now;
 		if down && !held {
+			// A gesture can press before its approach glide finishes. Land on
+			// the submitted contact so the approach never becomes a drag leg.
+			self.glide = None;
 			self.drag = self.at.map(|at| Drag::new(at, now));
 		} else if !down
 			&& held
@@ -622,6 +625,24 @@ mod tests {
 		m.press(false, t3 + ms(66));
 		let wait = m.lead((300.0, 400.0), MAX_LEAD, t3 + ms(80));
 		assert_eq!(marks_at(&mut m, &mut marks, t3 + ms(80) + wait), 0);
+	}
+
+	#[test]
+	fn pressing_during_an_approach_starts_the_trail_at_contact() {
+		let now = Instant::now();
+		let mut m = Motion::new(now);
+		m.lead((100.0, 100.0), MAX_LEAD, now);
+		let down = now + REVEAL;
+		m.track((200.0, 100.0), down);
+		m.press(true, down);
+		m.track((200.0, 160.0), down + ms(5));
+		let moving = down + ms(30);
+		let frame = m.frame(moving).unwrap();
+		assert_eq!(frame.x, 200.0);
+		let mut marks = Marks::default();
+		m.decorate(&frame, moving, Appearance::default(), &mut marks);
+		assert!(marks.dots().iter().any(|p| p.y < -10), "the vertical drag is visible");
+		assert!(marks.dots().iter().all(|p| (-12..=21).contains(&p.x)), "no approach trail");
 	}
 
 	#[test]
