@@ -115501,13 +115501,13 @@
    "needs": [],
    "base": "745aa29ba5db65fc6d744c539f344581a7f47d78",
    "body": "bodies/cursor-flush-art.md",
-   "state": "open",
+   "state": "closed",
    "pr": 23064,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-flush-art",
    "host": "MacBook-Pro",
    "added": "2026-12-15T20:58:52Z",
-   "updated": "2026-12-17T20:22:35Z",
+   "updated": "2026-12-19T04:27:50Z",
    "note": "",
    "built": [
     {
