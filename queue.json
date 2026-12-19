@@ -116595,7 +116595,7 @@
    "area": "other",
    "priority": "P2",
    "needs": [],
-   "base": "1da3f1ceaa8e274a0d70a59ef9d33373c72f010e",
+   "base": "15fa4caa8e0e0d6ac55de904a615846b316f1ab0",
    "body": "bodies/spotlight-search-passages.md",
    "state": "open",
    "pr": 23424,
@@ -116603,7 +116603,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/spotlight-search-passages",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:34:06Z",
-   "updated": "2026-12-19T04:23:57Z",
+   "updated": "2026-12-19T04:58:28Z",
    "note": "",
    "built": [
     {
@@ -116778,7 +116778,7 @@
      }
     }
    ],
-   "advanced": "2026-12-19T04:23:57Z"
+   "advanced": "2026-12-19T04:58:28Z"
   },
   {
    "id": "web-search-excerpts",
@@ -116787,7 +116787,7 @@
    "area": "other",
    "priority": "P2",
    "needs": [],
-   "base": "1da3f1ceaa8e274a0d70a59ef9d33373c72f010e",
+   "base": "15fa4caa8e0e0d6ac55de904a615846b316f1ab0",
    "body": "bodies/web-search-excerpts.md",
    "state": "open",
    "pr": 23426,
@@ -116795,7 +116795,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/web-search-excerpts",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:34:29Z",
-   "updated": "2026-12-19T04:23:36Z",
+   "updated": "2026-12-19T04:58:28Z",
    "note": "",
    "built": [
     {
@@ -116920,7 +116920,7 @@
      }
     }
    ],
-   "advanced": "2026-12-19T04:23:36Z"
+   "advanced": "2026-12-19T04:58:28Z"
   },
   {
    "id": "edit-unicode-suggestion",
