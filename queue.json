@@ -116868,7 +116868,22 @@
     }
    ],
    "opened": "2026-12-19T03:57:04Z",
-   "readied": "2026-12-19T03:57:35Z"
+   "readied": "2026-12-19T03:57:35Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-19T04:03:36Z",
+     "reason": "Main, 2026-12-18: restored the original agent-loop caller because roboomp requested moving its three changed lines into finishExecuteToolSpan. Direct SDK and loop fixtures pass, including restricted and full capture.",
+     "old": "ff18353e29194d4132e39ca6f9944ef7c19168e8",
+     "new": "1430989e1b2f09a018bf2e1ae9bfb0c036326ad1",
+     "dropped": {
+      "packages/agent/src/agent-loop.ts": [
+       "\t\tconst errorBlock =",
+       "\t\t\tisError && caughtError === undefined && telemetry?.contentCapture === \"full\" ? result.content?.[0] : undefined;",
+       "\t\t\terrorMessage: errorBlock?.type === \"text\" ? errorBlock.text : undefined,"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "ast-url-failed-read",
