@@ -116604,6 +116604,24 @@
    "added": "2026-12-19T03:34:06Z",
    "updated": "2026-12-19T03:34:06Z",
    "note": ""
+  },
+  {
+   "id": "web-search-excerpts",
+   "branch": "will/web-search-excerpts",
+   "title": "feat(coding-agent): saved full web_search excerpts behind a local:// range per shortened source",
+   "area": "other",
+   "priority": null,
+   "needs": [],
+   "base": "66b4ffa8b014c51b1b7c0e4ae6874bef80244b8b",
+   "body": "bodies/web-search-excerpts.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/web-search-excerpts",
+   "host": "MacBook-Pro",
+   "added": "2026-12-19T03:34:29Z",
+   "updated": "2026-12-19T03:34:29Z",
+   "note": ""
   }
  ],
  "watch": {
