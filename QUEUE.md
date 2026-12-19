@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 16:15Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 16:16Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-19 15:38Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 21, stacked 16, held 22, parked 1, open PRs 28; merged 485, closed 55
+**Counts:** openable now 2, conflict-held 21, stacked 16, held 22, parked 1, open PRs 28, queued since the last plan 1; merged 485, closed 55
 
 ## Openable now (2)
 
@@ -125,3 +125,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | [#23432](https://github.com/can1357/oh-my-pi/pull/23432) | spotlight-diff-identity | fix(spotlight): keep changes under their file headers in shortened Git diffs | other | P1 | 12h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-diff-identity) |
 | [#23436](https://github.com/can1357/oh-my-pi/pull/23436) | cursor-pass-relay | feat(browser-relay): show button presses and held drags with a pixel arrow | browser | P2 | 11h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-relay) |
 | [#23435](https://github.com/can1357/oh-my-pi/pull/23435) | cursor-pass-native | feat(natives): show a held press with a pixel arrow that fills toward the tip | computer | P2 | 11h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-native) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| cursor-pass | feat(browser-relay,coding-agent,natives): show agent actions with the same pixel cursor on desktop and Chrome | computer | P0 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass) |

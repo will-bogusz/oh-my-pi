@@ -117655,6 +117655,26 @@
    "added": "2026-12-19T15:25:39Z",
    "updated": "2026-12-19T15:25:39Z",
    "note": ""
+  },
+  {
+   "id": "cursor-pass",
+   "branch": "will/cursor-pass",
+   "title": "feat(browser-relay,coding-agent,natives): show agent actions with the same pixel cursor on desktop and Chrome",
+   "area": "computer",
+   "priority": "P0",
+   "needs": [
+    "cursor-window-placement"
+   ],
+   "base": "0cdf547c9c1871540dd68cf643b16ca0f2681cd0",
+   "body": "bodies/cursor-pass.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-pass",
+   "host": "MacBook-Pro",
+   "added": "2026-12-19T16:16:44Z",
+   "updated": "2026-12-19T16:16:44Z",
+   "note": ""
   }
  ],
  "watch": {
