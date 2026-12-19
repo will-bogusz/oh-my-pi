@@ -117506,7 +117506,7 @@
    "area": "browser",
    "priority": "P2",
    "needs": [],
-   "base": "f65d3e87e8c909e209a5a6643838ef4a9d412ced",
+   "base": "15fa4caa8e0e0d6ac55de904a615846b316f1ab0",
    "body": "bodies/cursor-pass-relay.md",
    "state": "open",
    "pr": 23436,
@@ -117514,7 +117514,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-pass-relay",
    "host": "MacBook-Pro",
    "added": "2026-12-19T04:16:56Z",
-   "updated": "2026-12-19T05:28:27Z",
+   "updated": "2026-12-19T05:49:03Z",
    "note": "Will, 2026-12-18: prioritize cursor redesigns above our other PRs. P0 is our submission order, not a claim about upstream review rank.",
    "opened": "2026-12-19T05:03:15Z",
    "readied": "2026-12-19T05:03:49Z",
@@ -117531,7 +117531,8 @@
       ]
      }
     }
-   ]
+   ],
+   "advanced": "2026-12-19T05:49:03Z"
   },
   {
    "id": "cursor-pass-native",
