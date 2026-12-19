@@ -116817,9 +116817,10 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/edit-unicode-suggestion",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:43:04Z",
-   "updated": "2026-12-19T04:05:21Z",
+   "updated": "2026-12-19T04:05:46Z",
    "note": "",
-   "opened": "2026-12-19T04:05:21Z"
+   "opened": "2026-12-19T04:05:21Z",
+   "readied": "2026-12-19T04:05:45Z"
   },
   {
    "id": "darwin-process-exit",
