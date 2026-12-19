@@ -115850,7 +115850,7 @@
    "branch": "will/codex-credit-visibility",
    "title": "feat(ai,coding-agent): show Codex purchased credits in usage",
    "area": "usage",
-   "priority": null,
+   "priority": "P2",
    "needs": [],
    "base": "228372bd482b4e2fbcb127155fd364c497c9a782",
    "body": "bodies/codex-credit-visibility.md",
@@ -115860,7 +115860,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-credit-visibility",
    "host": "MacBook-Pro",
    "added": "2026-12-18T23:50:17Z",
-   "updated": "2026-12-19T00:12:43Z",
+   "updated": "2026-12-19T00:24:51Z",
    "note": "",
    "built": [
     {
@@ -115943,7 +115943,7 @@
    "branch": "will/snapcompact-async-results",
    "title": "fix(coding-agent): preserve background job results in SnapCompact archives",
    "area": "coding-agent",
-   "priority": null,
+   "priority": "P1",
    "needs": [],
    "base": "228372bd482b4e2fbcb127155fd364c497c9a782",
    "body": "bodies/snapcompact-async-results.md",
@@ -115953,7 +115953,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/snapcompact-async-results",
    "host": "MacBook-Pro",
    "added": "2026-12-18T23:52:07Z",
-   "updated": "2026-12-19T00:10:56Z",
+   "updated": "2026-12-19T00:24:51Z",
    "note": "",
    "built": [
     {
@@ -116038,7 +116038,7 @@
    "branch": "will/stencil-image-budget",
    "title": "fix(catalog): use measured image budgets for omp pass models",
    "area": "catalog",
-   "priority": null,
+   "priority": "P1",
    "needs": [],
    "base": "228372bd482b4e2fbcb127155fd364c497c9a782",
    "body": "bodies/stencil-image-budget.md",
@@ -116048,7 +116048,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stencil-image-budget",
    "host": "MacBook-Pro",
    "added": "2026-12-18T23:52:16Z",
-   "updated": "2026-12-19T00:18:34Z",
+   "updated": "2026-12-19T00:24:51Z",
    "note": "",
    "built": [
     {
