@@ -121362,8 +121362,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-19T00:24:55.634343Z",
-  "host": "goliath",
+  "at": "2026-12-19T00:31:14.349280Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 4,
@@ -121486,8 +121486,10 @@
     "area": "catalog",
     "priority": "P1",
     "title": "fix(catalog): use measured image budgets for omp pass models",
-    "action": "keep",
-    "reasons": [],
+    "action": "rebase",
+    "reasons": [
+     "conflicts with main in packages/catalog/src/compat/rules/README.md"
+    ],
     "note": "",
     "over": [],
     "paired": [],
@@ -122327,7 +122329,7 @@
     "title": "feat(coding-agent): search the web through a Factory Droid login (web/factory)",
     "action": "wait",
     "reasons": [
-     "conflicts with main in docs/tools/web_search.md, packages/catalog/src/discovery/factory-droid.ts, packages/coding-agent/src/web/scrapers/types.ts, packages/coding-agent/src/web/search/index.ts, packages/coding-agent/src/web/search/providers/utils.ts, packages/coding-agent/test/web/search/default-chain.test.ts"
+     "conflicts with main in docs/tools/web_search.md, packages/catalog/src/discovery/factory-droid.ts, packages/catalog/src/wire/factory-droid.ts, packages/coding-agent/src/web/scrapers/types.ts, packages/coding-agent/src/web/search/index.ts, packages/coding-agent/src/web/search/providers/utils.ts, packages/coding-agent/test/web/search/default-chain.test.ts"
     ],
     "note": "",
     "over": [],
@@ -122379,7 +122381,7 @@
     "reasons": [
      "held: Main for Will, 2026-11-30: superseded by the client reserve PR; dollars cannot meter unpriced routes",
      "conflicts with #21223 in docs/auth-broker-gateway.md, packages/ai/src/auth-gateway/clients.ts, packages/ai/src/auth-gateway/server.ts, packages/ai/test/auth-gateway-clients.test.ts",
-     "conflicts with main in packages/ai/src/auth-gateway/server.ts"
+     "conflicts with main in packages/ai/src/auth-gateway/server.ts, packages/ai/test/auth-gateway-clients.test.ts"
     ],
     "note": "",
     "over": [],
@@ -122539,8 +122541,8 @@
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23395 in packages/coding-agent/src/session/agent-session.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
-     "its need wire-delta-count conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/settings-stream-fn.ts",
-     "conflicts with main in packages/agent/test/normalize-tools-prune.test.ts, packages/ai/src/providers/amazon-bedrock.ts, packages/ai/src/providers/anthropic.ts, packages/ai/src/providers/azure-openai-responses.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/google-gemini-cli.ts, packages/ai/src/providers/google-shared.ts, packages/ai/src/providers/openai-codex-responses.ts, packages/ai/src/providers/openai-responses.ts, packages/coding-agent/scripts/measure-prompt-tokens.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/context-usage.ts, packages/coding-agent/src/session/context-view.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/test/modes/context-usage.test.ts, packages/coding-agent/test/modes/context-view.test.ts, packages/coding-agent/test/status-line-context-cache.test.ts, packages/tui/src/status-line/component.ts, packages/tui/test/context-usage.test.ts"
+     "its need wire-delta-count conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/settings-stream-fn.ts",
+     "conflicts with main in packages/agent/test/normalize-tools-prune.test.ts, packages/ai/src/providers/amazon-bedrock.ts, packages/ai/src/providers/anthropic.ts, packages/ai/src/providers/azure-openai-responses.ts, packages/ai/src/providers/google-gemini-cli.ts, packages/ai/src/providers/google-shared.ts, packages/ai/src/providers/openai-codex-responses.ts, packages/ai/src/providers/openai-responses.ts, packages/coding-agent/scripts/measure-prompt-tokens.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/context-usage.ts, packages/coding-agent/src/session/context-view.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/test/modes/context-usage.test.ts, packages/coding-agent/test/modes/context-view.test.ts, packages/coding-agent/test/status-line-context-cache.test.ts, packages/tui/src/status-line/component.ts, packages/tui/test/context-usage.test.ts"
     ],
     "note": "",
     "over": [],
@@ -122674,7 +122676,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in (branch missing on the fork)"
+     "conflicts with main in packages/stats/src/live.ts"
     ],
     "note": "",
     "over": [],
@@ -122848,7 +122850,7 @@
     "reasons": [
      "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #23395 in packages/coding-agent/src/sdk.ts",
-     "conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/settings-stream-fn.ts"
+     "conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/settings-stream-fn.ts"
     ],
     "note": "",
     "over": [],
@@ -122948,7 +122950,8 @@
     "action": "wait",
     "reasons": [
      "needs factory-droid-1100-pin (queued)",
-     "conflicts with main in packages/catalog/src/compat/rules/providers/factory-droid.kdl, packages/catalog/src/compat/rules/runtime/behavior.kdl, packages/catalog/test/factory-droid-provider.test.ts"
+     "its need factory-droid-1100-pin conflicts with main in packages/ai/test/fixtures/factory-droid-native-requests.json, packages/catalog/src/wire/factory-droid.ts",
+     "conflicts with main in packages/ai/test/helpers/factory-droid-native.ts, packages/catalog/src/compat/rules/providers/factory-droid.kdl, packages/catalog/src/compat/rules/runtime/behavior.kdl, packages/catalog/test/factory-droid-provider.test.ts"
     ],
     "note": "",
     "over": [],
@@ -122967,8 +122970,10 @@
     "area": "factory-droid",
     "priority": null,
     "title": "feat(catalog): identify Factory Droid requests as droid 1.10.0",
-    "action": "open",
-    "reasons": [],
+    "action": "wait",
+    "reasons": [
+     "conflicts with main in packages/ai/test/fixtures/factory-droid-native-requests.json, packages/catalog/src/wire/factory-droid.ts"
+    ],
     "note": "",
     "over": [],
     "paired": [],
