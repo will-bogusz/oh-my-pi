@@ -117661,7 +117661,7 @@
    "branch": "will/cursor-pass",
    "title": "feat(browser-relay,coding-agent,natives): unify agent cursors and keep Mac clicks behind covering windows",
    "area": "computer",
-   "priority": "P0",
+   "priority": "P2",
    "needs": [],
    "base": "c26dff8662fec9b7dff465978cff071e666535fd",
    "body": "bodies/cursor-pass.md",
@@ -117671,7 +117671,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-pass",
    "host": "MacBook-Pro",
    "added": "2026-12-19T16:16:44Z",
-   "updated": "2026-12-19T17:06:43Z",
+   "updated": "2026-12-19T17:09:25Z",
    "note": "Will, 2026-12-19: include Mac placement and all six redesigns together, open as a single PR. P0 is submission priority only. Check all 22 media variants after opening.",
    "built": [
     {
