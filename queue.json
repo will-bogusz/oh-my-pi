@@ -117583,18 +117583,10 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-19T04:58:15Z",
+  "checked": "2026-12-19T05:28:31Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
-   "cursor-pass-native": {
-    "since": "2026-12-19T04:27:53Z",
-    "title": "feat(natives): show a held press with a pixel arrow that fills toward the tip"
-   },
-   "cursor-pass-relay": {
-    "since": "2026-12-19T04:27:53Z",
-    "title": "feat(browser-relay): show button presses and held drags with a pixel arrow"
-   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -117692,7 +117684,9 @@
    23429,
    23430,
    23431,
-   23432
+   23432,
+   23435,
+   23436
   ],
   "post_merge": {
    "18632": {
@@ -118189,6 +118183,20 @@
     "kind": "openable",
     "id": "cursor-pass-relay",
     "title": "feat(browser-relay): show button presses and held drags with a pixel arrow"
+   },
+   {
+    "at": "2026-12-19T05:28:31Z",
+    "kind": "unopenable",
+    "id": "cursor-pass-native",
+    "title": "feat(natives): show a held press with a pixel arrow that fills toward the tip",
+    "why": "opened as #23435"
+   },
+   {
+    "at": "2026-12-19T05:28:31Z",
+    "kind": "unopenable",
+    "id": "cursor-pass-relay",
+    "title": "feat(browser-relay): show button presses and held drags with a pixel arrow",
+    "why": "opened as #23436"
    }
   ]
  },
@@ -122388,8 +122396,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-19T05:23:10.483303Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-19T05:28:32.267655Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 3,
@@ -123912,7 +123920,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
