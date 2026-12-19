@@ -117311,6 +117311,30 @@
        "\t\t\tinput: \"@@:open @local:/notes.md\\n@@:find\\nold\\n@@:rep\\nnew\","
       ]
      }
+    },
+    {
+     "at": "2026-12-19T04:26:22Z",
+     "reason": "Final review found preview-time sandbox roots stale and deleted source paths unresolved through symlinks. Replaced cached roots and duplicate test setup. Added deletion, relocation and wrapped-URL outcome coverage. All 170 focused tests pass.",
+     "old": "9feb629ee2089d3375fcd9ba23896db4bf0df6f4",
+     "new": "45441b0129512cbd72d6abe30fa0931ec4efa312",
+     "dropped": {
+      "packages/coding-agent/src/edit/index.ts": [
+       "\t\t!inputSandboxRoots.some(root => pathIsWithin(root, file.path))",
+       "\tsandboxRoots: readonly string[];",
+       "\t\tconst inputSandboxRoots = \"input\" in params || this.#magic ? current.sandboxRoots : undefined;",
+       "\t\tconst policy = this.#policy(rawInput, resolveContext);",
+       "\t\t\tsandboxRoots: policy.planWritableRoots,",
+       "\t\tconst native = new EditSession(getEditStore(this.session), policy, onPreview, (_error, url) =>",
+       "\t\t\tthis.#resolveUrl(url, call),"
+      ],
+      "packages/coding-agent/test/edit-internal-url-targets.test.ts": [
+       "\t\t[\"an @local:/ alias\", () => \"@local:/notes.md\"],",
+       "\t\t[\"an absolute sandbox path\", () => localFile(\"local://notes.md\")],",
+       "\t])(\"keeps an edit through %s out of the file ledger\", async (_label, address) => {",
+       "\t\tconst result = await new EditTool(createSession(), \"sloppy\").execute(\"edit\", {",
+       "\t\t\tinput: `@@:open ${address()}\\n@@:find\\nold\\n@@:rep\\nnew`,"
+      ]
+     }
     }
    ],
    "advanced": "2026-12-19T04:15:00Z"
