@@ -117638,7 +117638,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-19T07:30:20Z",
+  "checked": "2026-12-19T08:00:57Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -117769,12 +117769,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-12T07:54:45Z",
-    "kind": "openable",
-    "id": "observe-long-states",
-    "title": "fix(coding-agent): print observe() states right after the role"
-   },
    {
     "at": "2026-12-12T08:25:27Z",
     "kind": "openable",
