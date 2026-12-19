@@ -2,7 +2,7 @@
 
 like on my openai pro plan I have 0 usage remaining right now, but it burns through credits as a fallback … and would be nice if we could decide fallback routing based on that
 
-When a Codex account's included usage runs out and it holds purchased credits, OMP keeps sending it requests and the credits pay, with nothing on screen saying so. This adds a per-account opt-in:
+By default a Codex account can keep serving on purchased credits. This adds a per-account opt-in:
 
 ```yaml
 auth:
@@ -24,7 +24,7 @@ auth:
 
 When no account is left the request fails before anything is sent, e.g. `a@example.com has spent its included usage and its overage policy is "never". Nothing was sent. Included usage resets in 2d23h.` Accounts with included usage rank ahead of accounts on credits, an account the model's plan or a spent limit rules out is never asked about, and a withheld account is skipped in every pass, including as the session's chosen account and as a last resort.
 
-Non-goals: providers whose reports carry no credit block (Claude extra usage, xAI on-demand); credit-billed seats, whose plan is the credits; redeeming saved resets; a hard billing cap (a request in flight when included usage runs out can still bill).
+If an older broker reports a spent window without credit details, restricted accounts are withheld. This is not a hard cap on in-flight requests, a change to credit-billed seats, or a reset policy.
 
 ## Why
 
@@ -38,7 +38,7 @@ Review first: `creditSpendState` and `#creditPolicyAllows` in `packages/ai/src/a
 
 ## Testing
 
-Live: `omp` from this branch with an isolated agent dir, a fixture Codex login and a preload answering `chatgpt.com` with credits paying. No policy: requests go out. `never` and `ask` in print mode: the error above and zero requests. TUI with `ask`: "Don't spend credits" gives the error and zero requests; "Spend credits" sends, and its retries go out without a second prompt. With the gate disconnected, 10 of the 17 new routing tests fail.
+Live with an isolated login and a fixture Codex endpoint: no policy sends requests. `never`, noninteractive `ask` and declining in the TUI sent none. Approval allowed the request and retries without a second prompt. A loopback broker with and without the credit field verified `ask` and `never` on a spent plan. 138 tests passed across selection, credit policy, gateway errors and session approval.
 
 <details><summary>Tests</summary>
 
