@@ -1,8 +1,10 @@
 ## What
 
-like on my openai pro plan I have 0 usage remaining right now, but it burns through credits as a fallback … and would be nice if we could decide fallback routing based on that
+> like on my openai pro plan I have 0 usage remaining right now, but it burns through credits as a fallback … and would be nice if we could decide fallback routing based on that
 
-By default a Codex account can keep serving on purchased credits. This adds a per-account opt-in:
+A Codex account can keep answering on purchased credits after its included usage runs out. You can now tell omp to skip that account or ask before spending. The default stays `allow`.
+
+This belongs on the account. `retry.fallbackChains` picks the next model; it can't tell two subscriptions for the same model apart.
 
 ```yaml
 auth:
@@ -10,45 +12,48 @@ auth:
     - provider: openai-codex
       account: { email: me@example.com }
       overage: ask        # allow (default) | never | ask
-      creditFloor: 50     # optional: keep at least this many credits
+      creditFloor: 50     # optional: require a reported balance above 50
 ```
 
-| Account on credits | `main` | this PR |
-| --- | --- | --- |
-| `overage: never` | spends credits | skipped; another account serves, or a clear error |
-| `overage: ask`, interactive session | spends credits | one select prompt; approval holds for the session |
-| `overage: ask`, subagent, print mode, gateway | spends credits | skipped (cannot ask); the gateway answers 429 |
-| balance at or under `creditFloor`, or not reported | spends credits | skipped |
-| report can't say who pays | spends credits | waits for a due refresh, then skipped |
-| no policy | spends credits | unchanged |
+| When the next request would spend credits | `main` | This PR |
+|---|---|---|
+| `allow`, no floor | Can spend | Same |
+| `never` | Can spend | Skips the account, even if pinned |
+| `ask`, interactive | Can spend | Asks before spending. Approval lasts for the session; a decline doesn't. |
+| `ask`, subagent, print mode or gateway | Can spend | Skips the account because it can't ask |
+| Finite balance at or below the floor, or missing | Can spend | Skips the account before asking |
 
-When no account is left the request fails before anything is sent, e.g. `a@example.com has spent its included usage and its overage policy is "never". Nothing was sent. Included usage resets in 2d23h.` Accounts with included usage rank ahead of accounts on credits, an account the model's plan or a spent limit rules out is never asked about, and a withheld account is skipped in every pass, including as the session's chosen account and as a last resort.
+An eligible account with included usage can serve without a prompt. If no account or configured fallback can serve, omp explains why it sent nothing. The gateway returns HTTP 429 when the policy rules out every account.
 
-If an older broker reports a spent window without credit details, restricted accounts are withheld. This is not a hard cap on in-flight requests, a change to credit-billed seats, or a reset policy.
+**This is a check before sending, not a hard spending cap.** A request can cross the floor or finish after included usage runs out. The policy doesn't change credit-billed seats or redeem saved resets.
 
 ## Why
 
-The usage report already says when credits pay (`UsageReport.credits.funding`), but nothing let a user say "not on credits" or "ask first". The gate sits in `CredentialSelector.tryOAuth`, which every resolve pass, pin and post-429 rotation goes through. `ask` is an `AuthApiKeyOptions.approveCreditSpend` callback that only the session's own request resolver passes, so probes and side calls never prompt; the prompt-time key check asks only after the missing-credential fallback chain finds no other model.
+A reserve percentage says how much quota to protect, not whether purchased credits may pay. Putting that choice on the account covers every model using it, including retries after a 429. Only an interactive session can ask, and it checks for a usable fallback before prompting.
 
-A model-level `@credits` rung (#14134) puts this in every model selector instead of on the account; a boolean `includedOnly` (#16290) has no ask or floor. This carries #16290's withhold-in-every-pass rule with credit.
-
-Related: #20473, #16290, #14134, #21223.
+With `never`, `ask` or a floor, omp waits for a due usage refresh if it can't tell who pays. If the answer is still unknown, it skips the account. This matters with older brokers that report a spent plan as usable without saying why.
 
 Review first: `creditSpendState` and `#creditPolicyAllows` in `packages/ai/src/auth/select.ts`, then `#approveCreditSpendForPrompt` in `agent-session.ts`.
 
+This carries forward #16290's rule to skip a withheld account on every selection pass, with attribution. Related: #20473, #14134, #21223.
+
 ## Testing
 
-Live with an isolated login and a fixture Codex endpoint: no policy sends requests. `never`, noninteractive `ask` and declining in the TUI sent none. Approval allowed the request and retries without a second prompt. A loopback broker with and without the credit field verified `ask` and `never` on a spent plan. 138 tests passed across selection, credit policy, gateway errors and session approval.
+With an isolated login and simulated Codex endpoint, the CLI sent requests by default. `never`, noninteractive `ask` and declining in the terminal sent none. Approval let the request and retries through without a second prompt.
 
-<details><summary>Tests</summary>
+A loopback broker served a spent plan with complete, partial and legacy reports. Noninteractive `ask` and `never` skipped it in all three cases; unrestricted `allow` still selected it. 171 tests passed across five files.
 
-- `bun test packages/ai/test/auth-storage-credit-policy.test.ts`: never, ask (no approver, declined, approved once), floor rows, fail-closed rows (no report, header-only snapshot), headers spending a window after an included verdict, a spent window reset since, included sibling first, plan-ineligible account never asked, explicit pin skipped, no policy unchanged.
-- `bun test packages/coding-agent/test/agent-session-credit-spend.test.ts`: one prompt for concurrent requests, approval kept, decline asks again, `/new` asks again.
-- `bun test packages/ai/test/auth-gateway-classify-error.test.ts`: the denial maps to 429.
+<details><summary>Reproduce the focused tests from the repo root</summary>
+
+```sh
+bun test \
+  packages/ai/test/{auth-storage-credit-policy,auth-storage-codex-selection,auth-gateway-classify-error,openai-codex-usage}.test.ts \
+  packages/coding-agent/test/agent-session-credit-spend.test.ts
+```
 
 </details>
 
-Not run: `bun check`. Package typechecks of `ai` and `coding-agent` report only an existing error in `session-move-notice.ts`, which this PR does not touch.
+Full `bun check` not run. Package typechecks reported only the existing `session-move-notice.ts` error on `main`.
 
 ---
 
