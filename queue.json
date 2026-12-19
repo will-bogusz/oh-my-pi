@@ -117276,7 +117276,42 @@
     }
    ],
    "opened": "2026-12-19T04:01:06Z",
-   "readied": "2026-12-19T04:01:46Z"
+   "readied": "2026-12-19T04:01:46Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-19T04:14:47Z",
+     "reason": "roboomp requested removing the mode-specific sandbox predicate, widening to all input sandbox paths and replacing metadata assertions with actual ledger checks. 135 handoff/edit tests and 16 simulations passed.",
+     "old": "456a6df065248ab501666b1c398c77a0e6c46c9d",
+     "new": "9feb629ee2089d3375fcd9ba23896db4bf0df6f4",
+     "dropped": {
+      "packages/coding-agent/src/edit/index.ts": [
+       "\tmode: EditMode | \"magic\",",
+       "\tsandboxRoots: readonly string[],",
+       "\t// Input-based calls lack a path in their arguments. A tag can recover a sandbox file by its disk path.",
+       "\t\tmode !== \"replace\" &&",
+       "\t\tmode !== \"patch\" &&",
+       "\t\t!extractUriScheme(unwrapHashlineHeaderPath(file.displayPath.trim()).replace(/^@/, \"\")) &&",
+       "\t\t!(",
+       "\t\t\tmode === \"hashline\" &&",
+       "\t\t\tpath.isAbsolute(file.displayPath) &&",
+       "\t\t\tsandboxRoots.some(root => pathIsWithin(root, file.path))",
+       "\t\t)",
+       "\t\ttoPerFileResult(file, mode, sandboxRoots, checkoutNotices.get(mutationKey(file.path, file.moveTo))),",
+       "\t\tconst details = aggregateDetails(",
+       "\t\t\toutcome.files,",
+       "\t\t\tthis.#magic ? \"magic\" : this.mode,",
+       "\t\t\tcurrent.sandboxRoots,",
+       "\t\t\tcheckoutNotices,"
+      ],
+      "packages/coding-agent/test/edit-internal-url-targets.test.ts": [
+       "\t\texpect(result.details?.meta?.source).toBeUndefined();",
+       "\tit(\"keeps an @local:/ edit out of the file ledger\", async () => {",
+       "\t\tconst result = await new EditTool(createSession(), \"sloppy\").execute(\"alias\", {",
+       "\t\t\tinput: \"@@:open @local:/notes.md\\n@@:find\\nold\\n@@:rep\\nnew\","
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "spotlight-diff-identity",
