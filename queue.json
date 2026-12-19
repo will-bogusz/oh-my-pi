@@ -124262,5 +124262,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "cursor-pass-relay",
+  "token": "10ad265f5ecf48c2a8b9b5ef743c442e",
+  "host": "MacBook-Pro",
+  "at": "2026-12-19T05:01:41Z"
  }
 }
