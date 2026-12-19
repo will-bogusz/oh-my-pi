@@ -116438,7 +116438,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/searchable-snap",
    "host": "MacBook-Pro",
    "added": "2026-12-19T02:29:50Z",
-   "updated": "2026-12-19T02:39:28Z",
+   "updated": "2026-12-19T02:40:24Z",
    "note": "",
    "built": [
     {
@@ -116523,7 +116523,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-19T02:39:28Z"
+   "opened": "2026-12-19T02:39:28Z",
+   "readied": "2026-12-19T02:40:23Z"
   }
  ],
  "watch": {
