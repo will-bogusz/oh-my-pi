@@ -115860,7 +115860,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-credit-visibility",
    "host": "MacBook-Pro",
    "added": "2026-12-18T23:50:17Z",
-   "updated": "2026-12-19T00:02:06Z",
+   "updated": "2026-12-19T00:08:33Z",
    "note": "",
    "built": [
     {
@@ -115924,6 +115924,15 @@
      "tip": "3b0d3fff00384449fa48d0da293f8dab9ee2b8da",
      "with_tip": "0c51bb33d3be65a715cceeef799d824aafdb67f6",
      "at": "2026-12-19T00:02:05Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#23393",
+     "code": "9879f73bdeedc01eccccddaeac39157ce7765557",
+     "with_code": "37392f716d6007035ebd4e13bbb084496f576745",
+     "tip": "3b0d3fff00384449fa48d0da293f8dab9ee2b8da",
+     "with_tip": "2e21f7ae13550220bf003f87d0061b88aed66cd0",
+     "at": "2026-12-19T00:08:29Z",
      "host": "MacBook-Pro"
     }
    ]
