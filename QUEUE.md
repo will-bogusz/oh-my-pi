@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 02:30Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19 02:35Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-19 02:26Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 21, stacked 13, held 22, parked 1, open PRs 18; merged 485, closed 54
+**Counts:** openable now 2, conflict-held 21, stacked 13, held 21, parked 1, open PRs 18, queued since the last plan 1; merged 485, closed 54
 
 ## Openable now (2)
 
@@ -57,7 +57,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | cursor-x11-placement | fix(natives): keep the X11 agent cursor behind windows covering its target | computer | P1 | 3d | cursor-window-placement ([#23298](https://github.com/can1357/oh-my-pi/pull/23298)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-x11-placement) |
 | codex-overage-policy | feat(ai,coding-agent): let account policies withhold purchased Codex credits | broker |  | 2h | codex-credit-visibility ([#23397](https://github.com/can1357/oh-my-pi/pull/23397)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-overage-policy) |
 
-## Held (22)
+## Held (21)
 
 | id | title | area | priority | age | hold | branch |
 |---|---|---|---|---|---|---|
@@ -82,7 +82,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | computer-guide-first-reply | feat(coding-agent): send the computer guide with the first computer call | computer | P2 | 13d | Main, 2026-12-05: not opened. (1) The September case (a wasted first step reading the doc) is gone, since main inlines the guide; what is left is a token trade. (2) Arm B: without a new model-facing line the first call fails 9/10 on Haiku, so the description carries load, and the fix rests on one sentence sampled on one model at n=10. (3) Cost goes the wrong way for sessions that use the tool (~1.5x on a short desktop task: a cache write per conversation vs a shared cached prefix); the saving for sessions that never call computer is cache-read tokens. (4) A default change with a Breaking line and a P2 forecast is the shape that waits. Reopen only if a maintainer moves the computer guide to the first-call channel or asks for it, then with Sol and Gemini samples and the post-review fixes re-reviewed. A/B: ~/tmp/oh-my-pi/queuesixtyfive/GuideFirstUse/ab/RESULTS.md | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-guide-first-reply) |
 | browser-dialog-notes | feat(coding-agent): print the browser dialogs omp answers on its own | browser | P2 | 6d | Main, 2026-12-12: separate review of the new output and extra WebKit event read before opening; act and expect still drop notices. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-dialog-notes) |
 | usage-plan-weights | fix(coding-agent,catalog): count pooled usage by each account's plan size | catalog | P2 | 2h | Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/usage-plan-weights) |
-| searchable-snap | feat(coding-agent): recover shortened tool output after SnapCompact | coding-agent | P2 | 0h | Main, 2026-12-18: Awaiting contributor review and verification before submission. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/searchable-snap) |
 
 ## Parked (1)
 
@@ -112,3 +111,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | [#23394](https://github.com/can1357/oh-my-pi/pull/23394) | snapcompact-async-results | fix(coding-agent): preserve background job results in SnapCompact archives | coding-agent | P1 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-async-results) |
 | [#23393](https://github.com/can1357/oh-my-pi/pull/23393) | stencil-image-budget | fix(catalog): use measured image budgets for omp pass models | catalog | P1 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/stencil-image-budget) |
 | [#23395](https://github.com/can1357/oh-my-pi/pull/23395) | preferred-model-providers | feat(coding-agent): return to the preferred model when its quota recovers | other | P2 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/preferred-model-providers) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| searchable-snap | feat(coding-agent): recover shortened tool output after SnapCompact | coding-agent | P2 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/searchable-snap) |
