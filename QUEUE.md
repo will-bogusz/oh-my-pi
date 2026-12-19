@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-19 15:38Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 21, stacked 16, held 22, parked 1, open PRs 28, queued since the last plan 1; merged 485, closed 55
+**Counts:** openable now 2, conflict-held 21, stacked 15, held 22, parked 1, open PRs 28, queued since the last plan 1; merged 485, closed 56
 
 ## Openable now (2)
 
@@ -39,7 +39,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | secure-field-readback-mask | fix(natives): accept a macOS secure text field's own mask when setValue reads it back | computer |  | 15d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/secure-field-readback-mask) |
 | browser-doc-return-shapes | docs(coding-agent): say what browser screenshots and request(id) return | browser |  | 15d | [#21661](https://github.com/can1357/oh-my-pi/pull/21661), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-doc-return-shapes) |
 
-## Stacked (16)
+## Stacked (15)
 
 | id | title | area | priority | age | needs | branch |
 |---|---|---|---|---|---|---|
@@ -58,7 +58,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-19
 | cursor-pass-colors | feat(coding-agent,browser-relay,natives): show the acting agent’s colors on desktop and in Chrome | computer | P0 | 11h | cursor-pass-native ([#23435](https://github.com/can1357/oh-my-pi/pull/23435)), cursor-pass-relay ([#23436](https://github.com/can1357/oh-my-pi/pull/23436)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-colors) |
 | cursor-pass-drag-native | feat(natives): trace the last stretch of an agent drag on the desktop | computer | P0 | 10h | cursor-pass-colors | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-drag-native) |
 | cursor-pass-drag-relay | feat(browser-relay): trace the last stretch of an agent drag in Chrome | browser | P0 | 10h | cursor-pass-colors | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-drag-relay) |
-| cursor-pass-signal | feat(browser-relay): replace cursor labels with keycaps and scroll arrows | browser | P0 | 0h | cursor-pass-drag-relay | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-pass-signal) |
 
 ## Held (22)
 
