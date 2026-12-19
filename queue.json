@@ -116210,7 +116210,7 @@
    "needs": [
     "codex-credit-visibility"
    ],
-   "base": "c9a2e7b6a3b133b7c843b388c70df6113212110f",
+   "base": "343c9bde161a1d726e25760d818e4ed19275a8dd",
    "body": "bodies/codex-overage-policy.md",
    "state": "queued",
    "pr": null,
@@ -116218,8 +116218,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-overage-policy",
    "host": "MacBook-Pro",
    "added": "2026-12-18T23:55:47Z",
-   "updated": "2026-12-19T00:03:47Z",
-   "note": ""
+   "updated": "2026-12-19T00:30:12Z",
+   "note": "Needs the Codex funding verdict from #23397. Tested this stack against modern, partial-verdict and legacy broker reports."
   },
   {
    "id": "preferred-model-providers",
