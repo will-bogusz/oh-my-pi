@@ -123780,5 +123780,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "compaction-edit-ledger",
+  "token": "52ef4fc6af374bc89246320dc8d8c1e1",
+  "host": "MacBook-Pro",
+  "at": "2026-12-19T03:59:43Z"
  }
 }
