@@ -116896,7 +116896,7 @@
    "area": "other",
    "priority": "P1",
    "needs": [],
-   "base": "f9e5567dbd19cade4efd0bf4c0706cebb5b698b7",
+   "base": "1da3f1ceaa8e274a0d70a59ef9d33373c72f010e",
    "body": "bodies/ast-url-failed-read.md",
    "state": "open",
    "pr": 23428,
@@ -116904,7 +116904,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/ast-url-failed-read",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:48:22Z",
-   "updated": "2026-12-19T03:59:31Z",
+   "updated": "2026-12-19T04:07:29Z",
    "note": "",
    "built": [
     {
@@ -117026,7 +117026,8 @@
     }
    ],
    "opened": "2026-12-19T03:59:04Z",
-   "readied": "2026-12-19T03:59:31Z"
+   "readied": "2026-12-19T03:59:31Z",
+   "advanced": "2026-12-19T04:07:29Z"
   },
   {
    "id": "compaction-edit-ledger",
