@@ -116586,6 +116586,24 @@
     }
    ],
    "advanced": "2026-12-19T02:57:03Z"
+  },
+  {
+   "id": "spotlight-search-passages",
+   "branch": "will/spotlight-search-passages",
+   "title": "feat(web-search): show Spotlight-ranked passages of long search snippets",
+   "area": "other",
+   "priority": "P2",
+   "needs": [],
+   "base": "66b4ffa8b014c51b1b7c0e4ae6874bef80244b8b",
+   "body": "bodies/spotlight-search-passages.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/spotlight-search-passages",
+   "host": "MacBook-Pro",
+   "added": "2026-12-19T03:34:06Z",
+   "updated": "2026-12-19T03:34:06Z",
+   "note": ""
   }
  ],
  "watch": {
