@@ -116870,6 +116870,24 @@
    "added": "2026-12-19T03:48:22Z",
    "updated": "2026-12-19T03:48:22Z",
    "note": ""
+  },
+  {
+   "id": "compaction-edit-ledger",
+   "branch": "will/compaction-edit-ledger",
+   "title": "fix(agent,coding-agent): track applied patch files in compaction and handoffs",
+   "area": "other",
+   "priority": "P1",
+   "needs": [],
+   "base": "f9e5567dbd19cade4efd0bf4c0706cebb5b698b7",
+   "body": "bodies/compaction-edit-ledger.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/compaction-edit-ledger",
+   "host": "MacBook-Pro",
+   "added": "2026-12-19T03:48:38Z",
+   "updated": "2026-12-19T03:48:38Z",
+   "note": ""
   }
  ],
  "watch": {
