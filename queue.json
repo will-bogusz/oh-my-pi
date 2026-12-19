@@ -117665,13 +117665,13 @@
    "needs": [],
    "base": "44bb9bd724f0c26b70091c0ba072cb61fa5a81b0",
    "body": "bodies/cursor-pass.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 23503,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-pass",
    "host": "MacBook-Pro",
    "added": "2026-12-19T16:16:44Z",
-   "updated": "2026-12-19T16:39:21Z",
+   "updated": "2026-12-19T16:42:41Z",
    "note": "Will, 2026-12-19: include Mac placement and all six redesigns together, open as a single PR. P0 is submission priority only. Check all 22 media variants after opening.",
    "built": [
     {
@@ -117809,7 +117809,8 @@
      "at": "2026-12-19T16:39:20Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-19T16:42:41Z"
   }
  ],
  "watch": {
