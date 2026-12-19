@@ -116853,8 +116853,19 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/tool-error-content-capture",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:48:05Z",
-   "updated": "2026-12-19T03:48:05Z",
-   "note": ""
+   "updated": "2026-12-19T03:55:00Z",
+   "note": "",
+   "built": [
+    {
+     "with": "compaction-edit-ledger",
+     "code": "ffe6600cdaaf5bc0a2051fd4660d559e2997186a",
+     "with_code": "85bd59d4f45bd3093d7db6facf4ee9d099e991cb",
+     "tip": "4132473910e893ec8030a58127d4a6a87e054cc6",
+     "with_tip": "c0a434b585156c747d8360b6d0d16e16fd2ecd57",
+     "at": "2026-12-19T03:54:55Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   },
   {
    "id": "ast-url-failed-read",
