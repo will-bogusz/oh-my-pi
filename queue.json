@@ -117638,7 +117638,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-19T08:00:57Z",
+  "checked": "2026-12-19T08:31:36Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -117769,42 +117769,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-12T08:25:27Z",
-    "kind": "openable",
-    "id": "atspi-press-disabled",
-    "title": "fix(natives): refuse a Linux press or value write on a control a person could not operate"
-   },
-   {
-    "at": "2026-12-12T08:25:27Z",
-    "kind": "openable",
-    "id": "x11-takeover-focus-return",
-    "title": "fix(natives): report where an X11 takeover left the active window"
-   },
-   {
-    "at": "2026-12-12T08:25:27Z",
-    "kind": "openable",
-    "id": "spawned-profile-prefs",
-    "title": "fix(coding-agent): seed omp's profile preferences for a Chromium started from a path"
-   },
-   {
-    "at": "2026-12-12T08:25:27Z",
-    "kind": "openable",
-    "id": "macos-drag-unchecked-note",
-    "title": "fix(natives): say when a macOS background drag's outcome was not checked"
-   },
-   {
-    "at": "2026-12-12T08:25:27Z",
-    "kind": "openable",
-    "id": "macos-web-sheet-press",
-    "title": "fix(natives): refuse a macOS press on a web page's control behind its window's sheet"
-   },
-   {
-    "at": "2026-12-12T08:25:27Z",
-    "kind": "openable",
-    "id": "win-modal-disabled-owner",
-    "title": "fix(natives): refuse Windows native value writes behind a disabled window"
-   },
    {
     "at": "2026-12-12T08:55:34Z",
     "kind": "unopenable",
@@ -122479,7 +122443,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-19T07:30:21.174965Z",
+  "at": "2026-12-19T08:31:37.423684Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
