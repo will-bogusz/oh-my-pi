@@ -116226,7 +116226,27 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-19T00:05:28Z"
+   "opened": "2026-12-19T00:05:28Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-19T00:18:11Z",
+     "reason": "328f4abcad intentionally replaces the first-skip flag and single reason with per-selector usage skips. The two-depleted-selectors regression failed before and all 319 focused tests passed after.",
+     "old": "af75f6a4915acf300e314f4afc147b39c9b95a08",
+     "new": "5d851de1a4727d1cd1dddaca76279f20b3c43718",
+     "dropped": {
+      "packages/coding-agent/src/sdk.ts": [
+       "\t\t\t/** The first model the usage preflight skipped: its pattern, selector and health. */",
+       "\t\t\tlet usageFallbackReason: { pattern: string; from: string; health: ModelUsageHealth } | undefined;",
+       "\t\t\t\tusageFallbackTriggered = true;",
+       "\t\t\t\tusageFallbackReason ??= {",
+       "\t\t\t\t\tretryFallback && usageFallbackReason?.pattern === retryFallback.originalSelector",
+       "\t\t\t\t\t\t? {",
+       "\t\t\t\t\t\t\t\t...retryFallback,",
+       "\t\t\t\t\t\t\t\tusageHold: { checkAfter: earliestUsageReset(usageFallbackReason.health, Date.now()) },"
+      ]
+     }
+    }
+   ]
   }
  ],
  "watch": {
