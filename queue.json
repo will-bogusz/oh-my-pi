@@ -116800,7 +116800,45 @@
     }
    ],
    "opened": "2026-12-19T03:53:46Z",
-   "readied": "2026-12-19T03:54:20Z"
+   "readied": "2026-12-19T03:54:20Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-19T04:08:03Z",
+     "reason": "Review fix 264f901b758 replaces the independent excerpt limit and unconditional save callback with SNIPPET_CHARS and the caller-scoped saver, removes test global local override. Covered by real SDK and pinned-root guard.",
+     "old": "6f8b559201834b9e3c6468419cda175b362c470d",
+     "new": "06dab7dcb43f20bc0fb15162e2cbd785c2468108",
+     "dropped": {
+      "docs/tools/web_search.md": [
+       "Full excerpts: when any source snippet is longer than the 240-char cap, `WebSearchTool.execute()` saves the full snippets of those sources once per search as a session spill (`packages/coding-agent/src/web/search/excerpts.ts`) and appends a `Full text of the shortened excerpts, readable without fetching the pages:` block with one `[n] local://<id>.log:<from>-<to>:raw` line per shortened source, `n` being the source's number above. A `read` of that path returns the excerpt the provider sent, within the read tool's output budget; no page is fetched. Session secrets are redacted before the save, so a redacted excerpt reads back with the redaction. Nothing is saved, and the text stays as formatted, when no snippet was shortened, on error results, when the save fails or the session is released, and in `omp q`, which has no session. `webSearchCustomTool` returns `executeSearch()`'s result as is, since its context carries no secret-redaction boundary."
+      ],
+      "packages/coding-agent/src/web/search/excerpts.ts": [
+       "import type { SearchResultDetails } from \"./types\";",
+       "/** Saves text as a new session spill and returns its id; undefined without a session store. */",
+       "/** Longest source excerpt the result text shows whole; `formatForLLM` cuts longer ones. */",
+       "const MAX_SOURCE_EXCERPT_CHARS = 240;",
+       " * was shortened, the search failed, or the spill could not be saved: a pointer is only",
+       " * emitted to a file that holds the excerpt. `sanitize` redacts each saved piece before",
+       " * the ranges are counted, so a redaction that changes line breaks still lines up.",
+       "\tsave: SaveSpill,",
+       "\tif (result.details.error) return result;",
+       "\t\tif (!snippet || snippet.length <= MAX_SOURCE_EXCERPT_CHARS) continue;"
+      ],
+      "packages/coding-agent/src/web/search/index.ts": [
+       "import { linkFullExcerpts } from \"./excerpts\";",
+       "\t\t\tasync text => this.#session.sessionManager?.saveArtifact?.(text),"
+      ],
+      "packages/coding-agent/test/web/search/full-excerpts.test.ts": [
+       "import { LocalProtocolHandler } from \"@oh-my-pi/pi-coding-agent/internal-urls\";",
+       "import { ArtifactManager, type ArtifactManagerApi } from \"@oh-my-pi/pi-coding-agent/session/artifacts\";",
+       "\tlet artifacts: ArtifactManagerApi;",
+       "\t\tLocalProtocolHandler.setOverride({ getArtifactsDir: () => tmpDir, getSessionId: () => \"session\" });",
+       "\t\tLocalProtocolHandler.resetOverrideForTests();",
+       "\tit(\"saves nothing and leaves the text alone when every excerpt is shown whole\", async () => {",
+       "\t\tartifacts = { ...artifacts, save: () => Promise.reject(new Error(\"ENOSPC\")) } as ArtifactManagerApi;"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "edit-unicode-suggestion",
