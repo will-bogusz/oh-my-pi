@@ -117638,7 +117638,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-19T08:31:36Z",
+  "checked": "2026-12-19T09:01:54Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -117769,48 +117769,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-12T08:55:34Z",
-    "kind": "unopenable",
-    "id": "atspi-press-disabled",
-    "title": "fix(natives): refuse a Linux press or value write on a control a person could not operate",
-    "why": "opened as #22650"
-   },
-   {
-    "at": "2026-12-12T08:55:34Z",
-    "kind": "unopenable",
-    "id": "x11-takeover-focus-return",
-    "title": "fix(natives): report where an X11 takeover left the active window",
-    "why": "opened as #22651"
-   },
-   {
-    "at": "2026-12-12T08:55:34Z",
-    "kind": "unopenable",
-    "id": "observe-long-states",
-    "title": "fix(coding-agent): print observe() states right after the role",
-    "why": "opened as #22652"
-   },
-   {
-    "at": "2026-12-12T08:55:34Z",
-    "kind": "unopenable",
-    "id": "spawned-profile-prefs",
-    "title": "fix(coding-agent): seed omp's profile preferences for a Chromium started from a path",
-    "why": "opened as #22653"
-   },
-   {
-    "at": "2026-12-12T08:55:34Z",
-    "kind": "unopenable",
-    "id": "macos-drag-unchecked-note",
-    "title": "fix(natives): say when a macOS background drag's outcome was not checked",
-    "why": "opened as #22655"
-   },
-   {
-    "at": "2026-12-12T08:55:34Z",
-    "kind": "unopenable",
-    "id": "macos-web-sheet-press",
-    "title": "fix(natives): refuse a macOS press on a web page's control behind its window's sheet",
-    "why": "opened as #22654"
-   },
    {
     "at": "2026-12-12T09:57:00Z",
     "kind": "unopenable",
