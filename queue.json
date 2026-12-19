@@ -117671,7 +117671,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-pass",
    "host": "MacBook-Pro",
    "added": "2026-12-19T16:16:44Z",
-   "updated": "2026-12-19T16:42:41Z",
+   "updated": "2026-12-19T16:43:32Z",
    "note": "Will, 2026-12-19: include Mac placement and all six redesigns together, open as a single PR. P0 is submission priority only. Check all 22 media variants after opening.",
    "built": [
     {
@@ -117810,7 +117810,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-19T16:42:41Z"
+   "opened": "2026-12-19T16:42:41Z",
+   "readied": "2026-12-19T16:43:31Z"
   }
  ],
  "watch": {
