@@ -115854,13 +115854,13 @@
    "needs": [],
    "base": "228372bd482b4e2fbcb127155fd364c497c9a782",
    "body": "bodies/codex-credit-visibility.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 23397,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-credit-visibility",
    "host": "MacBook-Pro",
    "added": "2026-12-18T23:50:17Z",
-   "updated": "2026-12-19T00:08:33Z",
+   "updated": "2026-12-19T00:10:11Z",
    "note": "",
    "built": [
     {
@@ -115935,7 +115935,8 @@
      "at": "2026-12-19T00:08:29Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-19T00:10:11Z"
   },
   {
    "id": "snapcompact-async-results",
