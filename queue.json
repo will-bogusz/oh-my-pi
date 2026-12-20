@@ -118359,7 +118359,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-20T22:10:07Z",
+  "checked": "2026-12-20T22:40:41Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118436,6 +118436,7 @@
     "title": "feat(coding-agent): return to the preferred model when its quota recovers",
     "files": [
      "packages/coding-agent/src/modes/controllers/selector-controller.ts",
+     "packages/coding-agent/src/session/agent-session.ts",
      "packages/coding-agent/src/ui/overlays/pickers/model-picker.tsx"
     ]
    }
@@ -122281,7 +122282,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-20T22:10:08.702775Z",
+  "at": "2026-12-20T22:40:41.858522Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -122663,7 +122664,7 @@
     "title": "feat(coding-agent): return to the preferred model when its quota recovers",
     "action": "rebase",
     "reasons": [
-     "conflicts with main in packages/coding-agent/src/modes/controllers/selector-controller.ts, packages/coding-agent/src/ui/overlays/pickers/model-picker.tsx"
+     "conflicts with main in packages/coding-agent/src/modes/controllers/selector-controller.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/ui/overlays/pickers/model-picker.tsx"
     ],
     "note": "",
     "over": [],
