@@ -117844,7 +117844,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-19T23:46:35Z",
+  "checked": "2026-12-20T00:17:06Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -117973,76 +117973,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-13T00:12:48Z",
-    "kind": "released",
-    "number": 22660,
-    "title": "fix(natives): refuse Windows native value writes behind a disabled window",
-    "tag": "v19.6.0"
-   },
-   {
-    "at": "2026-12-13T00:12:48Z",
-    "kind": "released",
-    "number": 22654,
-    "title": "fix(natives): refuse a macOS press on a web page's control behind its window's sheet",
-    "tag": "v19.6.0"
-   },
-   {
-    "at": "2026-12-13T00:12:48Z",
-    "kind": "released",
-    "number": 22658,
-    "title": "fix(natives): confirm a macOS text write into a field named by its own text",
-    "tag": "v19.6.0"
-   },
-   {
-    "at": "2026-12-13T00:12:48Z",
-    "kind": "released",
-    "number": 22655,
-    "title": "fix(natives): say when a macOS background drag's outcome was not checked",
-    "tag": "v19.6.0"
-   },
-   {
-    "at": "2026-12-13T00:12:48Z",
-    "kind": "released",
-    "number": 22653,
-    "title": "fix(coding-agent): seed omp's profile preferences for a Chromium started from a path",
-    "tag": "v19.6.0"
-   },
-   {
-    "at": "2026-12-13T00:12:48Z",
-    "kind": "released",
-    "number": 22652,
-    "title": "fix(coding-agent): print observe() states right after the role",
-    "tag": "v19.6.0"
-   },
-   {
-    "at": "2026-12-13T00:12:48Z",
-    "kind": "released",
-    "number": 22651,
-    "title": "fix(natives): report where an X11 takeover left the active window",
-    "tag": "v19.6.0"
-   },
-   {
-    "at": "2026-12-13T00:12:48Z",
-    "kind": "released",
-    "number": 22650,
-    "title": "fix(natives): refuse a Linux press or value write on a control a person could not operate",
-    "tag": "v19.6.0"
-   },
-   {
-    "at": "2026-12-13T00:12:48Z",
-    "kind": "released",
-    "number": 22642,
-    "title": "fix(catalog): keep more snapcompact history on Codex Astra and Sol",
-    "tag": "v19.6.0"
-   },
-   {
-    "at": "2026-12-13T00:12:48Z",
-    "kind": "released",
-    "number": 22549,
-    "title": "fix(catalog): use 1568px snapcompact frames for Gemini 4 Hydrogen",
-    "tag": "v19.6.0"
-   },
    {
     "at": "2026-12-15T04:33:40Z",
     "kind": "conflict",
@@ -122410,7 +122340,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-19T23:16:21.430066Z",
+  "at": "2026-12-20T00:17:07.531325Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
