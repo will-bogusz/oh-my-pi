@@ -118249,6 +118249,111 @@
        "\t\t\t\tif (grain(px, py) < density * (1 - Math.abs(v) / 3.3)) ctx.fillRect(px + ox, py + oy, 1, 1);"
       ]
      }
+    },
+    {
+     "at": "2026-12-20T06:15:36Z",
+     "reason": "Replace timeout-based holds and color-based handoffs with contact state and explicit caller slots; both relays, worker crash, long hold, same-color handoff and all native checks passed.",
+     "old": "99f0fb5f85ea7658ef65cb9748ef7de89dae8ed8",
+     "new": "6c384aadbde85a25c55fa971e4fe35a45c52c086",
+     "dropped": {
+      "packages/browser-relay/extension/overlay/pointer.ts": [
+       "interface Gesture {",
+       "\tpressedAt: Point | null;",
+       "const NO_GESTURE: Gesture = { pressedAt: null, dragging: false };",
+       "function nextGesture(gesture: Gesture, input: OverlayInput): Gesture {",
+       "\t\t\treturn { pressedAt: { x: input.x, y: input.y }, dragging: false };",
+       "\t\t\treturn NO_GESTURE;",
+       "\t\tcase \"move\": {",
+       "\t\t\t// The button mask recovers a press or release that went undrawn.",
+       "\t\t\tif (input.buttons === 0) return NO_GESTURE;",
+       "\t\t\tconst { pressedAt, dragging } = gesture;",
+       "\t\t\tif (!pressedAt) {",
+       "\t\t\t\tif (input.buttons === undefined) return gesture;",
+       "\t\t\t\treturn { pressedAt: { x: input.x, y: input.y }, dragging: true };",
+       "\t\t\tif (dragging || Math.hypot(input.x - pressedAt.x, input.y - pressedAt.y) <= DRAG_SLOP) return gesture;",
+       "\t\t\treturn { pressedAt, dragging: true };",
+       "\t\tcase \"wheel\":",
+       "\t\tcase \"key\":",
+       "\t\t\treturn gesture;",
+       "\t\tconst gesture = nextGesture(this.#gesture, input);",
+       "\t\tconst target = input.kind === \"key\" ? this.#lastAim : { x: input.x, y: input.y };",
+       "\t\t// Never carry a dropped trail into a glide, bridge two presses, or recolor another agent's path.",
+       "\t\tconst dropping = input.kind === \"release\" && this.#gesture.dragging;",
+       "\t\tif (this.#drag && (changed || (!gesture.dragging && !dropping && input.kind !== \"key\"))) this.#stopDrag();",
+       "\t\tif (gesture.dragging && gesture.pressedAt && target && !this.#drag) {",
+       "\t\t\t// A handoff can be a key or wheel event. Keep the rim, but start a fresh path here.",
+       "\t\t\tconst from = changed || this.#gesture.dragging ? target : gesture.pressedAt;",
+       "\t\t\tthis.#drag = new Drag(this.#lean, from, this.#lastInputAt, input.appearance?.fill);",
+       "\t\tif (this.#drag && input.kind !== \"key\") this.#drag.move(input, this.#lastInputAt);",
+       "\t\tif (gesture.pressedAt && !this.#gesture.pressedAt) {",
+       "\t\t} else if (!gesture.pressedAt && this.#gesture.pressedAt) {",
+       "\t\t\tconst held = this.#lastPress ? this.#lastInputAt - this.#lastPress.at : MIN_PRESS_MS;",
+       "\t\t\tif (held < MIN_PRESS_MS && !skipMotion()) {",
+       "\t\t\t\tthis.#releaseTimer = window.setTimeout(() => this.#release(), MIN_PRESS_MS - held);",
+       "\t\t\t} else this.#release();",
+       "\t\tthis.#gesture = gesture;"
+      ],
+      "packages/coding-agent/src/tools/browser/relay/bridge.ts": [
+       "\tcursor: OverlayAppearance | undefined;",
+       "\t\tconst appearance = conn.cursor;",
+       "\t\t\t\t\t\t\tinput: appearance ? { ...input, appearance } : input,",
+       "\t\t\tcase \"OMP.setCursorAppearance\":",
+       "\t\t\t\tconn.cursor = overlayAppearanceOf(msg.params?.appearance);"
+      ],
+      "packages/coding-agent/src/tools/browser/relay/protocol.ts": [
+       " * `appearance` is the one the sending client last set (`OMP.setCursorAppearance`) before it sent the input.",
+       "export type OverlayInput = { appearance?: OverlayAppearance } & ("
+      ],
+      "packages/coding-agent/src/tools/browser/tab-protocol.ts": [
+       "\tcursor?: CursorAppearance;"
+      ],
+      "packages/coding-agent/src/tools/browser/tab-supervisor.ts": [
+       "import { cursorAppearance } from \"../cursor-appearance\";",
+       "\t\t// The caller's, not the tab owner's: an agent may drive a tab another opened. Only the omp relay draws it, and",
+       "\t\t// resolving an agent's appearance assigns its color slot.",
+       "\t\tcursor:",
+       "\t\t\ttabs.get(name)?.kindTag === \"relay\"",
+       "\t\t\t\t? cursorAppearance(",
+       "\t\t\t\t\t\topts.session.getAgentId?.() ?? undefined,",
+       "\t\t\t\t\t\tcfgAgentCursorStyle.get(opts.session.settings) === \"umbra\","
+      ],
+      "packages/coding-agent/src/tools/browser/tab-worker.ts": [
+       "import type { CursorAppearance } from \"../cursor-appearance\";",
+       "\t\t\t\tparamsType: [{ appearance: CursorAppearance }];",
+       "\t/** The cursor appearance last sent to the omp relay for this worker's connection, as JSON. */",
+       "\t\t\t.send(\"OMP.setCursorAppearance\", { appearance: session.cursor })"
+      ],
+      "packages/coding-agent/src/tools/computer.ts": [
+       "import { cursorAppearance } from \"./cursor-appearance\";",
+       "\t\t\t\t? cursorAppearance(agentId, cfgAgentCursorStyle.get(session.settings) === \"umbra\")"
+      ],
+      "packages/coding-agent/src/tools/cursor-appearance.ts": [
+       "export function cursorAppearance(agentId: string | undefined, dark: boolean): CursorAppearance {",
+       "\tif (!agentId || agentId === MAIN_AGENT_ID) return { dark };",
+       "\treturn { dark, fill: cursors[agentSlot(agentId) % cursors.length]! };"
+      ],
+      "packages/coding-agent/test/tools/browser-relay-bridge.test.ts": [
+       "\t\tconst setAppearance = (connId: number, appearance: unknown) =>",
+       "\t\t\trequest(bridge, connId, { method: \"OMP.setCursorAppearance\", params: { appearance } });",
+       "\t\tconst setId = await setAppearance(firstId, agent);",
+       "\t\t// The client's next run sets another appearance before Chrome acknowledges the earlier move.",
+       "\t\tawait setAppearance(firstId, { dark: false });",
+       "\t\t\t{ kind: \"move\", x: 1, y: 1, appearance: agent },",
+       "\t\t\t{ kind: \"move\", x: 2, y: 1, appearance: { dark: false } },",
+       "\t\t\t{ kind: \"move\", x: 3, y: 1 },",
+       "\t\t\t{ kind: \"move\", x: 4, y: 1 },"
+      ],
+      "packages/coding-agent/test/tools/cursor-appearance.test.ts": [
+       "import { cursorAppearance } from \"../../src/tools/cursor-appearance\";",
+       "import { agentSlot } from \"../../src/ui/tools/agent-identity\";",
+       "\tconst slots = ids.slice(0, 6);",
+       "\tfor (const id of slots) agentSlot(id);",
+       "\tslots.sort((a, b) => (agentSlot(a) % 6) - (agentSlot(b) % 6));",
+       "\t\tconst fills = slots.map(id => cursorAppearance(id, false).fill);",
+       "\t\texpect(cursorAppearance(ids[6], true).fill).toEqual(cursorAppearance(ids[0], false).fill);",
+       "\t\texpect(cursorAppearance(MAIN_AGENT_ID, true).fill).toBeUndefined();"
+      ]
+     }
     }
    ]
   }
