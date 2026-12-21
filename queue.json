@@ -97180,14 +97180,14 @@
    ],
    "base": "aa45527cd756fed806d932dc94112d8343155d3c",
    "body": "bodies/factory-droid-1100-pin.md",
-   "state": "queued",
+   "state": "closed",
    "pr": null,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/factory-droid-1100-pin",
    "host": "MacBook-Pro",
    "added": "2026-11-13T17:35:36Z",
-   "updated": "2026-12-11T13:45:23Z",
-   "note": "",
+   "updated": "2026-12-21T01:02:51Z",
+   "note": "Retired 2026-12-20: upstream removed the Factory Droid provider in PR 23382.",
    "built": [
     {
      "with": "#19590",
