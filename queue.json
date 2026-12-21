@@ -111078,6 +111078,25 @@
        "\t\t\tawait fs.rm(dir, { recursive: true, force: true });"
       ]
      }
+    },
+    {
+     "at": "2026-12-21T01:14:55Z",
+     "reason": "Kept upstream compact browser syntax while naming the URL pattern; fixed the deferred document-root match by removing the wildcard-only check. The html case failed on the old code and all 18 tests passed after.",
+     "old": "d1eca120b92cc969ebb8d9c91ddae7f21baa8470",
+     "new": "221ba677308c8781b59748fa0a04ea929c9d2e2b",
+     "dropped": {
+      "packages/coding-agent/src/prompts/tools/browser.md": [
+       "frames: frames() \u2192 frame tree; frame(selector | name | URL pattern string) \u2192 handle with click fill type press text html value attr count isVisible ariaSnapshot evaluate waitFor waitForSelector screenshot"
+      ],
+      "packages/coding-agent/src/tools/browser/frames.ts": [
+       "\t\t\t// A selector that finds an element holding no frame leaves the string to the lookups below, and so does one",
+       "\t\t\t// finding the root element (whose frame is the main frame) when it holds a `*`, which is CSS as well as a glob.",
+       "\t\t\tif (frame && !(selectorOrNameOrUrl.includes(\"*\") && frame === page.mainFrame())) return frame;"
+      ],
+      "packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts": [
+       "\t\tconst cross = `http://localhost:${server.port}/card?token=s3cret`;"
+      ]
+     }
     }
    ]
   },
