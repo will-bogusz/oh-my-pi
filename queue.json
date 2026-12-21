@@ -103556,6 +103556,24 @@
        "\t\texpect(shared?.scopedInsideReserve).toBeUndefined();"
       ]
      }
+    },
+    {
+     "at": "2026-12-21T01:15:25Z",
+     "reason": "Merge the reclaim exception with upstream Extra Usage docs, retain the limits binding used by health and reuse isCurrentUsageLimit for reset filtering. All 209 focused tests passed.",
+     "old": "3dcc025bf46e00dbd39b020d44cc54a48d0982fd",
+     "new": "724f1412527570019572c976f5fc0ac05f2a6ba3",
+     "dropped": {
+      "docs/auth-broker-gateway.md": [
+       "- A warm automatic pin moves back to a recovered account only through `reclaimAbovePct`: when the sibling the ranking would pick next has a higher `priority` than the pinned account, has at least its `reclaimAbovePct` left, and is outside its reserve for every limit that applies. This is checked on every request, against the quota the provider counts for the requested model (for Anthropic, the shared windows plus that model family's own), from a usage report refreshed about every five minutes; while a usage fetch fails, the last good report stands in. Without `reclaimAbovePct`, new sessions use the recovered account and running ones stay where they are until one of the cases above applies."
+      ],
+      "packages/ai/src/auth/health.ts": [
+       "\t\t\t\tconst currentLimits = currentReserveUsageLimits(strategy, report, rankingContext, nowMs);",
+       "\t\t\t\t\tstate: isAnyUsageLimitWithinReserve(currentLimits, limit =>"
+      ],
+      "packages/ai/src/auth/usage-report.ts": [
+       "\treturn reserveUsageLimits(strategy, report, rankingContext).filter(limit => {"
+      ]
+     }
     }
    ],
    "built": [
