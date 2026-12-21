@@ -118507,7 +118507,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-21T01:12:45Z",
+  "checked": "2026-12-21T01:42:56Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118520,75 +118520,7 @@
     "title": "feat(coding-agent): record the parent task index in child sessions"
    }
   },
-  "conflicts": {
-   "#19513": {
-    "since": "2026-12-17T22:27:37Z",
-    "title": "fix(ai,agent): say how far a request body uploaded when any provider's connection drops",
-    "files": [
-     "packages/ai/src/utils/transport-fetch.ts"
-    ]
-   },
-   "#19700": {
-    "since": "2026-12-02T13:40:44Z",
-    "title": "feat(ai): reserve per usage limit in account policies",
-    "files": [
-     "docs/auth-broker-gateway.md",
-     "packages/ai/src/auth/health.ts",
-     "packages/ai/src/auth/usage-report.ts"
-    ]
-   },
-   "#19623": {
-    "since": "2026-12-02T13:40:44Z",
-    "title": "feat(ai,coding-agent): record why a session's OAuth account switched",
-    "files": [
-     "packages/ai/test/auth-storage-account-reclaim.test.ts",
-     "packages/coding-agent/src/modes/controllers/event-controller.ts",
-     "packages/coding-agent/src/modes/rpc/wire/rpc-wire.generated.ts",
-     "packages/coding-agent/src/session/reset-expiry.ts",
-     "sdk/python/omp-rpc/src/omp_rpc/_wire.py",
-     "sdk/rust/omp-rpc/src/wire.rs"
-    ]
-   },
-   "#21223": {
-    "since": "2026-12-03T01:56:44Z",
-    "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
-    "files": [
-     "docs/auth-broker-gateway.md",
-     "packages/ai/src/auth/select.ts",
-     "packages/ai/src/auth/usage-report.ts"
-    ]
-   },
-   "#21661": {
-    "since": "2026-12-09T07:57:50Z",
-    "title": "fix(coding-agent): find a browser frame by part of its URL",
-    "files": [
-     "packages/coding-agent/src/prompts/tools/browser.md"
-    ]
-   },
-   "#21921": {
-    "since": "2026-12-09T11:02:03Z",
-    "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes",
-    "files": [
-     "packages/coding-agent/src/registry/persisted-scan.ts"
-    ]
-   },
-   "#23211": {
-    "since": "2026-12-19T03:26:29Z",
-    "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
-    "files": [
-     "packages/coding-agent/src/session/agent-session.ts"
-    ]
-   },
-   "#23395": {
-    "since": "2026-12-20T20:07:45Z",
-    "title": "feat(coding-agent): return to the preferred model when its quota recovers",
-    "files": [
-     "packages/coding-agent/src/modes/controllers/selector-controller.ts",
-     "packages/coding-agent/src/session/agent-session.ts",
-     "packages/coding-agent/src/ui/overlays/pickers/model-picker.tsx"
-    ]
-   }
-  },
+  "conflicts": {},
   "merged_through": "2026-12-16T23:23:41Z",
   "unreleased": {},
   "ready": [
@@ -121192,8 +121124,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-21T01:17:55.924332Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-21T01:42:56.687335Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -122646,7 +122578,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
