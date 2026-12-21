@@ -118355,6 +118355,12 @@
       ]
      }
     }
+   ],
+   "push_anyway_overrides": [
+    {
+     "at": "2026-12-21T00:55:26Z",
+     "reason": "Will, 2026-12-20: explicitly requested the cursor branch updated again to be ready to merge; clear the GitHub changelog conflict against upstream 4428cb0c56."
+    }
    ]
   }
  ],
