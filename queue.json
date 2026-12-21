@@ -109045,6 +109045,19 @@
        "\t\t\t}),"
       ]
      }
+    },
+    {
+     "at": "2026-12-21T01:14:29Z",
+     "reason": "Upstream now reserves half the image budget for live turns; update the obsolete 80-frame assertion and comment to 40 frames. Confirmed in three paired offline compactions and 75 passing tests.",
+     "old": "ce2f3b836c8a57547df7e128364affe77283008b",
+     "new": "e62b0039fb49acfc77251d99d762ba2869ab4c53",
+     "dropped": {
+      "packages/coding-agent/test/agent-session-snapcompact-budget.test.ts": [
+       "\tit(\"allows 80 Gemini frames on Devin's own host when they fit the byte budget\", async () => {",
+       "\t\t// At 2048px the byte budget binds before the image count.",
+       "\t\texpect(await compactMaxFrames()).toBe(80);"
+      ]
+     }
     }
    ]
   },
