@@ -118366,7 +118366,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-21T00:42:21Z",
+  "checked": "2026-12-21T01:12:45Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118463,7 +118463,6 @@
    21881,
    21921,
    23211,
-   23393,
    23394,
    23395,
    23397,
@@ -121052,8 +121051,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-21T00:54:49.289699Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-21T01:12:46.518442Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -121186,23 +121185,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-16T22:07:44Z"
-   },
-   {
-    "id": "stencil-image-budget",
-    "label": "#23393",
-    "number": 23393,
-    "state": "open",
-    "area": "catalog",
-    "priority": "P1",
-    "title": "fix(catalog): use measured image budgets for omp pass models",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-18T23:57:42Z"
    },
    {
     "id": "snapcompact-async-results",
@@ -122180,30 +122162,6 @@
     "created": "2026-11-17T21:17:58Z"
    },
    {
-    "id": "factory-droid-web-search",
-    "label": "factory-droid-web-search",
-    "number": null,
-    "state": "queued",
-    "area": "web",
-    "priority": "P2",
-    "title": "feat(coding-agent): search the web through a Factory Droid login (web/factory)",
-    "action": "wait",
-    "reasons": [
-     "conflicts with #23424 in docs/tools/web_search.md, packages/coding-agent/src/web/search/index.ts, packages/coding-agent/src/web/search/types.ts",
-     "conflicts with #23426 in docs/tools/web_search.md, packages/coding-agent/src/web/search/index.ts, packages/coding-agent/src/web/search/types.ts",
-     "conflicts with main in docs/tools/web_search.md, packages/catalog/src/discovery/factory-droid.ts, packages/catalog/src/wire/factory-droid.ts, packages/coding-agent/src/web/scrapers/types.ts, packages/coding-agent/src/web/search/index.ts, packages/coding-agent/src/web/search/providers/utils.ts, packages/coding-agent/test/web/search/default-chain.test.ts"
-    ],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [
-     "#23424",
-     "#23426"
-    ],
-    "needs": [],
-    "created": "2026-10-18T20:37:53Z"
-   },
-   {
     "id": "fallback-revert-when-healthy",
     "label": "fallback-revert-when-healthy",
     "number": null,
@@ -122557,7 +122515,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
@@ -122599,12 +122557,15 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-12-04: built and reviewed, not opened. Harness A/B on stock Haiku (16 paired runs, omp's WebKit): pass 16/16 both arms, cells +0.31 [-0.94, 1.63], tool errors +0.44 [-0.31, 1.25]: neutral; a refusal comes up in about a third of runs and saves a cell at best. Side finding: naming a cover as a cookie banner made Haiku decline to click it (3/4 vs 1/4). Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/webkit-action-refusal-reasons/ab/runs/",
+     "conflicts with #21724 in packages/coding-agent/test/tools/browser-interactions.test.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tern/page-kit.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-interactions.test.ts, packages/coding-agent/test/tools/browser-tern-dom.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "#21724"
+    ],
     "needs": [],
     "created": "2026-12-04T00:07:09Z"
    },
@@ -122828,48 +122789,6 @@
     "created": "2026-10-13T21:47:19Z"
    },
    {
-    "id": "factory-droid-1100-models",
-    "label": "factory-droid-1100-models",
-    "number": null,
-    "state": "queued",
-    "area": "factory-droid",
-    "priority": null,
-    "title": "feat(catalog): add the Factory Droid models droid 1.10.0 serves",
-    "action": "wait",
-    "reasons": [
-     "needs factory-droid-1100-pin (queued)",
-     "its need factory-droid-1100-pin conflicts with main in packages/ai/test/fixtures/factory-droid-native-requests.json, packages/catalog/src/wire/factory-droid.ts",
-     "conflicts with main in packages/ai/test/helpers/factory-droid-native.ts, packages/catalog/src/compat/rules/providers/factory-droid.kdl, packages/catalog/src/compat/rules/runtime/behavior.kdl, packages/catalog/test/factory-droid-provider.test.ts"
-    ],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [
-     "factory-droid-1100-pin"
-    ],
-    "created": "2026-11-13T17:37:22Z"
-   },
-   {
-    "id": "factory-droid-1100-pin",
-    "label": "factory-droid-1100-pin",
-    "number": null,
-    "state": "queued",
-    "area": "factory-droid",
-    "priority": null,
-    "title": "feat(catalog): identify Factory Droid requests as droid 1.10.0",
-    "action": "wait",
-    "reasons": [
-     "conflicts with main in packages/ai/test/fixtures/factory-droid-native-requests.json, packages/catalog/src/wire/factory-droid.ts"
-    ],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-11-13T17:35:36Z"
-   },
-   {
     "id": "gemma-tokenizer",
     "label": "gemma-tokenizer",
     "number": null,
@@ -122925,7 +122844,6 @@
     "action": "wait",
     "reasons": [
      "conflicts with #23211 in packages/catalog/src/compat/rules/README.md, packages/catalog/src/types.ts",
-     "conflicts with #23393 in packages/catalog/src/compat/rules/README.md",
      "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts"
     ],
@@ -122934,7 +122852,6 @@
     "paired": [],
     "blocked_by": [
      "#23211",
-     "#23393",
      "#23394"
     ],
     "needs": [],
