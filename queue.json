@@ -103479,7 +103479,7 @@
    "area": "broker",
    "priority": "P2",
    "needs": [],
-   "base": "aa144e7187bab4a84050dd257e2864914e011d56",
+   "base": "4428cb0c569f19507cea63d0390d4e2ba7706771",
    "body": "bodies/reserve-per-model-family.md",
    "state": "open",
    "pr": 19700,
@@ -103487,10 +103487,10 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/reserve-per-model-family",
    "host": "MacBook-Pro",
    "added": "2026-11-17T21:13:06Z",
-   "updated": "2026-12-01T04:18:55Z",
+   "updated": "2026-12-21T01:12:45Z",
    "note": "Will, 2026-11-17: go-ahead to open",
    "kind": "proposal",
-   "advanced": "2026-12-01T04:18:55Z",
+   "advanced": "2026-12-21T01:12:45Z",
    "line_loss_overrides": [
     {
      "at": "2026-11-18T17:55:21Z",
@@ -103686,7 +103686,7 @@
    "area": "auth",
    "priority": "P2",
    "needs": [],
-   "base": "aa144e7187bab4a84050dd257e2864914e011d56",
+   "base": "4428cb0c569f19507cea63d0390d4e2ba7706771",
    "body": "bodies/account-switch-reason.md",
    "state": "open",
    "pr": 19623,
@@ -103694,7 +103694,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/account-switch-reason",
    "host": "MacBook-Pro",
    "added": "2026-11-17T21:19:21Z",
-   "updated": "2026-12-01T04:28:09Z",
+   "updated": "2026-12-21T01:12:45Z",
    "note": "Will, 2026-11-17: go-ahead to open",
    "kind": "proposal",
    "built": [
@@ -103874,7 +103874,7 @@
      "host": "MacBook-Pro"
     }
    ],
-   "advanced": "2026-12-01T04:28:09Z",
+   "advanced": "2026-12-21T01:12:45Z",
    "opened": "2026-11-18T02:27:29Z",
    "readied": "2026-11-18T02:28:21Z",
    "line_loss_overrides": [
@@ -109866,7 +109866,7 @@
    "area": "auth-gateway",
    "priority": "P2",
    "needs": [],
-   "base": "aa144e7187bab4a84050dd257e2864914e011d56",
+   "base": "4428cb0c569f19507cea63d0390d4e2ba7706771",
    "body": "bodies/gateway-client-reserve.md",
    "state": "open",
    "pr": 21223,
@@ -109874,7 +109874,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-client-reserve",
    "host": "MacBook-Pro",
    "added": "2026-12-01T03:07:48Z",
-   "updated": "2026-12-01T03:31:09Z",
+   "updated": "2026-12-21T01:12:45Z",
    "note": "",
    "rebases_after": [
     19700,
@@ -109967,7 +109967,8 @@
     }
    ],
    "opened": "2026-12-01T03:30:32Z",
-   "readied": "2026-12-01T03:31:09Z"
+   "readied": "2026-12-01T03:31:09Z",
+   "advanced": "2026-12-21T01:12:45Z"
   },
   {
    "id": "retry-hint-hours-minutes",
@@ -113396,7 +113397,7 @@
    "area": "other",
    "priority": "P1",
    "needs": [],
-   "base": "8079c28c3803d6c5de5378ca884c9d178680f55c",
+   "base": "4428cb0c569f19507cea63d0390d4e2ba7706771",
    "body": "bodies/subagent-list-reread.md",
    "state": "open",
    "pr": 21921,
@@ -113404,7 +113405,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/subagent-list-reread",
    "host": "MacBook-Pro",
    "added": "2026-12-06T00:01:48Z",
-   "updated": "2026-12-06T01:16:08Z",
+   "updated": "2026-12-21T01:12:45Z",
    "note": "",
    "built": [
     {
@@ -113482,7 +113483,7 @@
    ],
    "opened": "2026-12-06T00:44:28Z",
    "readied": "2026-12-06T00:44:54Z",
-   "advanced": "2026-12-06T01:16:08Z"
+   "advanced": "2026-12-21T01:12:45Z"
   },
   {
    "id": "computer-focused-window",
@@ -115770,7 +115771,7 @@
    "area": "coding-agent",
    "priority": "P1",
    "needs": [],
-   "base": "88de534fc309697ad4d0680dfc03772aa9090451",
+   "base": "4428cb0c569f19507cea63d0390d4e2ba7706771",
    "body": "bodies/codex-cache-evidence.md",
    "state": "open",
    "pr": 23211,
@@ -115778,7 +115779,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-cache-evidence",
    "host": "MacBook-Pro",
    "added": "2026-12-16T22:02:42Z",
-   "updated": "2026-12-16T22:27:19Z",
+   "updated": "2026-12-21T01:12:45Z",
    "note": "",
    "built": [
     {
@@ -115844,7 +115845,7 @@
    },
    "opened": "2026-12-16T22:07:46Z",
    "readied": "2026-12-16T22:09:22Z",
-   "advanced": "2026-12-16T22:27:19Z"
+   "advanced": "2026-12-21T01:12:45Z"
   },
   {
    "id": "codex-credit-visibility",
@@ -116240,7 +116241,7 @@
    "area": "other",
    "priority": "P2",
    "needs": [],
-   "base": "f65d3e87e8c909e209a5a6643838ef4a9d412ced",
+   "base": "4428cb0c569f19507cea63d0390d4e2ba7706771",
    "body": "bodies/preferred-model-providers.md",
    "state": "open",
    "pr": 23395,
@@ -116248,7 +116249,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/preferred-model-providers",
    "host": "MacBook-Pro",
    "added": "2026-12-18T23:57:47Z",
-   "updated": "2026-12-19T00:55:11Z",
+   "updated": "2026-12-21T01:12:45Z",
    "note": "",
    "built": [
     {
@@ -116422,7 +116423,7 @@
      }
     }
    ],
-   "advanced": "2026-12-19T00:55:11Z"
+   "advanced": "2026-12-21T01:12:45Z"
   },
   {
    "id": "searchable-snap",
