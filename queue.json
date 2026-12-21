@@ -110875,7 +110875,7 @@
    "area": "browser",
    "priority": "P2",
    "needs": [],
-   "base": "8079c28c3803d6c5de5378ca884c9d178680f55c",
+   "base": "4428cb0c569f19507cea63d0390d4e2ba7706771",
    "body": "bodies/frame-url-substring.md",
    "state": "open",
    "pr": 21661,
@@ -110883,7 +110883,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/frame-url-substring",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:52:22Z",
-   "updated": "2026-12-05T23:47:00Z",
+   "updated": "2026-12-21T01:15:02Z",
    "note": "",
    "built": [
     {
@@ -111031,7 +111031,7 @@
      "host": "MacBook-Pro"
     }
    ],
-   "advanced": "2026-12-05T23:41:33Z",
+   "advanced": "2026-12-21T01:15:02Z",
    "opened": "2026-12-04T01:53:26Z",
    "readied": "2026-12-04T01:53:50Z",
    "design_checks": [
