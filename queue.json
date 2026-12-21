@@ -113527,7 +113527,20 @@
    ],
    "opened": "2026-12-06T00:44:28Z",
    "readied": "2026-12-06T00:44:54Z",
-   "advanced": "2026-12-21T01:12:45Z"
+   "advanced": "2026-12-21T01:12:45Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-21T01:15:06Z",
+     "reason": "Merged ConcatSink with the upstream tryParseJson import. Keep the upstream custom storage scanner and index only filesystem sessions. All 12 roster tests passed.",
+     "old": "af13ec80e0a09b48b443094e77aa5dada9105285",
+     "new": "56fc7a291b107c23bbe008bfc237c19a1dd3a801",
+     "dropped": {
+      "packages/coding-agent/src/registry/persisted-scan.ts": [
+       "import { ConcatSink } from \"@oh-my-pi/pi-utils\";"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "computer-focused-window",
