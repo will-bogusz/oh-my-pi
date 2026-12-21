@@ -103932,6 +103932,24 @@
        "import { truncateToWidth } from \"@oh-my-pi/pi-tui\";"
       ]
      }
+    },
+    {
+     "at": "2026-12-21T01:16:06Z",
+     "reason": "Regenerated all RPC clients on current main: the old generated unions now also include newer upstream event variants. RPC wire and account checks passed (34 tests).",
+     "old": "f38e19bf873976213986895b3708a19c29e82c81",
+     "new": "7ebb050cf5e3ff8e4f7f1ebec251c49e954dba1f",
+     "dropped": {
+      "packages/coding-agent/src/modes/rpc/wire/rpc-wire.generated.ts": [
+       "export type RpcAgentEvent = AgentStartEvent | AgentEndEvent | TurnStartEvent | TurnEndEvent | MessageStartEvent | MessageUpdateEvent | MessageEndEvent | ToolExecutionStartEvent | ToolExecutionUpdateEvent | ToolStreamUpdateEvent | ToolExecutionEndEvent | AutoCompactionStartEvent | AutoCompactionEndEvent | ManualCompactionStartEvent | ManualCompactionEndEvent | AutoRetryStartEvent | AutoRetryEndEvent | CacheWarmingStartEvent | CacheWarmingEndEvent | RetryFallbackAppliedEvent | RetryFallbackSucceededEvent | AccountSwitchedEvent | ModelChangedEvent | ConfigWarningsChangedEvent | AdvisorCostChangedEvent | AdvisorYieldedEvent | TtsrTriggeredEvent | TodoReminderEvent | TodoAutoClearEvent | IrcMessageEvent | NoticeEvent | ThinkingLevelChangedEvent | GoalUpdatedEvent | QueueUpdateEvent;"
+      ],
+      "sdk/python/omp-rpc/src/omp_rpc/_wire.py": [
+       "RpcAgentEvent: TypeAlias = AgentStartEvent | AgentEndEvent | TurnStartEvent | TurnEndEvent | MessageStartEvent | MessageUpdateEvent | MessageEndEvent | ToolExecutionStartEvent | ToolExecutionUpdateEvent | ToolStreamUpdateEvent | ToolExecutionEndEvent | AutoCompactionStartEvent | AutoCompactionEndEvent | ManualCompactionStartEvent | ManualCompactionEndEvent | AutoRetryStartEvent | AutoRetryEndEvent | CacheWarmingStartEvent | CacheWarmingEndEvent | RetryFallbackAppliedEvent | RetryFallbackSucceededEvent | AccountSwitchedEvent | ModelChangedEvent | ConfigWarningsChangedEvent | AdvisorCostChangedEvent | AdvisorYieldedEvent | TtsrTriggeredEvent | TodoReminderEvent | TodoAutoClearEvent | IrcMessageEvent | NoticeEvent | ThinkingLevelChangedEvent | GoalUpdatedEvent | QueueUpdateEvent"
+      ],
+      "sdk/rust/omp-rpc/src/wire.rs": [
+       "\t\t\tSome(\"agent_start\" | \"agent_end\" | \"turn_start\" | \"turn_end\" | \"message_start\" | \"message_update\" | \"message_end\" | \"tool_execution_start\" | \"tool_execution_update\" | \"tool_stream_update\" | \"tool_execution_end\" | \"auto_compaction_start\" | \"auto_compaction_end\" | \"manual_compaction_start\" | \"manual_compaction_end\" | \"auto_retry_start\" | \"auto_retry_end\" | \"cache_warming_start\" | \"cache_warming_end\" | \"retry_fallback_applied\" | \"retry_fallback_succeeded\" | \"account_switched\" | \"model_changed\" | \"config_warnings_changed\" | \"advisor_cost_changed\" | \"advisor_yielded\" | \"ttsr_triggered\" | \"todo_reminder\" | \"todo_auto_clear\" | \"irc_message\" | \"notice\" | \"thinking_level_changed\" | \"goal_updated\" | \"queue_update\") => |value| serde_json::from_value(value).map(Self::RpcAgentEvent),",
+       "\t\t\tSome(\"ready\" | \"prompt_result\" | \"session_settled\" | \"extension_error\" | \"extension_ui_request\" | \"available_commands_update\" | \"subagent_lifecycle\" | \"subagent_progress\" | \"subagent_event\" | \"live_phase\" | \"live_levels\" | \"live_transcript\" | \"live_end\" | \"dictation_state\" | \"dictation_transcript\" | \"dictation_end\" | \"btw_delta\" | \"btw_record\" | \"command_output\" | \"session_info_update\" | \"config_update\" | \"rpc_frame_error\" | \"agent_start\" | \"agent_end\" | \"turn_start\" | \"turn_end\" | \"message_start\" | \"message_update\" | \"message_end\" | \"tool_execution_start\" | \"tool_execution_update\" | \"tool_stream_update\" | \"tool_execution_end\" | \"auto_compaction_start\" | \"auto_compaction_end\" | \"manual_compaction_start\" | \"manual_compaction_end\" | \"auto_retry_start\" | \"auto_retry_end\" | \"cache_warming_start\" | \"cache_warming_end\" | \"retry_fallback_applied\" | \"retry_fallback_succeeded\" | \"account_switched\" | \"model_changed\" | \"config_warnings_changed\" | \"advisor_cost_changed\" | \"advisor_yielded\" | \"ttsr_triggered\" | \"todo_reminder\" | \"todo_auto_clear\" | \"irc_message\" | \"notice\" | \"thinking_level_changed\" | \"goal_updated\" | \"queue_update\") => |value| serde_json::from_value(value).map(Self::RpcNotification),"
+      ]
+     }
     }
    ]
   },
