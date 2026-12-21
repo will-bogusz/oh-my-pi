@@ -111722,7 +111722,7 @@
    "area": "browser",
    "priority": "P2",
    "needs": [],
-   "base": "8079c28c3803d6c5de5378ca884c9d178680f55c",
+   "base": "4428cb0c569f19507cea63d0390d4e2ba7706771",
    "body": "bodies/text-selector-rendered.md",
    "state": "open",
    "pr": 21675,
@@ -111730,7 +111730,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/text-selector-rendered",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:00:50Z",
-   "updated": "2026-12-05T23:23:35Z",
+   "updated": "2026-12-21T01:13:45Z",
    "note": "",
    "built": [
     {
@@ -111914,7 +111914,7 @@
      "host": "MacBook-Pro"
     }
    ],
-   "advanced": "2026-12-05T23:23:35Z",
+   "advanced": "2026-12-21T01:13:45Z",
    "opened": "2026-12-04T03:40:21Z",
    "readied": "2026-12-04T03:40:46Z"
   },
@@ -115779,7 +115779,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-cache-evidence",
    "host": "MacBook-Pro",
    "added": "2026-12-16T22:02:42Z",
-   "updated": "2026-12-21T01:12:45Z",
+   "updated": "2026-12-21T01:13:45Z",
    "note": "",
    "built": [
     {
@@ -115845,7 +115845,7 @@
    },
    "opened": "2026-12-16T22:07:46Z",
    "readied": "2026-12-16T22:09:22Z",
-   "advanced": "2026-12-21T01:12:45Z"
+   "advanced": "2026-12-21T01:13:45Z"
   },
   {
    "id": "codex-credit-visibility",
