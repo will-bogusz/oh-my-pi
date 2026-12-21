@@ -97482,14 +97482,14 @@
    ],
    "base": "3336d0c48fe7e24ff937dcba4743738472ed1c1f",
    "body": "bodies/factory-droid-1100-models.md",
-   "state": "queued",
+   "state": "closed",
    "pr": null,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/factory-droid-1100-models",
    "host": "MacBook-Pro",
    "added": "2026-11-13T17:37:22Z",
-   "updated": "2026-11-13T17:37:22Z",
-   "note": ""
+   "updated": "2026-12-21T01:02:44Z",
+   "note": "Retired 2026-12-20: upstream removed the Factory Droid provider in PR 23382."
   },
   {
    "id": "factory-droid-capture-resilience",
