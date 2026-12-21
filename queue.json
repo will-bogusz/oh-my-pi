@@ -17319,7 +17319,7 @@
    "needs": [],
    "base": "c28feb8c4a8e09f3f51ec3d63c3c8170172cd05f",
    "body": "bodies/factory-droid-web-search.md",
-   "state": "queued",
+   "state": "closed",
    "pr": null,
    "closed_prs": [
     16326
@@ -17327,8 +17327,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/factory-droid-web-search",
    "host": "MacBook-Pro",
    "added": "2026-10-18T20:37:53Z",
-   "updated": "2026-10-19T10:31:15Z",
-   "note": "",
+   "updated": "2026-12-21T01:02:47Z",
+   "note": "Retired 2026-12-20: upstream removed the Factory Droid provider in PR 23382.",
    "built": [
     {
      "with": "factory-droid-media-budget",

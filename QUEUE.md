@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-21
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-21 00:54Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 21, stacked 11, held 22, parked 1, open PRs 26; merged 485, closed 63
+**Counts:** openable now 2, conflict-held 20, stacked 11, held 22, parked 1, open PRs 26; merged 485, closed 64
 
 ## Openable now (2)
 
@@ -13,12 +13,11 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-21
 | devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog |  | 20d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 8d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
 
-## Conflict-held (21)
+## Conflict-held (20)
 
 | id | title | area | priority | age | blocked by | branch |
 |---|---|---|---|---|---|---|
 | r2/relay-own-only | fix(browser): attach only the relay tabs omp opened or borrowed | browser | P2 | 68d | [#21661](https://github.com/can1357/oh-my-pi/pull/21661), [#21675](https://github.com/can1357/oh-my-pi/pull/21675), [#19633](https://github.com/can1357/oh-my-pi/pull/19633), [#23503](https://github.com/can1357/oh-my-pi/pull/23503), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/r2/relay-own-only) |
-| factory-droid-web-search | feat(coding-agent): search the web through a Factory Droid login (web/factory) | web | P2 | 63d | [#23424](https://github.com/can1357/oh-my-pi/pull/23424), [#23426](https://github.com/can1357/oh-my-pi/pull/23426), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/factory-droid-web-search) |
 | computer-ui-quiet | fix(computer): wait for the app to finish reacting before the next read or input | computer | P2 | 62d | [#19531](https://github.com/can1357/oh-my-pi/pull/19531), [#23503](https://github.com/can1357/oh-my-pi/pull/23503), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-ui-quiet) |
 | compaction-trigger | feat(coding-agent): record what triggered each compaction | other |  | 61d | [#23211](https://github.com/can1357/oh-my-pi/pull/23211), [#23394](https://github.com/can1357/oh-my-pi/pull/23394), [#23429](https://github.com/can1357/oh-my-pi/pull/23429), [#19623](https://github.com/can1357/oh-my-pi/pull/19623), [#23395](https://github.com/can1357/oh-my-pi/pull/23395), [#23419](https://github.com/can1357/oh-my-pi/pull/23419), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/compaction-trigger) |
 | text-reader-usage-shift | fix(coding-agent): price a text-only fallback's archive text, not the failed request's frames, in the fit check | coding-agent |  | 50d | [#23394](https://github.com/can1357/oh-my-pi/pull/23394), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-reader-usage-shift) |
