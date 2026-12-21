@@ -70924,6 +70924,18 @@
        "\t\t\t\t\telapsedMs: 15_300,"
       ]
      }
+    },
+    {
+     "at": "2026-12-21T01:14:44Z",
+     "reason": "Wrap the direct HTTP upload under the newly added delta tunnel, not the tunnel itself. This replaces the stale base reference. All 200 upload, retry and tunnel tests passed on Bun 1.4.5.",
+     "old": "8a202490324df6df3a4fc1d46a8f541e56b21a89",
+     "new": "ba93da0c6139e3f96a87eba8f64b65ae9c8cceb3",
+     "dropped": {
+      "packages/ai/src/utils/transport-fetch.ts": [
+       "\tconst send: FetchImpl =",
+       "\t\tgiven || base === lazyCoworkFetch ? base : (input, init) => fetchWithUploadProgress(base, input, init);"
+      ]
+     }
     }
    ],
    "opened": "2026-11-17T02:58:48Z",
