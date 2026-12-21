@@ -117073,17 +117073,18 @@
    "needs": [],
    "base": "4428cb0c569f19507cea63d0390d4e2ba7706771",
    "body": "bodies/edit-unicode-suggestion.md",
-   "state": "open",
+   "state": "merged",
    "pr": 23431,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/edit-unicode-suggestion",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:43:04Z",
-   "updated": "2026-12-21T01:04:55Z",
+   "updated": "2026-12-21T18:32:13Z",
    "note": "",
    "opened": "2026-12-19T04:05:21Z",
    "readied": "2026-12-19T04:05:45Z",
-   "advanced": "2026-12-21T01:04:55Z"
+   "advanced": "2026-12-21T01:04:55Z",
+   "merged_by": "pr"
   },
   {
    "id": "darwin-process-exit",
@@ -117094,17 +117095,18 @@
    "needs": [],
    "base": "4428cb0c569f19507cea63d0390d4e2ba7706771",
    "body": "bodies/darwin-process-exit.md",
-   "state": "open",
+   "state": "merged",
    "pr": 23430,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/darwin-process-exit",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:43:22Z",
-   "updated": "2026-12-21T01:04:55Z",
+   "updated": "2026-12-21T18:32:13Z",
    "note": "",
    "opened": "2026-12-19T04:03:22Z",
    "readied": "2026-12-19T04:03:49Z",
-   "advanced": "2026-12-21T01:04:55Z"
+   "advanced": "2026-12-21T01:04:55Z",
+   "merged_by": "pr"
   },
   {
    "id": "tool-error-content-capture",
