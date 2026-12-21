@@ -1,9 +1,9 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-21 19:34Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-21 20:04Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-21 19:33Z on goliath; groups below are from it, states from the manifest)
+**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-21 20:03Z on goliath; groups below are from it, states from the manifest)
 **Counts:** openable now 2, conflict-held 21, stacked 9, held 22, parked 1, open PRs 22; merged 488, closed 66
 
 ## Openable now (2)
@@ -104,7 +104,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-21
 | [#23211](https://github.com/can1357/oh-my-pi/pull/23211) | codex-cache-evidence | fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit | coding-agent | P1 | 4d | keep; accepted pair with #19623: Main, 2026-12-16: only generated RPC clients collide. Keep the Usage.cacheReadMissing field in content.ts and the account_switched event in events.ts; rerun bun run gen:rpc. Tested both definitions together and the generated-artifact check passed. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-cache-evidence) |
 | [#23397](https://github.com/can1357/oh-my-pi/pull/23397) | codex-credit-visibility | feat(ai,coding-agent): show Codex purchased credits in usage | usage | P2 | 2d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-credit-visibility) |
 | [#23394](https://github.com/can1357/oh-my-pi/pull/23394) | snapcompact-async-results | fix(coding-agent): preserve background job results in SnapCompact archives | coding-agent | P1 | 2d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-async-results) |
-| [#23395](https://github.com/can1357/oh-my-pi/pull/23395) | preferred-model-providers | feat(coding-agent): return to the preferred model when its quota recovers | other | P2 | 2d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/preferred-model-providers) |
+| [#23395](https://github.com/can1357/oh-my-pi/pull/23395) | preferred-model-providers | feat(coding-agent): return to the preferred model when its quota recovers | other | P2 | 2d | rebase | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/preferred-model-providers) |
 | [#23419](https://github.com/can1357/oh-my-pi/pull/23419) | searchable-snap | feat(coding-agent): recover shortened tool output after SnapCompact | coding-agent | P2 | 2d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/searchable-snap) |
 | [#23424](https://github.com/can1357/oh-my-pi/pull/23424) | spotlight-search-passages | feat(web-search): show Spotlight-ranked passages of long search snippets | other | P2 | 2d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-search-passages) |
 | [#23426](https://github.com/can1357/oh-my-pi/pull/23426) | web-search-excerpts | feat(coding-agent): saved full web_search excerpts behind a local:// range per shortened source | other | P2 | 2d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/web-search-excerpts) |

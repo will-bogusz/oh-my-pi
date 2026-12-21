@@ -118510,7 +118510,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-21T19:33:24Z",
+  "checked": "2026-12-21T20:03:35Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118532,26 +118532,17 @@
      "sdk/python/omp-rpc/src/omp_rpc/_wire.py",
      "sdk/rust/omp-rpc/src/wire.rs"
     ]
+   },
+   "#23395": {
+    "since": "2026-12-21T20:03:35Z",
+    "title": "feat(coding-agent): return to the preferred model when its quota recovers",
+    "files": [
+     "packages/coding-agent/src/session/retry-fallback-reason.ts"
+    ]
    }
   },
   "merged_through": "2026-12-21T18:19:56Z",
-  "unreleased": {
-   "23503": {
-    "title": "feat(browser-relay,coding-agent,natives): unify agent cursors and keep Mac clicks behind covering windows",
-    "merge_commit": "5f597320d7ee27f59cb74af9655a6ca6a498076b",
-    "merged_at": "2026-12-21T09:53:47Z"
-   },
-   "23431": {
-    "title": "fix(edit): score Unicode retry suggestions in characters",
-    "merge_commit": "821ab469bf6b4a55f86cf1bb7cebb2fca042391c",
-    "merged_at": "2026-12-21T18:19:56Z"
-   },
-   "23430": {
-    "title": "fix(shell): use the low byte of external exit codes on macOS",
-    "merge_commit": "9acf68538e3cdd458335216450f1ce1e825a70ec",
-    "merged_at": "2026-12-21T18:19:56Z"
-   }
-  },
+  "unreleased": {},
   "ready": [
    19513,
    19531,
@@ -118914,6 +118905,36 @@
     "title": "fix(shell): use the low byte of external exit codes on macOS",
     "merged_by": "H4vC",
     "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-21T20:03:35Z",
+    "kind": "released",
+    "number": 23503,
+    "title": "feat(browser-relay,coding-agent,natives): unify agent cursors and keep Mac clicks behind covering windows",
+    "tag": "v19.8.7"
+   },
+   {
+    "at": "2026-12-21T20:03:35Z",
+    "kind": "released",
+    "number": 23431,
+    "title": "fix(edit): score Unicode retry suggestions in characters",
+    "tag": "v19.8.7"
+   },
+   {
+    "at": "2026-12-21T20:03:35Z",
+    "kind": "released",
+    "number": 23430,
+    "title": "fix(shell): use the low byte of external exit codes on macOS",
+    "tag": "v19.8.7"
+   },
+   {
+    "at": "2026-12-21T20:03:35Z",
+    "kind": "conflict",
+    "label": "#23395",
+    "title": "feat(coding-agent): return to the preferred model when its quota recovers",
+    "files": [
+     "packages/coding-agent/src/session/retry-fallback-reason.ts"
+    ]
    }
   ]
  },
@@ -121203,7 +121224,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-21T19:33:24.837126Z",
+  "at": "2026-12-21T20:03:36.479197Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -121520,8 +121541,10 @@
     "area": "other",
     "priority": "P2",
     "title": "feat(coding-agent): return to the preferred model when its quota recovers",
-    "action": "keep",
-    "reasons": [],
+    "action": "rebase",
+    "reasons": [
+     "conflicts with main in packages/coding-agent/src/session/retry-fallback-reason.ts"
+    ],
     "note": "",
     "over": [],
     "paired": [],
