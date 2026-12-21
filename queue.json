@@ -116551,6 +116551,17 @@
        "\t\tconst reset = Date.now() + 60_000;"
       ]
      }
+    },
+    {
+     "at": "2026-12-21T01:16:26Z",
+     "reason": "The switched model title also respects upstream pickError, preserving both configError and the stand-in notice. All 320 focused tests passed.",
+     "old": "8f1937ea334586861682b009cbc075489a9c4f27",
+     "new": "132c43aae4e97b0ad0efb9b818eb776a9fa06153",
+     "dropped": {
+      "packages/coding-agent/src/ui/overlays/pickers/model-picker.tsx": [
+       "\t\t\ttitle={() => (configError() || standIn() ? \"Switch model\" : undefined)}"
+      ]
+     }
     }
    ],
    "advanced": "2026-12-21T01:12:45Z"
