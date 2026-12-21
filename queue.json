@@ -117807,13 +117807,13 @@
    "needs": [],
    "base": "4428cb0c569f19507cea63d0390d4e2ba7706771",
    "body": "bodies/cursor-pass.md",
-   "state": "open",
+   "state": "merged",
    "pr": 23503,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-pass",
    "host": "MacBook-Pro",
    "added": "2026-12-19T16:16:44Z",
-   "updated": "2026-12-21T00:55:30Z",
+   "updated": "2026-12-21T10:23:16Z",
    "note": "Will, 2026-12-19: include Mac placement and all six redesigns together, open as a single PR. P0 is submission priority only. Check all 22 media variants after opening.",
    "built": [
     {
@@ -118503,7 +118503,8 @@
      "at": "2026-12-21T00:55:26Z",
      "reason": "Will, 2026-12-20: explicitly requested the cursor branch updated again to be ready to merge; clear the GitHub changelog conflict against upstream 4428cb0c56."
     }
-   ]
+   ],
+   "merged_by": "pr"
   }
  ],
  "watch": {
