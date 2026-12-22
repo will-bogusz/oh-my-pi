@@ -122936,5 +122936,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "anthropic-discovery-limits",
+  "token": "55dba59dedd04373a06ee7f6abdcd8f8",
+  "host": "MacBook-Pro",
+  "at": "2026-12-22T00:15:06Z"
  }
 }
