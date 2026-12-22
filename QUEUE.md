@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-22 00:09Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-22 00:14Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-22 00:08Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 21, stacked 9, held 22, parked 1, open PRs 22; merged 488, closed 66
+**Counts:** openable now 2, conflict-held 21, stacked 9, held 22, parked 1, open PRs 22, queued since the last plan 1; merged 488, closed 66
 
 ## Openable now (2)
 
@@ -102,7 +102,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-22
 | [#21724](https://github.com/can1357/oh-my-pi/pull/21724) | hidden-control-names-label | fix(browser): name the label of a hidden checkbox or radio when its click times out | browser | P1 | 17d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/hidden-control-names-label) |
 | [#21921](https://github.com/can1357/oh-my-pi/pull/21921) | subagent-list-reread | fix(coding-agent): stop re-reading the whole session file after each subagent finishes | other | P1 | 15d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/subagent-list-reread) |
 | [#23211](https://github.com/can1357/oh-my-pi/pull/23211) | codex-cache-evidence | fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit | coding-agent | P1 | 5d | keep; accepted pair with #19623: Main, 2026-12-16: only generated RPC clients collide. Keep the Usage.cacheReadMissing field in content.ts and the account_switched event in events.ts; rerun bun run gen:rpc. Tested both definitions together and the generated-artifact check passed. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-cache-evidence) |
-| [#23397](https://github.com/can1357/oh-my-pi/pull/23397) | codex-credit-visibility | feat(ai,coding-agent): show Codex purchased credits in usage | usage | P2 | 2d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-credit-visibility) |
+| [#23397](https://github.com/can1357/oh-my-pi/pull/23397) | codex-credit-visibility | feat(ai,coding-agent): show Codex purchased credits in usage | usage | P2 | 3d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-credit-visibility) |
 | [#23394](https://github.com/can1357/oh-my-pi/pull/23394) | snapcompact-async-results | fix(coding-agent): preserve background job results in SnapCompact archives | coding-agent | P1 | 3d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/snapcompact-async-results) |
 | [#23395](https://github.com/can1357/oh-my-pi/pull/23395) | preferred-model-providers | feat(coding-agent): return to the preferred model when its quota recovers | other | P2 | 3d | rebase | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/preferred-model-providers) |
 | [#23419](https://github.com/can1357/oh-my-pi/pull/23419) | searchable-snap | feat(coding-agent): recover shortened tool output after SnapCompact | coding-agent | P2 | 2d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/searchable-snap) |
@@ -112,3 +112,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-22
 | [#23428](https://github.com/can1357/oh-my-pi/pull/23428) | ast-url-failed-read | fix(coding-agent): report failed URL fetches in AST searches | other | P1 | 2d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/ast-url-failed-read) |
 | [#23429](https://github.com/can1357/oh-my-pi/pull/23429) | compaction-edit-ledger | fix(agent,coding-agent): track applied patch files in compaction and handoffs | other | P1 | 2d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/compaction-edit-ledger) |
 | [#23432](https://github.com/can1357/oh-my-pi/pull/23432) | spotlight-diff-identity | fix(spotlight): keep changes under their file headers in shortened Git diffs | other | P1 | 2d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-diff-identity) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| anthropic-discovery-limits | fix(catalog): give newly released Claude models their context window and image support | catalog | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/anthropic-discovery-limits) |

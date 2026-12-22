@@ -118507,6 +118507,24 @@
     }
    ],
    "merged_by": "pr"
+  },
+  {
+   "id": "anthropic-discovery-limits",
+   "branch": "will/anthropic-discovery-limits",
+   "title": "fix(catalog): give newly released Claude models their context window and image support",
+   "area": "catalog",
+   "priority": "P1",
+   "needs": [],
+   "base": "f98c4d9d64f4104997eb25dd8ff5ecc6ba18ea0c",
+   "body": "bodies/anthropic-discovery-limits.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/anthropic-discovery-limits",
+   "host": "MacBook-Pro",
+   "added": "2026-12-22T00:13:59Z",
+   "updated": "2026-12-22T00:13:59Z",
+   "note": ""
   }
  ],
  "watch": {
