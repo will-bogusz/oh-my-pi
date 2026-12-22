@@ -117164,13 +117164,13 @@
    "needs": [],
    "base": "4428cb0c569f19507cea63d0390d4e2ba7706771",
    "body": "bodies/ast-url-failed-read.md",
-   "state": "open",
+   "state": "merged",
    "pr": 23428,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/ast-url-failed-read",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:48:22Z",
-   "updated": "2026-12-21T01:04:55Z",
+   "updated": "2026-12-22T13:54:22Z",
    "note": "",
    "built": [
     {
@@ -117293,7 +117293,8 @@
    ],
    "opened": "2026-12-19T03:59:04Z",
    "readied": "2026-12-19T03:59:31Z",
-   "advanced": "2026-12-21T01:04:55Z"
+   "advanced": "2026-12-21T01:04:55Z",
+   "merged_by": "pr"
   },
   {
    "id": "compaction-edit-ledger",
@@ -118517,13 +118518,13 @@
    "needs": [],
    "base": "f98c4d9d64f4104997eb25dd8ff5ecc6ba18ea0c",
    "body": "bodies/anthropic-discovery-limits.md",
-   "state": "open",
+   "state": "merged",
    "pr": 23844,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/anthropic-discovery-limits",
    "host": "MacBook-Pro",
    "added": "2026-12-22T00:13:59Z",
-   "updated": "2026-12-22T00:38:24Z",
+   "updated": "2026-12-22T13:54:22Z",
    "note": "",
    "built": [
     {
@@ -118546,7 +118547,8 @@
     }
    ],
    "opened": "2026-12-22T00:18:25Z",
-   "readied": "2026-12-22T00:18:52Z"
+   "readied": "2026-12-22T00:18:52Z",
+   "merged_by": "pr"
   }
  ],
  "watch": {
