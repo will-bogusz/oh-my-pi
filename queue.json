@@ -118550,7 +118550,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-22T00:08:09Z",
+  "checked": "2026-12-22T00:38:27Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118605,7 +118605,8 @@
    23427,
    23428,
    23429,
-   23432
+   23432,
+   23844
   ],
   "post_merge": {
    "18632": {
@@ -121264,14 +121265,31 @@
   }
  },
  "plan": {
-  "at": "2026-12-22T00:13:53.850227Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-22T00:38:28.502397Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 0,
-   "left": 8
+   "used": 1,
+   "left": 7
   },
   "rows": [
+   {
+    "id": "anthropic-discovery-limits",
+    "label": "#23844",
+    "number": 23844,
+    "state": "open",
+    "area": "catalog",
+    "priority": "P0",
+    "title": "fix(catalog): give newly released Claude models their context window and image support",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-22T00:18:24Z"
+   },
    {
     "id": "upload-stall-error-all-providers",
     "label": "#19513",
@@ -122613,7 +122631,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
@@ -122936,6 +122954,7 @@
     "title": "feat(catalog,coding-agent): token-count framing policy in KDL",
     "action": "wait",
     "reasons": [
+     "conflicts with #23844 in packages/catalog/src/compat/rules/classes/anthropic.kdl",
      "conflicts with #23211 in packages/catalog/src/compat/rules/README.md, packages/catalog/src/types.ts",
      "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts"
@@ -122944,6 +122963,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#23844",
      "#23211",
      "#23394"
     ],
