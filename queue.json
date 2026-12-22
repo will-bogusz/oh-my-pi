@@ -118550,7 +118550,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-22T04:43:30Z",
+  "checked": "2026-12-22T05:44:56Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118660,15 +118660,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-15T05:34:58Z",
-    "kind": "conflict",
-    "label": "#21900",
-    "title": "fix(natives): click WPF buttons behind other windows through their default action",
-    "files": [
-     "crates/natives/src/desktop/win32/ax.rs"
-    ]
-   },
    {
     "at": "2026-12-15T06:36:43Z",
     "kind": "openable",
