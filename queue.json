@@ -118552,7 +118552,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-22T13:23:48Z",
+  "checked": "2026-12-22T13:54:26Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118590,6 +118590,13 @@
      "packages/ai/src/auth/select.ts"
     ]
    },
+   "#23211": {
+    "since": "2026-12-22T13:54:26Z",
+    "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
+    "files": [
+     "packages/coding-agent/src/session/agent-session.ts"
+    ]
+   },
    "#23395": {
     "since": "2026-12-21T20:03:35Z",
     "title": "feat(coding-agent): return to the preferred model when its quota recovers",
@@ -118598,8 +118605,19 @@
     ]
    }
   },
-  "merged_through": "2026-12-21T18:19:56Z",
-  "unreleased": {},
+  "merged_through": "2026-12-22T13:44:14Z",
+  "unreleased": {
+   "23844": {
+    "title": "fix(catalog): give newly released Claude models their context window and image support",
+    "merge_commit": "3d16b672286a8ecb744c5d22c3f4c7eb8b2be87b",
+    "merged_at": "2026-12-22T13:44:14Z"
+   },
+   "23428": {
+    "title": "fix(coding-agent): report failed URL fetches in AST searches",
+    "merge_commit": "48ae8f807ac03f29ea8e9f0c720c2c739ba0124d",
+    "merged_at": "2026-12-22T13:44:14Z"
+   }
+  },
   "ready": [
    19513,
    19531,
@@ -118620,10 +118638,8 @@
    23424,
    23426,
    23427,
-   23428,
    23429,
-   23432,
-   23844
+   23432
   ],
   "post_merge": {
    "18632": {
@@ -118649,6 +118665,12 @@
      }
     ]
    },
+   "23428": {
+    "title": "fix(coding-agent): report failed URL fetches in AST searches",
+    "merge_commit": "48ae8f807ac03f29ea8e9f0c720c2c739ba0124d",
+    "merged_at": "2026-12-22T13:44:14Z",
+    "findings": []
+   },
    "23430": {
     "title": "fix(shell): use the low byte of external exit codes on macOS",
     "merge_commit": "9acf68538e3cdd458335216450f1ce1e825a70ec",
@@ -118665,6 +118687,12 @@
     "title": "feat(browser-relay,coding-agent,natives): unify agent cursors and keep Mac clicks behind covering windows",
     "merge_commit": "5f597320d7ee27f59cb74af9655a6ca6a498076b",
     "merged_at": "2026-12-21T09:53:47Z",
+    "findings": []
+   },
+   "23844": {
+    "title": "fix(catalog): give newly released Claude models their context window and image support",
+    "merge_commit": "3d16b672286a8ecb744c5d22c3f4c7eb8b2be87b",
+    "merged_at": "2026-12-22T13:44:14Z",
     "findings": []
    }
   },
@@ -118945,6 +118973,31 @@
     "title": "feat(ai): reserve per usage limit in account policies",
     "files": [
      "packages/ai/src/usage.ts"
+    ]
+   },
+   {
+    "at": "2026-12-22T13:54:26Z",
+    "kind": "merged",
+    "number": 23844,
+    "title": "fix(catalog): give newly released Claude models their context window and image support",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-22T13:54:26Z",
+    "kind": "merged",
+    "number": 23428,
+    "title": "fix(coding-agent): report failed URL fetches in AST searches",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-22T13:54:26Z",
+    "kind": "conflict",
+    "label": "#23211",
+    "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
+    "files": [
+     "packages/coding-agent/src/session/agent-session.ts"
     ]
    }
   ]
@@ -121235,7 +121288,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-22T13:23:49.066568Z",
+  "at": "2026-12-22T13:54:27.038345Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -121243,23 +121296,6 @@
    "left": 8
   },
   "rows": [
-   {
-    "id": "anthropic-discovery-limits",
-    "label": "#23844",
-    "number": 23844,
-    "state": "open",
-    "area": "catalog",
-    "priority": "P0",
-    "title": "fix(catalog): give newly released Claude models their context window and image support",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-22T00:18:24Z"
-   },
    {
     "id": "upload-stall-error-all-providers",
     "label": "#19513",
@@ -121336,8 +121372,10 @@
     "area": "coding-agent",
     "priority": "P1",
     "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
-    "action": "keep",
-    "reasons": [],
+    "action": "rebase",
+    "reasons": [
+     "conflicts with main in packages/coding-agent/src/session/agent-session.ts"
+    ],
     "note": "accepted pair with #19623: Main, 2026-12-16: only generated RPC clients collide. Keep the Usage.cacheReadMissing field in content.ts and the account_switched event in events.ts; rerun bun run gen:rpc. Tested both definitions together and the generated-artifact check passed.",
     "over": [],
     "paired": [
@@ -121380,23 +121418,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-19T03:57:01Z"
-   },
-   {
-    "id": "ast-url-failed-read",
-    "label": "#23428",
-    "number": 23428,
-    "state": "open",
-    "area": "other",
-    "priority": "P1",
-    "title": "fix(coding-agent): report failed URL fetches in AST searches",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-19T03:58:59Z"
    },
    {
     "id": "compaction-edit-ledger",
@@ -122929,7 +122950,6 @@
     "title": "feat(catalog,coding-agent): token-count framing policy in KDL",
     "action": "wait",
     "reasons": [
-     "conflicts with #23844 in packages/catalog/src/compat/rules/classes/anthropic.kdl",
      "conflicts with #23211 in packages/catalog/src/compat/rules/README.md, packages/catalog/src/types.ts",
      "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts"
@@ -122938,7 +122958,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#23844",
      "#23211",
      "#23394"
     ],
