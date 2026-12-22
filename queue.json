@@ -118550,7 +118550,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-22T05:44:56Z",
+  "checked": "2026-12-22T06:45:41Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118660,18 +118660,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-15T06:36:43Z",
-    "kind": "openable",
-    "id": "cursor-canvas-occlusion",
-    "title": "fix(natives): keep X11 window annotations visible under the agent cursor"
-   },
-   {
-    "at": "2026-12-15T06:36:43Z",
-    "kind": "openable",
-    "id": "relay-contact-sync",
-    "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags"
-   },
    {
     "at": "2026-12-15T07:07:26Z",
     "kind": "openable",
