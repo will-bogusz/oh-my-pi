@@ -118552,7 +118552,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-22T14:55:27Z",
+  "checked": "2026-12-22T15:26:21Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118595,6 +118595,13 @@
     "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
     "files": [
      "packages/coding-agent/src/session/agent-session.ts"
+    ]
+   },
+   "#23397": {
+    "since": "2026-12-22T15:26:21Z",
+    "title": "feat(ai,coding-agent): show Codex purchased credits in usage",
+    "files": [
+     "packages/coding-agent/test/ui/overlays/panels/usage-dashboard.test.tsx"
     ]
    },
    "#23395": {
@@ -118998,6 +119005,15 @@
     "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
     "files": [
      "packages/coding-agent/src/session/agent-session.ts"
+    ]
+   },
+   {
+    "at": "2026-12-22T15:26:21Z",
+    "kind": "conflict",
+    "label": "#23397",
+    "title": "feat(ai,coding-agent): show Codex purchased credits in usage",
+    "files": [
+     "packages/coding-agent/test/ui/overlays/panels/usage-dashboard.test.tsx"
     ]
    }
   ]
@@ -121288,7 +121304,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-22T14:55:27.728448Z",
+  "at": "2026-12-22T15:26:21.678926Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -121613,8 +121629,10 @@
     "area": "usage",
     "priority": "P2",
     "title": "feat(ai,coding-agent): show Codex purchased credits in usage",
-    "action": "keep",
-    "reasons": [],
+    "action": "rebase",
+    "reasons": [
+     "conflicts with main in packages/coding-agent/test/ui/overlays/panels/usage-dashboard.test.tsx"
+    ],
     "note": "",
     "over": [],
     "paired": [],
@@ -122828,7 +122846,8 @@
     "reasons": [
      "needs #23397 (open)",
      "conflicts with #19700 in docs/auth-broker-gateway.md, packages/ai/src/auth-broker/discover.ts, packages/ai/src/auth/policy.ts, packages/ai/src/auth/select.ts, packages/coding-agent/src/cli/usage-cli.ts",
-     "conflicts with #21223 in packages/ai/src/auth/select.ts, packages/coding-agent/src/thread/services/auth.ts"
+     "conflicts with #21223 in packages/ai/src/auth/select.ts, packages/coding-agent/src/thread/services/auth.ts",
+     "its need #23397 conflicts with main in packages/coding-agent/test/ui/overlays/panels/usage-dashboard.test.tsx"
     ],
     "note": "",
     "over": [],
