@@ -118550,7 +118550,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-22T06:45:41Z",
+  "checked": "2026-12-22T07:15:59Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118660,12 +118660,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-15T07:07:26Z",
-    "kind": "openable",
-    "id": "cursor-target-feedback",
-    "title": "fix(natives): keep the agent cursor on the drag points sent to the desktop"
-   },
    {
     "at": "2026-12-15T07:38:25Z",
     "kind": "unopenable",
@@ -121252,7 +121246,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-22T06:15:06.527608Z",
+  "at": "2026-12-22T07:16:00.312622Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
