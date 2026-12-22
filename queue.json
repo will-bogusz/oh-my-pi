@@ -118550,7 +118550,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-22T07:15:59Z",
+  "checked": "2026-12-22T07:46:44Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118660,20 +118660,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-15T07:38:25Z",
-    "kind": "unopenable",
-    "id": "cursor-canvas-occlusion",
-    "title": "fix(natives): keep X11 window annotations visible under the agent cursor",
-    "why": "opened as #22965"
-   },
-   {
-    "at": "2026-12-15T07:38:25Z",
-    "kind": "unopenable",
-    "id": "cursor-target-feedback",
-    "title": "fix(natives): keep the agent cursor on the drag points sent to the desktop",
-    "why": "opened as #22964"
-   },
    {
     "at": "2026-12-15T08:39:33Z",
     "kind": "unopenable",
