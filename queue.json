@@ -118523,8 +118523,28 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/anthropic-discovery-limits",
    "host": "MacBook-Pro",
    "added": "2026-12-22T00:13:59Z",
-   "updated": "2026-12-22T00:13:59Z",
-   "note": ""
+   "updated": "2026-12-22T00:17:09Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#21881",
+     "code": "1036e46228ad9a9c2e07631ae8512528af47fde9",
+     "with_code": "e61a0c9b42a8d129fbcbfad236e4aae42b16b0a5",
+     "tip": "5b484be84de9e304cdafc2e8ec2573e648460f5f",
+     "with_tip": "e62b0039fb49acfc77251d99d762ba2869ab4c53",
+     "at": "2026-12-22T00:17:03Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#23211",
+     "code": "1036e46228ad9a9c2e07631ae8512528af47fde9",
+     "with_code": "3f8f38a19e918d4733f154972655e51253c780bd",
+     "tip": "5b484be84de9e304cdafc2e8ec2573e648460f5f",
+     "with_tip": "d3b2175416cd3e5606036d64365549b4e37a472d",
+     "at": "2026-12-22T00:17:08Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   }
  ],
  "watch": {
