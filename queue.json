@@ -118552,7 +118552,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-22T18:59:00Z",
+  "checked": "2026-12-22T19:29:14Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118613,18 +118613,7 @@
    }
   },
   "merged_through": "2026-12-22T13:44:14Z",
-  "unreleased": {
-   "23844": {
-    "title": "fix(catalog): give newly released Claude models their context window and image support",
-    "merge_commit": "3d16b672286a8ecb744c5d22c3f4c7eb8b2be87b",
-    "merged_at": "2026-12-22T13:44:14Z"
-   },
-   "23428": {
-    "title": "fix(coding-agent): report failed URL fetches in AST searches",
-    "merge_commit": "48ae8f807ac03f29ea8e9f0c720c2c739ba0124d",
-    "merged_at": "2026-12-22T13:44:14Z"
-   }
-  },
+  "unreleased": {},
   "ready": [
    19513,
    19531,
@@ -119008,6 +118997,20 @@
     "files": [
      "packages/coding-agent/test/ui/overlays/panels/usage-dashboard.test.tsx"
     ]
+   },
+   {
+    "at": "2026-12-22T19:29:14Z",
+    "kind": "released",
+    "number": 23844,
+    "title": "fix(catalog): give newly released Claude models their context window and image support",
+    "tag": "v19.8.10"
+   },
+   {
+    "at": "2026-12-22T19:29:14Z",
+    "kind": "released",
+    "number": 23428,
+    "title": "fix(coding-agent): report failed URL fetches in AST searches",
+    "tag": "v19.8.10"
    }
   ]
  },
@@ -121297,7 +121300,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-22T18:28:20.530062Z",
+  "at": "2026-12-22T19:29:15.326124Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
