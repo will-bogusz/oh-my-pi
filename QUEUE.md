@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-22 00:17Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-22 00:18Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-22 00:13Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 21, stacked 9, held 22, parked 1, open PRs 22, queued since the last plan 1; merged 488, closed 66
+**Counts:** openable now 2, conflict-held 21, stacked 9, held 22, parked 1, open PRs 23; merged 488, closed 66
 
 ## Openable now (2)
 
@@ -86,7 +86,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-22
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 34d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (22)
+## Open PRs (23)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -112,9 +112,4 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-22
 | [#23428](https://github.com/can1357/oh-my-pi/pull/23428) | ast-url-failed-read | fix(coding-agent): report failed URL fetches in AST searches | other | P1 | 2d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/ast-url-failed-read) |
 | [#23429](https://github.com/can1357/oh-my-pi/pull/23429) | compaction-edit-ledger | fix(agent,coding-agent): track applied patch files in compaction and handoffs | other | P1 | 2d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/compaction-edit-ledger) |
 | [#23432](https://github.com/can1357/oh-my-pi/pull/23432) | spotlight-diff-identity | fix(spotlight): keep changes under their file headers in shortened Git diffs | other | P1 | 2d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-diff-identity) |
-
-## Queued since the last plan (1)
-
-| id | title | area | priority | age | branch |
-|---|---|---|---|---|---|
-| anthropic-discovery-limits | fix(catalog): give newly released Claude models their context window and image support | catalog | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/anthropic-discovery-limits) |
+| [#23844](https://github.com/can1357/oh-my-pi/pull/23844) | anthropic-discovery-limits | fix(catalog): give newly released Claude models their context window and image support | catalog | P1 | 0h |  | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/anthropic-discovery-limits) |

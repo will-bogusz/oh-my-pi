@@ -118517,13 +118517,13 @@
    "needs": [],
    "base": "f98c4d9d64f4104997eb25dd8ff5ecc6ba18ea0c",
    "body": "bodies/anthropic-discovery-limits.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 23844,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/anthropic-discovery-limits",
    "host": "MacBook-Pro",
    "added": "2026-12-22T00:13:59Z",
-   "updated": "2026-12-22T00:17:09Z",
+   "updated": "2026-12-22T00:18:25Z",
    "note": "",
    "built": [
     {
@@ -118544,7 +118544,8 @@
      "at": "2026-12-22T00:17:08Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-22T00:18:25Z"
   }
  ],
  "watch": {
