@@ -118523,7 +118523,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/anthropic-discovery-limits",
    "host": "MacBook-Pro",
    "added": "2026-12-22T00:13:59Z",
-   "updated": "2026-12-22T00:18:25Z",
+   "updated": "2026-12-22T00:18:53Z",
    "note": "",
    "built": [
     {
@@ -118545,7 +118545,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-22T00:18:25Z"
+   "opened": "2026-12-22T00:18:25Z",
+   "readied": "2026-12-22T00:18:52Z"
   }
  ],
  "watch": {
