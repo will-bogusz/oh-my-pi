@@ -118550,7 +118550,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-22T00:38:27Z",
+  "checked": "2026-12-22T01:39:30Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -121265,12 +121265,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-22T00:38:28.502397Z",
+  "at": "2026-12-22T01:39:31.207943Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 1,
-   "left": 7
+   "used": 0,
+   "left": 8
   },
   "rows": [
    {
@@ -121994,7 +121994,8 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts",
-     "conflicts with #23397 in packages/coding-agent/src/ui/overlays/panels/usage-dashboard-model.ts"
+     "conflicts with #23397 in packages/coding-agent/src/ui/overlays/panels/usage-dashboard-model.ts",
+     "conflicts with main in packages/coding-agent/src/modes/controllers/command-controller.ts"
     ],
     "note": "",
     "over": [],
