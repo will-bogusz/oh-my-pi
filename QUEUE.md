@@ -1,9 +1,9 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-22 08:49Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-22 09:19Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-22 08:17Z on goliath; groups below are from it, states from the manifest)
+**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-22 09:18Z on goliath; groups below are from it, states from the manifest)
 **Counts:** openable now 2, conflict-held 21, stacked 9, held 22, parked 1, open PRs 23; merged 488, closed 66
 
 ## Openable now (2)
@@ -26,7 +26,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-22
 | browser-action-outcome | feat(browser): print what each browser action did to the page | browser | P2 | 41d | [#21661](https://github.com/can1357/oh-my-pi/pull/21661), [#19633](https://github.com/can1357/oh-my-pi/pull/19633), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-action-outcome) |
 | computer-filter-types | fix(computer): say window and element filters take text when given a RegExp | computer | P2 | 41d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-filter-types) |
 | relay-print-preview-error | fix(coding-agent,browser-relay): fail a browser call a print preview holds in an attached browser within seconds | browser | P2 | 41d | [#21661](https://github.com/can1357/oh-my-pi/pull/21661), [#19633](https://github.com/can1357/oh-my-pi/pull/19633), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-print-preview-error) |
-| win-minimised-windows | fix(natives,coding-agent): show a minimized Windows app's window from apps.open instead of launching it again | computer | P2 | 40d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-minimised-windows) |
+| win-minimised-windows | fix(natives,coding-agent): show a minimized Windows app's window from apps.open instead of launching it again | computer | P2 | 41d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-minimised-windows) |
 | macos-ax-cancel-before-send | fix(natives): send no macOS AX action once its run is cancelled | natives | P2 | 40d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-ax-cancel-before-send) |
 | win-ax-states | fix(natives): expose Windows control state and stale-reference matches | computer | P2 | 40d | [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-ax-states) |
 | stats-live-appends | fix(stats): show running sessions' new requests within a second on macOS | other |  | 39d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/stats-live-appends) |
@@ -112,4 +112,4 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-22
 | [#23428](https://github.com/can1357/oh-my-pi/pull/23428) | ast-url-failed-read | fix(coding-agent): report failed URL fetches in AST searches | other | P1 | 3d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/ast-url-failed-read) |
 | [#23429](https://github.com/can1357/oh-my-pi/pull/23429) | compaction-edit-ledger | fix(agent,coding-agent): track applied patch files in compaction and handoffs | other | P1 | 3d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/compaction-edit-ledger) |
 | [#23432](https://github.com/can1357/oh-my-pi/pull/23432) | spotlight-diff-identity | fix(spotlight): keep changes under their file headers in shortened Git diffs | other | P1 | 3d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-diff-identity) |
-| [#23844](https://github.com/can1357/oh-my-pi/pull/23844) | anthropic-discovery-limits | fix(catalog): give newly released Claude models their context window and image support | catalog | P0 | 8h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/anthropic-discovery-limits) |
+| [#23844](https://github.com/can1357/oh-my-pi/pull/23844) | anthropic-discovery-limits | fix(catalog): give newly released Claude models their context window and image support | catalog | P0 | 9h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/anthropic-discovery-limits) |
