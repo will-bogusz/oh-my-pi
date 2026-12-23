@@ -118665,7 +118665,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-23T09:47:31Z",
+  "checked": "2026-12-23T10:18:18Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118752,12 +118752,6 @@
     "title": "fix(edit): score Unicode retry suggestions in characters",
     "merge_commit": "821ab469bf6b4a55f86cf1bb7cebb2fca042391c",
     "merged_at": "2026-12-21T18:19:56Z",
-    "findings": []
-   },
-   "23503": {
-    "title": "feat(browser-relay,coding-agent,natives): unify agent cursors and keep Mac clicks behind covering windows",
-    "merge_commit": "5f597320d7ee27f59cb74af9655a6ca6a498076b",
-    "merged_at": "2026-12-21T09:53:47Z",
     "findings": []
    },
    "23844": {
