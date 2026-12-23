@@ -118665,18 +118665,10 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-23T09:16:49Z",
+  "checked": "2026-12-23T09:47:31Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
-   "client-usage-buckets": {
-    "since": "2026-12-23T09:16:49Z",
-    "title": "fix(ai): keep a busy client's old requests out of recent usage windows"
-   },
-   "gateway-chat-retry-after": {
-    "since": "2026-12-23T09:16:49Z",
-    "title": "fix(ai): forward the provider's retry wait on auth-gateway chat 429s"
-   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -119106,6 +119098,20 @@
     "kind": "openable",
     "id": "gateway-chat-retry-after",
     "title": "fix(ai): forward the provider's retry wait on auth-gateway chat 429s"
+   },
+   {
+    "at": "2026-12-23T09:47:31Z",
+    "kind": "unopenable",
+    "id": "client-usage-buckets",
+    "title": "fix(ai): keep a busy client's old requests out of recent usage windows",
+    "why": "plan: held (held: Main, 2026-12-23: code, tests (78 pass on Bun 1.5.0), and Astra technical review (approve at d78b7f1fc1, body.md:22 tightened) complete; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215))"
+   },
+   {
+    "at": "2026-12-23T09:47:31Z",
+    "kind": "unopenable",
+    "id": "gateway-chat-retry-after",
+    "title": "fix(ai): forward the provider's retry wait on auth-gateway chat 429s",
+    "why": "plan: held (held: Main, 2026-12-23: code, tests (56 pass on Bun 1.5.0), and Astra review-stamp (ready at acab5998d1) complete; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215))"
    }
   ]
  },
@@ -121395,7 +121401,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-23T09:16:50.283488Z",
+  "at": "2026-12-23T09:47:31.951799Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -122587,8 +122593,10 @@
     "area": "broker",
     "priority": null,
     "title": "fix(ai): keep a busy client's old requests out of recent usage windows",
-    "action": "open",
-    "reasons": [],
+    "action": "held",
+    "reasons": [
+     "held: Main, 2026-12-23: code, tests (78 pass on Bun 1.5.0), and Astra technical review (approve at d78b7f1fc1, body.md:22 tightened) complete; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215)"
+    ],
     "note": "",
     "over": [],
     "paired": [],
@@ -122636,8 +122644,10 @@
     "area": "auth-gateway",
     "priority": null,
     "title": "fix(ai): forward the provider's retry wait on auth-gateway chat 429s",
-    "action": "open",
-    "reasons": [],
+    "action": "held",
+    "reasons": [
+     "held: Main, 2026-12-23: code, tests (56 pass on Bun 1.5.0), and Astra review-stamp (ready at acab5998d1) complete; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215)"
+    ],
     "note": "",
     "over": [],
     "paired": [],
@@ -122948,6 +122958,31 @@
     ],
     "needs": [],
     "created": "2026-11-03T01:33:54Z"
+   },
+   {
+    "id": "client-usage-attribution",
+    "label": "client-usage-attribution",
+    "number": null,
+    "state": "queued",
+    "area": "broker",
+    "priority": null,
+    "title": "feat(ai,coding-agent): record the account and gateway client behind observed usage",
+    "action": "held",
+    "reasons": [
+     "held: Main, 2026-12-23: stacked behind client-usage-buckets; awaiting Astra technical review; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215)",
+     "needs client-usage-buckets (queued)",
+     "conflicts with #23211 in packages/coding-agent/src/session/agent-session.ts"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [
+     "#23211"
+    ],
+    "needs": [
+     "client-usage-buckets"
+    ],
+    "created": "2026-12-23T09:24:51Z"
    },
    {
     "id": "codex-overage-policy",
