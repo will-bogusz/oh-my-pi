@@ -121390,7 +121390,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-23T09:05:16.188890Z",
+  "at": "2026-12-23T09:13:47.794361Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -121614,10 +121614,8 @@
     "area": "auth",
     "priority": "P2",
     "title": "feat(ai,coding-agent): record why a session's OAuth account switched",
-    "action": "rebase",
-    "reasons": [
-     "conflicts with main in packages/ai/src/auth/select.ts, packages/coding-agent/src/modes/rpc/wire/rpc-wire.generated.ts, sdk/python/omp-rpc/src/omp_rpc/_wire.py, sdk/rust/omp-rpc/src/wire.rs"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "accepted pair with #21223: Main, 2026-11-30: #19623 only records why a session's account switched, beside the restriction this PR extends; combined form keeps both; whichever merges second rebases; accepted pair with #23211: Main, 2026-12-16: only generated RPC clients collide. Keep the Usage.cacheReadMissing field in content.ts and the account_switched event in events.ts; rerun bun run gen:rpc. Tested both definitions together and the generated-artifact check passed.",
     "over": [],
     "paired": [
@@ -121653,10 +121651,8 @@
     "area": "broker",
     "priority": "P2",
     "title": "feat(ai): reserve per usage limit in account policies",
-    "action": "rebase",
-    "reasons": [
-     "conflicts with main in packages/ai/src/usage.ts"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "accepted pair with #21223: Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it",
     "over": [],
     "paired": [
@@ -121674,10 +121670,8 @@
     "area": "auth-gateway",
     "priority": "P2",
     "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
-    "action": "rebase",
-    "reasons": [
-     "conflicts with main in packages/ai/src/auth/select.ts"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "accepted pair with #19700: Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it; accepted pair with #19623: Main, 2026-11-30: #19623 only records why a session's account switched, beside the restriction this PR extends; combined form keeps both; whichever merges second rebases",
     "over": [],
     "paired": [
@@ -121717,16 +121711,12 @@
     "area": "usage",
     "priority": "P2",
     "title": "feat(ai,coding-agent): show Codex purchased credits in usage",
-    "action": "requeue",
-    "reasons": [
-     "conflicts with #19700 in packages/ai/src/usage.ts"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#19700"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-12-19T00:10:10Z"
    },
@@ -122097,12 +122087,15 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts",
+     "conflicts with #23397 in packages/coding-agent/src/modes/controllers/command-controller.ts, packages/coding-agent/src/ui/overlays/panels/usage-dashboard-model.ts",
      "conflicts with main in packages/coding-agent/src/modes/controllers/command-controller.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "#23397"
+    ],
     "needs": [],
     "created": "2026-12-18T23:53:05Z"
    },
@@ -122519,14 +122512,18 @@
     "title": "feat(ai,coding-agent): let an account policy decide its own saved-reset spending",
     "action": "wait",
     "reasons": [
+     "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in docs/auth-broker-gateway.md, packages/ai/src/auth-broker/discover.ts, packages/ai/test/auth-broker-config-discovery.test.ts, packages/coding-agent/src/cli/usage-cli.ts",
+     "conflicts with #23397 in packages/coding-agent/src/cli/usage-cli.ts",
      "conflicts with main in packages/ai/src/auth/resets.ts, packages/coding-agent/src/cli/usage-cli.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/claude-auto-reset.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19700"
+     "#19623",
+     "#19700",
+     "#23397"
     ],
     "needs": [],
     "created": "2026-11-17T21:24:43Z"
@@ -123014,12 +123011,15 @@
     "action": "held",
     "reasons": [
      "held: Will, 2026-10-22: parked; reopens only when Will asks",
+     "conflicts with #23397 in packages/coding-agent/src/modes/controllers/command-controller.ts",
      "conflicts with main in docs/provider-quirks.md, packages/ai/test/devin-router.test.ts, packages/coding-agent/src/modes/controllers/command-controller.ts, packages/coding-agent/src/modes/rpc/wire/state.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "#23397"
+    ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
    },
