@@ -21,8 +21,8 @@ Error bodies and status codes are unchanged.
 
 The gateway already knew the wait. It arrived as text at the end of the error message (`retry-after-ms=3600000`), which only omp reads. Standard clients look for the header.
 
-- **Same reading as account rotation.** The wait comes from `extractProviderRetryHint`, which the gateway's credential rotation already uses to decide how long to rest an account. When headers and text disagree, the longer wait wins in both places.
-- **Nothing is guessed.** With no wait from the provider, or a wait of zero, there is no header and clients keep their own backoff.
+- **Same reading as account rotation.** The wait comes from `extractProviderRetryHint`, which the gateway's credential rotation already uses to decide how long to rest an account. This PR doesn't change how it picks between several hints in one error.
+- **Nothing is guessed.** With no wait from the provider, a wait of zero, or one too large to write as a whole number, there is no header and clients keep their own backoff.
 - **Only on 429.** A 503 with a wait still gets no `Retry-After`, as on `main`.
 
 Related: #21223, which sends `Retry-After` for a different refusal, the gateway's own per-client reserve.
@@ -31,13 +31,13 @@ Related: #21223, which sends `Retry-After` for a different refusal, the gateway'
 
 A gateway running the real OpenAI and Anthropic provider code was sent each 429 in the table from a stubbed upstream, on `main` and on this branch. All four routes gave the results shown for both providers. A streaming request returned `200` without the header on both.
 
-The new cases in `auth-gateway-response-headers.test.ts` cover a wait, no wait, and a provider stream that throws a 429 or a 503. With the source change reverted, the two that expect a header fail.
+The new cases in `auth-gateway-response-headers.test.ts` cover a wait, no wait, and a provider stream that throws a 429, a 503, or a 429 whose error also holds request text naming a different wait. With the source change reverted, the three that expect a header fail.
 
 ```sh
 cd packages/ai && bun test test/auth-gateway-response-headers.test.ts
 ```
 
-`bun check` is unticked because `check:types` for `packages/ai` reports the same 9 errors on `main` and on this branch, all in `packages/coding-agent` files this PR doesn't touch. One gateway test, the delta tunnel case in `auth-gateway-pi-native.test.ts`, also fails the same way on both.
+`bun run check:ts` and all `packages/ai/test/auth-gateway*.test.ts` files pass on Bun 1.5.0. `bun check` is unticked because its Rust half was not run; no Rust changed.
 
 Review `turnErrorResponse` in `packages/ai/src/auth-gateway/server.ts` first; both non-streaming failure paths go through it.
 
