@@ -1,18 +1,19 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-23 09:05Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-23 09:06Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-23 09:03Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 3, conflict-held 21, stacked 9, held 22, parked 1, open PRs 21, queued since the last plan 1; merged 490, closed 66
+**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-23 09:05Z on MacBook-Pro; groups below are from it, states from the manifest)
+**Counts:** openable now 4, conflict-held 21, stacked 9, held 22, parked 1, open PRs 21; merged 490, closed 66
 
-## Openable now (3)
+## Openable now (4)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog |  | 22d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 10d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
 | gateway-chat-retry-after | fix(ai): forward the provider's retry wait on auth-gateway chat 429s | auth-gateway |  | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-chat-retry-after) |
+| client-usage-buckets | fix(ai): keep a busy client's old requests out of recent usage windows | broker |  | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-buckets) |
 
 ## Conflict-held (21)
 
@@ -112,9 +113,3 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-23
 | [#23427](https://github.com/can1357/oh-my-pi/pull/23427) | tool-error-content-capture | fix(agent): keep returned tool errors out of span status without full capture | other | P1 | 4d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/tool-error-content-capture) |
 | [#23429](https://github.com/can1357/oh-my-pi/pull/23429) | compaction-edit-ledger | fix(agent,coding-agent): track applied patch files in compaction and handoffs | other | P1 | 4d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/compaction-edit-ledger) |
 | [#23432](https://github.com/can1357/oh-my-pi/pull/23432) | spotlight-diff-identity | fix(spotlight): keep changes under their file headers in shortened Git diffs | other | P1 | 4d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-diff-identity) |
-
-## Queued since the last plan (1)
-
-| id | title | area | priority | age | branch |
-|---|---|---|---|---|---|
-| client-usage-buckets | fix(ai): keep a busy client's old requests out of recent usage windows | broker |  | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-buckets) |
