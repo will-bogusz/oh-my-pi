@@ -117171,13 +117171,13 @@
    "needs": [],
    "base": "4428cb0c569f19507cea63d0390d4e2ba7706771",
    "body": "bodies/tool-error-content-capture.md",
-   "state": "open",
+   "state": "merged",
    "pr": 23427,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/tool-error-content-capture",
    "host": "MacBook-Pro",
    "added": "2026-12-19T03:48:05Z",
-   "updated": "2026-12-21T01:04:55Z",
+   "updated": "2026-12-23T12:50:54Z",
    "note": "",
    "built": [
     {
@@ -117207,7 +117207,8 @@
      }
     }
    ],
-   "advanced": "2026-12-21T01:04:55Z"
+   "advanced": "2026-12-21T01:04:55Z",
+   "merged_by": "pr"
   },
   {
    "id": "ast-url-failed-read",
