@@ -118641,6 +118641,26 @@
    "updated": "2026-12-23T09:20:14Z",
    "note": "",
    "hold": "Main, 2026-12-23: code, tests (78 pass on Bun 1.5.0), and Astra technical review (approve at d78b7f1fc1, body.md:22 tightened) complete; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215)"
+  },
+  {
+   "id": "client-usage-attribution",
+   "branch": "will/client-usage-attribution",
+   "title": "feat(ai,coding-agent): record the account and gateway client behind observed usage",
+   "area": "broker",
+   "priority": null,
+   "needs": [
+    "client-usage-buckets"
+   ],
+   "base": "d78b7f1fc1800bdea2afbba554d286c13aa1737d",
+   "body": "bodies/client-usage-attribution.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/client-usage-attribution",
+   "host": "MacBook-Pro",
+   "added": "2026-12-23T09:24:51Z",
+   "updated": "2026-12-23T09:24:51Z",
+   "note": ""
   }
  ],
  "watch": {
