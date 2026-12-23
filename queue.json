@@ -118642,10 +118642,18 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-23T08:45:35Z",
+  "checked": "2026-12-23T09:16:49Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
+   "client-usage-buckets": {
+    "since": "2026-12-23T09:16:49Z",
+    "title": "fix(ai): keep a busy client's old requests out of recent usage windows"
+   },
+   "gateway-chat-retry-after": {
+    "since": "2026-12-23T09:16:49Z",
+    "title": "fix(ai): forward the provider's retry wait on auth-gateway chat 429s"
+   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -118656,49 +118664,11 @@
    }
   },
   "conflicts": {
-   "#19700": {
-    "since": "2026-12-22T12:22:40Z",
-    "title": "feat(ai): reserve per usage limit in account policies",
-    "files": [
-     "packages/ai/src/usage.ts"
-    ]
-   },
-   "#19623": {
-    "since": "2026-12-21T14:57:38Z",
-    "title": "feat(ai,coding-agent): record why a session's OAuth account switched",
-    "files": [
-     "packages/ai/src/auth/select.ts",
-     "packages/coding-agent/src/modes/rpc/wire/rpc-wire.generated.ts",
-     "sdk/python/omp-rpc/src/omp_rpc/_wire.py",
-     "sdk/rust/omp-rpc/src/wire.rs"
-    ]
-   },
-   "#21223": {
-    "since": "2026-12-22T02:09:53Z",
-    "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
-    "files": [
-     "packages/ai/src/auth/select.ts"
-    ]
-   },
    "#23211": {
     "since": "2026-12-22T13:54:26Z",
     "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
     "files": [
      "packages/coding-agent/src/session/agent-session.ts"
-    ]
-   },
-   "#23397": {
-    "since": "2026-12-22T15:26:21Z",
-    "title": "feat(ai,coding-agent): show Codex purchased credits in usage",
-    "files": [
-     "packages/coding-agent/test/ui/overlays/panels/usage-dashboard.test.tsx"
-    ]
-   },
-   "#23395": {
-    "since": "2026-12-21T20:03:35Z",
-    "title": "feat(coding-agent): return to the preferred model when its quota recovers",
-    "files": [
-     "packages/coding-agent/src/session/retry-fallback-reason.ts"
     ]
    }
   },
@@ -119101,6 +119071,18 @@
     "number": 23428,
     "title": "fix(coding-agent): report failed URL fetches in AST searches",
     "tag": "v19.8.10"
+   },
+   {
+    "at": "2026-12-23T09:16:49Z",
+    "kind": "openable",
+    "id": "client-usage-buckets",
+    "title": "fix(ai): keep a busy client's old requests out of recent usage windows"
+   },
+   {
+    "at": "2026-12-23T09:16:49Z",
+    "kind": "openable",
+    "id": "gateway-chat-retry-after",
+    "title": "fix(ai): forward the provider's retry wait on auth-gateway chat 429s"
    }
   ]
  },
@@ -121390,8 +121372,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-23T09:13:47.794361Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-23T09:16:50.283488Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -122757,7 +122739,7 @@
     "title": "fix(stats): show running sessions' new requests within a second on macOS",
     "action": "wait",
     "reasons": [
-     "conflicts with main in packages/stats/src/live.ts"
+     "conflicts with main in (branch missing on the fork)"
     ],
     "note": "",
     "over": [],
