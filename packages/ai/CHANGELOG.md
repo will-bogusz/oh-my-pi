@@ -5,10 +5,6 @@
 ### Added
 
 - Audio and video reach Gemini (Generative AI, Vertex and Interactions), and video reaches Chat Completions models that take it, instead of a placeholder or preview ([#22567](https://github.com/can1357/oh-my-pi/pull/22567) by [@qt715](https://github.com/qt715))
-
-### Added
-
-- Usage reported to an auth broker now records the OAuth account that served each request and, behind an auth-gateway, the scoped client whose token sent it; `GET /v1/usage/clients` splits each total by them in `sources`
 - Usage reported to an auth broker now records the OAuth account that served each request and, behind an auth-gateway, the scoped client whose token sent it; `GET /v1/usage/clients?sources=1` splits each total by them
 
 ### Fixed
