@@ -118666,7 +118666,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-23T16:23:41Z",
+  "checked": "2026-12-23T16:53:48Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118703,13 +118703,7 @@
    }
   },
   "merged_through": "2026-12-23T12:27:32Z",
-  "unreleased": {
-   "23427": {
-    "title": "fix(agent): keep returned tool errors out of span status without full capture",
-    "merge_commit": "a5a0266db2b5f857b3213c40f504af1ae370dac6",
-    "merged_at": "2026-12-23T12:27:32Z"
-   }
-  },
+  "unreleased": {},
   "ready": [
    19513,
    19531,
@@ -119158,6 +119152,13 @@
     "files": [
      "packages/coding-agent/src/session/session-maintenance.ts"
     ]
+   },
+   {
+    "at": "2026-12-23T16:53:48Z",
+    "kind": "released",
+    "number": 23427,
+    "title": "fix(agent): keep returned tool errors out of span status without full capture",
+    "tag": "v19.8.12"
    }
   ]
  },
