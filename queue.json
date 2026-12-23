@@ -118659,8 +118659,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/client-usage-attribution",
    "host": "MacBook-Pro",
    "added": "2026-12-23T09:24:51Z",
-   "updated": "2026-12-23T09:24:51Z",
-   "note": ""
+   "updated": "2026-12-23T09:25:25Z",
+   "note": "",
+   "hold": "Main, 2026-12-23: stacked behind client-usage-buckets; awaiting Astra technical review; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215)"
   }
  ],
  "watch": {
