@@ -1,18 +1,17 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-23 09:17Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-23 09:20Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-23 09:16Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 4, conflict-held 21, stacked 9, held 22, parked 1, open PRs 21; merged 490, closed 66
+**Counts:** openable now 3, conflict-held 21, stacked 9, held 23, parked 1, open PRs 21; merged 490, closed 66
 
-## Openable now (4)
+## Openable now (3)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog |  | 22d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 10d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
-| gateway-chat-retry-after | fix(ai): forward the provider's retry wait on auth-gateway chat 429s | auth-gateway |  | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-chat-retry-after) |
 | client-usage-buckets | fix(ai): keep a busy client's old requests out of recent usage windows | broker |  | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-buckets) |
 
 ## Conflict-held (21)
@@ -55,7 +54,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-23
 | observe-stable-ids | feat(browser): keep observe() ids stable across observations | browser | P2 | 42d | act-look-prompt | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-observe-stable-ids) |
 | codex-overage-policy | feat(ai,coding-agent): let account policies withhold purchased Codex credits | broker |  | 4d | codex-credit-visibility ([#23397](https://github.com/can1357/oh-my-pi/pull/23397)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-overage-policy) |
 
-## Held (22)
+## Held (23)
 
 | id | title | area | priority | age | hold | branch |
 |---|---|---|---|---|---|---|
@@ -81,6 +80,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-23
 | browser-dialog-notes | feat(coding-agent): print the browser dialogs omp answers on its own | browser | P2 | 11d | Main, 2026-12-12: separate review of the new output and extra WebKit event read before opening; act and expect still drop notices. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-dialog-notes) |
 | cursor-agent-accent | feat(natives,coding-agent): colour the agent cursor's heel with the agent's theme colour | computer | P2 | 7d | Will, 2026-12-18: replaced the cyan-heel direction with Pass gradients in cursor-pass-colors; do not open the old accent proposal. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-agent-accent) |
 | usage-plan-weights | fix(coding-agent,catalog): count pooled usage by each account's plan size | catalog | P2 | 4d | Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/usage-plan-weights) |
+| gateway-chat-retry-after | fix(ai): forward the provider's retry wait on auth-gateway chat 429s | auth-gateway |  | 0h | Main, 2026-12-23: code, tests (56 pass on Bun 1.5.0), and Astra review-stamp (ready at acab5998d1) complete; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-chat-retry-after) |
 
 ## Parked (1)
 
