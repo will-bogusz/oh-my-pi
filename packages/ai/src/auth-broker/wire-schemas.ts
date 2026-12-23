@@ -330,6 +330,7 @@ const observedUsageEntrySchema = type({
 	at: "number",
 	provider: "string",
 	model: "string",
+	"account?": "string",
 	requests: "number",
 	inputTokens: "number",
 	outputTokens: "number",
@@ -343,6 +344,7 @@ export const clientUsageReportRequestSchema: FluentType<ClientUsageReportRequest
 	installId: "string",
 	"hostname?": "string",
 	"app?": "string",
+	"client?": "string",
 	entries: observedUsageEntrySchema.array(),
 });
 
@@ -364,6 +366,16 @@ const clientUsageClientSummarySchema = type({
 		cacheReadTokens: "number",
 		cacheWriteTokens: "number",
 		costUsd: "number",
+		"sources?": type({
+			"client?": "string",
+			"account?": "string",
+			requests: "number",
+			inputTokens: "number",
+			outputTokens: "number",
+			cacheReadTokens: "number",
+			cacheWriteTokens: "number",
+			costUsd: "number",
+		}).array(),
 	}).array(),
 });
 
