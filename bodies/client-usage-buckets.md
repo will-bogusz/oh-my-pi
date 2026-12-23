@@ -19,7 +19,7 @@ Each merge also moved the row's time forward to the newest request. A client tha
 
 Usage history avoids this with fixed hourly buckets (`recordUsageSnapshots`), and this uses the same rule. It looks the bucket up by time range rather than comparing against the newest row, so a report that arrives late still lands in its own bucket. A late report never moves the row's time backwards.
 
-The cost is more rows for busy clients: up to 288 a day for each combination of install, app, provider and model when reports are written one at a time. Two broker processes writing to the same database at once can each add a row for the same bucket; the totals stay correct.
+The cost is more rows for busy clients: up to 288 a day for each combination of install, app, provider and model when reports are written one at a time. Two broker processes writing to the same database at once can each add a row for the same bucket; all-time totals stay correct, while partial-bucket summaries can differ.
 
 ## Testing
 
