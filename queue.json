@@ -110065,6 +110065,39 @@
        "\t\tif (resetsAt !== undefined && resetsAt <= nowMs && report.fetchedAt < resetsAt) continue;"
       ]
      }
+    },
+    {
+     "at": "2026-12-23T09:05:36Z",
+     "reason": "all replaced in place: refusal reworded as a usage limit, release time excludes 100% reserves, identity check moved into tryOAuth, docs sentence and test import extended",
+     "old": "b284f3f9b1ad07f2f00fb1ba3ef18ce60b86e099",
+     "new": "7de283ef7ce2508b07e87499ec6a3bb508fcc367",
+     "dropped": {
+      "docs/auth-broker-gateway.md": [
+       "- `reservePct` (0\u2013100) is the share of each listed account's usage window the client is not served from. It means what `reservePct` in [`auth.accountPolicies`](#configyml-keys) means: remaining quota from the provider's own usage report, on the windows that apply to the requested model (a Fable request also reads the Fable weekly window). The larger of the client's value and the account's own reserve (its account policy, else `retry.usageReservePct`) applies, so `0` makes the accounts' own reserves binding for the client. While a listed account is above it, the client's requests go there; once none is, they are refused before any upstream inference call with `429` in the route's error format, a message naming the client and reserve, and, when the usage reports give one, `Retry-After` at the earliest reset of a window holding one of those accounts. An account whose usage cannot be measured does not serve the client. The check reads the latest report, reused for about 5 minutes (after a failed fetch the last good one, up to 24 hours old, still counts), and holds nothing back for requests already in flight, so a window can end a little below the reserve. `reservePct` needs `accounts` naming at least one account, and a listed provider that reports no usage rejects the file. The gateway token and clients without `reservePct` are never held."
+      ],
+      "packages/ai/src/auth/select.ts": [
+       "\t\t\t\t// Nothing above a 100% reserve can ever be measured, so no reset releases it.",
+       "\t\t\t\tconst resetAtMs =",
+       "\t\t\t\t\tusage && reserveFraction !== undefined && reserveFraction < 1",
+       "\t\t\t\tconst releaseAtMs = resetAtMs ?? (usage === null ? blockedUntil : undefined);",
+       "\t\t\tthrow new AIError.UsageReserveError(args.provider, args.hardReservePct, heldUntil);",
+       "\t\t// Preflight may rebind or refresh a candidate's row; under a hard reserve only the",
+       "\t\t// identity whose usage was measured may serve.",
+       "\t\t\t\t\tresolveCredentialIdentityKey(provider, candidate.selection.credential) !==",
+       "\t\t\t\t\t\tmeasuredIdentity.get(candidate)"
+      ],
+      "packages/ai/src/error/auth.ts": [
+       " * block lifts.",
+       "\tconstructor(provider: string, reservePct: number, retryAtMs: number | undefined) {",
+       "\t\t\t`No ${provider} account this session may use is measured above its usage reserve (${reservePct}%, or the account's own reserve if larger)` +",
+       "\t\t\t\t(retryAtMs === undefined",
+       "\t\t\t\t\t? \"\"",
+       "\t\t\t\t\t: `; the earliest held window resets at ${new Date(retryAtMs).toISOString()}`),"
+      ],
+      "packages/ai/test/auth-gateway-clients.test.ts": [
+       "import { type AuthAccountPolicies, AuthStorage } from \"@oh-my-pi/pi-ai/auth-storage\";"
+      ]
+     }
     }
    ]
   },
