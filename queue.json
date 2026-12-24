@@ -118669,7 +118669,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-24T17:16:46Z",
+  "checked": "2026-12-24T18:17:05Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118719,8 +118719,14 @@
     ]
    }
   },
-  "merged_through": "2026-12-23T23:30:51Z",
-  "unreleased": {},
+  "merged_through": "2026-12-24T18:02:40Z",
+  "unreleased": {
+   "23395": {
+    "title": "feat(coding-agent): return to the preferred model when its quota recovers",
+    "merge_commit": "1c855893a1c49919cfe734ddc4f70d4413c9f41e",
+    "merged_at": "2026-12-24T18:02:40Z"
+   }
+  },
   "ready": [
    19513,
    19531,
@@ -118735,7 +118741,6 @@
    21921,
    23211,
    23394,
-   23395,
    23397,
    23419,
    23424,
@@ -118764,6 +118769,12 @@
       "addressed_by": 18658
      }
     ]
+   },
+   "23395": {
+    "title": "feat(coding-agent): return to the preferred model when its quota recovers",
+    "merge_commit": "1c855893a1c49919cfe734ddc4f70d4413c9f41e",
+    "merged_at": "2026-12-24T18:02:40Z",
+    "findings": []
    },
    "23427": {
     "title": "fix(agent): keep returned tool errors out of span status without full capture",
@@ -119135,6 +119146,14 @@
     "number": 23429,
     "title": "fix(agent,coding-agent): track applied patch files in compaction and handoffs",
     "tag": "v19.8.13"
+   },
+   {
+    "at": "2026-12-24T18:17:05Z",
+    "kind": "merged",
+    "number": 23395,
+    "title": "feat(coding-agent): return to the preferred model when its quota recovers",
+    "merged_by": "H4vC",
+    "maintainer_commits": 1
    }
   ]
  },
@@ -121424,7 +121443,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-24T17:16:46.671731Z",
+  "at": "2026-12-24T18:17:05.896573Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -121668,27 +121687,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-01T03:30:30Z"
-   },
-   {
-    "id": "preferred-model-providers",
-    "label": "#23395",
-    "number": 23395,
-    "state": "open",
-    "area": "other",
-    "priority": "P2",
-    "title": "feat(coding-agent): return to the preferred model when its quota recovers",
-    "action": "requeue",
-    "reasons": [
-     "conflicts with #23211 in packages/coding-agent/src/session/agent-session.ts"
-    ],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [
-     "#23211"
-    ],
-    "needs": [],
-    "created": "2026-12-19T00:05:27Z"
    },
    {
     "id": "codex-credit-visibility",
@@ -122392,7 +122390,7 @@
      "conflicts with #19700 in packages/ai/src/auth/health.ts, packages/ai/test/auth-storage-model-usage-health.test.ts",
      "conflicts with #23419 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23424 in docs/settings.md",
-     "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
+     "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/agent-session-types.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
     ],
     "note": "",
     "over": [],
