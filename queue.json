@@ -118668,7 +118668,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-24T04:04:40Z",
+  "checked": "2026-12-24T04:35:16Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118719,18 +118719,7 @@
    }
   },
   "merged_through": "2026-12-23T23:30:51Z",
-  "unreleased": {
-   "23432": {
-    "title": "fix(spotlight): keep changes under their file headers in shortened Git diffs",
-    "merge_commit": "f3f3911d3818883112aae4f6187494081bcabfc8",
-    "merged_at": "2026-12-23T23:30:51Z"
-   },
-   "23429": {
-    "title": "fix(agent,coding-agent): track applied patch files in compaction and handoffs",
-    "merge_commit": "76199ea426b6869fe7471599244b44e6efa5a731",
-    "merged_at": "2026-12-23T23:30:51Z"
-   }
-  },
+  "unreleased": {},
   "ready": [
    19513,
    19531,
@@ -119143,6 +119132,20 @@
     "files": [
      "docs/settings.md"
     ]
+   },
+   {
+    "at": "2026-12-24T04:35:16Z",
+    "kind": "released",
+    "number": 23432,
+    "title": "fix(spotlight): keep changes under their file headers in shortened Git diffs",
+    "tag": "v19.8.13"
+   },
+   {
+    "at": "2026-12-24T04:35:16Z",
+    "kind": "released",
+    "number": 23429,
+    "title": "fix(agent,coding-agent): track applied patch files in compaction and handoffs",
+    "tag": "v19.8.13"
    }
   ]
  },
