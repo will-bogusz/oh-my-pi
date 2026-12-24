@@ -118669,7 +118669,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-24T20:18:44Z",
+  "checked": "2026-12-24T20:49:14Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118796,12 +118796,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-17T20:40:56Z",
-    "kind": "openable",
-    "id": "cursor-window-placement",
-    "title": "fix(natives): keep the Mac agent cursor behind windows covering its target"
-   },
    {
     "at": "2026-12-17T21:10:59Z",
     "kind": "unopenable",
