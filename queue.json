@@ -116427,13 +116427,13 @@
    "needs": [],
    "base": "6259f6795b7c0f28665ff973957047270044e850",
    "body": "bodies/preferred-model-providers.md",
-   "state": "open",
+   "state": "merged",
    "pr": 23395,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/preferred-model-providers",
    "host": "MacBook-Pro",
    "added": "2026-12-18T23:57:47Z",
-   "updated": "2026-12-23T08:57:52Z",
+   "updated": "2026-12-24T18:17:01Z",
    "note": "",
    "built": [
     {
@@ -116618,7 +116618,8 @@
      }
     }
    ],
-   "advanced": "2026-12-23T08:57:52Z"
+   "advanced": "2026-12-23T08:57:52Z",
+   "merged_by": "pr"
   },
   {
    "id": "searchable-snap",
