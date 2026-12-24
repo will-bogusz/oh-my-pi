@@ -118668,7 +118668,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-24T00:01:25Z",
+  "checked": "2026-12-24T01:02:25Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118708,6 +118708,13 @@
     "title": "feat(coding-agent): recover shortened tool output after SnapCompact",
     "files": [
      "packages/coding-agent/test/internal-urls/history-protocol.test.ts"
+    ]
+   },
+   "#23424": {
+    "since": "2026-12-24T01:02:25Z",
+    "title": "feat(web-search): show Spotlight-ranked passages of long search snippets",
+    "files": [
+     "docs/settings.md"
     ]
    }
   },
@@ -119161,6 +119168,15 @@
     "title": "fix(ai,agent): say how far a request body uploaded when any provider's connection drops",
     "files": [
      "packages/ai/src/utils/transport-fetch.ts"
+    ]
+   },
+   {
+    "at": "2026-12-24T01:02:25Z",
+    "kind": "conflict",
+    "label": "#23424",
+    "title": "feat(web-search): show Spotlight-ranked passages of long search snippets",
+    "files": [
+     "docs/settings.md"
     ]
    }
   ]
@@ -121451,7 +121467,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-24T00:01:26.175526Z",
+  "at": "2026-12-24T01:02:25.974242Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -121761,8 +121777,10 @@
     "area": "other",
     "priority": "P2",
     "title": "feat(web-search): show Spotlight-ranked passages of long search snippets",
-    "action": "keep",
-    "reasons": [],
+    "action": "rebase",
+    "reasons": [
+     "conflicts with main in docs/settings.md"
+    ],
     "note": "",
     "over": [],
     "paired": [],
