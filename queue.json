@@ -118668,7 +118668,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-24T13:43:36Z",
+  "checked": "2026-12-24T14:13:40Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118770,12 +118770,6 @@
     "merged_at": "2026-12-23T12:27:32Z",
     "findings": []
    },
-   "23428": {
-    "title": "fix(coding-agent): report failed URL fetches in AST searches",
-    "merge_commit": "48ae8f807ac03f29ea8e9f0c720c2c739ba0124d",
-    "merged_at": "2026-12-22T13:44:14Z",
-    "findings": []
-   },
    "23429": {
     "title": "fix(agent,coding-agent): track applied patch files in compaction and handoffs",
     "merge_commit": "76199ea426b6869fe7471599244b44e6efa5a731",
@@ -118786,12 +118780,6 @@
     "title": "fix(spotlight): keep changes under their file headers in shortened Git diffs",
     "merge_commit": "f3f3911d3818883112aae4f6187494081bcabfc8",
     "merged_at": "2026-12-23T23:30:51Z",
-    "findings": []
-   },
-   "23844": {
-    "title": "fix(catalog): give newly released Claude models their context window and image support",
-    "merge_commit": "3d16b672286a8ecb744c5d22c3f4c7eb8b2be87b",
-    "merged_at": "2026-12-22T13:44:14Z",
     "findings": []
    }
   },
@@ -121435,7 +121423,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-24T13:12:42.954244Z",
+  "at": "2026-12-24T14:13:40.803773Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
