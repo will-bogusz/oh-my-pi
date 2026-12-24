@@ -118668,7 +118668,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-24T03:04:07Z",
+  "checked": "2026-12-24T04:04:40Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118807,41 +118807,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-17T03:53:59Z",
-    "kind": "released",
-    "number": 21900,
-    "title": "fix(natives): click WPF buttons behind other windows through their default action",
-    "tag": "v19.7.1"
-   },
-   {
-    "at": "2026-12-17T03:53:59Z",
-    "kind": "released",
-    "number": 23063,
-    "title": "fix(natives): keep window annotations visible under the agent cursor on Windows",
-    "tag": "v19.7.1"
-   },
-   {
-    "at": "2026-12-17T03:53:59Z",
-    "kind": "released",
-    "number": 22965,
-    "title": "fix(natives): keep X11 window annotations visible under the agent cursor",
-    "tag": "v19.7.1"
-   },
-   {
-    "at": "2026-12-17T03:53:59Z",
-    "kind": "released",
-    "number": 22964,
-    "title": "fix(natives): keep the agent cursor on the drag points sent to the desktop",
-    "tag": "v19.7.1"
-   },
-   {
-    "at": "2026-12-17T03:53:59Z",
-    "kind": "released",
-    "number": 22967,
-    "title": "fix(browser-relay): keep the pointer on acknowledged presses and drags",
-    "tag": "v19.7.1"
-   },
    {
     "at": "2026-12-17T20:40:56Z",
     "kind": "openable",
@@ -121467,7 +121432,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-24T03:04:08.374179Z",
+  "at": "2026-12-24T04:04:40.621930Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
