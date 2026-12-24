@@ -118669,7 +118669,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-24T22:20:57Z",
+  "checked": "2026-12-24T22:51:45Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118796,15 +118796,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-17T22:27:37Z",
-    "kind": "conflict",
-    "label": "#19513",
-    "title": "fix(ai,agent): say how far a request body uploaded when any provider's connection drops",
-    "files": [
-     "packages/ai/src/utils/transport-fetch.ts"
-    ]
-   },
    {
     "at": "2026-12-18T23:53:51Z",
     "kind": "openable",
