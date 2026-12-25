@@ -73542,7 +73542,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-text-regexp",
    "host": "MacBook-Pro",
    "added": "2026-11-10T16:35:28Z",
-   "updated": "2026-12-25T14:57:55Z",
+   "updated": "2026-12-25T14:58:23Z",
    "note": "Main, 2026-12-25: rebuilt alone from main in the small shape at e28637708d",
    "built": [
     {
@@ -73904,7 +73904,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-25T14:57:55Z"
+   "opened": "2026-12-25T14:57:55Z",
+   "readied": "2026-12-25T14:58:22Z"
   },
   {
    "id": "browser-run-main-world",
