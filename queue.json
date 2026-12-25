@@ -119428,6 +119428,24 @@
    "added": "2026-12-25T12:12:39Z",
    "updated": "2026-12-25T12:12:39Z",
    "note": ""
+  },
+  {
+   "id": "retry-hint-multipart",
+   "branch": "will/retry-hint-multipart",
+   "title": "fix(utils): add up every unit of a stated rate-limit wait",
+   "area": "other",
+   "priority": "P1",
+   "needs": [],
+   "base": "3766207235cff9469925705895436938820722e6",
+   "body": "bodies/retry-hint-multipart.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/retry-hint-multipart",
+   "host": "MacBook-Pro",
+   "added": "2026-12-25T12:12:51Z",
+   "updated": "2026-12-25T12:12:51Z",
+   "note": ""
   }
  ],
  "watch": {
