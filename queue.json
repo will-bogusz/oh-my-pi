@@ -130596,5 +130596,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "spotlight-test-outcomes",
+  "token": "aa7b89e69de5446f909c9d075657100f",
+  "host": "MacBook-Pro",
+  "at": "2026-12-25T14:38:02Z"
  }
 }
