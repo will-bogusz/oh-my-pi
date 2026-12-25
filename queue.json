@@ -119063,14 +119063,14 @@
    "priority": "P0",
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
-   "body": null,
+   "body": "bodies/sdk-test-repair.md",
    "state": "queued",
    "pr": null,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/sdk-test-repair",
    "host": "MacBook-Pro",
    "added": "2026-12-25T09:46:49Z",
-   "updated": "2026-12-25T09:47:02Z",
+   "updated": "2026-12-25T11:14:14Z",
    "note": "",
    "hold": "Main for Will, 2026-12-25: upstream requires a sentence written by the contributor and Will has not written one for this change. The body is ready except that line; pr-queue refuses to store it with the placeholder, so it is at ~/tmp/adhoc/2026-12-25-auth-followups/SdkTestRepair/body.md on the Mac: replace [Will's sentence], then set --body and --unhold"
   }
