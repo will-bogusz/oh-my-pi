@@ -130554,8 +130554,46 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-ax-cached-reads",
    "host": "MacBook-Pro",
    "added": "2026-12-25T20:54:42Z",
-   "updated": "2026-12-25T20:54:42Z",
-   "note": ""
+   "updated": "2026-12-25T21:22:14Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#24381",
+     "code": "e3cf854ef29b39fd2fc75a0f9f68085b55e9434c",
+     "with_code": "5264f1775a05537ae56b216977aadb2ea360d247",
+     "tip": "0687bebe3385fcca84c8b60d3dbc7d973246890a",
+     "with_tip": "b61c0a756a53002c57e2fd2b87b4bf16187ea1c0",
+     "at": "2026-12-25T21:22:09Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24382",
+     "code": "e3cf854ef29b39fd2fc75a0f9f68085b55e9434c",
+     "with_code": "004962c17aed7495840de6df8216294267c8c487",
+     "tip": "0687bebe3385fcca84c8b60d3dbc7d973246890a",
+     "with_tip": "6ba80873a8af328abfb9f44dab70600f714ab9b3",
+     "at": "2026-12-25T21:22:13Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24395",
+     "code": "e3cf854ef29b39fd2fc75a0f9f68085b55e9434c",
+     "with_code": "0705f6fe2d24e964734cba1bbcf3e0d233c07b24",
+     "tip": "0687bebe3385fcca84c8b60d3dbc7d973246890a",
+     "with_tip": "07ac7af0bf46852a030bea7e2b50a52ea9d4de31",
+     "at": "2026-12-25T21:22:13Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19531",
+     "code": "e3cf854ef29b39fd2fc75a0f9f68085b55e9434c",
+     "with_code": "478f10ee178e43d3db3e23fd100bd959f6cfd56c",
+     "tip": "0687bebe3385fcca84c8b60d3dbc7d973246890a",
+     "with_tip": "3e6beac22891258ee6240aa42e6e3af77a5a4ff9",
+     "at": "2026-12-25T21:22:13Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   }
  ],
  "watch": {
