@@ -128083,13 +128083,13 @@
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/gateway-missing-limits.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24424,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-missing-limits",
    "host": "MacBook-Pro",
    "added": "2026-12-25T15:23:44Z",
-   "updated": "2026-12-25T17:43:18Z",
+   "updated": "2026-12-25T17:47:00Z",
    "note": "",
    "built": [
     {
@@ -128398,7 +128398,8 @@
      "at": "2026-12-25T17:43:17Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-25T17:47:00Z"
   },
   {
    "id": "browser-wait-text-match",
