@@ -130596,5 +130596,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "stats-live-appends",
+  "token": "ddecc89be17847a086e08592b29e491e",
+  "host": "MacBook-Pro",
+  "at": "2026-12-25T14:40:32Z"
  }
 }
