@@ -16,7 +16,7 @@ The notice goes first, as in `bash`, so the loss is visible and a strict parser 
 
 ## Testing
 
-I ran a Python cell whose `sh()` prints ten rows, and held omp's main thread for 33 seconds partway through, with nothing mocked. On main the cell got 9 rows and no notice. On this branch it got the same 9 rows under the notice.
+Ran a Python cell whose `sh()` prints ten rows, and held omp's main thread for 33 seconds partway through, with nothing mocked. On main the cell got 9 rows and no notice. On this branch it got the same 9 rows under the notice.
 
 The existing incomplete-output test in `bash-executor.test.ts` now also checks that `sh()` returns what `bash` does, and fails without the fix:
 
