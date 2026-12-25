@@ -121970,6 +121970,11 @@
     "sha": "d0a8300b0d7a15b383442f2d6e9ccb5b1560d459",
     "at": "2026-12-25T12:21:54Z",
     "host": "goliath"
+   },
+   "windows": {
+    "sha": "d0a8300b0d7a15b383442f2d6e9ccb5b1560d459",
+    "at": "2026-12-25T12:22:31Z",
+    "host": "goliath"
    }
   }
  },
