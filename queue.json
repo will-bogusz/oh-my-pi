@@ -73534,7 +73534,7 @@
    "area": "browser",
    "priority": "P1",
    "needs": [],
-   "base": "d1d6a298ede30652bc130d9bc6f29a98c3021e5a",
+   "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/browser-wait-text-regexp.md",
    "state": "queued",
    "pr": null,
@@ -73542,7 +73542,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-text-regexp",
    "host": "MacBook-Pro",
    "added": "2026-11-10T16:35:28Z",
-   "updated": "2026-12-25T13:23:00Z",
+   "updated": "2026-12-25T13:35:31Z",
    "note": "Main, 2026-12-25: rebuilt alone from main in the small shape at e28637708d",
    "built": [
     {
