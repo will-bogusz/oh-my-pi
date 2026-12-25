@@ -121421,7 +121421,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T09:36:37.830634Z",
+  "at": "2026-12-25T09:40:02.055231Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -121507,10 +121507,8 @@
     "area": "coding-agent",
     "priority": "P1",
     "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
-    "action": "rebase",
-    "reasons": [
-     "conflicts with main in packages/coding-agent/src/session/agent-session.ts"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "accepted pair with #19623: Main, 2026-12-16: only generated RPC clients collide. Keep the Usage.cacheReadMissing field in content.ts and the account_switched event in events.ts; rerun bun run gen:rpc. Tested both definitions together and the generated-artifact check passed.",
     "over": [],
     "paired": [
@@ -121710,14 +121708,17 @@
     "area": "other",
     "priority": "P2",
     "title": "feat(web-search): show Spotlight-ranked passages of long search snippets",
-    "action": "rebase",
+    "action": "requeue",
     "reasons": [
+     "conflicts with #23211 in docs/settings.md",
      "conflicts with main in docs/settings.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "#23211"
+    ],
     "needs": [],
     "created": "2026-12-19T03:48:07Z"
    },
@@ -122367,7 +122368,6 @@
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in packages/ai/src/auth/health.ts, packages/ai/test/auth-storage-model-usage-health.test.ts",
      "conflicts with #23419 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with #23424 in docs/settings.md",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/agent-session-types.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
     ],
     "note": "",
@@ -122378,8 +122378,7 @@
      "#23394",
      "#19623",
      "#19700",
-     "#23419",
-     "#23424"
+     "#23419"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -122479,6 +122478,7 @@
     "title": "feat(ai,coding-agent): let an account policy decide its own saved-reset spending",
     "action": "wait",
     "reasons": [
+     "conflicts with #23211 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in docs/auth-broker-gateway.md, packages/ai/src/auth-broker/discover.ts, packages/ai/test/auth-broker-config-discovery.test.ts, packages/coding-agent/src/cli/usage-cli.ts",
      "conflicts with #23397 in packages/coding-agent/src/cli/usage-cli.ts",
@@ -122488,6 +122488,7 @@
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#23211",
      "#19623",
      "#19700",
      "#23397"
@@ -122926,15 +122927,12 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-12-23: stacked behind client-usage-buckets; awaiting Astra technical review; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215)",
-     "needs client-usage-buckets (queued)",
-     "conflicts with #23211 in packages/coding-agent/src/session/agent-session.ts"
+     "needs client-usage-buckets (queued)"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#23211"
-    ],
+    "blocked_by": [],
     "needs": [
      "client-usage-buckets"
     ],
