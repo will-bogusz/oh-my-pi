@@ -119302,6 +119302,24 @@
    "added": "2026-12-25T12:11:11Z",
    "updated": "2026-12-25T12:11:11Z",
    "note": ""
+  },
+  {
+   "id": "read-url-error-flag",
+   "branch": "will/read-url-error-flag",
+   "title": "fix(coding-agent): mark failed web reads as errors",
+   "area": "other",
+   "priority": "P1",
+   "needs": [],
+   "base": "3766207235cff9469925705895436938820722e6",
+   "body": "bodies/read-url-error-flag.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/read-url-error-flag",
+   "host": "MacBook-Pro",
+   "added": "2026-12-25T12:11:23Z",
+   "updated": "2026-12-25T12:11:23Z",
+   "note": ""
   }
  ],
  "watch": {
