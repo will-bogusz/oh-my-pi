@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 
 **Opening:** not paused
 **Ready budget:** 5 of 8 ready events used in the hour before the last plan, 3 left (plan of 2026-12-25 12:03Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 20, stacked 8, held 19, parked 1, open PRs 21, queued since the last plan 7; merged 494, closed 71
+**Counts:** openable now 2, conflict-held 20, stacked 8, held 19, parked 1, open PRs 21, queued since the last plan 8; merged 494, closed 71
 
 ## Openable now (2)
 
@@ -107,7 +107,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | [#24367](https://github.com/can1357/oh-my-pi/pull/24367) | client-usage-buckets | fix(ai): keep a busy client's old requests out of recent usage windows | broker | P0 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-buckets) |
 | [#24365](https://github.com/can1357/oh-my-pi/pull/24365) | sdk-test-repair | test(sdk): repaired the Rust, Python and Go omp-rpc tests | sdk | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/sdk-test-repair) |
 
-## Queued since the last plan (7)
+## Queued since the last plan (8)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
@@ -118,3 +118,4 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | transcript-budget-fits | fix(session): keep messages that fit when one exceeds a transcript budget | other | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/transcript-budget-fits) |
 | eval-incomplete-output | fix(eval): say when sh() lost the end of a command's output | other | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-incomplete-output) |
 | proc-kill-report | fix(coding-agent): report a killed & job or subagent once, by how it ended | other | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/proc-kill-report) |
+| search-url-names | fix(coding-agent): named web pages by URL in search results | other | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/search-url-names) |
