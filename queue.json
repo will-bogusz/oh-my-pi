@@ -128158,7 +128158,23 @@
     }
    ],
    "opened": "2026-12-25T18:49:43Z",
-   "readied": "2026-12-25T18:50:10Z"
+   "readied": "2026-12-25T18:50:10Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-25T19:02:19Z",
+     "reason": "Main, 2026-12-25: roboomp round on the window budget and scan boundaries; replaced lines are gone on purpose",
+     "old": "9dfcd657eda79270ff1b751ad8ba5fa9a76d605b",
+     "new": "87bedef95ae22028f98c2bd451f093e0cab35023",
+     "dropped": {
+      "packages/coding-agent/src/spotlight/shape/window.ts": [
+       "\tconst runs = lines.map((line, i) => (diff?.[i] ? undefined : LABEL.exec(line)?.[1]));",
+       "\t\tif (labels?.[i] === i) {",
+       "\t\t\theader = -1;",
+       "\t\tfor (let end = h + 1; end < lines.length && !COMMIT.test(lines[end]) && labels?.[end] !== end; end++) {"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "gateway-missing-limits",
