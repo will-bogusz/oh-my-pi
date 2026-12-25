@@ -70936,6 +70936,17 @@
        "\t\tgiven || base === lazyCoworkFetch ? base : (input, init) => fetchWithUploadProgress(base, input, init);"
       ]
      }
+    },
+    {
+     "at": "2026-12-25T09:47:37Z",
+     "reason": "RefreshOpen, 2026-12-25: same call, reflowed over lines to carry main's new lane option (8040fdefe2f)",
+     "old": "ba93da0c6139e3f96a87eba8f64b65ae9c8cceb3",
+     "new": "457cf2221ba4f02c22064231ef1671344d286136",
+     "dropped": {
+      "packages/ai/src/utils/transport-fetch.ts": [
+       "\t\tdeltaTunnel && tunnelUrl ? lazyTunnelFetch(http, { url: tunnelUrl, sessionId: deltaTunnel.sessionId }) : http;"
+      ]
+     }
     }
    ],
    "opened": "2026-11-17T02:58:48Z",
