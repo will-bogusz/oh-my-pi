@@ -1,18 +1,17 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 22:10Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 22:12Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-25 21:13Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 4, conflict-held 18, stacked 8, held 19, parked 1, open PRs 46; merged 494, closed 75
+**Counts:** openable now 3, conflict-held 18, stacked 8, held 19, parked 1, open PRs 47; merged 494, closed 75
 
-## Openable now (4)
+## Openable now (3)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 12d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
 | browser-fill-formatted | fix(browser): accepted fill and type values a page only formatted | browser | P1 | 9h | open (over #19633) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-fill-formatted) |
-| browser-aria-ref-stable | fix(browser): keep an ariaSnapshot ref on its element | browser | P1 | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-aria-ref-stable) |
 | commit-draft-kernel-cwd | fix(eval): refuse a commit draft when chdir left its repository unclear | other | P2 | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/commit-draft-kernel-cwd) |
 
 ## Conflict-held (18)
@@ -35,7 +34,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | win-wpf-set-background | fix(natives): set WPF text boxes, sliders and combo boxes behind other windows | computer |  | 35d | [#24381](https://github.com/can1357/oh-my-pi/pull/24381), [#24395](https://github.com/can1357/oh-my-pi/pull/24395), [#19531](https://github.com/can1357/oh-my-pi/pull/19531), win-ax-cached-reads, main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-set-background) |
 | cursor-win-placement | fix(natives): keep the Windows agent cursor behind windows covering its target | computer | P1 | 10d | [#24381](https://github.com/can1357/oh-my-pi/pull/24381), [#24395](https://github.com/can1357/oh-my-pi/pull/24395), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-win-placement) |
 | cursor-x11-placement | fix(natives): keep the X11 agent cursor behind windows covering its target | computer | P1 | 10d | [#24381](https://github.com/can1357/oh-my-pi/pull/24381), [#24395](https://github.com/can1357/oh-my-pi/pull/24395), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-x11-placement) |
-| read-url-error-flag | fix(coding-agent): mark failed web reads as errors | other | P1 | 9h | [#24385](https://github.com/can1357/oh-my-pi/pull/24385) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-url-error-flag) |
+| read-url-error-flag | fix(coding-agent): mark failed web reads as errors | other | P1 | 10h | [#24385](https://github.com/can1357/oh-my-pi/pull/24385) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-url-error-flag) |
 | browser-wait-text-shadow | fix(browser): find text inside web components in waitForText | browser | P1 | 1h | [#24405](https://github.com/can1357/oh-my-pi/pull/24405) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-wait-text-shadow) |
 
 ## Stacked (8)
@@ -81,7 +80,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 38d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (46)
+## Open PRs (47)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -114,7 +113,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | [#24384](https://github.com/can1357/oh-my-pi/pull/24384) | bash-service-failed-result | fix(bash): report a service that fails before it is ready as an error | other | P1 | 8h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/bash-service-failed-result) |
 | [#24385](https://github.com/can1357/oh-my-pi/pull/24385) | eval-url-whole | fix(eval): return whole web pages to read() in eval cells | other | P1 | 8h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-url-whole) |
 | [#24421](https://github.com/can1357/oh-my-pi/pull/24421) | transcript-budget-fits | fix(session): keep messages that fit when one exceeds a transcript budget | other | P1 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/transcript-budget-fits) |
-| [#24397](https://github.com/can1357/oh-my-pi/pull/24397) | eval-incomplete-output | fix(eval): say when sh() lost the end of a command's output | other | P0 | 6h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-incomplete-output) |
+| [#24397](https://github.com/can1357/oh-my-pi/pull/24397) | eval-incomplete-output | fix(eval): say when sh() lost the end of a command's output | other | P0 | 7h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-incomplete-output) |
 | [#24404](https://github.com/can1357/oh-my-pi/pull/24404) | search-url-names | fix(coding-agent): named web pages by URL in search results | other | P1 | 5h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/search-url-names) |
 | [#24423](https://github.com/can1357/oh-my-pi/pull/24423) | retry-hint-multipart | fix(utils): add up every unit of a stated rate-limit wait | other | P1 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/retry-hint-multipart) |
 | [#24425](https://github.com/can1357/oh-my-pi/pull/24425) | spotlight-test-outcomes | fix(spotlight): keep tsc errors and Bun counts in shortened test logs | other | P0 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-test-outcomes) |
@@ -130,4 +129,5 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | [#24449](https://github.com/can1357/oh-my-pi/pull/24449) | webkit-open-keeps-tab | fix(browser): keep a WebKit tab whose page never finishes loading | browser | P1 | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/webkit-open-keeps-tab) |
 | [#24450](https://github.com/can1357/oh-my-pi/pull/24450) | browser-tab-snapshot | fix(browser): answer tab.snapshot() with the accessibility snapshot | browser | P1 | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-tab-snapshot) |
 | [#24451](https://github.com/can1357/oh-my-pi/pull/24451) | browser-null-body | fix(browser): stop whole-page reads answering null while a page is arriving | browser | P1 | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-null-body) |
+| [#24453](https://github.com/can1357/oh-my-pi/pull/24453) | browser-aria-ref-stable | fix(browser): keep an ariaSnapshot ref on its element | browser | P1 | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-aria-ref-stable) |
 | [#24447](https://github.com/can1357/oh-my-pi/pull/24447) | win-ax-cached-reads | fix(natives): read each Windows accessibility element in one request | computer | P1 | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-ax-cached-reads) |
