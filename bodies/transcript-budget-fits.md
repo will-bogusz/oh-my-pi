@@ -19,7 +19,7 @@ Messages that could not be shown even alone, counting the "dropped" markers besi
 
 ## Testing
 
-I read the same six-message history through the `read` tool with the first prompt at seven sizes from 500 to 6,000 characters. Up to 1,750 main and this branch keep the same messages; from 1,800 main shows none and this branch shows five.
+Read the same six-message history through the `read` tool with the first prompt at seven sizes from 500 to 6,000 characters. Up to 1,750 main and this branch keep the same messages; from 1,800 main shows none and this branch shows five.
 
 The new test in `history-protocol.test.ts` fails without the fix:
 
