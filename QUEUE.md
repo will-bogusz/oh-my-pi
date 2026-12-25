@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 
 **Opening:** not paused
 **Ready budget:** 2 of 8 ready events used in the hour before the last plan, 6 left (plan of 2026-12-25 12:34Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 20, conflict-held 16, stacked 8, held 18, parked 1, open PRs 21, queued since the last plan 5; merged 494, closed 71
+**Counts:** openable now 20, conflict-held 16, stacked 8, held 19, parked 1, open PRs 21, queued since the last plan 4; merged 494, closed 71
 
 ## Openable now (20)
 
@@ -65,7 +65,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | observe-stable-ids | feat(browser): keep observe() ids stable across observations | browser | P2 | 44d | act-look-prompt | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-observe-stable-ids) |
 | codex-overage-policy | feat(ai,coding-agent): let account policies withhold purchased Codex credits | broker |  | 6d | codex-credit-visibility ([#23397](https://github.com/can1357/oh-my-pi/pull/23397)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-overage-policy) |
 
-## Held (18)
+## Held (19)
 
 | id | title | area | priority | age | hold | branch |
 |---|---|---|---|---|---|---|
@@ -87,6 +87,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | browser-dialog-notes | feat(coding-agent): print the browser dialogs omp answers on its own | browser | P2 | 13d | Main, 2026-12-12: separate review of the new output and extra WebKit event read before opening; act and expect still drop notices. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-dialog-notes) |
 | usage-plan-weights | fix(coding-agent,catalog): count pooled usage by each account's plan size | catalog | P2 | 6d | Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/usage-plan-weights) |
 | client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker |  | 2d | Main for Will, 2026-12-25: depends on client-usage-buckets; opens only after that PR merges (Open-PR rule). Opening sentence and body are ready | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |
+| macos-web-press-outcome | fix(natives): deliver macOS presses and clicks that Chromium pages silently dropped | computer | P1 | 0h | Main, 2026-12-25: every row ran while a Keychain dialog held secure input; run ElectronPress/recheck.sh once it is closed, then open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-web-press-outcome) |
 
 ## Parked (1)
 
@@ -120,7 +121,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | [#24367](https://github.com/can1357/oh-my-pi/pull/24367) | client-usage-buckets | fix(ai): keep a busy client's old requests out of recent usage windows | broker | P0 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-buckets) |
 | [#24365](https://github.com/can1357/oh-my-pi/pull/24365) | sdk-test-repair | test(sdk): repaired the Rust, Python and Go omp-rpc tests | sdk | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/sdk-test-repair) |
 
-## Queued since the last plan (5)
+## Queued since the last plan (4)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
@@ -128,4 +129,3 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | lsp-result-error | fix(lsp): report failed lookups as tool errors | other | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/lsp-result-error) |
 | browser-fill-formatted | fix(browser): accepted fill and type values a page only formatted | browser | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-fill-formatted) |
 | macos-app-running-copy | fix(natives): open the running copy when two installed copies of an app share a name | computer | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-app-running-copy) |
-| macos-web-press-outcome | fix(natives): deliver macOS presses and clicks that Chromium pages silently dropped | computer | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-web-press-outcome) |

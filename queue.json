@@ -119569,8 +119569,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-web-press-outcome",
    "host": "MacBook-Pro",
    "added": "2026-12-25T13:10:08Z",
-   "updated": "2026-12-25T13:10:08Z",
-   "note": ""
+   "updated": "2026-12-25T13:10:18Z",
+   "note": "",
+   "hold": "Main, 2026-12-25: every row ran while a Keychain dialog held secure input; run ElectronPress/recheck.sh once it is closed, then open"
   }
  ],
  "watch": {
