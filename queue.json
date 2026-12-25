@@ -113677,6 +113677,36 @@
        "import { ConcatSink } from \"@oh-my-pi/pi-utils\";"
       ]
      }
+    },
+    {
+     "at": "2026-12-25T09:56:16Z",
+     "reason": "RefreshOpen, 2026-12-25: the old read counter in persisted-roster-latch.test.ts is replaced by one that sees the loader's reads",
+     "old": "56fc7a291b107c23bbe008bfc237c19a1dd3a801",
+     "new": "08e070b48cd52fd407aa37a98a6c644c1fc2d2d3",
+     "dropped": {
+      "packages/coding-agent/test/registry/persisted-roster-latch.test.ts": [
+       "import { afterEach, describe, expect, it, type Mock, vi } from \"bun:test\";",
+       "\t/** Reads of `file`: `Bun.file` opens (the stream visitor reads a file whole) and bytes read through `fs.promises` handles. */",
+       "\tfunction watchReads(file: string) {",
+       "\t\tconst bunFiles = vi.spyOn(Bun, \"file\");",
+       "\t\tconst handleReads: Mock<fs.promises.FileHandle[\"read\"]>[] = [];",
+       "\t\tconst realOpen = fsp.open;",
+       "\t\tvi.spyOn(fs.promises, \"open\").mockImplementation(async (target, flags, mode) => {",
+       "\t\t\tconst handle = await realOpen(target, flags, mode);",
+       "\t\t\tif (target === file) handleReads.push(vi.spyOn(handle, \"read\"));",
+       "\t\t\treturn handle;",
+       "\t\t\tbunFiles,",
+       "\t\t\thandleBytes: async () => {",
+       "\t\t\t\tfor (const read of handleReads) {",
+       "\t\t\t\t\tfor (const result of read.mock.results) {",
+       "\t\t\t\t\t\tconst value: unknown = await result.value;",
+       "\t\t\t\t\t\tif (value && typeof value === \"object\" && \"bytesRead\" in value && typeof value.bytesRead === \"number\")",
+       "\t\t\t\t\t\t\tbytes += value.bytesRead;",
+       "\t\tconst reads = watchReads(r.at(\"main.jsonl\"));",
+       "\t\texpect(reads.bunFiles).not.toHaveBeenCalledWith(r.at(\"main.jsonl\"));",
+       "\t\texpect(await reads.handleBytes()).toBeLessThan(FILLER_TEXT);"
+      ]
+     }
     }
    ]
   },
