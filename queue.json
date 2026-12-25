@@ -121421,7 +121421,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T01:23:18.372631Z",
+  "at": "2026-12-25T02:25:20.678594Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -122865,7 +122865,7 @@
     "action": "wait",
     "reasons": [
      "conflicts with #21661 in packages/coding-agent/src/prompts/tools/browser-core.md, packages/coding-agent/src/prompts/tools/browser.md",
-     "conflicts with main in packages/coding-agent/src/prompts/tools/browser-core.md, packages/coding-agent/src/prompts/tools/browser.md"
+     "conflicts with main in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser-core.md, packages/coding-agent/src/prompts/tools/browser.md"
     ],
     "note": "",
     "over": [],
