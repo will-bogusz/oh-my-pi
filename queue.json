@@ -132307,7 +132307,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T20:36:44.386804Z",
+  "at": "2026-12-25T20:55:08.751079Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -133187,6 +133187,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-25T20:35:17Z"
+   },
+   {
+    "id": "win-ax-cached-reads",
+    "label": "win-ax-cached-reads",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): read each Windows accessibility element in one request",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-25T20:54:42Z"
    },
    {
     "id": "browser-doc-return-shapes",
@@ -134219,6 +134236,7 @@
      "conflicts with #24381 in docs/tools/computer.md",
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with win-ax-cached-reads in crates/natives/src/desktop/win32/ax.rs",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -134227,7 +134245,8 @@
     "blocked_by": [
      "#24381",
      "#24395",
-     "#19531"
+     "#19531",
+     "win-ax-cached-reads"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"

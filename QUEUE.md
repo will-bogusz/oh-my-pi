@@ -1,12 +1,12 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 20:54Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 20:56Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-25 20:36Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 7, conflict-held 18, stacked 8, held 19, parked 1, open PRs 42, queued since the last plan 1; merged 494, closed 75
+**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-25 20:55Z on MacBook-Pro; groups below are from it, states from the manifest)
+**Counts:** openable now 8, conflict-held 18, stacked 8, held 19, parked 1, open PRs 42; merged 494, closed 75
 
-## Openable now (7)
+## Openable now (8)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
@@ -17,6 +17,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | browser-null-body | fix(browser): stop whole-page reads answering null while a page is arriving | browser | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-null-body) |
 | browser-aria-ref-stable | fix(browser): keep an ariaSnapshot ref on its element | browser | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-aria-ref-stable) |
 | commit-draft-kernel-cwd | fix(eval): refuse a commit draft when chdir left its repository unclear | other | P2 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/commit-draft-kernel-cwd) |
+| win-ax-cached-reads | fix(natives): read each Windows accessibility element in one request | computer | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-ax-cached-reads) |
 
 ## Conflict-held (18)
 
@@ -35,7 +36,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | macos-web-type-background | fix(natives): type into a background macOS web page field without a takeover | computer | P2 | 41d | [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-web-type-background) |
 | deadline-ranking | feat(ai): rank an account priority by quota deadline | ai/auth | P2 | 37d | [#19623](https://github.com/can1357/oh-my-pi/pull/19623), [#19700](https://github.com/can1357/oh-my-pi/pull/19700), [#21223](https://github.com/can1357/oh-my-pi/pull/21223), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/deadline-ranking) |
 | reset-consent-per-account | feat(ai,coding-agent): let an account policy decide its own saved-reset spending | broker | P2 | 37d | [#23211](https://github.com/can1357/oh-my-pi/pull/23211), [#24363](https://github.com/can1357/oh-my-pi/pull/24363), [#19623](https://github.com/can1357/oh-my-pi/pull/19623), [#19700](https://github.com/can1357/oh-my-pi/pull/19700), [#23397](https://github.com/can1357/oh-my-pi/pull/23397), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/reset-consent-per-account) |
-| win-wpf-set-background | fix(natives): set WPF text boxes, sliders and combo boxes behind other windows | computer |  | 34d | [#24381](https://github.com/can1357/oh-my-pi/pull/24381), [#24395](https://github.com/can1357/oh-my-pi/pull/24395), [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-set-background) |
+| win-wpf-set-background | fix(natives): set WPF text boxes, sliders and combo boxes behind other windows | computer |  | 34d | [#24381](https://github.com/can1357/oh-my-pi/pull/24381), [#24395](https://github.com/can1357/oh-my-pi/pull/24395), [#19531](https://github.com/can1357/oh-my-pi/pull/19531), win-ax-cached-reads, main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-set-background) |
 | cursor-win-placement | fix(natives): keep the Windows agent cursor behind windows covering its target | computer | P1 | 9d | [#24381](https://github.com/can1357/oh-my-pi/pull/24381), [#24395](https://github.com/can1357/oh-my-pi/pull/24395), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-win-placement) |
 | cursor-x11-placement | fix(natives): keep the X11 agent cursor behind windows covering its target | computer | P1 | 9d | [#24381](https://github.com/can1357/oh-my-pi/pull/24381), [#24395](https://github.com/can1357/oh-my-pi/pull/24395), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-x11-placement) |
 | read-url-error-flag | fix(coding-agent): mark failed web reads as errors | other | P1 | 8h | [#24385](https://github.com/can1357/oh-my-pi/pull/24385) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-url-error-flag) |
@@ -130,9 +131,3 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | [#24424](https://github.com/can1357/oh-my-pi/pull/24424) | gateway-missing-limits | fix(catalog): fill in limits and image input for new Kilo and NanoGPT models | catalog | P0 | 3h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-missing-limits) |
 | [#24405](https://github.com/can1357/oh-my-pi/pull/24405) | browser-wait-text-match | fix(browser): take a RegExp and ignore case in waitForText on Chromium and cmux | browser | P0 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-wait-text-match) |
 | [#24422](https://github.com/can1357/oh-my-pi/pull/24422) | proc-kill-once | fix(coding-agent): report a killed & job or subagent once, by how it ended | other | P1 | 3h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/proc-kill-once) |
-
-## Queued since the last plan (1)
-
-| id | title | area | priority | age | branch |
-|---|---|---|---|---|---|
-| win-ax-cached-reads | fix(natives): read each Windows accessibility element in one request | computer | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-ax-cached-reads) |
