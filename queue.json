@@ -129521,7 +129521,29 @@
     }
    ],
    "opened": "2026-12-25T22:00:11Z",
-   "readied": "2026-12-25T22:00:40Z"
+   "readied": "2026-12-25T22:00:40Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-25T22:46:37Z",
+     "reason": "roboomp finding on 24449: the arrived flag became the committed URL, and the fake host's never-loads mode now also redirects",
+     "old": "512fa5afa105211847c0f6de32b86e1fa7144729",
+     "new": "c8a56b2b9df1fee1283d492f464ed5933295da4d",
+     "dropped": {
+      "packages/coding-agent/src/tools/browser/tern/tern-tab.ts": [
+       "\t\tlet arrived = false;",
+       "\t\t\t\tarrived ||= committed;",
+       "\t\t\t\t\t\t: !arrived",
+       "\t\t\t\t\t\t\t\t? `the page is at ${this.#url}`",
+       "\t\t\t\t\t\t\t\t: `the page is at ${this.#url} but never finished loading (a script or a hung subresource); its document is usable: read it now, or pass waitUntil: \"domcontentloaded\" to goto (wait_until on open)`,",
+       "\t\t\t\t\tarrived ? new TernPageUnfinishedError(message, this.#url) : new ToolError(message),"
+      ],
+      "packages/coding-agent/test/tools/webkit-fake-host.ts": [
+       " * - `never-loads`: commits every `goto` but never reports its load, like a page with a hung image.",
+       "\t\t\t\tif (unfinished) unfinishedUrl = op.url;"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "browser-tab-snapshot",
