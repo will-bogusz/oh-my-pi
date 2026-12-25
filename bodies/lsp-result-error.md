@@ -25,7 +25,7 @@ Related: #16674, #22572
 
 ## Testing
 
-Ran the calls above on `main`'s `lsp` code and on this branch, using clangd and a server that can't start. The first four rows went from success to error and the last two did not change. For the lookup and `diagnostics` rows I also ran `lsp … && echo REACHED` through `bash`: it stopped on the failures and ran on in the last two rows.
+Ran the calls above on `main`'s `lsp` code and on this branch, using clangd and a server that can't start. The first four rows went from success to error and the last two did not change. For the lookup and `diagnostics` rows, `lsp … && echo REACHED` through `bash` too: it stopped on the failures and ran on in the last two rows.
 
 `bun test packages/coding-agent/test/tools/lsp-regressions.test.ts`: the missing-symbol, no-server, all-servers-failed and unmatched code-action cases fail with the fix reverted. One test there, `rename_file journals the import edits…`, also fails on `main` on macOS.
 
