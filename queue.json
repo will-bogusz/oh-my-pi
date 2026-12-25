@@ -132231,12 +132231,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T20:12:59.801102Z",
-  "host": "goliath",
+  "at": "2026-12-25T20:35:15.437408Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 2,
-   "left": 6
+   "used": 0,
+   "left": 8
   },
   "rows": [
    {
