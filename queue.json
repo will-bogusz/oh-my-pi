@@ -129532,13 +129532,13 @@
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/browser-tab-snapshot.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24450,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-tab-snapshot",
    "host": "MacBook-Pro",
    "added": "2026-12-25T20:35:30Z",
-   "updated": "2026-12-25T22:05:52Z",
+   "updated": "2026-12-25T22:07:26Z",
    "note": "",
    "built": [
     {
@@ -129802,7 +129802,8 @@
      "at": "2026-12-25T22:05:46Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-25T22:07:26Z"
   },
   {
    "id": "browser-null-body",
