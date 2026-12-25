@@ -86827,7 +86827,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-ax-cancel-before-send",
    "host": "MacBook-Pro",
    "added": "2026-11-11T09:59:13Z",
-   "updated": "2026-12-25T13:43:38Z",
+   "updated": "2026-12-25T14:14:00Z",
    "note": "",
    "built": [
     {
@@ -87030,7 +87030,8 @@
     }
    ],
    "opened": "2026-12-25T13:43:13Z",
-   "readied": "2026-12-25T13:43:38Z"
+   "readied": "2026-12-25T13:43:38Z",
+   "advanced": "2026-12-25T14:14:00Z"
   },
   {
    "id": "macos-layout-chords",
