@@ -121577,7 +121577,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/transcript-budget-fits",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:11:36Z",
-   "updated": "2026-12-25T15:17:55Z",
+   "updated": "2026-12-25T15:18:00Z",
    "note": "",
    "built": [
     {
@@ -121938,8 +121938,7 @@
      "at": "2026-12-25T14:20:32Z",
      "host": "MacBook-Pro"
     }
-   ],
-   "hold": "Main, 2026-12-25: drop the prompt hunk (archive.md) first; roboomp capped #24392 at P2 for one"
+   ]
   },
   {
    "id": "eval-incomplete-output",
