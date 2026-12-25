@@ -128624,13 +128624,13 @@
    "needs": [],
    "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/proc-kill-once.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24422,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/proc-kill-once",
    "host": "MacBook-Pro",
    "added": "2026-12-25T17:26:06Z",
-   "updated": "2026-12-25T17:34:09Z",
+   "updated": "2026-12-25T17:36:37Z",
    "note": "",
    "built": [
     {
@@ -128948,7 +128948,8 @@
      "at": "2026-12-25T17:34:09Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-25T17:36:37Z"
   }
  ],
  "watch": {
