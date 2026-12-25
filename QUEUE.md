@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 09:55Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 09:56Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-25 09:49Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 21, stacked 8, held 24, parked 1, open PRs 17; merged 494, closed 69
+**Counts:** openable now 2, conflict-held 21, stacked 8, held 23, parked 1, open PRs 17; merged 494, closed 70
 
 ## Openable now (2)
 
@@ -52,7 +52,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | observe-stable-ids | feat(browser): keep observe() ids stable across observations | browser | P2 | 44d | act-look-prompt | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-observe-stable-ids) |
 | codex-overage-policy | feat(ai,coding-agent): let account policies withhold purchased Codex credits | broker |  | 6d | codex-credit-visibility ([#23397](https://github.com/can1357/oh-my-pi/pull/23397)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-overage-policy) |
 
-## Held (24)
+## Held (23)
 
 | id | title | area | priority | age | hold | branch |
 |---|---|---|---|---|---|---|
@@ -74,7 +74,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | selector-miss-names-page | fix(browser): name the page in errors for a selector that matches nothing | browser |  | 21d | Main, 2026-12-04: built and reviewed, not opened. Harness A/B, three wrong-page shapes on omp's WebKit: Haiku 27 paired runs pass 27/27 vs 26/27, cells -0.48 [-1.04, 0.07], wall +0.9 s [-16.0, 17.4]; Sol 9 pairs 0.00 [-0.33, 0.33]: no measurable change (the model looks at the page after a miss on both arms). Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-miss-names-page/harness/runs/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/selector-miss-names-page) |
 | selector-count-busy-page | fix(browser): say the page did not answer when a timed-out action's match count gets no reply | browser |  | 21d | Main, 2026-12-04: built and reviewed, not opened. Harness A/B on a page with a busy main thread (Chromium): Haiku 9 paired runs, 9/9 pass both arms, cells -0.11 [-0.33, 0.00], no evaluate/clickAt fallback on either arm; Sol leg lost to Codex capacity. No measurable change. Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-count-busy-page/harness/runs/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/selector-count-busy-page) |
 | browser-dialog-notes | feat(coding-agent): print the browser dialogs omp answers on its own | browser | P2 | 13d | Main, 2026-12-12: separate review of the new output and extra WebKit event read before opening; act and expect still drop notices. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-dialog-notes) |
-| cursor-agent-accent | feat(natives,coding-agent): colour the agent cursor's heel with the agent's theme colour | computer | P2 | 9d | Will, 2026-12-18: replaced the cyan-heel direction with Pass gradients in cursor-pass-colors; do not open the old accent proposal. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-agent-accent) |
 | usage-plan-weights | fix(coding-agent,catalog): count pooled usage by each account's plan size | catalog | P2 | 6d | Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/usage-plan-weights) |
 | gateway-chat-retry-after | fix(ai): forward the provider's retry wait on auth-gateway chat 429s | auth-gateway |  | 2d | Main, 2026-12-23: code, tests (56 pass on Bun 1.5.0), and Astra review-stamp (ready at acab5998d1) complete; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-chat-retry-after) |
 | client-usage-buckets | fix(ai): keep a busy client's old requests out of recent usage windows | broker |  | 2d | Main, 2026-12-23: code, tests (78 pass on Bun 1.5.0), and Astra technical review (approve at d78b7f1fc1, body.md:22 tightened) complete; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-buckets) |

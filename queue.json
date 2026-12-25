@@ -115929,14 +115929,14 @@
    ],
    "base": "b77b520f4dcd8d3a22126f95c312e58169b8e607",
    "body": "bodies/cursor-agent-accent.md",
-   "state": "queued",
+   "state": "closed",
    "pr": null,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/cursor-agent-accent",
    "host": "MacBook-Pro",
    "added": "2026-12-15T21:38:09Z",
-   "updated": "2026-12-19T04:19:16Z",
-   "note": "Main, 2026-12-15: frame colour tested with Main and three subagents. On integration with cursor-window-placement, REFRESH and TINT need distinct opcodes and the same record width for every message. Preserve the placement clip before hotspot translation. In X11 include the display scope and default accent in the live test. Tested the combined Mac preview with REFRESH=3, TINT=4 and 44-byte records.",
+   "updated": "2026-12-25T09:56:04Z",
+   "note": "Main, 2026-12-25: retired, replaced by merged PR 23503",
    "hold": "Will, 2026-12-18: replaced the cyan-heel direction with Pass gradients in cursor-pass-colors; do not open the old accent proposal."
   },
   {
