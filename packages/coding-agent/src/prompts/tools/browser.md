@@ -19,7 +19,8 @@ inspection:   observe({selector?, compact?, viewportOnly?, includeAll?, filter?}
               ariaSnapshot(selector?, {interactive?, compact?, urls?, diff?}) a11y
               extract("markdown"|"text"?, {selector?, outline?, filter?}) form(selector?)
               text(selector?) html(selector?) value attr count box styles isVisible isEnabled isChecked
-capture:      screenshot({selector?, fullPage?, silent?, annotate?, format?, quality?, ifChanged?, threshold?})
+capture:      screenshot({selector?, fullPage?, silent?, annotate?, format?, quality?, ifChanged?, threshold?, path?})
+              → saved path; with ifChanged/threshold {path?, changed, revision, pixelChangeRatio}
               diffScreenshot(baselinePath, {threshold?, output?})
               pdf({path?, format?, landscape?, scale?, printBackground?, margin?, pageRanges?})
 interaction:  click(selector, {button?, count?, waitUnobscured?}) dblclick(selector, {waitUnobscured?})
