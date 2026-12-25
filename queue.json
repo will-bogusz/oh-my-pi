@@ -129528,7 +129528,7 @@
    "branch": "will/browser-tab-snapshot",
    "title": "fix(browser): answer tab.snapshot() with the accessibility snapshot",
    "area": "browser",
-   "priority": "P1",
+   "priority": "P2",
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/browser-tab-snapshot.md",
@@ -129538,7 +129538,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-tab-snapshot",
    "host": "MacBook-Pro",
    "added": "2026-12-25T20:35:30Z",
-   "updated": "2026-12-25T22:07:54Z",
+   "updated": "2026-12-25T22:44:36Z",
    "note": "",
    "built": [
     {
@@ -130104,7 +130104,7 @@
    "branch": "will/browser-aria-ref-stable",
    "title": "fix(browser): keep an ariaSnapshot ref on its element",
    "area": "browser",
-   "priority": "P1",
+   "priority": "P2",
    "needs": [],
    "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/browser-aria-ref-stable.md",
@@ -130114,7 +130114,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-aria-ref-stable",
    "host": "MacBook-Pro",
    "added": "2026-12-25T20:35:54Z",
-   "updated": "2026-12-25T22:12:32Z",
+   "updated": "2026-12-25T22:44:36Z",
    "note": "",
    "advanced": "2026-12-25T20:39:59Z",
    "built": [
