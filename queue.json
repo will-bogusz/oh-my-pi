@@ -129228,7 +129228,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-25T19:11:58Z",
+  "checked": "2026-12-25T19:42:18Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -129295,8 +129295,9 @@
    24423,
    24424,
    24425,
-   24426,
    24430,
+   24432,
+   24433,
    24434
   ],
   "post_merge": {
@@ -132115,12 +132116,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T19:11:59.217085Z",
+  "at": "2026-12-25T19:42:18.867039Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 4,
-   "left": 4
+   "used": 6,
+   "left": 2
   },
   "rows": [
    {
@@ -132568,13 +132569,13 @@
     "created": "2026-12-25T17:45:02Z"
    },
    {
-    "id": "macos-web-press-outcome",
-    "label": "#24426",
-    "number": 24426,
+    "id": "spotlight-section-labels",
+    "label": "#24432",
+    "number": 24432,
     "state": "open",
-    "area": "computer",
+    "area": "other",
     "priority": "P1",
-    "title": "fix(natives): deliver macOS presses and clicks that Chromium pages silently dropped",
+    "title": "fix(spotlight): keep section labels above the lines they name in shortened bash output",
     "action": "keep",
     "reasons": [],
     "note": "",
@@ -132582,7 +132583,24 @@
     "paired": [],
     "blocked_by": [],
     "needs": [],
-    "created": "2026-12-25T17:53:19Z"
+    "created": "2026-12-25T18:49:42Z"
+   },
+   {
+    "id": "stats-live-appends",
+    "label": "#24433",
+    "number": 24433,
+    "state": "open",
+    "area": "other",
+    "priority": "P1",
+    "title": "fix(stats): poll recent transcripts for appends macOS does not report",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-25T18:51:42Z"
    },
    {
     "id": "sdk-test-repair",
@@ -132833,7 +132851,6 @@
     "reasons": [
      "conflicts with #24381 in docs/tools/computer.md",
      "conflicts with #24395 in docs/tools/computer.md",
-     "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -132841,8 +132858,7 @@
     "paired": [],
     "blocked_by": [
      "#24381",
-     "#24395",
-     "#24426"
+     "#24395"
     ],
     "needs": [],
     "created": "2026-12-15T21:36:17Z"
@@ -132859,7 +132875,6 @@
     "reasons": [
      "conflicts with #24381 in docs/tools/computer.md",
      "conflicts with #24395 in docs/tools/computer.md",
-     "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/x11.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -132867,8 +132882,7 @@
     "paired": [],
     "blocked_by": [
      "#24381",
-     "#24395",
-     "#24426"
+     "#24395"
     ],
     "needs": [],
     "created": "2026-12-15T21:38:54Z"
@@ -133139,7 +133153,6 @@
     "reasons": [
      "conflicts with #24381 in docs/tools/computer.md",
      "conflicts with #24395 in docs/tools/computer.md",
-     "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
@@ -133149,7 +133162,6 @@
     "blocked_by": [
      "#24381",
      "#24395",
-     "#24426",
      "#19531"
     ],
     "needs": [],
@@ -133322,7 +133334,6 @@
      "conflicts with #24363 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #24381 in docs/tools/computer.md",
      "conflicts with #24395 in docs/tools/computer.md",
-     "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
@@ -133335,7 +133346,6 @@
      "#24363",
      "#24381",
      "#24395",
-     "#24426",
      "#19531"
     ],
     "needs": [
@@ -133356,7 +133366,6 @@
      "needs computer-ui-quiet (queued)",
      "conflicts with #24381 in docs/tools/computer.md",
      "conflicts with #24395 in docs/tools/computer.md",
-     "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/pi-natives/src/desktop/backend.rs, docs/tools/computer.md, packages/natives/native/desktop-adapter.js"
@@ -133367,7 +133376,6 @@
     "blocked_by": [
      "#24381",
      "#24395",
-     "#24426",
      "#19531"
     ],
     "needs": [
@@ -133415,6 +133423,7 @@
      "conflicts with #23211 in docs/settings.md, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with #24432 in docs/settings.md",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in packages/ai/src/auth/health.ts, packages/ai/test/auth-storage-model-usage-health.test.ts",
      "conflicts with #23424 in docs/settings.md",
@@ -133427,6 +133436,7 @@
      "#23211",
      "#23394",
      "#24363",
+     "#24432",
      "#19623",
      "#19700",
      "#23424"
@@ -133572,7 +133582,6 @@
      "held: Main, 2026-11-12: proposal; opens only after entry A merges and Will has seen the body",
      "conflicts with #24381 in docs/tools/computer.md",
      "conflicts with #24395 in docs/tools/computer.md",
-     "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
@@ -133582,7 +133591,6 @@
     "blocked_by": [
      "#24381",
      "#24395",
-     "#24426",
      "#19531"
     ],
     "needs": [],
@@ -133658,15 +133666,12 @@
     "action": "held",
     "reasons": [
      "held: LinuxUpstream2, 2026-11-20: delta review ReviewHyprList (gpt-6.2-sol) on 50e036edcd6 needs-changes, 3 must-fixes in new code (positional j/clients rows accepted; Hyprland::detect connects at backend startup and caches a failed probe; accept-queue test hits the FD limit); parked for Main/Will",
-     "conflicts with #24426 in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/mod.rs",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/mod.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#24426"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-11-20T18:38:26Z"
    },
@@ -133810,7 +133815,6 @@
      "held: Main, 2026-11-21: waits on a restack lane onto cut C (f2d071a1915): needs new production code, since the cut removed what it used: it must carry the WM_NULL settle_activation fence and the interruptible bring_forward arrival loop itself, and a \"person input since the takeover started\" veto (on cut C alone only the polled last-input date, pointer moves veto too; activity::check() only with the listener + stop-on-press follow-up). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "conflicts with #24381 in docs/tools/computer.md",
      "conflicts with #24395 in docs/tools/computer.md",
-     "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
@@ -133820,7 +133824,6 @@
     "blocked_by": [
      "#24381",
      "#24395",
-     "#24426",
      "#19531"
     ],
     "needs": [],
@@ -133838,7 +133841,6 @@
     "reasons": [
      "conflicts with #24381 in docs/tools/computer.md",
      "conflicts with #24395 in docs/tools/computer.md",
-     "conflicts with #24426 in crates/natives/src/desktop/mod.rs, docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
@@ -133848,7 +133850,6 @@
     "blocked_by": [
      "#24381",
      "#24395",
-     "#24426",
      "#19531"
     ],
     "needs": [],
@@ -134024,16 +134025,12 @@
   ],
   "drafts": [
    {
-    "label": "#24433",
-    "created": "2026-12-25T18:51:42Z"
-   },
-   {
     "label": "#24393",
     "created": "2026-12-25T14:59:45Z"
    },
    {
-    "label": "#24432",
-    "created": "2026-12-25T18:49:42Z"
+    "label": "#24426",
+    "created": "2026-12-25T17:53:19Z"
    }
   ],
   "parked": [
