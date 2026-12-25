@@ -86801,7 +86801,7 @@
    "area": "natives",
    "priority": "P0",
    "needs": [],
-   "base": "679691a78141de0dd6ba1b7a5d5c1b1d7d967a63",
+   "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/macos-ax-cancel-before-send.md",
    "state": "queued",
    "pr": null,
@@ -86809,7 +86809,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-ax-cancel-before-send",
    "host": "MacBook-Pro",
    "added": "2026-11-11T09:59:13Z",
-   "updated": "2026-12-25T12:10:39Z",
+   "updated": "2026-12-25T13:35:23Z",
    "note": "",
    "built": [
     {
