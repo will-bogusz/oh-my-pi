@@ -125034,13 +125034,13 @@
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/spotlight-test-outcomes.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24425,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/spotlight-test-outcomes",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:13:10Z",
-   "updated": "2026-12-25T17:42:46Z",
+   "updated": "2026-12-25T17:48:48Z",
    "note": "",
    "built": [
     {
@@ -125542,7 +125542,8 @@
      "at": "2026-12-25T17:42:45Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-25T17:48:48Z"
   },
   {
    "id": "seen-rows",
