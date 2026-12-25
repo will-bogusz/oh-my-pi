@@ -121451,7 +121451,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T09:48:03.085989Z",
+  "at": "2026-12-25T09:49:08.102766Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -121554,10 +121554,8 @@
     "area": "coding-agent",
     "priority": "P1",
     "title": "fix(coding-agent): preserve background job results in SnapCompact archives",
-    "action": "rebase",
-    "reasons": [
-     "conflicts with main in packages/coding-agent/src/session/session-maintenance.ts"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "",
     "over": [],
     "paired": [],
