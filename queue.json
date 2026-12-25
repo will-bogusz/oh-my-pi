@@ -130767,5 +130767,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "observe-listbox-options",
+  "token": "7364b71744c1415288664c0344644312",
+  "host": "MacBook-Pro",
+  "at": "2026-12-25T15:43:43Z"
  }
 }
