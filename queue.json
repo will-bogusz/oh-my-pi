@@ -119191,7 +119191,7 @@
    "needs": [
     "client-usage-buckets"
    ],
-   "base": "d78b7f1fc1800bdea2afbba554d286c13aa1737d",
+   "base": "ecb2a5018bfefac5e76791c4d6eb681e02d279f7",
    "body": "bodies/client-usage-attribution.md",
    "state": "queued",
    "pr": null,
@@ -119199,7 +119199,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/client-usage-attribution",
    "host": "MacBook-Pro",
    "added": "2026-12-23T09:24:51Z",
-   "updated": "2026-12-25T11:21:26Z",
+   "updated": "2026-12-25T11:36:20Z",
    "note": "",
    "hold": "Main for Will, 2026-12-25: depends on client-usage-buckets; opens only after that PR merges (Open-PR rule). Opening sentence and body are ready"
   },
