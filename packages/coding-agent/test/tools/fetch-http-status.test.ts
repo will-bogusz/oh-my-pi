@@ -28,6 +28,7 @@ describe("read URL HTTP status without a body", () => {
 		});
 		const text = result.content.find(block => block.type === "text")?.text;
 
+		expect(result.isError).not.toBe(true);
 		expect(result.details?.method).not.toBe("failed");
 		expect(text).toContain("HTTP 204 No Content");
 		expect(text).not.toContain("Failed to fetch URL");
@@ -40,8 +41,19 @@ describe("read URL HTTP status without a body", () => {
 		});
 		const text = result.content.find(block => block.type === "text")?.text;
 
+		expect(result.isError).toBe(true);
 		expect(result.details?.method).toBe("failed");
 		expect(text).toContain("Failed to fetch URL (HTTP 503)");
+	});
+
+	it("still tells the model to stop re-reading a URL that keeps failing the same way", async () => {
+		const tool = new ReadTool(makeSession(mockFetch(() => new Response(null, { status: 503 }))));
+		const read = () => tool.execute("call", { path: "https://example.com/healthz" });
+		await read();
+		await read();
+		const text = (await read()).content.find(block => block.type === "text")?.text;
+
+		expect(text).toContain("identical output 3 times");
 	});
 });
 
@@ -241,6 +253,7 @@ describe("read URL browser fallback", () => {
 		const result = await new ReadTool(makeSession()).execute("call", { path: `${origin}/issue` });
 		const notes = result.details?.notes ?? [];
 
+		expect(result.isError).toBe(true);
 		expect(result.details?.method).toBe("blocked");
 		expect(notes).toContain("Blocked by bot protection (login wall, HTTP 200)");
 		expect(notes).toContain(`The headless browser failed: ${daemonError}`);

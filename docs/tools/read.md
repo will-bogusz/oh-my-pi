@@ -398,7 +398,7 @@ Notes: ...
 - Document conversion failure returns a text notice.
 - Image oversize/unsupported/invalid cases throw.
 - SQLite parser rejects unsupported parameter combinations early; DB/runtime errors are caught and rethrown as `ToolError(message)`.
-- URL fetch failure does not throw when HTTP fetch succeeds but `response.ok === false`; it returns a failed URL read with `method: "failed"` and explanatory notes.
+- URL fetch failure does not throw when HTTP fetch succeeds but `response.ok === false`; it returns a failed URL read with `isError: true`, `method: "failed"` (`"blocked"` for a bot check) and explanatory notes.
 - Large unbounded raw reads of URL-located files return that notice rather than loading the file into memory.
 
 ## Notes

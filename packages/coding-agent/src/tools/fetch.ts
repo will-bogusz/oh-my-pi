@@ -770,7 +770,10 @@ export async function readUrlEntryResult(
 	];
 	if (entry.image) content.push({ type: "image", data: entry.image.data, mimeType: entry.image.mimeType });
 
-	const builder = toolResult(details).content(content).sourceUrl(details.finalUrl);
+	const builder = toolResult(details)
+		.content(content)
+		.sourceUrl(details.finalUrl)
+		.error(isFailedReadUrlMethod(details.method));
 	if (needsArtifact) builder.truncation(truncation, { direction: "head", artifactId });
 	return builder.done();
 }

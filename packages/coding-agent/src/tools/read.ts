@@ -1503,7 +1503,7 @@ function repeatReadNotice(
 	result: AgentToolResult<ReadToolDetails>,
 ): string | undefined {
 	const block = result.content?.find(entry => entry.type === "text");
-	if (!block || typeof block.text !== "string" || block.text.length === 0 || result.isError) return;
+	if (!block || typeof block.text !== "string" || block.text.length === 0) return;
 
 	const state = getToolConversationState(session);
 	state.repeatReads ??= new Map();
