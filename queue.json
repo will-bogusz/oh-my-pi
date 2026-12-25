@@ -118740,7 +118740,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-25T09:01:15Z",
+  "checked": "2026-12-25T10:02:35Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -118753,43 +118753,7 @@
     "title": "feat(coding-agent): record the parent task index in child sessions"
    }
   },
-  "conflicts": {
-   "#19513": {
-    "since": "2026-12-24T00:01:25Z",
-    "title": "fix(ai,agent): say how far a request body uploaded when any provider's connection drops",
-    "files": [
-     "packages/ai/src/utils/transport-fetch.ts"
-    ]
-   },
-   "#23211": {
-    "since": "2026-12-22T13:54:26Z",
-    "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
-    "files": [
-     "packages/coding-agent/src/session/agent-session.ts"
-    ]
-   },
-   "#23394": {
-    "since": "2026-12-23T15:23:22Z",
-    "title": "fix(coding-agent): preserve background job results in SnapCompact archives",
-    "files": [
-     "packages/coding-agent/src/session/session-maintenance.ts"
-    ]
-   },
-   "#23419": {
-    "since": "2026-12-23T12:50:58Z",
-    "title": "feat(coding-agent): recover shortened tool output after SnapCompact",
-    "files": [
-     "packages/coding-agent/test/internal-urls/history-protocol.test.ts"
-    ]
-   },
-   "#23424": {
-    "since": "2026-12-24T01:02:25Z",
-    "title": "feat(web-search): show Spotlight-ranked passages of long search snippets",
-    "files": [
-     "docs/settings.md"
-    ]
-   }
-  },
+  "conflicts": {},
   "merged_through": "2026-12-24T18:02:40Z",
   "unreleased": {
    "23395": {
@@ -121077,8 +121041,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T10:01:19.192413Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-25T10:02:36.763977Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
