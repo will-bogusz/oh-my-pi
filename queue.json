@@ -111285,7 +111285,7 @@
    "area": "auth-gateway",
    "priority": "P2",
    "needs": [],
-   "base": "6259f6795b7c0f28665ff973957047270044e850",
+   "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/gateway-client-reserve.md",
    "state": "open",
    "pr": 21223,
@@ -111293,7 +111293,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-client-reserve",
    "host": "MacBook-Pro",
    "added": "2026-12-01T03:07:48Z",
-   "updated": "2026-12-23T09:26:20Z",
+   "updated": "2026-12-25T21:00:24Z",
    "note": "",
    "rebases_after": [
     19700,
@@ -111387,7 +111387,7 @@
    ],
    "opened": "2026-12-01T03:30:32Z",
    "readied": "2026-12-01T03:31:09Z",
-   "advanced": "2026-12-23T09:26:20Z",
+   "advanced": "2026-12-25T21:00:24Z",
    "line_loss_overrides": [
     {
      "at": "2026-12-21T01:15:45Z",
