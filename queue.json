@@ -112572,6 +112572,17 @@
        "\t\tconst cross = `http://localhost:${server.port}/card?token=s3cret`;"
       ]
      }
+    },
+    {
+     "at": "2026-12-25T21:21:40Z",
+     "reason": "Main, 2026-12-25: one prompt line reworded to match browser-core.md; replaced on purpose",
+     "old": "221ba677308c8781b59748fa0a04ea929c9d2e2b",
+     "new": "6bf1d8bf0029a64eeaf4db1aa38d443edc8cca54",
+     "dropped": {
+      "packages/coding-agent/src/prompts/tools/browser.md": [
+       "frames:       frames()  frame(selector | name | URL pattern string) \u2192 handle (click fill type press text html value attr count isVisible ariaSnapshot evaluate waitFor waitForSelector screenshot)"
+      ]
+     }
     }
    ]
   },
