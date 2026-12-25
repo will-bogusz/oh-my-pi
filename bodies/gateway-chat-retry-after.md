@@ -15,7 +15,7 @@ Error bodies and status codes are unchanged.
 
 **Beyond the chat routes:** `retry-after` joins the gateway's CORS expose list, which is shared by every route. Browser code can now also read the `Retry-After` that Spotlight already forwards; on `main` it can read neither.
 
-**Not covered:** a streaming request has already been answered `200` when the provider refuses it, so its wait stays in the error event's text. Image, speech, embedding and other non-chat routes don't gain the header.
+**Not covered:** a streaming request has already been answered `200` when the provider refuses it, so it gets no header and its error event is the same as on `main`. Image, speech, embedding and other non-chat routes don't gain the header.
 
 ## Why
 
