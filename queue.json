@@ -128721,11 +128721,5 @@
     "wake": ""
    }
   ]
- },
- "opening": {
-  "id": "macos-ax-cancel-before-send",
-  "token": "4f8df0a60e3448258c7a40c21daefdcf",
-  "host": "MacBook-Pro",
-  "at": "2026-12-25T13:26:28Z"
  }
 }
