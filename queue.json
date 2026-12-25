@@ -60061,9 +60061,161 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/text-reader-usage-shift",
    "host": "MacBook-Pro",
    "added": "2026-10-31T21:07:28Z",
-   "updated": "2026-12-25T10:57:45Z",
+   "updated": "2026-12-25T11:06:17Z",
    "note": "QueueSteward, 2026-11-02: waits for #17747 (switch-remote-reexpand) to merge: both change contextFitsModel's tail in session-maintenance.ts (#17747 hoists fitBudget and drops the compactionSettings line; this branch inserts the archive-form shift there). Then pr-queue advance text-reader-usage-shift and open.\nQF54, 2026-11-25, restack onto v19.2.0+ (b7fed994075/43215265750): new conflict packages/coding-agent/src/session/session-stats.ts.",
-   "advanced": "2026-11-02T01:40:04Z"
+   "advanced": "2026-11-02T01:40:04Z",
+   "built": [
+    {
+     "with": "#21724",
+     "code": "9a64fbec98cf3dee5175d1cc382366d33aabb30b",
+     "with_code": "c308284f6de4fc24aeef9f44b83a13c1900ece87",
+     "tip": "a5a68033c5333a3450f8b0f6d4754bbc40827313",
+     "with_tip": "dcf39cdddf4029af1accb1db554426c3a5b29739",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#21881",
+     "code": "9a64fbec98cf3dee5175d1cc382366d33aabb30b",
+     "with_code": "44567c4a3b8649a958366ea004ccc60e2aa0809f",
+     "tip": "a5a68033c5333a3450f8b0f6d4754bbc40827313",
+     "with_tip": "2cc60d775fa9593317e2d545289b3a991570d5a2",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#21921",
+     "code": "9a64fbec98cf3dee5175d1cc382366d33aabb30b",
+     "with_code": "97e524660bba30e212335b0c475dcc4d42966cab",
+     "tip": "a5a68033c5333a3450f8b0f6d4754bbc40827313",
+     "with_tip": "08e070b48cd52fd407aa37a98a6c644c1fc2d2d3",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#23211",
+     "code": "9a64fbec98cf3dee5175d1cc382366d33aabb30b",
+     "with_code": "bb2a8995759746e83e0fadd7454445dff61f91ea",
+     "tip": "a5a68033c5333a3450f8b0f6d4754bbc40827313",
+     "with_tip": "7e2f64c4ab9e3c81cd1eefe302fc0b2ee768934c",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#23394",
+     "code": "9a64fbec98cf3dee5175d1cc382366d33aabb30b",
+     "with_code": "a646410e11937a5747055ba629fe1e270f63d51d",
+     "tip": "a5a68033c5333a3450f8b0f6d4754bbc40827313",
+     "with_tip": "029ba603ac0b2c2e78df7ccac8e239071a7a5560",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#21661",
+     "code": "9a64fbec98cf3dee5175d1cc382366d33aabb30b",
+     "with_code": "7f721344ef33afc702c782650a0e33be7cb70dd8",
+     "tip": "a5a68033c5333a3450f8b0f6d4754bbc40827313",
+     "with_tip": "221ba677308c8781b59748fa0a04ea929c9d2e2b",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#21675",
+     "code": "9a64fbec98cf3dee5175d1cc382366d33aabb30b",
+     "with_code": "e13491a91c937591110fab175859e799bfbbc096",
+     "tip": "a5a68033c5333a3450f8b0f6d4754bbc40827313",
+     "with_tip": "445be0caa366affc1a40c622f04d1603d839b10a",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#19623",
+     "code": "9a64fbec98cf3dee5175d1cc382366d33aabb30b",
+     "with_code": "288a50c6cb847da732fc9af5527d1f4523109cf2",
+     "tip": "a5a68033c5333a3450f8b0f6d4754bbc40827313",
+     "with_tip": "ccab2f439c2438f7b5b02e55c24a5a03a32d1bd3",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#19633",
+     "code": "9a64fbec98cf3dee5175d1cc382366d33aabb30b",
+     "with_code": "5ee2f781610beefb3e401193acb251ed7b2e1173",
+     "tip": "a5a68033c5333a3450f8b0f6d4754bbc40827313",
+     "with_tip": "4073ec50b404adb1d1c55aeb73c2b02088268587",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#19700",
+     "code": "9a64fbec98cf3dee5175d1cc382366d33aabb30b",
+     "with_code": "0e1815a5897b21b404fc4f59f37274513040949b",
+     "tip": "a5a68033c5333a3450f8b0f6d4754bbc40827313",
+     "with_tip": "60b10769ba3e60420106e7b5a5b77b297c5b0620",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#23397",
+     "code": "9a64fbec98cf3dee5175d1cc382366d33aabb30b",
+     "with_code": "f6712350807f463da8927595e939ab881978968b",
+     "tip": "a5a68033c5333a3450f8b0f6d4754bbc40827313",
+     "with_tip": "04babeabead9a1b0343a2190b18437d7c92871fa",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#23419",
+     "code": "9a64fbec98cf3dee5175d1cc382366d33aabb30b",
+     "with_code": "478cc53132dc74432b4621cf3c8184010c729a68",
+     "tip": "a5a68033c5333a3450f8b0f6d4754bbc40827313",
+     "with_tip": "56df0c35ae4cc56868211f8a831759dcd2f8d721",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#23424",
+     "code": "9a64fbec98cf3dee5175d1cc382366d33aabb30b",
+     "with_code": "d85941526fdb143da1a06354fafa363162968c6e",
+     "tip": "a5a68033c5333a3450f8b0f6d4754bbc40827313",
+     "with_tip": "1630fee6c5c9de7b073265d9ebc5602005f5aaaf",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#23426",
+     "code": "9a64fbec98cf3dee5175d1cc382366d33aabb30b",
+     "with_code": "534e74f78f198c1c1c06e59adbce246e4e18ec16",
+     "tip": "a5a68033c5333a3450f8b0f6d4754bbc40827313",
+     "with_tip": "b13f92402c04c0ed41919bb714715e0abdb9dba3",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "task-session-item",
+     "code": "9a64fbec98cf3dee5175d1cc382366d33aabb30b",
+     "with_code": "75e533a7621ccaf874e3dfabb8020a7e605f0707",
+     "tip": "a5a68033c5333a3450f8b0f6d4754bbc40827313",
+     "with_tip": "09639d09b2f80a14f12285c72341a5beb683955d",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    }
+   ]
   },
   {
    "id": "claude-refusal-strip-retry",
@@ -109778,7 +109930,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/devin-flash-promo-card-drop",
    "host": "MacBook-Pro",
    "added": "2026-11-30T21:19:07Z",
-   "updated": "2026-12-11T13:45:23Z",
+   "updated": "2026-12-25T11:06:17Z",
    "note": "",
    "built": [
     {
@@ -109842,16 +109994,6 @@
      "tree": "dd0c1f2dfa40007318f657db0c65139bfe33afaf"
     },
     {
-     "with": "#21881",
-     "code": "cf9fa5913068ef33fee41107be447a50bcfeed61",
-     "with_code": "098d59b4c41434a4d395596ed08cb571300d0946",
-     "tip": "a1f5b336d26615b8f56a422ae94c757d6285d721",
-     "with_tip": "e5ec12d2be9149bb4b80c983c02bfc5b8e82c429",
-     "at": "2026-12-11T13:45:23Z",
-     "host": "MacBook-Pro",
-     "tree": "cb70711d8131811f0c4e9a1f87efd30f1f1cf723"
-    },
-    {
      "with": "gemini-4-hydrogen-1568",
      "code": "cf9fa5913068ef33fee41107be447a50bcfeed61",
      "with_code": "23de265326ddbbc8f758f02614c62de2a3acea4f",
@@ -109860,6 +110002,26 @@
      "at": "2026-12-11T13:45:23Z",
      "host": "MacBook-Pro",
      "tree": "cb70711d8131811f0c4e9a1f87efd30f1f1cf723"
+    },
+    {
+     "with": "#21881",
+     "code": "cf9fa5913068ef33fee41107be447a50bcfeed61",
+     "with_code": "44567c4a3b8649a958366ea004ccc60e2aa0809f",
+     "tip": "a1f5b336d26615b8f56a422ae94c757d6285d721",
+     "with_tip": "2cc60d775fa9593317e2d545289b3a991570d5a2",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#23211",
+     "code": "cf9fa5913068ef33fee41107be447a50bcfeed61",
+     "with_code": "bb2a8995759746e83e0fadd7454445dff61f91ea",
+     "tip": "a1f5b336d26615b8f56a422ae94c757d6285d721",
+     "with_tip": "7e2f64c4ab9e3c81cd1eefe302fc0b2ee768934c",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
     }
    ]
   },
@@ -115415,8 +115577,160 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/task-session-item",
    "host": "MacBook-Pro",
    "added": "2026-12-12T22:19:06Z",
-   "updated": "2026-12-12T22:31:09Z",
-   "note": "2026-12-12: BatchReview findings addressed (negative test, parent results in Why). Required merge with 21724, 21881, 21675 and 19633 on fb6cda8186 passed coding-agent/catalog types and 264 focused tests, one macOS-only skip. Root bun run check:ts stops at browser-relay (27 errors identical on freshly installed main, Bun 1.4.5). No built stamp claimed; repeat merged gate before opening."
+   "updated": "2026-12-25T11:06:17Z",
+   "note": "2026-12-12: BatchReview findings addressed (negative test, parent results in Why). Required merge with 21724, 21881, 21675 and 19633 on fb6cda8186 passed coding-agent/catalog types and 264 focused tests, one macOS-only skip. Root bun run check:ts stops at browser-relay (27 errors identical on freshly installed main, Bun 1.4.5). No built stamp claimed; repeat merged gate before opening.",
+   "built": [
+    {
+     "with": "#21724",
+     "code": "75e533a7621ccaf874e3dfabb8020a7e605f0707",
+     "with_code": "c308284f6de4fc24aeef9f44b83a13c1900ece87",
+     "tip": "09639d09b2f80a14f12285c72341a5beb683955d",
+     "with_tip": "dcf39cdddf4029af1accb1db554426c3a5b29739",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#21881",
+     "code": "75e533a7621ccaf874e3dfabb8020a7e605f0707",
+     "with_code": "44567c4a3b8649a958366ea004ccc60e2aa0809f",
+     "tip": "09639d09b2f80a14f12285c72341a5beb683955d",
+     "with_tip": "2cc60d775fa9593317e2d545289b3a991570d5a2",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#21921",
+     "code": "75e533a7621ccaf874e3dfabb8020a7e605f0707",
+     "with_code": "97e524660bba30e212335b0c475dcc4d42966cab",
+     "tip": "09639d09b2f80a14f12285c72341a5beb683955d",
+     "with_tip": "08e070b48cd52fd407aa37a98a6c644c1fc2d2d3",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#23211",
+     "code": "75e533a7621ccaf874e3dfabb8020a7e605f0707",
+     "with_code": "bb2a8995759746e83e0fadd7454445dff61f91ea",
+     "tip": "09639d09b2f80a14f12285c72341a5beb683955d",
+     "with_tip": "7e2f64c4ab9e3c81cd1eefe302fc0b2ee768934c",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#23394",
+     "code": "75e533a7621ccaf874e3dfabb8020a7e605f0707",
+     "with_code": "a646410e11937a5747055ba629fe1e270f63d51d",
+     "tip": "09639d09b2f80a14f12285c72341a5beb683955d",
+     "with_tip": "029ba603ac0b2c2e78df7ccac8e239071a7a5560",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#21661",
+     "code": "75e533a7621ccaf874e3dfabb8020a7e605f0707",
+     "with_code": "7f721344ef33afc702c782650a0e33be7cb70dd8",
+     "tip": "09639d09b2f80a14f12285c72341a5beb683955d",
+     "with_tip": "221ba677308c8781b59748fa0a04ea929c9d2e2b",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#21675",
+     "code": "75e533a7621ccaf874e3dfabb8020a7e605f0707",
+     "with_code": "e13491a91c937591110fab175859e799bfbbc096",
+     "tip": "09639d09b2f80a14f12285c72341a5beb683955d",
+     "with_tip": "445be0caa366affc1a40c622f04d1603d839b10a",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#19623",
+     "code": "75e533a7621ccaf874e3dfabb8020a7e605f0707",
+     "with_code": "288a50c6cb847da732fc9af5527d1f4523109cf2",
+     "tip": "09639d09b2f80a14f12285c72341a5beb683955d",
+     "with_tip": "ccab2f439c2438f7b5b02e55c24a5a03a32d1bd3",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#19633",
+     "code": "75e533a7621ccaf874e3dfabb8020a7e605f0707",
+     "with_code": "5ee2f781610beefb3e401193acb251ed7b2e1173",
+     "tip": "09639d09b2f80a14f12285c72341a5beb683955d",
+     "with_tip": "4073ec50b404adb1d1c55aeb73c2b02088268587",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#19700",
+     "code": "75e533a7621ccaf874e3dfabb8020a7e605f0707",
+     "with_code": "0e1815a5897b21b404fc4f59f37274513040949b",
+     "tip": "09639d09b2f80a14f12285c72341a5beb683955d",
+     "with_tip": "60b10769ba3e60420106e7b5a5b77b297c5b0620",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#23397",
+     "code": "75e533a7621ccaf874e3dfabb8020a7e605f0707",
+     "with_code": "f6712350807f463da8927595e939ab881978968b",
+     "tip": "09639d09b2f80a14f12285c72341a5beb683955d",
+     "with_tip": "04babeabead9a1b0343a2190b18437d7c92871fa",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#23419",
+     "code": "75e533a7621ccaf874e3dfabb8020a7e605f0707",
+     "with_code": "478cc53132dc74432b4621cf3c8184010c729a68",
+     "tip": "09639d09b2f80a14f12285c72341a5beb683955d",
+     "with_tip": "56df0c35ae4cc56868211f8a831759dcd2f8d721",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#23424",
+     "code": "75e533a7621ccaf874e3dfabb8020a7e605f0707",
+     "with_code": "d85941526fdb143da1a06354fafa363162968c6e",
+     "tip": "09639d09b2f80a14f12285c72341a5beb683955d",
+     "with_tip": "1630fee6c5c9de7b073265d9ebc5602005f5aaaf",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#23426",
+     "code": "75e533a7621ccaf874e3dfabb8020a7e605f0707",
+     "with_code": "534e74f78f198c1c1c06e59adbce246e4e18ec16",
+     "tip": "09639d09b2f80a14f12285c72341a5beb683955d",
+     "with_tip": "b13f92402c04c0ed41919bb714715e0abdb9dba3",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "text-reader-usage-shift",
+     "code": "75e533a7621ccaf874e3dfabb8020a7e605f0707",
+     "with_code": "9a64fbec98cf3dee5175d1cc382366d33aabb30b",
+     "tip": "09639d09b2f80a14f12285c72341a5beb683955d",
+     "with_tip": "a5a68033c5333a3450f8b0f6d4754bbc40827313",
+     "at": "2026-12-25T11:06:16Z",
+     "host": "MacBook-Pro",
+     "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    }
+   ]
   },
   {
    "id": "codex-tool-replay",
