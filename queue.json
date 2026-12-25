@@ -119535,6 +119535,24 @@
    "added": "2026-12-25T12:45:25Z",
    "updated": "2026-12-25T12:45:25Z",
    "note": ""
+  },
+  {
+   "id": "macos-app-running-copy",
+   "branch": "will/macos-app-running-copy",
+   "title": "fix(natives): open the running copy when two installed copies of an app share a name",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [],
+   "base": "3766207235cff9469925705895436938820722e6",
+   "body": "bodies/macos-app-running-copy.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-app-running-copy",
+   "host": "MacBook-Pro",
+   "added": "2026-12-25T12:45:38Z",
+   "updated": "2026-12-25T12:45:38Z",
+   "note": ""
   }
  ],
  "watch": {
