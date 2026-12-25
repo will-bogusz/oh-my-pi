@@ -130732,7 +130732,7 @@
    "branch": "will/win-ax-cached-reads",
    "title": "fix(natives): read each Windows accessibility element in one request",
    "area": "computer",
-   "priority": "P1",
+   "priority": "P0",
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/win-ax-cached-reads.md",
@@ -130742,7 +130742,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-ax-cached-reads",
    "host": "MacBook-Pro",
    "added": "2026-12-25T20:54:42Z",
-   "updated": "2026-12-25T21:51:32Z",
+   "updated": "2026-12-25T22:14:22Z",
    "note": "",
    "built": [
     {
