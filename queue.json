@@ -119011,7 +119011,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-chat-retry-after",
    "host": "MacBook-Pro",
    "added": "2026-12-23T09:03:11Z",
-   "updated": "2026-12-25T11:32:35Z",
+   "updated": "2026-12-25T11:33:11Z",
    "note": "",
    "advanced": "2026-12-25T11:10:42Z",
    "built": [
@@ -119086,7 +119086,8 @@
      "tree": "9aface009168122b4d5e58e6b3823ce2f0c31f51"
     }
    ],
-   "opened": "2026-12-25T11:32:35Z"
+   "opened": "2026-12-25T11:32:35Z",
+   "readied": "2026-12-25T11:33:11Z"
   },
   {
    "id": "client-usage-buckets",
