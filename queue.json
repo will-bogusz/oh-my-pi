@@ -129827,7 +129827,20 @@
     }
    ],
    "opened": "2026-12-25T22:07:26Z",
-   "readied": "2026-12-25T22:07:53Z"
+   "readied": "2026-12-25T22:07:53Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-25T22:46:55Z",
+     "reason": "roboomp finding on 24450: the JavaScript check moved from the Chromium-only test to the facade test",
+     "old": "d0879d8f72712fc020ebbfc42ceedd616fa4c8f2",
+     "new": "5e5b3834e1dfc2d67c577f10414b98d86ada0b13",
+     "dropped": {
+      "packages/coding-agent/test/eval/browser-prelude-facade.test.ts": [
+       "\t\t\t\texpect(await run(\"tab.snapshot()\")).toContain('button \"Go\"');"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "browser-null-body",
