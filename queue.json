@@ -127363,7 +127363,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-text-match",
    "host": "MacBook-Pro",
    "added": "2026-12-25T15:40:14Z",
-   "updated": "2026-12-25T16:23:52Z",
+   "updated": "2026-12-25T16:24:20Z",
    "note": "",
    "built": [
     {
@@ -127664,7 +127664,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-25T16:23:52Z"
+   "opened": "2026-12-25T16:23:52Z",
+   "readied": "2026-12-25T16:24:20Z"
   }
  ],
  "watch": {
