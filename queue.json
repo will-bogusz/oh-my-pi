@@ -119553,6 +119553,24 @@
    "added": "2026-12-25T12:45:38Z",
    "updated": "2026-12-25T12:45:38Z",
    "note": ""
+  },
+  {
+   "id": "macos-web-press-outcome",
+   "branch": "will/macos-web-press-outcome",
+   "title": "fix(natives): deliver macOS presses and clicks that Chromium pages silently dropped",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [],
+   "base": "3766207235cff9469925705895436938820722e6",
+   "body": "bodies/macos-web-press-outcome.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-web-press-outcome",
+   "host": "MacBook-Pro",
+   "added": "2026-12-25T13:10:08Z",
+   "updated": "2026-12-25T13:10:08Z",
+   "note": ""
   }
  ],
  "watch": {
