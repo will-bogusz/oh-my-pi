@@ -135711,5 +135711,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "browser-aria-ref-stable",
+  "token": "00e6527ba9e7455e90286bc7aaa0a1dc",
+  "host": "MacBook-Pro",
+  "at": "2026-12-25T21:47:48Z"
  }
 }
