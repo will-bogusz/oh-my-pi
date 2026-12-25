@@ -125363,13 +125363,13 @@
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/macos-app-running-copy.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24395,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-app-running-copy",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:45:38Z",
-   "updated": "2026-12-25T14:23:08Z",
+   "updated": "2026-12-25T15:09:44Z",
    "note": "",
    "built": [
     {
@@ -125660,7 +125660,8 @@
      "at": "2026-12-25T14:23:08Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-25T15:09:44Z"
   },
   {
    "id": "macos-web-press-outcome",
