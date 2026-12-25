@@ -110738,7 +110738,7 @@
    "branch": "will/devin-flash-promo-card-drop",
    "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card",
    "area": "catalog",
-   "priority": "P1",
+   "priority": "P0",
    "needs": [
     "devin-swe-2-1-price"
    ],
@@ -110750,7 +110750,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/devin-flash-promo-card-drop",
    "host": "MacBook-Pro",
    "added": "2026-11-30T21:19:07Z",
-   "updated": "2026-12-25T18:54:03Z",
+   "updated": "2026-12-25T19:11:54Z",
    "note": "",
    "built": [
     {
@@ -124568,13 +124568,13 @@
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/gateway-model-limits.md",
-   "state": "open",
+   "state": "closed",
    "pr": 24394,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-model-limits",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:12:39Z",
-   "updated": "2026-12-25T16:08:32Z",
+   "updated": "2026-12-25T19:11:54Z",
    "note": "",
    "built": [
     {
@@ -125054,7 +125054,7 @@
    "branch": "will/spotlight-test-outcomes",
    "title": "fix(spotlight): keep tsc errors and Bun counts in shortened test logs",
    "area": "other",
-   "priority": "P1",
+   "priority": "P0",
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/spotlight-test-outcomes.md",
@@ -125064,7 +125064,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/spotlight-test-outcomes",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:13:10Z",
-   "updated": "2026-12-25T17:49:15Z",
+   "updated": "2026-12-25T19:11:54Z",
    "note": "",
    "built": [
     {
@@ -126006,7 +126006,7 @@
    "branch": "will/wait-task-silence",
    "title": "fix(wait): stop calling a working subagent silent",
    "area": "other",
-   "priority": "P1",
+   "priority": "P0",
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/wait-task-silence.md",
@@ -126016,7 +126016,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/wait-task-silence",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:44:59Z",
-   "updated": "2026-12-25T18:48:19Z",
+   "updated": "2026-12-25T19:11:54Z",
    "note": "",
    "built": [
     {
@@ -128182,7 +128182,7 @@
    "branch": "will/gateway-missing-limits",
    "title": "fix(catalog): fill in limits and image input for new Kilo and NanoGPT models",
    "area": "catalog",
-   "priority": "P1",
+   "priority": "P0",
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/gateway-missing-limits.md",
@@ -128192,7 +128192,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-missing-limits",
    "host": "MacBook-Pro",
    "added": "2026-12-25T15:23:44Z",
-   "updated": "2026-12-25T17:47:26Z",
+   "updated": "2026-12-25T19:11:54Z",
    "note": "",
    "built": [
     {
