@@ -122359,7 +122359,7 @@
    "area": "other",
    "priority": "P1",
    "needs": [],
-   "base": "3766207235cff9469925705895436938820722e6",
+   "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/transcript-budget-fits.md",
    "state": "open",
    "pr": 24421,
@@ -122367,7 +122367,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/transcript-budget-fits",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:11:36Z",
-   "updated": "2026-12-25T17:26:42Z",
+   "updated": "2026-12-25T17:38:41Z",
    "note": "",
    "built": [
     {
@@ -122820,7 +122820,8 @@
       ]
      }
     }
-   ]
+   ],
+   "advanced": "2026-12-25T17:38:41Z"
   },
   {
    "id": "eval-incomplete-output",
