@@ -115955,7 +115955,7 @@
    "area": "coding-agent",
    "priority": "P1",
    "needs": [],
-   "base": "4428cb0c569f19507cea63d0390d4e2ba7706771",
+   "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/codex-cache-evidence.md",
    "state": "open",
    "pr": 23211,
@@ -115963,7 +115963,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/codex-cache-evidence",
    "host": "MacBook-Pro",
    "added": "2026-12-16T22:02:42Z",
-   "updated": "2026-12-21T01:13:45Z",
+   "updated": "2026-12-25T09:37:09Z",
    "note": "",
    "built": [
     {
@@ -116029,7 +116029,7 @@
    },
    "opened": "2026-12-16T22:07:46Z",
    "readied": "2026-12-16T22:09:22Z",
-   "advanced": "2026-12-21T01:13:45Z"
+   "advanced": "2026-12-25T09:37:09Z"
   },
   {
    "id": "codex-credit-visibility",
