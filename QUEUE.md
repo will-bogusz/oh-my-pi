@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 
 **Opening:** not paused
 **Ready budget:** 5 of 8 ready events used in the hour before the last plan, 3 left (plan of 2026-12-25 12:03Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 20, stacked 8, held 19, parked 1, open PRs 21, queued since the last plan 2; merged 494, closed 71
+**Counts:** openable now 2, conflict-held 20, stacked 8, held 19, parked 1, open PRs 21, queued since the last plan 3; merged 494, closed 71
 
 ## Openable now (2)
 
@@ -107,9 +107,10 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | [#24367](https://github.com/can1357/oh-my-pi/pull/24367) | client-usage-buckets | fix(ai): keep a busy client's old requests out of recent usage windows | broker | P0 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-buckets) |
 | [#24365](https://github.com/can1357/oh-my-pi/pull/24365) | sdk-test-repair | test(sdk): repaired the Rust, Python and Go omp-rpc tests | sdk | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/sdk-test-repair) |
 
-## Queued since the last plan (2)
+## Queued since the last plan (3)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
 | task-registration-error | fix(task): report an error when no background agent could start | other | P0 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-registration-error) |
 | bash-service-failed-result | fix(bash): report a service that fails before it is ready as an error | other | P0 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/bash-service-failed-result) |
+| eval-url-whole | fix(eval): return whole web pages to read() in eval cells | other | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-url-whole) |
