@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 11:20Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 11:21Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 1 of 8 ready events used in the hour before the last plan, 7 left (plan of 2026-12-25 11:14Z on MacBook-Pro; groups below are from it, states from the manifest)
@@ -76,7 +76,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | selector-count-busy-page | fix(browser): say the page did not answer when a timed-out action's match count gets no reply | browser |  | 21d | Main, 2026-12-04: built and reviewed, not opened. Harness A/B on a page with a busy main thread (Chromium): Haiku 9 paired runs, 9/9 pass both arms, cells -0.11 [-0.33, 0.00], no evaluate/clickAt fallback on either arm; Sol leg lost to Codex capacity. No measurable change. Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-count-busy-page/harness/runs/ | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/selector-count-busy-page) |
 | browser-dialog-notes | feat(coding-agent): print the browser dialogs omp answers on its own | browser | P2 | 13d | Main, 2026-12-12: separate review of the new output and extra WebKit event read before opening; act and expect still drop notices. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-dialog-notes) |
 | usage-plan-weights | fix(coding-agent,catalog): count pooled usage by each account's plan size | catalog | P2 | 6d | Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/usage-plan-weights) |
-| client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker |  | 2d | Main, 2026-12-25: stacked behind client-usage-buckets; Astra technical review approved at 38933567ca (not stamped); held unpublished because origin/main CONTRIBUTING.md and AGENTS.md require a contributor-authored opening sentence | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |
+| client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker |  | 2d | Main for Will, 2026-12-25: depends on client-usage-buckets; opens only after that PR merges (Open-PR rule). Opening sentence and body are ready | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |
 
 ## Parked (1)
 

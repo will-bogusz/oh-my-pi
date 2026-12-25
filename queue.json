@@ -119195,9 +119195,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/client-usage-attribution",
    "host": "MacBook-Pro",
    "added": "2026-12-23T09:24:51Z",
-   "updated": "2026-12-25T10:12:34Z",
+   "updated": "2026-12-25T11:21:26Z",
    "note": "",
-   "hold": "Main, 2026-12-25: stacked behind client-usage-buckets; Astra technical review approved at 38933567ca (not stamped); held unpublished because origin/main CONTRIBUTING.md and AGENTS.md require a contributor-authored opening sentence"
+   "hold": "Main for Will, 2026-12-25: depends on client-usage-buckets; opens only after that PR merges (Open-PR rule). Opening sentence and body are ready"
   },
   {
    "id": "sdk-test-repair",
