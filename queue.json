@@ -131991,6 +131991,11 @@
     "sha": "5dc16bf9bccfd5330311e1c62425cf5e3f422a08",
     "at": "2026-12-25T18:30:08Z",
     "host": "goliath"
+   },
+   "windows": {
+    "sha": "5dc16bf9bccfd5330311e1c62425cf5e3f422a08",
+    "at": "2026-12-25T18:31:26Z",
+    "host": "goliath"
    }
   }
  },
