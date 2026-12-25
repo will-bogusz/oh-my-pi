@@ -112674,7 +112674,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/secure-field-readback-mask",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:03:11Z",
-   "updated": "2026-12-25T13:41:52Z",
+   "updated": "2026-12-25T14:14:16Z",
    "note": "",
    "built": [
     {
@@ -112706,7 +112706,8 @@
     }
    ],
    "opened": "2026-12-25T13:41:27Z",
-   "readied": "2026-12-25T13:41:52Z"
+   "readied": "2026-12-25T13:41:52Z",
+   "advanced": "2026-12-25T14:14:16Z"
   },
   {
    "id": "webkit-action-refusal-reasons",
