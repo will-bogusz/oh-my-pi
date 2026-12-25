@@ -129264,7 +129264,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/webkit-open-keeps-tab",
    "host": "MacBook-Pro",
    "added": "2026-12-25T20:35:17Z",
-   "updated": "2026-12-25T22:00:11Z",
+   "updated": "2026-12-25T22:00:41Z",
    "note": "",
    "built": [
     {
@@ -129520,7 +129520,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-25T22:00:11Z"
+   "opened": "2026-12-25T22:00:11Z",
+   "readied": "2026-12-25T22:00:40Z"
   },
   {
    "id": "browser-tab-snapshot",
