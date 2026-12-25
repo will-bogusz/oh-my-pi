@@ -15,7 +15,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 12d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
 | spotlight-test-outcomes | fix(spotlight): keep tsc errors and Bun counts in shortened test logs | other | P1 | 5h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-test-outcomes) |
 | wait-task-silence | fix(wait): stop calling a working subagent silent | other | P1 | 5h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wait-task-silence) |
-| browser-fill-formatted | fix(browser): accepted fill and type values a page only formatted | browser | P1 | 4h | open (over #19633) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-fill-formatted) |
+| browser-fill-formatted | fix(browser): accepted fill and type values a page only formatted | browser | P1 | 5h | open (over #19633) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-fill-formatted) |
 | spotlight-section-labels | fix(spotlight): keep section labels above the lines they name in shortened bash output | other | P1 | 3h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-section-labels) |
 | gateway-missing-limits | fix(catalog): fill in limits and image input for new Kilo and NanoGPT models | catalog | P1 | 2h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-missing-limits) |
 

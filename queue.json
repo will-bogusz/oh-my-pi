@@ -124622,7 +124622,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/retry-hint-multipart",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:12:51Z",
-   "updated": "2026-12-25T17:45:03Z",
+   "updated": "2026-12-25T17:45:29Z",
    "note": "",
    "built": [
     {
@@ -125022,7 +125022,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-25T17:45:03Z"
+   "opened": "2026-12-25T17:45:03Z",
+   "readied": "2026-12-25T17:45:29Z"
   },
   {
    "id": "spotlight-test-outcomes",
