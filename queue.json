@@ -113151,7 +113151,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-doc-return-shapes",
    "host": "MacBook-Pro",
    "added": "2026-12-04T01:39:57Z",
-   "updated": "2026-12-25T14:20:07Z",
+   "updated": "2026-12-25T15:14:09Z",
    "note": "Q68, 2026-12-09, restack onto 85abf8eae0 (v19.4.9+): new conflict prompts/tools/browser-core.md (495c775059c extract falls back to the whole page).",
    "built": [
     {
@@ -113512,7 +113512,8 @@
      "at": "2026-12-25T14:20:06Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "hold": "Main, 2026-12-25: P2 by design (browser prompt text is the maintainers to change); slotted for later"
   },
   {
    "id": "eval-log-visible",
