@@ -130554,7 +130554,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-ax-cached-reads",
    "host": "MacBook-Pro",
    "added": "2026-12-25T20:54:42Z",
-   "updated": "2026-12-25T21:51:04Z",
+   "updated": "2026-12-25T21:51:32Z",
    "note": "",
    "built": [
     {
@@ -130594,7 +130594,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-25T21:51:04Z"
+   "opened": "2026-12-25T21:51:04Z",
+   "readied": "2026-12-25T21:51:32Z"
   }
  ],
  "watch": {
