@@ -129182,41 +129182,13 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-25T17:40:31Z",
+  "checked": "2026-12-25T19:11:58Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
    "browser-fill-formatted": {
     "since": "2026-12-25T16:08:36Z",
     "title": "fix(browser): accepted fill and type values a page only formatted"
-   },
-   "gateway-missing-limits": {
-    "since": "2026-12-25T16:08:36Z",
-    "title": "fix(catalog): fill in limits and image input for new Kilo and NanoGPT models"
-   },
-   "retry-hint-multipart": {
-    "since": "2026-12-25T12:34:41Z",
-    "title": "fix(utils): add up every unit of a stated rate-limit wait"
-   },
-   "spotlight-section-labels": {
-    "since": "2026-12-25T16:08:36Z",
-    "title": "fix(spotlight): keep section labels above the lines they name in shortened bash output"
-   },
-   "spotlight-test-outcomes": {
-    "since": "2026-12-25T12:34:41Z",
-    "title": "fix(spotlight): keep tsc errors and Bun counts in shortened test logs"
-   },
-   "stats-live-appends": {
-    "since": "2026-12-25T12:34:41Z",
-    "title": "fix(stats): poll recent transcripts for appends macOS does not report"
-   },
-   "wait-task-silence": {
-    "since": "2026-12-25T16:08:36Z",
-    "title": "fix(wait): stop calling a working subagent silent"
-   },
-   "devin-flash-promo-card-drop": {
-    "since": "2026-12-01T11:09:42Z",
-    "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
    },
    "task-session-item": {
     "since": "2026-12-12T22:42:12Z",
@@ -129273,7 +129245,13 @@
    24404,
    24405,
    24421,
-   24422
+   24422,
+   24423,
+   24424,
+   24425,
+   24426,
+   24430,
+   24434
   ],
   "post_merge": {
    "18632": {
@@ -129927,6 +129905,55 @@
     "id": "transcript-budget-fits",
     "title": "fix(session): keep messages that fit when one exceeds a transcript budget",
     "why": "opened as #24421"
+   },
+   {
+    "at": "2026-12-25T19:11:58Z",
+    "kind": "unopenable",
+    "id": "gateway-missing-limits",
+    "title": "fix(catalog): fill in limits and image input for new Kilo and NanoGPT models",
+    "why": "opened as #24424"
+   },
+   {
+    "at": "2026-12-25T19:11:58Z",
+    "kind": "unopenable",
+    "id": "retry-hint-multipart",
+    "title": "fix(utils): add up every unit of a stated rate-limit wait",
+    "why": "opened as #24423"
+   },
+   {
+    "at": "2026-12-25T19:11:58Z",
+    "kind": "unopenable",
+    "id": "spotlight-section-labels",
+    "title": "fix(spotlight): keep section labels above the lines they name in shortened bash output",
+    "why": "opened as #24432"
+   },
+   {
+    "at": "2026-12-25T19:11:58Z",
+    "kind": "unopenable",
+    "id": "spotlight-test-outcomes",
+    "title": "fix(spotlight): keep tsc errors and Bun counts in shortened test logs",
+    "why": "opened as #24425"
+   },
+   {
+    "at": "2026-12-25T19:11:58Z",
+    "kind": "unopenable",
+    "id": "stats-live-appends",
+    "title": "fix(stats): poll recent transcripts for appends macOS does not report",
+    "why": "opened as #24433"
+   },
+   {
+    "at": "2026-12-25T19:11:58Z",
+    "kind": "unopenable",
+    "id": "wait-task-silence",
+    "title": "fix(wait): stop calling a working subagent silent",
+    "why": "opened as #24430"
+   },
+   {
+    "at": "2026-12-25T19:11:58Z",
+    "kind": "unopenable",
+    "id": "devin-flash-promo-card-drop",
+    "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card",
+    "why": "opened as #24434"
    }
   ]
  },
@@ -132042,12 +132069,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T18:30:25.989295Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-25T19:11:59.217085Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 7,
-   "left": 1
+   "used": 4,
+   "left": 4
   },
   "rows": [
    {
@@ -132168,6 +132195,40 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-25T17:48:47Z"
+   },
+   {
+    "id": "wait-task-silence",
+    "label": "#24430",
+    "number": 24430,
+    "state": "open",
+    "area": "other",
+    "priority": "P0",
+    "title": "fix(wait): stop calling a working subagent silent",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-25T18:47:50Z"
+   },
+   {
+    "id": "devin-flash-promo-card-drop",
+    "label": "#24434",
+    "number": 24434,
+    "state": "open",
+    "area": "catalog",
+    "priority": "P0",
+    "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-25T18:53:36Z"
    },
    {
     "id": "upload-stall-error-all-providers",
@@ -132788,57 +132849,6 @@
     "created": "2026-12-25T12:11:23Z"
    },
    {
-    "id": "spotlight-section-labels",
-    "label": "spotlight-section-labels",
-    "number": null,
-    "state": "queued",
-    "area": "other",
-    "priority": "P1",
-    "title": "fix(spotlight): keep section labels above the lines they name in shortened bash output",
-    "action": "next-hour",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-25T14:14:44Z"
-   },
-   {
-    "id": "stats-live-appends",
-    "label": "stats-live-appends",
-    "number": null,
-    "state": "queued",
-    "area": "other",
-    "priority": "P1",
-    "title": "fix(stats): poll recent transcripts for appends macOS does not report",
-    "action": "next-hour",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-11-13T02:56:27Z"
-   },
-   {
-    "id": "wait-task-silence",
-    "label": "wait-task-silence",
-    "number": null,
-    "state": "queued",
-    "area": "other",
-    "priority": "P1",
-    "title": "fix(wait): stop calling a working subagent silent",
-    "action": "next-hour",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-25T12:44:59Z"
-   },
-   {
     "id": "browser-doc-return-shapes",
     "label": "browser-doc-return-shapes",
     "number": null,
@@ -132856,23 +132866,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T01:39:57Z"
-   },
-   {
-    "id": "devin-flash-promo-card-drop",
-    "label": "devin-flash-promo-card-drop",
-    "number": null,
-    "state": "queued",
-    "area": "catalog",
-    "priority": "P1",
-    "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card",
-    "action": "next-hour",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-11-30T21:19:07Z"
    },
    {
     "id": "computer-filter-types",
@@ -133379,7 +133372,6 @@
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in packages/ai/src/auth/health.ts, packages/ai/test/auth-storage-model-usage-health.test.ts",
      "conflicts with #23424 in docs/settings.md",
-     "conflicts with spotlight-section-labels in docs/settings.md",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/agent-session-types.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
     ],
     "note": "",
@@ -133391,8 +133383,7 @@
      "#24363",
      "#19623",
      "#19700",
-     "#23424",
-     "spotlight-section-labels"
+     "#23424"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -133949,7 +133940,7 @@
     "area": "other",
     "priority": null,
     "title": "feat(coding-agent): record the parent task index in child sessions",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
@@ -133987,8 +133978,16 @@
   ],
   "drafts": [
    {
+    "label": "#24433",
+    "created": "2026-12-25T18:51:42Z"
+   },
+   {
     "label": "#24393",
     "created": "2026-12-25T14:59:45Z"
+   },
+   {
+    "label": "#24432",
+    "created": "2026-12-25T18:49:42Z"
    }
   ],
   "parked": [
