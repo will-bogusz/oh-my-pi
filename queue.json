@@ -111293,7 +111293,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-client-reserve",
    "host": "MacBook-Pro",
    "added": "2026-12-01T03:07:48Z",
-   "updated": "2026-12-25T21:00:24Z",
+   "updated": "2026-12-25T21:09:37Z",
    "note": "",
    "rebases_after": [
     19700,
@@ -111387,7 +111387,7 @@
    ],
    "opened": "2026-12-01T03:30:32Z",
    "readied": "2026-12-01T03:31:09Z",
-   "advanced": "2026-12-25T21:00:24Z",
+   "advanced": "2026-12-25T21:09:37Z",
    "line_loss_overrides": [
     {
      "at": "2026-12-21T01:15:45Z",
