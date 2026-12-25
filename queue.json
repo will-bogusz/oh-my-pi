@@ -129053,7 +129053,24 @@
     }
    ],
    "opened": "2026-12-25T17:36:37Z",
-   "readied": "2026-12-25T17:37:08Z"
+   "readied": "2026-12-25T17:37:08Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-25T17:41:27Z",
+     "reason": "Main, 2026-12-25: roboomp asked for a survivor line and an in-progress wording; replaced lines are gone on purpose",
+     "old": "f2877fce39b812d711590e2309233dcfea4549eb",
+     "new": "55cd73e6062b639bbd0c092fef29bfa4b502aabe",
+     "dropped": {
+      "packages/coding-agent/src/async/job-control.ts": [
+       "\tfor (const o of cancelOutcomes) if (o.status !== \"cancelled\") lines.push(o.message, \"\");"
+      ],
+      "packages/coding-agent/test/tools/proc-service.test.ts": [
+       "\t\t\texpect(text).toContain(\"## Still Running (1)\");",
+       "\t\t\texpect(text).not.toContain(\"## Cancelled\");"
+      ]
+     }
+    }
+   ]
   }
  ],
  "watch": {
