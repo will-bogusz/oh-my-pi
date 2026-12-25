@@ -116822,6 +116822,17 @@
        "\t\tconst miss = new GrepTool(tools).execute(\"missing\", { path: \"lost.txt\", pattern: \"run\" });"
       ]
      }
+    },
+    {
+     "at": "2026-12-25T09:58:15Z",
+     "reason": "RefreshOpen, 2026-12-25: main moved splitPathAndSel to pi-utils, so its import path changed",
+     "old": "9fa615e146a67d18194e54f9d5892f76c0185cc2",
+     "new": "56df0c35ae4cc56868211f8a831759dcd2f8d721",
+     "dropped": {
+      "packages/coding-agent/src/session/snapcompact-recovery.ts": [
+       "import { splitPathAndSel } from \"../tools/details/read\";"
+      ]
+     }
     }
    ],
    "advanced": "2026-12-19T02:57:03Z"
