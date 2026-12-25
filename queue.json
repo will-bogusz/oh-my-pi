@@ -73542,7 +73542,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-text-regexp",
    "host": "MacBook-Pro",
    "added": "2026-11-10T16:35:28Z",
-   "updated": "2026-12-25T13:35:31Z",
+   "updated": "2026-12-25T13:37:43Z",
    "note": "Main, 2026-12-25: rebuilt alone from main in the small shape at e28637708d",
    "built": [
     {
@@ -73834,6 +73834,24 @@
      "at": "2026-12-25T13:22:59Z",
      "host": "MacBook-Pro",
      "tree": "17bcf911773022971bbe65c5b7515a1bf586f634"
+    },
+    {
+     "with": "#21223",
+     "code": "ef45d2cdca1224e3a86c77e5ee27e911f65d7d40",
+     "with_code": "f3a524696c3d1ee5a9d704c4c42aa7104d4d023f",
+     "tip": "e28637708dbf41a7da05f60ec39df3cd43e90c36",
+     "with_tip": "426ec082439f763f9b0d82aa8d33b7c10fcec8c9",
+     "at": "2026-12-25T13:37:39Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#23419",
+     "code": "ef45d2cdca1224e3a86c77e5ee27e911f65d7d40",
+     "with_code": "478cc53132dc74432b4621cf3c8184010c729a68",
+     "tip": "e28637708dbf41a7da05f60ec39df3cd43e90c36",
+     "with_tip": "56df0c35ae4cc56868211f8a831759dcd2f8d721",
+     "at": "2026-12-25T13:37:43Z",
+     "host": "MacBook-Pro"
     }
    ]
   },
