@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 14:58Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 14:59Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 2 of 8 ready events used in the hour before the last plan, 6 left (plan of 2026-12-25 12:34Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 14, conflict-held 16, stacked 8, held 19, parked 1, open PRs 27, queued since the last plan 5; merged 494, closed 71
+**Counts:** openable now 14, conflict-held 16, stacked 8, held 19, parked 1, open PRs 28, queued since the last plan 4; merged 494, closed 71
 
 ## Openable now (14)
 
@@ -89,7 +89,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 37d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (27)
+## Open PRs (28)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -120,13 +120,13 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | [#24383](https://github.com/can1357/oh-my-pi/pull/24383) | task-registration-error | fix(task): report an error when no background agent could start | other | P0 | 2h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-registration-error) |
 | [#24384](https://github.com/can1357/oh-my-pi/pull/24384) | bash-service-failed-result | fix(bash): report a service that fails before it is ready as an error | other | P0 | 2h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/bash-service-failed-result) |
 | [#24385](https://github.com/can1357/oh-my-pi/pull/24385) | eval-url-whole | fix(eval): return whole web pages to read() in eval cells | other | P1 | 2h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-url-whole) |
+| [#24393](https://github.com/can1357/oh-my-pi/pull/24393) | lsp-result-error | fix(lsp): report failed lookups as tool errors | other | P1 | 0h |  | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/lsp-result-error) |
 
-## Queued since the last plan (5)
+## Queued since the last plan (4)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
 | wait-task-silence | fix(wait): stop calling a working subagent silent | other | P1 | 2h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wait-task-silence) |
-| lsp-result-error | fix(lsp): report failed lookups as tool errors | other | P1 | 2h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/lsp-result-error) |
 | browser-fill-formatted | fix(browser): accepted fill and type values a page only formatted | browser | P1 | 2h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-fill-formatted) |
 | macos-app-running-copy | fix(natives): open the running copy when two installed copies of an app share a name | computer | P1 | 2h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-app-running-copy) |
 | spotlight-section-labels | fix(spotlight): keep section labels above the lines they name in shortened bash output | other | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-section-labels) |
