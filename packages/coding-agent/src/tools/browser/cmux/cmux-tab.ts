@@ -42,7 +42,7 @@ import {
 	pushStateInPage,
 	reloadInPage,
 } from "../navigation";
-import { DEFAULT_STYLE_PROPERTIES } from "../queries";
+import { DEFAULT_STYLE_PROPERTIES, shadowTexts } from "../queries";
 import type {
 	HarContentPolicy,
 	NetworkPattern,
@@ -1522,6 +1522,12 @@ export class CmuxTab implements InProcessRunTab {
 			if (content !== null) {
 				const candidate = content.trim();
 				if (opts.exact ? candidate === text : candidate.includes(text)) return;
+			}
+			if (!opts.exact) {
+				const inShadow = opts.selector
+					? await this.queryElement<string[]>(opts.selector, shadowTexts.toString())
+					: await this.#evalScript<string[]>(`(${shadowTexts.toString()})(null)`);
+				if (inShadow?.some(shown => shown.includes(text))) return;
 			}
 			await untilAborted(signal, () => Bun.sleep(100));
 		}

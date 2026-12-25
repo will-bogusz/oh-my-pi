@@ -151,34 +151,98 @@ export function enrichElementQueries<T extends ElementHandle>(
 	return enriched;
 }
 
-/** Wait until text appears in the document body or a scoped element. */
+/**
+ * Page-side: texts shown in the open shadow roots inside `element` (the body when null), which its `innerText` leaves
+ * out. Each is the `innerText` of the largest elements that hold no slot and no component: around one, `innerText`
+ * would run together text that something is shown between. Getters come from the prototypes because a form's own
+ * properties are its controls' names. Self-contained, so backends that run page script embed its source.
+ */
+export function shadowTexts(element: Element | null): string[] {
+	type PageNode = object;
+	type Walker = { firstChild(): PageNode | null; nextSibling(): PageNode | null; nextNode(): PageNode | null };
+	type PageClass<T = object> = { new (): object; prototype: T };
+	const page = globalThis as unknown as {
+		document: { body: PageNode | null };
+		Document: PageClass<{ createTreeWalker(root: PageNode, show: number): Walker }>;
+		Node: PageClass;
+		Element: PageClass<{ checkVisibility?(): boolean }>;
+		HTMLElement: PageClass;
+	};
+	const getter = (type: PageClass, name: string) => Object.getOwnPropertyDescriptor(type.prototype, name)?.get;
+	const shadowRoot = getter(page.Element, "shadowRoot");
+	const localName = getter(page.Element, "localName");
+	const parentNode = getter(page.Node, "parentNode");
+	const innerText = getter(page.HTMLElement, "innerText");
+	const { checkVisibility } = page.Element.prototype;
+	const { createTreeWalker } = page.Document.prototype;
+	const target = element ?? page.document.body;
+	const texts: string[] = [];
+	// An xpath `text()` selector finds a Text node, which holds no elements.
+	if (!(target instanceof page.Element)) return texts;
+	if (!shadowRoot || !localName || !parentNode || !innerText || !checkVisibility) return texts;
+
+	const elementsIn = (root: PageNode) => createTreeWalker.call(page.document, root, 1);
+	// Slots, components (a closed root cannot be seen, so any custom element counts), and every element around one.
+	const interrupted = new Set<PageNode>();
+	const visit = (node: PageNode): void => {
+		const root: PageNode | null = shadowRoot.call(node);
+		const name: string = localName.call(node);
+		if (root || name === "slot" || name.includes("-")) {
+			for (let up = node; up && !interrupted.has(up); up = parentNode.call(up)) interrupted.add(up);
+		}
+		if (!root) return;
+		visitAll(root);
+		read(root);
+	};
+	const visitAll = (parent: PageNode): void => {
+		const elements = elementsIn(parent);
+		for (let node = elements.nextNode(); node; node = elements.nextNode()) visit(node);
+	};
+	const read = (parent: PageNode): void => {
+		const children = elementsIn(parent);
+		for (let child = children.firstChild(); child; child = children.nextSibling()) {
+			// The `innerText` of an element that is not rendered is its `textContent`, hidden text and all.
+			if (interrupted.has(child) || !checkVisibility.call(child)) read(child);
+			else if (child instanceof page.HTMLElement) texts.push(innerText.call(child).trim());
+		}
+	};
+	visit(target);
+	visitAll(target);
+	return texts;
+}
+
+/**
+ * Wait until text appears in the document body or a scoped element, or in an open shadow root inside it. `exact`
+ * compares the whole text, which only `innerText` gives, so it leaves shadow roots out.
+ */
 export async function waitForPageText(
 	page: Page,
 	text: string,
 	opts: { timeout: number; selector?: string; exact?: boolean; signal: AbortSignal },
 ): Promise<void> {
 	const deadline = Date.now() + opts.timeout;
+	const { selector, signal } = opts;
 	const readBody = () =>
 		page.evaluate(
 			() =>
 				(globalThis as unknown as { document: { body?: { innerText?: string } } }).document.body?.innerText ?? "",
 		);
 	while (Date.now() <= deadline) {
-		let content: string | null;
 		try {
-			content = opts.selector
-				? await queryText(page, opts.selector, opts.signal)
-				: await untilAborted(opts.signal, readBody);
+			const content = selector ? await queryText(page, selector, signal) : await untilAborted(signal, readBody);
+			const candidate = content?.trim();
+			if (opts.exact ? candidate === text : candidate?.includes(text)) return;
+			if (!opts.exact) {
+				const inShadow = selector
+					? await withFirst(page, selector, signal, [], handle => handle.evaluate(shadowTexts))
+					: await untilAborted(signal, () => page.evaluate(shadowTexts, null));
+				if (inShadow.some(shown => shown.includes(text))) return;
+			}
 		} catch (error) {
 			// The text may well be on the page a navigation is bringing in; read that one on the next poll.
-			if (opts.signal.aborted || !isNavigatedContextError(error)) throw error;
-			content = null;
+			if (signal.aborted || !isNavigatedContextError(error)) throw error;
 		}
-		if (content !== null) {
-			const candidate = content.trim();
-			if (opts.exact ? candidate === text : candidate.includes(text)) return;
-		}
-		await untilAborted(opts.signal, () => Bun.sleep(Math.min(100, Math.max(1, deadline - Date.now()))));
+		await untilAborted(signal, () => Bun.sleep(Math.min(100, Math.max(1, deadline - Date.now()))));
 	}
 	throw new ToolError(`tab.waitForText(${JSON.stringify(text)}) timed out after ${opts.timeout}ms`);
 }

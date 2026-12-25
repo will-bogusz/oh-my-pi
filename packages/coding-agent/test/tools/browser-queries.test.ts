@@ -1,8 +1,11 @@
-import { afterAll, beforeAll, describe, expect, it } from "bun:test";
+import { afterAll, beforeAll, describe, expect, it, spyOn } from "bun:test";
 import { disposeAllVmContexts } from "@oh-my-pi/pi-coding-agent/eval/js/context-manager";
+import { CmuxTab } from "@oh-my-pi/pi-coding-agent/tools/browser/cmux/cmux-tab";
+import { CmuxSocketClient } from "@oh-my-pi/pi-coding-agent/tools/browser/cmux/socket-client";
 import { releaseAllTabs } from "@oh-my-pi/pi-coding-agent/tools/browser/tab-supervisor";
 import { TERN_KIT_SOURCE } from "@oh-my-pi/pi-coding-agent/tools/browser/tern/page-kit";
 import { browserHarness, browserValue, htmlUrl } from "../helpers/Ucodingagen5";
+import { rejectionOf } from "../helpers/rejection";
 import { chromiumAvailable } from "./chromium-probe";
 
 const CHROMIUM_AVAILABLE = await chromiumAvailable();
@@ -338,5 +341,47 @@ describe.skipIf(!CHROMIUM_AVAILABLE)("browser semantic selectors and queries", (
 			await tab.waitForText("exact scoped text", { selector: "#empty", exact: true, timeout: 10_000 });
 			return true`),
 		).toBe(true);
+	}, 60_000);
+
+	it("waits for text an open shadow root shows, never for text the page does not show", async () => {
+		await run(`await page.evaluate(() => {
+			const attach = (parent, html) => {
+				const host = document.createElement("div");
+				host.attachShadow({ mode: "open" }).innerHTML = html;
+				parent.append(host);
+				return host;
+			};
+			const form = document.createElement("form");
+			form.id = "order";
+			form.innerHTML = '<input name="nodeType"><input name="shadowRoot">';
+			document.body.append(form);
+			const outer = attach(form, "<p>Payment <slot></slot>successful</p><p>Refund <i></i>sent</p>");
+			outer.append("not ");
+			attach(outer.shadowRoot.querySelector("i"), "<b>never </b>");
+			attach(
+				outer.shadowRoot,
+				\`<p style="text-transform: uppercase">Arrives Friday</p>
+				<p hidden>Return label</p><details><summary>More</summary><b>Customs fee</b></details>\`,
+			);
+		}); return null`);
+		// cmux runs the same page script over its socket; answer it from this page.
+		const client = new CmuxSocketClient({ socketPath: "/tmp/unused-shadow-text.sock" });
+		spyOn(client, "request").mockImplementation(async (_method, params) => ({
+			value: await call("evaluate", [params?.script]),
+		}));
+		const cmux = new CmuxTab({ client, surfaceId: "shadow-text" });
+		// Two shadow roots deep, with the case the page shows.
+		expect(await run(`await tab.waitForText("ARRIVES FRIDAY", { selector: "#order" }); return true`)).toBe(true);
+		await cmux.waitForText("ARRIVES FRIDAY");
+		// A slot and a component each show a word in the middle of these two; the rest is hidden or cased otherwise.
+		const absent = ["Payment successful", "Refund sent", "Return label", "Customs fee", "Arrives Friday"];
+		const found = await run(`const found = [];
+			for (const text of ${JSON.stringify(absent)}) {
+				await tab.waitForText(text, { timeout: 200 }).then(() => found.push(text), () => {});
+			}
+			return found`);
+		expect(found).toEqual([]);
+		const error = (await rejectionOf(cmux.waitForText("Payment successful", { timeout: 200 }))) as Error;
+		expect(error.message).toContain("timed out");
 	}, 60_000);
 });
