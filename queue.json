@@ -120104,7 +120104,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/task-registration-error",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:10:46Z",
-   "updated": "2026-12-25T13:44:59Z",
+   "updated": "2026-12-25T13:45:26Z",
    "note": "",
    "built": [
     {
@@ -120416,7 +120416,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-25T13:44:59Z"
+   "opened": "2026-12-25T13:44:59Z",
+   "readied": "2026-12-25T13:45:26Z"
   },
   {
    "id": "bash-service-failed-result",
