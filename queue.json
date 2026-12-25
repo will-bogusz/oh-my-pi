@@ -124115,8 +124115,30 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-fill-formatted",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:45:25Z",
-   "updated": "2026-12-25T12:45:25Z",
-   "note": ""
+   "updated": "2026-12-25T13:25:10Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#19623",
+     "code": "64cdcc77beb09f60fff7351be719a439318e3105",
+     "with_code": "288a50c6cb847da732fc9af5527d1f4523109cf2",
+     "tip": "a1bd5db7304bed869ac0e3ca54fc9544d160e2c3",
+     "with_tip": "ccab2f439c2438f7b5b02e55c24a5a03a32d1bd3",
+     "at": "2026-12-25T13:25:10Z",
+     "host": "MacBook-Pro",
+     "tree": "1df50303b5b14abe003e9f4271bd1c096ae16d8d"
+    },
+    {
+     "with": "#19700",
+     "code": "64cdcc77beb09f60fff7351be719a439318e3105",
+     "with_code": "0e1815a5897b21b404fc4f59f37274513040949b",
+     "tip": "a1bd5db7304bed869ac0e3ca54fc9544d160e2c3",
+     "with_tip": "60b10769ba3e60420106e7b5a5b77b297c5b0620",
+     "at": "2026-12-25T13:25:10Z",
+     "host": "MacBook-Pro",
+     "tree": "1df50303b5b14abe003e9f4271bd1c096ae16d8d"
+    }
+   ]
   },
   {
    "id": "macos-app-running-copy",
