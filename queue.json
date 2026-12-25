@@ -121116,7 +121116,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T10:58:33.994613Z",
+  "at": "2026-12-25T10:59:41.553554Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -121488,17 +121488,12 @@
     "area": "coding-agent",
     "priority": "P1",
     "title": "fix(coding-agent): price a text-only fallback's archive text, not billed frames, in the fit check",
-    "action": "wait",
-    "reasons": [
-     "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
-     "conflicts with main in packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/context-fits-model.test.ts"
-    ],
+    "action": "open",
+    "reasons": [],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#23394"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-10-31T21:07:28Z"
    },
@@ -121921,6 +121916,7 @@
      "needs computer-ui-quiet (queued)",
      "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
+     "conflicts with text-reader-usage-shift in packages/coding-agent/src/session/session-maintenance.ts",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -121929,7 +121925,8 @@
     "paired": [],
     "blocked_by": [
      "#23394",
-     "#19531"
+     "#19531",
+     "text-reader-usage-shift"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -122005,6 +122002,7 @@
      "conflicts with #19700 in packages/ai/src/auth/health.ts, packages/ai/test/auth-storage-model-usage-health.test.ts",
      "conflicts with #23419 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23424 in docs/settings.md",
+     "conflicts with text-reader-usage-shift in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/agent-session-types.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
     ],
     "note": "",
@@ -122016,7 +122014,8 @@
      "#19623",
      "#19700",
      "#23419",
-     "#23424"
+     "#23424",
+     "text-reader-usage-shift"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -122121,6 +122120,7 @@
      "conflicts with #19700 in docs/auth-broker-gateway.md, packages/ai/src/auth-broker/discover.ts, packages/ai/test/auth-broker-config-discovery.test.ts, packages/coding-agent/src/cli/usage-cli.ts",
      "conflicts with #23397 in packages/coding-agent/src/cli/usage-cli.ts",
      "conflicts with #23419 in packages/coding-agent/src/session/agent-session.ts",
+     "conflicts with text-reader-usage-shift in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with main in packages/ai/src/auth/resets.ts, packages/coding-agent/src/cli/usage-cli.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/claude-auto-reset.ts"
     ],
     "note": "",
@@ -122131,7 +122131,8 @@
      "#19623",
      "#19700",
      "#23397",
-     "#23419"
+     "#23419",
+     "text-reader-usage-shift"
     ],
     "needs": [],
     "created": "2026-11-17T21:24:43Z"
@@ -122215,6 +122216,7 @@
      "conflicts with #23211 in packages/ai/src/providers/openai-codex-responses.ts, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23419 in packages/coding-agent/src/session/agent-session.ts",
+     "conflicts with text-reader-usage-shift in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-stats.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
      "its need wire-delta-count conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/settings-stream-fn.ts, packages/coding-agent/test/modes/context-view.test.ts",
      "conflicts with main in packages/agent/test/normalize-tools-prune.test.ts, packages/ai/src/providers/amazon-bedrock.ts, packages/ai/src/providers/anthropic.ts, packages/ai/src/providers/azure-openai-responses.ts, packages/ai/src/providers/google-gemini-cli.ts, packages/ai/src/providers/google-shared.ts, packages/ai/src/providers/openai-codex-responses.ts, packages/ai/src/providers/openai-responses.ts, packages/coding-agent/scripts/measure-prompt-tokens.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/context-usage.ts, packages/coding-agent/src/session/context-view.ts, packages/coding-agent/test/modes/context-usage.test.ts, packages/coding-agent/test/status-line-context-cache.test.ts, packages/tui/src/status-line/component.ts, packages/tui/test/context-usage.test.ts"
@@ -122225,7 +122227,8 @@
     "blocked_by": [
      "#23211",
      "#19623",
-     "#23419"
+     "#23419",
+     "text-reader-usage-shift"
     ],
     "needs": [
      "token-count-policy",
@@ -122523,13 +122526,15 @@
     "action": "wait",
     "reasons": [
      "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with text-reader-usage-shift in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/settings-stream-fn.ts, packages/coding-agent/test/modes/context-view.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#23394"
+     "#23394",
+     "text-reader-usage-shift"
     ],
     "needs": [],
     "created": "2026-11-03T01:33:54Z"
@@ -122596,6 +122601,7 @@
      "conflicts with #23394 in docs/compaction.md, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19623 in packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23419 in docs/compaction.md, packages/coding-agent/src/session/agent-session.ts",
+     "conflicts with text-reader-usage-shift in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in docs/compaction.md, packages/agent/src/compaction/messages.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-context.ts, packages/coding-agent/src/session/session-entries.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts, packages/tui/src/chat/compaction-summary-message.ts, packages/tui/test/compaction-divider.test.ts"
     ],
     "note": "",
@@ -122605,7 +122611,8 @@
      "#23211",
      "#23394",
      "#19623",
-     "#23419"
+     "#23419",
+     "text-reader-usage-shift"
     ],
     "needs": [],
     "created": "2026-10-20T23:41:41Z"
@@ -122662,6 +122669,7 @@
     "reasons": [
      "conflicts with #23211 in packages/catalog/src/compat/rules/README.md, packages/catalog/src/types.ts",
      "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with text-reader-usage-shift in packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts",
      "conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts"
     ],
     "note": "",
@@ -122669,7 +122677,8 @@
     "paired": [],
     "blocked_by": [
      "#23211",
-     "#23394"
+     "#23394",
+     "text-reader-usage-shift"
     ],
     "needs": [],
     "created": "2026-11-03T01:24:37Z"
