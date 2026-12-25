@@ -3,7 +3,7 @@
 
 I made `commit.draft()` stop when it can't tell which repository is meant, because omp could commit unfinished edits to the wrong one.
 
-An agent asked to commit in a second repository could commit the user's own unfinished edit in the session's repository instead. This happened when its eval cell changed directory and then called `commit.draft()`, which ignored the move without saying so. The draft is now refused when the two directories lead to different repositories, and the error names both.
+An agent asked to commit in a second repository could commit the user's own unfinished edit in the session's repository instead. This happened when its eval cell changed directory and then called `commit.draft()`, which silently ignored the move. The draft is now refused when the two directories lead to different repositories, and the error names both.
 
 Same result in Python (`os.chdir`) and JavaScript (`process.chdir`):
 
@@ -17,7 +17,7 @@ Same result in Python (`os.chdir`) and JavaScript (`process.chdir`):
 
 `repo` still defaults to the session directory's repository, as documented.
 
-**The one decision:** refuse, or keep drafting the session's repository silently. Refusing means some calls that succeeded on `main` now need an absolute `repo`.
+**The one decision:** refuse, or keep drafting the session's repository silently. Some calls that succeeded on `main` now need an absolute `repo`.
 
 ## Why
 
@@ -25,7 +25,7 @@ The wrong draft names a commit and a branch, not a path, so it looks normal. The
 
 - **Why not draft where the cell is?** I built that first. Overlapping cells share one process, so a cell that never moved could silently draft the repository another cell had moved to.
 - **Cost:** a retry, also for a cell that never moved while an overlapping one did. In the runs below, six of eight refused agents succeeded on the second try and two stopped.
-- **Not covered:** an agent that forgets `repo` and never changes directory. Also, a second Python cell resets the directory under a waiting one that had moved, whose draft is then the session's, as on `main`.
+- **Not covered:** an agent that forgets `repo` and never changes directory. Also, a cell that returns the shared process to the session directory hides an overlapping cell's earlier move, as on `main`: in Python whenever a cell starts, in JavaScript only on an explicit `chdir`.
 
 Related: #23375 suggests a `take()` call when a draft selects nothing, as a wrong-repository draft sometimes does.
 
@@ -33,16 +33,16 @@ Review first: the `draft` action in `commit/selective/prelude-definition.ts`, th
 
 ## Testing
 
-- The new test expects the refusal to name both repositories, and an absolute `repo` to work. It fails on `main` in both languages and passes here: `PI_PYTHON_INTEGRATION=1 bun test packages/coding-agent/test/commit-selective-prelude.test.ts`
-- A script ran every row of the table through the real kernels in both languages. Overlapping cells were run in each order; only the Python case under *Not covered* still drafts silently.
-- Short agent runs (Haiku 5.5 and GPT-6.1 Sol, low effort) were asked to commit one line in a second repository. The session's repository held an unfinished edit to a file of the same name. Of 12 runs per side, these drafted after a `chdir` without `repo`:
+- The new test expects the refusal to name both repositories, and an unambiguous `repo` to work. It fails on `main` in both languages and passes here: `PI_PYTHON_INTEGRATION=1 bun test packages/coding-agent/test/commit-selective-prelude.test.ts`
+- A script ran every row of the table through the real kernels in both languages. Overlapping cells were run in each order; only a return to the session directory drafts silently.
+- Short agent runs (Haiku 5.5 and GPT-6.1 Sol, low effort) had to commit one line in a second repository, with an unfinished edit to a file of the same name in the session's. Of 12 runs per side, these drafted after a `chdir` without `repo`:
 
 | | `main` | this PR |
 |---|---|---|
 | told to change directory: wrong commit / right commit / no commit | 3 / 2 / 1 of 6 | 0 / 3 / 2 of 5 |
 | not told to: wrong commit / right commit / no commit | 3 / 0 / 0 of 3 | 0 / 3 / 0 of 3 |
 
-All wrong commits were Haiku's. The two here without a commit were GPT-6.1 Sol's, and both reported the refusal. An earlier revision's runs included one wrong commit without any `chdir`, the first case under *Not covered*.
+All wrong commits were Haiku's. The two here without a commit were GPT-6.1 Sol's, and both reported the refusal. An earlier revision's runs had one wrong commit without a `chdir` (*Not covered*).
 
 - One symlink case in `commit-selective-flow.test.ts` and the setup of `write-journal.test.ts` fail here and on `main` alike with my local native addon.
 
