@@ -10,15 +10,17 @@ The price omp shows and estimates for `swe-2-flash` and its raw effort uids is t
 
 The promo half has been dead since 2026-11-18 18:00 UTC: every request estimated after it gets the card ([Devin's models page](https://docs.devin.ai/desktop/models): "Afterward, all three variants cost $0.10 … $0.50"). Keeping it leaves a promo rate in the file that reads as current to the next person editing it. Old requests are not repriced: `omp stats` reprices from bundled rows, and SWE-2 Flash is discovered, not bundled.
 
-Not changed: the list price, the id list, and the other dated Devin cards. Gemini 4 Carbon's card is past its date too but stays, since Devin still reports the promo price after it, so the card still sets what omp shows. A row built before this change and rebuilt from itself keeps its old schedule, which resolves to the same list price today.
+Not changed: the list price, the id list, and the other dated Devin cards. Gemini 4 Argon's and Carbon's cards are past their dates too but stay: they correct a price Devin reports, where Flash's only seeded a missing one. A row built before this change and rebuilt from itself keeps its old schedule, which resolves to the same list price today.
 
 Maintenance: none new. If Devin changes SWE-2 Flash's list price, the four legs in this block are the one place to edit.
 
 ## Testing
 
-- `bun packages/coding-agent/src/cli.ts models devin --json` from the parent commit and from this branch, same account: the only difference is the `swe-2-flash` row losing `timeBased`; its `input`/`output`/`cacheRead`/`cacheWrite` are 0.1/0.5/0.01/0.125 on both.
-- `devin-discovery.test.ts`'s promo-cutoff case now checks that `swe-2-flash` and the raw `swe-2-flash-max` build at list price with no `timeBased` schedule. With the KDL and `rules.json` change reverted it fails; with it, `bun test` in `packages/catalog` passes.
+- Before and after on current `main`, `ModelRegistry` resolving a discovered `swe-2-flash` row that has no price: `input`/`output`/`cacheRead`/`cacheWrite` are 0.1/0.5/0.01/0.125 on both, and only `main` still carries the `timeBased` schedule.
+- `devin-discovery.test.ts`'s promo-cutoff case now expects `swe-2-flash` and the raw `swe-2-flash-max` at the list price on both sides of the cutoff. `bun test` in `packages/catalog`: 2,045 pass.
 - `bun run gen:compat` regenerated `rules.json`; `models.json` is untouched since no bundled row changes.
+- `bun run check:ts` passes; no Rust changed.
+- Not run on this revision: a live Devin account.
 
 ---
 
