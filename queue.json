@@ -96057,7 +96057,52 @@
     }
    ],
    "opened": "2026-12-25T18:51:43Z",
-   "readied": "2026-12-25T18:52:09Z"
+   "readied": "2026-12-25T18:52:09Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-25T19:17:43Z",
+     "reason": "Main, 2026-12-25: roboomp round on poll retries and async stats; replaced lines are gone on purpose",
+     "old": "dac20c169a616e4e412ffe6195affaf7fe7c44f5",
+     "new": "e62200515a1aaea1df0d020ae067b2922323412d",
+     "dropped": {
+      "packages/stats/src/db.ts": [
+       "/** Read the stored modification times of transcripts last ingested as written at `sinceMs` or later. */",
+       "export function getRecentFileMtimes(sinceMs: number): Map<string, number> {",
+       "\t\t?.query<Pick<FileOffsetRow, \"session_file\" | \"last_modified\">, [number]>(",
+       "\t\t\t\"SELECT session_file, last_modified FROM file_offsets WHERE last_modified >= ?\",",
+       "\t\t.all(sinceMs);"
+      ],
+      "packages/stats/src/live.ts": [
+       "import { getDataVersion, getRecentFileMtimes, initDb } from \"./db\";",
+       "/** `file`'s modification time, or undefined when it is gone or cannot be read. */",
+       "function fileMtimeMs(file: string): number | undefined {",
+       "\t\treturn fs.statSync(file).mtimeMs;",
+       "\t} catch {",
+       "\t\treturn undefined;",
+       "\t/** Polled transcripts and the mtime each was last handed to a sync at; 0 when that sync failed. */",
+       "\t#polled = new Map<string, number>();",
+       "\t\tthis.#pollTimer = setInterval(() => this.#poll(), POLL_INTERVAL_MS);",
+       "\t\t\t\tfor (const [file, mtimeMs] of getRecentFileMtimes(Date.now() - POLL_WINDOW_MS))",
+       "\t\t\t\t\tthis.#polled.set(file, mtimeMs);",
+       "\t\t\t// Another failure can replace the retry below, so the poll offers these transcripts again.",
+       "\t\t\tfor (const file of files ?? this.#polled.keys()) this.#polled.set(file, 0);",
+       "\t/** Sync the polled transcripts written since they were last synced, and stop polling gone and idle ones. */",
+       "\t#poll(): void {",
+       "\t\tif (this.#syncing || this.#retryTimer) return;",
+       "\t\tconst horizon = Date.now() - POLL_WINDOW_MS;",
+       "\t\tconst changed: string[] = [];",
+       "\t\tfor (const [file, syncedAt] of this.#polled) {",
+       "\t\t\tif (this.#watched.has(file)) continue;",
+       "\t\t\tconst mtimeMs = fileMtimeMs(file);",
+       "\t\t\tif (mtimeMs === undefined || (mtimeMs === syncedAt && mtimeMs < horizon)) this.#polled.delete(file);",
+       "\t\t\telse if (mtimeMs !== syncedAt) {",
+       "\t\t\t\tchanged.push(file);",
+       "\t\tif (changed.length > 0) this.requestSync(changed);",
+       "\t\t\tfor (const file of files) this.#polled.set(file, fileMtimeMs(file) ?? 0);"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "stats-spotlight-freeze",
