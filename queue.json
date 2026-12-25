@@ -60047,13 +60047,13 @@
   {
    "id": "text-reader-usage-shift",
    "branch": "will/text-reader-usage-shift",
-   "title": "fix(coding-agent): price a text-only fallback's archive text, not the failed request's frames, in the fit check",
+   "title": "fix(coding-agent): price a text-only fallback's archive text, not billed frames, in the fit check",
    "area": "coding-agent",
-   "priority": null,
+   "priority": "P1",
    "needs": [
     "#17510"
    ],
-   "base": "686b5e2fb542848dc3ff1a9e36a42a8fefdd2278",
+   "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/text-reader-usage-shift.md",
    "state": "queued",
    "pr": null,
@@ -60061,7 +60061,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/text-reader-usage-shift",
    "host": "MacBook-Pro",
    "added": "2026-10-31T21:07:28Z",
-   "updated": "2026-11-25T05:38:38Z",
+   "updated": "2026-12-25T10:57:45Z",
    "note": "QueueSteward, 2026-11-02: waits for #17747 (switch-remote-reexpand) to merge: both change contextFitsModel's tail in session-maintenance.ts (#17747 hoists fitBudget and drops the compactionSettings line; this branch inserts the archive-form shift there). Then pr-queue advance text-reader-usage-shift and open.\nQF54, 2026-11-25, restack onto v19.2.0+ (b7fed994075/43215265750): new conflict packages/coding-agent/src/session/session-stats.ts.",
    "advanced": "2026-11-02T01:40:04Z"
   },
