@@ -118740,10 +118740,14 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-25T10:02:35Z",
+  "checked": "2026-12-25T11:03:32Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
+   "text-reader-usage-shift": {
+    "since": "2026-12-25T11:03:32Z",
+    "title": "fix(coding-agent): price a text-only fallback's archive text, not billed frames, in the fit check"
+   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -119167,6 +119171,12 @@
     "title": "feat(coding-agent): return to the preferred model when its quota recovers",
     "merged_by": "H4vC",
     "maintainer_commits": 1
+   },
+   {
+    "at": "2026-12-25T11:03:32Z",
+    "kind": "openable",
+    "id": "text-reader-usage-shift",
+    "title": "fix(coding-agent): price a text-only fallback's archive text, not billed frames, in the fit check"
    }
   ]
  },
