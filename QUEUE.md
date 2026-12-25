@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 
 **Opening:** not paused
 **Ready budget:** 2 of 8 ready events used in the hour before the last plan, 6 left (plan of 2026-12-25 12:34Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 15, conflict-held 16, stacked 8, held 19, parked 1, open PRs 26, queued since the last plan 4; merged 494, closed 71
+**Counts:** openable now 15, conflict-held 16, stacked 8, held 19, parked 1, open PRs 26, queued since the last plan 5; merged 494, closed 71
 
 ## Openable now (15)
 
@@ -121,7 +121,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | [#24384](https://github.com/can1357/oh-my-pi/pull/24384) | bash-service-failed-result | fix(bash): report a service that fails before it is ready as an error | other | P0 | 2h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/bash-service-failed-result) |
 | [#24385](https://github.com/can1357/oh-my-pi/pull/24385) | eval-url-whole | fix(eval): return whole web pages to read() in eval cells | other | P1 | 2h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-url-whole) |
 
-## Queued since the last plan (4)
+## Queued since the last plan (5)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
@@ -129,3 +129,4 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | lsp-result-error | fix(lsp): report failed lookups as tool errors | other | P1 | 1h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/lsp-result-error) |
 | browser-fill-formatted | fix(browser): accepted fill and type values a page only formatted | browser | P1 | 1h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-fill-formatted) |
 | macos-app-running-copy | fix(natives): open the running copy when two installed copies of an app share a name | computer | P1 | 1h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-app-running-copy) |
+| spotlight-section-labels | fix(spotlight): keep section labels above the lines they name in shortened bash output | other | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-section-labels) |

@@ -124517,6 +124517,24 @@
    "updated": "2026-12-25T13:10:18Z",
    "note": "",
    "hold": "Main, 2026-12-25: every row ran while a Keychain dialog held secure input; run ElectronPress/recheck.sh once it is closed, then open"
+  },
+  {
+   "id": "spotlight-section-labels",
+   "branch": "will/spotlight-section-labels",
+   "title": "fix(spotlight): keep section labels above the lines they name in shortened bash output",
+   "area": "other",
+   "priority": "P1",
+   "needs": [],
+   "base": "3766207235cff9469925705895436938820722e6",
+   "body": "bodies/spotlight-section-labels.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/spotlight-section-labels",
+   "host": "MacBook-Pro",
+   "added": "2026-12-25T14:14:44Z",
+   "updated": "2026-12-25T14:14:44Z",
+   "note": ""
   }
  ],
  "watch": {
