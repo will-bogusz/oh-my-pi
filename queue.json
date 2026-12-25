@@ -62225,14 +62225,14 @@
    ],
    "base": "e5fcd57ff7d8e25e7ec4e3682bee1350969f5b0e",
    "body": "bodies/gemma-tokenizer.md",
-   "state": "queued",
+   "state": "closed",
    "pr": null,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gemma-tokenizer",
    "host": "MacBook-Pro",
    "added": "2026-11-03T01:29:02Z",
-   "updated": "2026-12-09T18:36:39Z",
-   "note": "QF54, 2026-11-25, restack onto v19.2.0+ (b7fed994075/43215265750): new conflicts crates/natives/src/utok/mod.rs, packages/coding-agent/test/agent-session-stats.test.ts; imports '@oh-my-pi/pi-tui/status-line/context-usage', now packages/coding-agent/src/session/context-usage.ts.\nQ68, 2026-12-09, restack onto 85abf8eae0 (v19.4.9+): model-registry.test.ts conflict gone (5747c9355cd); others unchanged."
+   "updated": "2026-12-25T09:55:50Z",
+   "note": "Main, 2026-12-25: retired, upstream b086cbe7e3c ships the Gemma 4 vocabulary"
   },
   {
    "id": "wire-delta-count",
