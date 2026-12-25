@@ -129225,6 +129225,24 @@
     }
    ],
    "advanced": "2026-12-25T17:41:34Z"
+  },
+  {
+   "id": "webkit-open-keeps-tab",
+   "branch": "will/webkit-open-keeps-tab",
+   "title": "fix(browser): keep a WebKit tab whose page never finishes loading",
+   "area": "browser",
+   "priority": "P1",
+   "needs": [],
+   "base": "3766207235cff9469925705895436938820722e6",
+   "body": "bodies/webkit-open-keeps-tab.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/webkit-open-keeps-tab",
+   "host": "MacBook-Pro",
+   "added": "2026-12-25T20:35:17Z",
+   "updated": "2026-12-25T20:35:17Z",
+   "note": ""
   }
  ],
  "watch": {
