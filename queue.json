@@ -121070,8 +121070,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T10:02:36.763977Z",
-  "host": "goliath",
+  "at": "2026-12-25T10:26:32.649774Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -122521,7 +122521,7 @@
     "title": "feat(ai,coding-agent): record the account and gateway client behind observed usage",
     "action": "held",
     "reasons": [
-     "held: Main, 2026-12-23: stacked behind client-usage-buckets; awaiting Astra technical review; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215)",
+     "held: Main, 2026-12-25: stacked behind client-usage-buckets; Astra technical review approved at 38933567ca (not stamped); held unpublished because origin/main CONTRIBUTING.md and AGENTS.md require a contributor-authored opening sentence",
      "needs client-usage-buckets (queued)"
     ],
     "note": "",
