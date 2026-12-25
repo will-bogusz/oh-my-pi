@@ -125023,7 +125023,26 @@
     }
    ],
    "opened": "2026-12-25T17:45:03Z",
-   "readied": "2026-12-25T17:45:29Z"
+   "readied": "2026-12-25T17:45:29Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-25T17:55:16Z",
+     "reason": "Main, 2026-12-25: roboomp asked for a finite check, equal precedence and a new longest-wins row; replaced lines are gone on purpose",
+     "old": "211745d04f401b910730766b66ca274de5573cf2",
+     "new": "06509b913872efc6985eb004fba62e3203bf2fcc",
+     "dropped": {
+      "packages/utils/src/fetch-retry.ts": [
+       "\t/(?:resets?|try again|please retry)\\s+in\\s+~?\\s*(?=[\\d.]+\\s*[a-z]+[,\\s]*\\d)(?:(\\d+(?:\\.\\d+)?)\\s*(?:days?|d)[,\\s]*)?(?:(\\d+(?:\\.\\d+)?)\\s*(?:hours?|hrs?|h)[,\\s]*)?(?:(\\d+(?:\\.\\d+)?)\\s*(?:minutes?|mins?|m)[,\\s]*)?(?:(\\d+(?:\\.\\d+)?)\\s*(?:seconds?|secs?|s))?(?![a-z])/gi;",
+       "\tif (!hasStructuredQuotaDelay) {",
+       "\t\tfor (const [, days = 0, hours = 0, minutes = 0, seconds = 0] of body.matchAll(COMPOUND_WAIT_PATTERN)) {",
+       "\t\t\tconsider(((Number(days) * 24 + Number(hours)) * 60 + Number(minutes)) * 60_000 + Number(seconds) * 1000);"
+      ],
+      "packages/utils/test/fetch-retry.test.ts": [
+       "\t[\"Please try again in 5m3s. Your limit will reset in 2hr 15min.\", 2 * hour + 15 * minute],"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "spotlight-test-outcomes",
