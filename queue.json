@@ -120428,13 +120428,13 @@
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/bash-service-failed-result.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24384,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/bash-service-failed-result",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:10:58Z",
-   "updated": "2026-12-25T13:36:12Z",
+   "updated": "2026-12-25T13:46:47Z",
    "note": "",
    "built": [
     {
@@ -120745,7 +120745,8 @@
      "at": "2026-12-25T13:36:11Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-25T13:46:47Z"
   },
   {
    "id": "eval-url-whole",
