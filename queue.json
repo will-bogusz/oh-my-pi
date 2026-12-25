@@ -125037,7 +125037,26 @@
     }
    ],
    "opened": "2026-12-25T14:59:46Z",
-   "readied": "2026-12-25T15:00:11Z"
+   "readied": "2026-12-25T15:00:11Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-25T15:17:33Z",
+     "reason": "Main, 2026-12-25: roboomp asked for removal-only reload to succeed; the early return it replaces is gone on purpose",
+     "old": "88284ac887fead10a35073e808d841dadcbdfd65",
+     "new": "555c4c194c6ff3b0b1df925419c4bd28b3359b13",
+     "dropped": {
+      "docs/tools/lsp.md": [
+       "- `diagnostics` fails when none of its targets has a server or every server it tried failed. Workspace `reload` and `capabilities` fail when no server responds. `code_actions` with `apply: true` fails when it applies nothing."
+      ],
+      "packages/coding-agent/src/lsp/tool.ts": [
+       "\t\t\tlet reloaded = false;"
+      ],
+      "packages/coding-agent/test/tools/lsp-regressions.test.ts": [
+       "\tit(\"reports failure when every server fails to diagnose (#8377) or reload\", async () => {"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "browser-fill-formatted",
