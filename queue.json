@@ -130805,33 +130805,13 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-25T21:13:51Z",
+  "checked": "2026-12-25T22:14:26Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
-   "browser-aria-ref-stable": {
-    "since": "2026-12-25T20:43:30Z",
-    "title": "fix(browser): keep an ariaSnapshot ref on its element"
-   },
    "browser-fill-formatted": {
     "since": "2026-12-25T16:08:36Z",
     "title": "fix(browser): accepted fill and type values a page only formatted"
-   },
-   "browser-null-body": {
-    "since": "2026-12-25T20:43:30Z",
-    "title": "fix(browser): stop whole-page reads answering null while a page is arriving"
-   },
-   "browser-tab-snapshot": {
-    "since": "2026-12-25T20:43:30Z",
-    "title": "fix(browser): answer tab.snapshot() with the accessibility snapshot"
-   },
-   "webkit-open-keeps-tab": {
-    "since": "2026-12-25T20:43:30Z",
-    "title": "fix(browser): keep a WebKit tab whose page never finishes loading"
-   },
-   "win-ax-cached-reads": {
-    "since": "2026-12-25T21:13:51Z",
-    "title": "fix(natives): read each Windows accessibility element in one request"
    },
    "commit-draft-kernel-cwd": {
     "since": "2026-12-25T20:43:30Z",
@@ -130891,7 +130871,12 @@
    24430,
    24432,
    24433,
-   24434
+   24434,
+   24447,
+   24449,
+   24450,
+   24451,
+   24453
   ],
   "post_merge": {
    "18632": {
@@ -131630,6 +131615,41 @@
     "kind": "openable",
     "id": "win-ax-cached-reads",
     "title": "fix(natives): read each Windows accessibility element in one request"
+   },
+   {
+    "at": "2026-12-25T22:14:26Z",
+    "kind": "unopenable",
+    "id": "browser-aria-ref-stable",
+    "title": "fix(browser): keep an ariaSnapshot ref on its element",
+    "why": "opened as #24453"
+   },
+   {
+    "at": "2026-12-25T22:14:26Z",
+    "kind": "unopenable",
+    "id": "browser-null-body",
+    "title": "fix(browser): stop whole-page reads answering null while a page is arriving",
+    "why": "opened as #24451"
+   },
+   {
+    "at": "2026-12-25T22:14:26Z",
+    "kind": "unopenable",
+    "id": "browser-tab-snapshot",
+    "title": "fix(browser): answer tab.snapshot() with the accessibility snapshot",
+    "why": "opened as #24450"
+   },
+   {
+    "at": "2026-12-25T22:14:26Z",
+    "kind": "unopenable",
+    "id": "webkit-open-keeps-tab",
+    "title": "fix(browser): keep a WebKit tab whose page never finishes loading",
+    "why": "opened as #24449"
+   },
+   {
+    "at": "2026-12-25T22:14:26Z",
+    "kind": "unopenable",
+    "id": "win-ax-cached-reads",
+    "title": "fix(natives): read each Windows accessibility element in one request",
+    "why": "opened as #24447"
    }
   ]
  },
@@ -133824,12 +133844,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T21:13:52.160781Z",
+  "at": "2026-12-25T22:14:27.259479Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 0,
-   "left": 8
+   "used": 5,
+   "left": 3
   },
   "rows": [
    {
@@ -133967,6 +133987,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-25T18:47:50Z"
+   },
+   {
+    "id": "win-ax-cached-reads",
+    "label": "#24447",
+    "number": 24447,
+    "state": "open",
+    "area": "computer",
+    "priority": "P0",
+    "title": "fix(natives): read each Windows accessibility element in one request",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-25T21:51:03Z"
    },
    {
     "id": "devin-flash-promo-card-drop",
@@ -134311,6 +134348,74 @@
     "created": "2026-12-25T18:51:42Z"
    },
    {
+    "id": "webkit-open-keeps-tab",
+    "label": "#24449",
+    "number": 24449,
+    "state": "open",
+    "area": "browser",
+    "priority": "P1",
+    "title": "fix(browser): keep a WebKit tab whose page never finishes loading",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-25T22:00:09Z"
+   },
+   {
+    "id": "browser-tab-snapshot",
+    "label": "#24450",
+    "number": 24450,
+    "state": "open",
+    "area": "browser",
+    "priority": "P1",
+    "title": "fix(browser): answer tab.snapshot() with the accessibility snapshot",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-25T22:07:25Z"
+   },
+   {
+    "id": "browser-null-body",
+    "label": "#24451",
+    "number": 24451,
+    "state": "open",
+    "area": "browser",
+    "priority": "P1",
+    "title": "fix(browser): stop whole-page reads answering null while a page is arriving",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-25T22:09:42Z"
+   },
+   {
+    "id": "browser-aria-ref-stable",
+    "label": "#24453",
+    "number": 24453,
+    "state": "open",
+    "area": "browser",
+    "priority": "P1",
+    "title": "fix(browser): keep an ariaSnapshot ref on its element",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-25T22:12:00Z"
+   },
+   {
     "id": "sdk-test-repair",
     "label": "#24365",
     "number": 24365,
@@ -134527,23 +134632,6 @@
     "created": "2026-12-19T03:53:45Z"
    },
    {
-    "id": "browser-aria-ref-stable",
-    "label": "browser-aria-ref-stable",
-    "number": null,
-    "state": "queued",
-    "area": "browser",
-    "priority": "P1",
-    "title": "fix(browser): keep an ariaSnapshot ref on its element",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-25T20:35:54Z"
-   },
-   {
     "id": "browser-fill-formatted",
     "label": "browser-fill-formatted",
     "number": null,
@@ -134561,40 +134649,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-25T12:45:25Z"
-   },
-   {
-    "id": "browser-null-body",
-    "label": "browser-null-body",
-    "number": null,
-    "state": "queued",
-    "area": "browser",
-    "priority": "P1",
-    "title": "fix(browser): stop whole-page reads answering null while a page is arriving",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-25T20:35:41Z"
-   },
-   {
-    "id": "browser-tab-snapshot",
-    "label": "browser-tab-snapshot",
-    "number": null,
-    "state": "queued",
-    "area": "browser",
-    "priority": "P1",
-    "title": "fix(browser): answer tab.snapshot() with the accessibility snapshot",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-25T20:35:30Z"
    },
    {
     "id": "browser-wait-text-shadow",
@@ -134685,40 +134739,6 @@
     ],
     "needs": [],
     "created": "2026-12-25T12:11:23Z"
-   },
-   {
-    "id": "webkit-open-keeps-tab",
-    "label": "webkit-open-keeps-tab",
-    "number": null,
-    "state": "queued",
-    "area": "browser",
-    "priority": "P1",
-    "title": "fix(browser): keep a WebKit tab whose page never finishes loading",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-25T20:35:17Z"
-   },
-   {
-    "id": "win-ax-cached-reads",
-    "label": "win-ax-cached-reads",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): read each Windows accessibility element in one request",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-25T20:54:42Z"
    },
    {
     "id": "browser-doc-return-shapes",
@@ -134830,14 +134850,14 @@
     "action": "wait",
     "reasons": [
      "conflicts with #24405 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24449 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts",
+     "conflicts with #24450 in docs/tools/browser.md",
+     "conflicts with #24451 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-aria-ref-stable in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with browser-fill-formatted in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-null-body in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-tab-snapshot in docs/tools/browser.md",
-     "conflicts with webkit-open-keeps-tab in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts",
      "conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts"
     ],
     "note": "",
@@ -134845,14 +134865,14 @@
     "paired": [],
     "blocked_by": [
      "#24405",
+     "#24449",
+     "#24450",
+     "#24451",
+     "#24453",
      "#21661",
      "#21675",
      "#19633",
-     "browser-aria-ref-stable",
-     "browser-fill-formatted",
-     "browser-null-body",
-     "browser-tab-snapshot",
-     "webkit-open-keeps-tab"
+     "browser-fill-formatted"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -134869,14 +134889,14 @@
     "reasons": [
      "needs r2/relay-own-only (queued)",
      "conflicts with #24405 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24449 in docs/tools/browser.md",
+     "conflicts with #24450 in docs/tools/browser.md",
+     "conflicts with #24451 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-aria-ref-stable in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with browser-fill-formatted in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-null-body in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-tab-snapshot in docs/tools/browser.md",
-     "conflicts with webkit-open-keeps-tab in docs/tools/browser.md",
      "its need r2/relay-own-only conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "conflicts with main in packages/browser-relay/extension/background.ts, packages/browser-relay/extension/chrome.d.ts, packages/browser-relay/extension/manifest.json, packages/coding-agent/src/tools/browser/relay/extension-assets/manifest.json.txt, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/test/cli/browser-relay-cli.test.ts"
     ],
@@ -134885,14 +134905,14 @@
     "paired": [],
     "blocked_by": [
      "#24405",
+     "#24449",
+     "#24450",
+     "#24451",
+     "#24453",
      "#21661",
      "#21675",
      "#19633",
-     "browser-aria-ref-stable",
-     "browser-fill-formatted",
-     "browser-null-body",
-     "browser-tab-snapshot",
-     "webkit-open-keeps-tab"
+     "browser-fill-formatted"
     ],
     "needs": [
      "r2/relay-own-only"
@@ -134911,14 +134931,14 @@
     "reasons": [
      "needs r2/relay-popup-owned (queued), r2/page-waiting (queued)",
      "conflicts with #24405 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24449 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts",
+     "conflicts with #24450 in docs/tools/browser.md",
+     "conflicts with #24451 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-aria-ref-stable in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with browser-fill-formatted in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-null-body in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-tab-snapshot in docs/tools/browser.md",
-     "conflicts with webkit-open-keeps-tab in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts",
      "its need r2/relay-popup-owned conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/browser-relay/extension/background.ts, packages/browser-relay/extension/chrome.d.ts, packages/browser-relay/extension/manifest.json, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/extension-assets/manifest.json.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/cli/browser-relay-cli.test.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "its need r2/page-waiting conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/dialogs.ts, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts, packages/coding-agent/test/tools/browser-upload-chooser.test.ts, packages/coding-agent/test/tools/browser-upload-contents.test.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser.ts, packages/coding-agent/src/tools/browser/console-capture.ts, packages/coding-agent/src/tools/browser/downloads.ts, packages/coding-agent/src/tools/browser/emulation.ts, packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/test/tools/browser-relay-detach.test.ts"
@@ -134928,14 +134948,14 @@
     "paired": [],
     "blocked_by": [
      "#24405",
+     "#24449",
+     "#24450",
+     "#24451",
+     "#24453",
      "#21661",
      "#21675",
      "#19633",
-     "browser-aria-ref-stable",
-     "browser-fill-formatted",
-     "browser-null-body",
-     "browser-tab-snapshot",
-     "webkit-open-keeps-tab"
+     "browser-fill-formatted"
     ],
     "needs": [
      "r2/relay-popup-owned",
@@ -134954,11 +134974,11 @@
     "action": "wait",
     "reasons": [
      "conflicts with #24405 in packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24451 in packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-aria-ref-stable in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with browser-fill-formatted in packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-null-body in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in packages/browser-relay/extension/background.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-detach.test.ts"
     ],
     "note": "",
@@ -134966,11 +134986,11 @@
     "paired": [],
     "blocked_by": [
      "#24405",
+     "#24451",
+     "#24453",
      "#21661",
      "#19633",
-     "browser-aria-ref-stable",
-     "browser-fill-formatted",
-     "browser-null-body"
+     "browser-fill-formatted"
     ],
     "needs": [],
     "created": "2026-11-11T07:04:56Z"
@@ -135055,14 +135075,14 @@
     "reasons": [
      "needs #19633 (open)",
      "conflicts with #24405 in docs/tools/browser.md",
+     "conflicts with #24449 in docs/tools/browser.md",
+     "conflicts with #24450 in docs/tools/browser.md",
+     "conflicts with #24451 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md",
+     "conflicts with #24453 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md",
-     "conflicts with browser-aria-ref-stable in docs/tools/browser.md",
      "conflicts with browser-fill-formatted in docs/tools/browser.md",
-     "conflicts with browser-null-body in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md",
-     "conflicts with browser-tab-snapshot in docs/tools/browser.md",
-     "conflicts with webkit-open-keeps-tab in docs/tools/browser.md",
      "conflicts with main in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md"
     ],
     "note": "",
@@ -135070,14 +135090,14 @@
     "paired": [],
     "blocked_by": [
      "#24405",
+     "#24449",
+     "#24450",
+     "#24451",
+     "#24453",
      "#21661",
      "#21675",
      "#19633",
-     "browser-aria-ref-stable",
-     "browser-fill-formatted",
-     "browser-null-body",
-     "browser-tab-snapshot",
-     "webkit-open-keeps-tab"
+     "browser-fill-formatted"
     ],
     "needs": [
      "settle-reads"
@@ -135118,11 +135138,11 @@
     "action": "wait",
     "reasons": [
      "conflicts with #24405 in packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24451 in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-aria-ref-stable in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with browser-fill-formatted in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-null-body in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts"
     ],
     "note": "",
@@ -135130,11 +135150,11 @@
     "paired": [],
     "blocked_by": [
      "#24405",
+     "#24451",
+     "#24453",
      "#21661",
      "#19633",
-     "browser-aria-ref-stable",
-     "browser-fill-formatted",
-     "browser-null-body"
+     "browser-fill-formatted"
     ],
     "needs": [],
     "created": "2026-11-10T19:19:48Z"
@@ -135151,12 +135171,12 @@
     "reasons": [
      "held: Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check",
      "conflicts with #24405 in packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24449 in packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24451 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-tern-tab.test.ts",
+     "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21661 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-aria-ref-stable in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with browser-fill-formatted in packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-null-body in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-tern-tab.test.ts",
-     "conflicts with webkit-open-keeps-tab in packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-tern-tab.test.ts"
     ],
     "note": "",
@@ -135164,12 +135184,12 @@
     "paired": [],
     "blocked_by": [
      "#24405",
+     "#24449",
+     "#24451",
+     "#24453",
      "#21661",
      "#19633",
-     "browser-aria-ref-stable",
-     "browser-fill-formatted",
-     "browser-null-body",
-     "webkit-open-keeps-tab"
+     "browser-fill-formatted"
     ],
     "needs": [],
     "created": "2026-11-10T23:39:37Z"
@@ -135356,14 +135376,14 @@
     "reasons": [
      "needs act-look-prompt (queued)",
      "conflicts with #24405 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24449 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24450 in docs/tools/browser.md",
+     "conflicts with #24451 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/page-kit.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-observe.test.ts",
-     "conflicts with browser-aria-ref-stable in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/page-kit.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with browser-fill-formatted in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-null-body in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "conflicts with browser-tab-snapshot in docs/tools/browser.md",
-     "conflicts with webkit-open-keeps-tab in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "its need act-look-prompt conflicts with main in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-observe.test.ts"
     ],
@@ -135372,14 +135392,14 @@
     "paired": [],
     "blocked_by": [
      "#24405",
+     "#24449",
+     "#24450",
+     "#24451",
+     "#24453",
      "#21661",
      "#21675",
      "#19633",
-     "browser-aria-ref-stable",
-     "browser-fill-formatted",
-     "browser-null-body",
-     "browser-tab-snapshot",
-     "webkit-open-keeps-tab"
+     "browser-fill-formatted"
     ],
     "needs": [
      "act-look-prompt"
@@ -135399,14 +135419,14 @@
      "needs r2/relay-own-only (queued)",
      "conflicts with #24405 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21724 in packages/coding-agent/src/tools/browser/interactions.ts",
+     "conflicts with #24449 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24450 in docs/tools/browser.md",
+     "conflicts with #24451 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser-core.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
-     "conflicts with browser-aria-ref-stable in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with browser-fill-formatted in docs/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-null-body in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "conflicts with browser-tab-snapshot in docs/tools/browser.md",
-     "conflicts with webkit-open-keeps-tab in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "its need r2/relay-own-only conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/dialogs.ts, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts, packages/coding-agent/test/tools/browser-upload-chooser.test.ts, packages/coding-agent/test/tools/browser-upload-contents.test.ts"
     ],
@@ -135416,14 +135436,14 @@
     "blocked_by": [
      "#24405",
      "#21724",
+     "#24449",
+     "#24450",
+     "#24451",
+     "#24453",
      "#21661",
      "#21675",
      "#19633",
-     "browser-aria-ref-stable",
-     "browser-fill-formatted",
-     "browser-null-body",
-     "browser-tab-snapshot",
-     "webkit-open-keeps-tab"
+     "browser-fill-formatted"
     ],
     "needs": [
      "r2/relay-own-only"
@@ -135499,11 +135519,11 @@
     "reasons": [
      "held: Main, 2026-12-03: built and reviewed, not opened. Model replay (Haiku 5.5 + GPT-6.1 Sol, next cell after the failed call, run live) recovered 39/40 on main and 40/40 on the branch: at ceiling, no measured gain, and optional-chained calls (tab.snapshot?.()) now throw instead of falling through. Will's bar for this round is a measured net improvement; reopen only with a case where main's bare TypeError costs more than one cell.",
      "conflicts with #24405 in packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24450 in packages/coding-agent/src/tools/browser/prelude.js",
+     "conflicts with #24451 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-aria-ref-stable in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with browser-fill-formatted in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-null-body in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "conflicts with browser-tab-snapshot in packages/coding-agent/src/tools/browser/prelude.js",
      "conflicts with main in packages/coding-agent/src/tools/browser/tab-worker.ts"
     ],
     "note": "",
@@ -135511,11 +135531,11 @@
     "paired": [],
     "blocked_by": [
      "#24405",
+     "#24450",
+     "#24451",
+     "#24453",
      "#19633",
-     "browser-aria-ref-stable",
-     "browser-fill-formatted",
-     "browser-null-body",
-     "browser-tab-snapshot"
+     "browser-fill-formatted"
     ],
     "needs": [],
     "created": "2026-12-04T00:02:05Z"
@@ -135630,12 +135650,12 @@
     "reasons": [
      "held: Main, 2026-12-04: built and reviewed, not opened. Harness A/B, three wrong-page shapes on omp's WebKit: Haiku 27 paired runs pass 27/27 vs 26/27, cells -0.48 [-1.04, 0.07], wall +0.9 s [-16.0, 17.4]; Sol 9 pairs 0.00 [-0.33, 0.33]: no measurable change (the model looks at the page after a miss on both arms). Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/selector-miss-names-page/harness/runs/",
      "conflicts with #24405 in packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24449 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24451 in packages/coding-agent/src/tools/browser/navigation.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21661 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-aria-ref-stable in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with browser-fill-formatted in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-null-body in packages/coding-agent/src/tools/browser/navigation.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "conflicts with webkit-open-keeps-tab in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts"
     ],
     "note": "",
@@ -135643,12 +135663,12 @@
     "paired": [],
     "blocked_by": [
      "#24405",
+     "#24449",
+     "#24451",
+     "#24453",
      "#21661",
      "#19633",
-     "browser-aria-ref-stable",
-     "browser-fill-formatted",
-     "browser-null-body",
-     "webkit-open-keeps-tab"
+     "browser-fill-formatted"
     ],
     "needs": [],
     "created": "2026-12-04T01:20:38Z"
@@ -135665,12 +135685,12 @@
     "reasons": [
      "held: Main, 2026-12-04: built and reviewed, not opened. Harness A/B on stock Haiku (16 paired runs, omp's WebKit): pass 16/16 both arms, cells +0.31 [-0.94, 1.63], tool errors +0.44 [-0.31, 1.25]: neutral; a refusal comes up in about a third of runs and saves a cell at best. Side finding: naming a cover as a cookie banner made Haiku decline to click it (3/4 vs 1/4). Will's bar for this round is a measured net improvement. Data: ~/tmp/oh-my-pi/webkit-action-refusal-reasons/ab/runs/",
      "conflicts with #21724 in packages/coding-agent/test/tools/browser-interactions.test.ts",
+     "conflicts with #24449 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24451 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24453 in packages/coding-agent/src/tools/browser/tern/page-kit.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21661 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21675 in packages/coding-agent/src/tools/browser/tern/page-kit.ts, packages/coding-agent/test/tools/browser-interactions.test.ts",
-     "conflicts with browser-aria-ref-stable in packages/coding-agent/src/tools/browser/tern/page-kit.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with browser-fill-formatted in packages/coding-agent/test/tools/browser-interactions.test.ts",
-     "conflicts with browser-null-body in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "conflicts with webkit-open-keeps-tab in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tern/page-kit.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-interactions.test.ts, packages/coding-agent/test/tools/browser-tern-dom.test.ts"
     ],
     "note": "",
@@ -135678,12 +135698,12 @@
     "paired": [],
     "blocked_by": [
      "#21724",
+     "#24449",
+     "#24451",
+     "#24453",
      "#21661",
      "#21675",
-     "browser-aria-ref-stable",
-     "browser-fill-formatted",
-     "browser-null-body",
-     "webkit-open-keeps-tab"
+     "browser-fill-formatted"
     ],
     "needs": [],
     "created": "2026-12-04T00:07:09Z"
@@ -135748,20 +135768,20 @@
     "title": "fix(natives): set WPF text boxes, sliders and combo boxes behind other windows",
     "action": "wait",
     "reasons": [
+     "conflicts with #24447 in crates/natives/src/desktop/win32/ax.rs",
      "conflicts with #24381 in docs/tools/computer.md",
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with win-ax-cached-reads in crates/natives/src/desktop/win32/ax.rs",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
+     "#24447",
      "#24381",
      "#24395",
-     "#19531",
-     "win-ax-cached-reads"
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"
