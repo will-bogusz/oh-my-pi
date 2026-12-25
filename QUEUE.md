@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 14:44Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 14:54Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 2 of 8 ready events used in the hour before the last plan, 6 left (plan of 2026-12-25 12:34Z on goliath; groups below are from it, states from the manifest)
@@ -125,8 +125,8 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
-| wait-task-silence | fix(wait): stop calling a working subagent silent | other | P1 | 1h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wait-task-silence) |
-| lsp-result-error | fix(lsp): report failed lookups as tool errors | other | P1 | 1h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/lsp-result-error) |
-| browser-fill-formatted | fix(browser): accepted fill and type values a page only formatted | browser | P1 | 1h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-fill-formatted) |
-| macos-app-running-copy | fix(natives): open the running copy when two installed copies of an app share a name | computer | P1 | 1h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-app-running-copy) |
+| wait-task-silence | fix(wait): stop calling a working subagent silent | other | P1 | 2h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wait-task-silence) |
+| lsp-result-error | fix(lsp): report failed lookups as tool errors | other | P1 | 2h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/lsp-result-error) |
+| browser-fill-formatted | fix(browser): accepted fill and type values a page only formatted | browser | P1 | 2h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-fill-formatted) |
+| macos-app-running-copy | fix(natives): open the running copy when two installed copies of an app share a name | computer | P1 | 2h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-app-running-copy) |
 | spotlight-section-labels | fix(spotlight): keep section labels above the lines they name in shortened bash output | other | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-section-labels) |
