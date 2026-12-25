@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 22:14Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 22:15Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-25 21:13Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 3, conflict-held 18, stacked 8, held 19, parked 1, open PRs 47; merged 494, closed 75
+**Counts:** openable now 3, conflict-held 18, stacked 8, held 19, parked 1, open PRs 47, queued since the last plan 1; merged 494, closed 75
 
 ## Openable now (3)
 
@@ -117,7 +117,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | [#24404](https://github.com/can1357/oh-my-pi/pull/24404) | search-url-names | fix(coding-agent): named web pages by URL in search results | other | P1 | 5h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/search-url-names) |
 | [#24423](https://github.com/can1357/oh-my-pi/pull/24423) | retry-hint-multipart | fix(utils): add up every unit of a stated rate-limit wait | other | P1 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/retry-hint-multipart) |
 | [#24425](https://github.com/can1357/oh-my-pi/pull/24425) | spotlight-test-outcomes | fix(spotlight): keep tsc errors and Bun counts in shortened test logs | other | P0 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-test-outcomes) |
-| [#24401](https://github.com/can1357/oh-my-pi/pull/24401) | seen-rows | fix(edit): refused edits to lines a shortened result never showed | other | P0 | 5h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/seen-rows) |
+| [#24401](https://github.com/can1357/oh-my-pi/pull/24401) | seen-rows | fix(edit): refused edits to lines a shortened result never showed | other | P0 | 6h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/seen-rows) |
 | [#24430](https://github.com/can1357/oh-my-pi/pull/24430) | wait-task-silence | fix(wait): stop calling a working subagent silent | other | P0 | 3h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wait-task-silence) |
 | [#24393](https://github.com/can1357/oh-my-pi/pull/24393) | lsp-result-error | fix(lsp): report failed lookups as tool errors | other | P2 | 7h | draft | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/lsp-result-error) |
 | [#24395](https://github.com/can1357/oh-my-pi/pull/24395) | macos-app-running-copy | fix(natives): open the running copy when two installed copies of an app share a name | computer | P1 | 7h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-app-running-copy) |
@@ -131,3 +131,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | [#24451](https://github.com/can1357/oh-my-pi/pull/24451) | browser-null-body | fix(browser): stop whole-page reads answering null while a page is arriving | browser | P1 | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-null-body) |
 | [#24453](https://github.com/can1357/oh-my-pi/pull/24453) | browser-aria-ref-stable | fix(browser): keep an ariaSnapshot ref on its element | browser | P1 | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-aria-ref-stable) |
 | [#24447](https://github.com/can1357/oh-my-pi/pull/24447) | win-ax-cached-reads | fix(natives): read each Windows accessibility element in one request | computer | P1 | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-ax-cached-reads) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| atspi-read-ahead | fix(natives): ask about the next AT-SPI element of a walk sooner | natives | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-read-ahead) |

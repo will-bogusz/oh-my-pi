@@ -130784,6 +130784,24 @@
    ],
    "opened": "2026-12-25T21:51:04Z",
    "readied": "2026-12-25T21:51:32Z"
+  },
+  {
+   "id": "atspi-read-ahead",
+   "branch": "will/atspi-read-ahead",
+   "title": "fix(natives): ask about the next AT-SPI element of a walk sooner",
+   "area": "natives",
+   "priority": "P1",
+   "needs": [],
+   "base": "3766207235cff9469925705895436938820722e6",
+   "body": "bodies/atspi-read-ahead.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/atspi-read-ahead",
+   "host": "MacBook-Pro",
+   "added": "2026-12-25T22:15:49Z",
+   "updated": "2026-12-25T22:15:49Z",
+   "note": ""
   }
  ],
  "watch": {
