@@ -126040,6 +126040,24 @@
      "host": "MacBook-Pro"
     }
    ]
+  },
+  {
+   "id": "gateway-missing-limits",
+   "branch": "will/gateway-missing-limits",
+   "title": "fix(catalog): fill in limits and image input for new Kilo and NanoGPT models",
+   "area": "catalog",
+   "priority": "P1",
+   "needs": [],
+   "base": "3766207235cff9469925705895436938820722e6",
+   "body": "bodies/gateway-missing-limits.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-missing-limits",
+   "host": "MacBook-Pro",
+   "added": "2026-12-25T15:23:44Z",
+   "updated": "2026-12-25T15:23:44Z",
+   "note": ""
   }
  ],
  "watch": {
