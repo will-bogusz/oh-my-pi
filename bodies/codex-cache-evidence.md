@@ -16,11 +16,12 @@ Codex usage and the generated RPC clients carry an optional `cacheReadMissing` f
 
 - Resumed a signed-in Codex session after six hours. The earlier reply read 7,743 cached tokens, then the provider reported zero. Opened that transcript at the miss in Tern on 19.7.0 and this branch (above). Also checked a hit and a first reply with zero cached tokens.
 - Checked the marker and hover, including missing usage, with `omp gallery --tool prompt_cache --plain` and the composer tests.
-- After rebasing, `bun run check:ts` and 214 focused tests passed, including a model switch, a failed reply with usage and an omitted counter. Repro: `bun test packages/ai/test/openai-codex-stream.test.ts packages/coding-agent/test/{session/prompt-cache-status,ui/status/composer-facts}.test.ts`.
+- After rebasing, `bun run check:ts` and 214 focused tests passed; full `bun check` was not rerun., including a model switch, a failed reply with usage and an omitted counter. Repro: `bun test packages/ai/test/openai-codex-stream.test.ts packages/coding-agent/test/{session/prompt-cache-status,ui/status/composer-facts}.test.ts`.
 
 ---
 
-- [x] `bun check` passes
+- [ ] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
+
 
