@@ -113579,7 +113579,7 @@
    "area": "other",
    "priority": "P1",
    "needs": [],
-   "base": "4428cb0c569f19507cea63d0390d4e2ba7706771",
+   "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/subagent-list-reread.md",
    "state": "open",
    "pr": 21921,
@@ -113587,7 +113587,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/subagent-list-reread",
    "host": "MacBook-Pro",
    "added": "2026-12-06T00:01:48Z",
-   "updated": "2026-12-21T01:15:13Z",
+   "updated": "2026-12-25T09:52:02Z",
    "note": "",
    "built": [
     {
@@ -113665,7 +113665,7 @@
    ],
    "opened": "2026-12-06T00:44:28Z",
    "readied": "2026-12-06T00:44:54Z",
-   "advanced": "2026-12-21T01:15:13Z",
+   "advanced": "2026-12-25T09:52:02Z",
    "line_loss_overrides": [
     {
      "at": "2026-12-21T01:15:06Z",
