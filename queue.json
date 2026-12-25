@@ -112322,9 +112322,9 @@
   {
    "id": "secure-field-readback-mask",
    "branch": "will/secure-field-readback-mask",
-   "title": "fix(natives): accept a macOS secure text field's own mask when setValue reads it back",
+   "title": "fix(natives): count a macOS secure text field's own mask character as a confirmed setValue",
    "area": "computer",
-   "priority": null,
+   "priority": "P0",
    "needs": [],
    "base": "87ea32eaa973576026bea712bd74f838e0405cb5",
    "body": "bodies/secure-field-readback-mask.md",
@@ -112334,7 +112334,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/secure-field-readback-mask",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:03:11Z",
-   "updated": "2026-12-04T00:03:11Z",
+   "updated": "2026-12-25T12:10:32Z",
    "note": ""
   },
   {
