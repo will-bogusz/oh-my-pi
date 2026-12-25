@@ -27,7 +27,7 @@ A hidden first match (say, a mobile menu) does not block the wait while a later 
 
 ## Testing
 
-- Ran 28 waits through the browser tool on a local page, on `main` and on this branch: headless Chromium, my own Chrome through the relay, the cmux tab code with a WebKit page standing in for its surface, omp's WebKit, and WebKit with native DOM reads turned off. `main` got 18, 18, 18, 8 and 12 wrong; this branch got none wrong.
+- Ran 28 waits through the browser tool on a local page, on `main` and on this branch: headless Chromium, Chrome through the relay, the cmux tab code with a WebKit page standing in for its surface, omp's WebKit, and WebKit with native DOM reads turned off. `main` got 18, 18, 18, 8 and 12 wrong; this branch got none wrong.
 - On WebKit, scoped waits for text in open and closed shadow roots and in an iframe resolve as on `main`. Clicking a link, then waiting for a heading's text on the next page, takes 0.6 s; `main` timed out after 5 s.
 - Three tests, one per path (Chromium, cmux, native reads). All three fail with the source reverted:
 
