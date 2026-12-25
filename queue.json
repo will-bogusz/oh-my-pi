@@ -95650,13 +95650,13 @@
    ],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/stats-live-appends.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24433,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stats-live-appends",
    "host": "MacBook-Pro",
    "added": "2026-11-13T02:56:27Z",
-   "updated": "2026-12-25T17:42:12Z",
+   "updated": "2026-12-25T18:51:43Z",
    "note": "",
    "built": [
     {
@@ -96055,7 +96055,8 @@
      "at": "2026-12-25T17:42:12Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-25T18:51:43Z"
   },
   {
    "id": "stats-spotlight-freeze",
