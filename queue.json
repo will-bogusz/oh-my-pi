@@ -128721,5 +128721,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "read-url-error-flag",
+  "token": "c82ac182d28849b4ab1db6fff50439f2",
+  "host": "MacBook-Pro",
+  "at": "2026-12-25T13:33:43Z"
  }
 }
