@@ -135840,5 +135840,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "browser-tab-snapshot",
+  "token": "617515c193fa492b8bafa254d0eb6794",
+  "host": "MacBook-Pro",
+  "at": "2026-12-25T22:05:57Z"
  }
 }
