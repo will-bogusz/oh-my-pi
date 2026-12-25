@@ -1,28 +1,44 @@
 ## What
 
-I made `tab.waitForText` accept a `RegExp` the way `tab.waitForUrl` already does, because agents pass one and got a JavaScript `TypeError` instead of a wait.
+I made `tab.waitForText` accept a `RegExp` the way `tab.waitForUrl` already does, because agents pass one and got a JavaScript `TypeError` instead of a wait. I made a scoped `waitForText` ignore an element the page does not render, because it resolved on a still-hidden success message.
 
-`tab.waitForText(/Total: \$\d+/)` waits for the pattern in the page's trimmed text (or the `selector` element's) on Chromium, Tern and cmux. Strings behave as before; `exact` is string-only. On `main`, a pattern throws `TypeError: Argument to String.prototype.includes cannot be a RegExp` on Chromium and cmux, or reaches Tern as `{}`. Timeouts now name the pattern instead of `{}`.
+No documented contract changes here. The browser prompt on `main` already calls `waitForText` a "case-insensitive rendered-text substring", and the 19.4.10 changelog says it "accepts regular expressions against rendered page or selector text". Each backend kept a different part of that:
+
+| `tab.waitForText(…)` | Chromium, relay and cmux on `main` | WebKit on `main` | this PR, everywhere |
+|---|---|---|---|
+| `(/total: \$\d+/i)`, text on the page | throws `TypeError` | resolves | resolves |
+| `("shown text")`, page says "Shown Text" | times out | resolves | resolves |
+| `("Order placed", { selector })`, element is `display: none` | resolves at once | times out | times out |
+| `("Shown Text", { selector })`, that element's own visible text | resolves | **times out** | resolves |
+| `(/\$42/, { selector: "text/Total" })` | throws `TypeError` | throws `SyntaxError` | resolves |
+
+Not in this PR: text inside open shadow roots on Chromium and cmux (WebKit already finds a string there), WebKit's looser `exact`, and `tab.text()` output.
 
 ## Why
 
-The prelude already sends a `RegExp` across the tool bridge for `waitForUrl`, `waitForResponse` and `tab.run` args, so a pattern reached `waitForText` intact and broke on its first comparison. In a Browser Use benchmark task the agent's `await tab.waitForText(/cart|added/i)` after an Add to Cart click threw, and its next cell dropped the wait for a snapshot.
+A case difference costs more than the error, because it waits out the whole timeout: in one recorded session a page saying "On the Go" took 6 of a cell's 9.6 seconds. Of 2,203 recorded browser cells, 372 call `waitForText`; 97 pass a `RegExp`, nearly all in one long session.
 
-Shape of the fix:
-- One page-side test, `pageTextMatches` in `queries.ts`, serves all three backends (Chromium's isolated world, cmux by source, Tern's kit embeds it). A pattern reaches the page as `source` and `flags`, so every backend answers alike and a reused global or sticky pattern is tested from the start each poll. A value is a pattern when its class tag says `RegExp`, so one from the run's runtime counts too.
-- The pattern runs in the page, not omp: in omp's tab worker (in-process on cmux) a backtracking match is synchronous and ran past the deadline, `/a*a*b/` on 10,000 characters for 46 s in Bun. Each poll's page call is raced against the wait's remaining budget on every backend, so the wait ends at its timeout. Limit: the page stays busy until the match ends, so the tab's next call waits too.
-- The prompt now teaches the string/`RegExp` contract and that `exact` is string-only.
-- On a Tern with native DOM reads, a string `waitForText` can run up to 5 s past its requested timeout (reply grace, clamped to the cell budget).
+One page-side test, `rendersText` in `queries.ts`, now answers for Chromium, cmux and Tern's page kit. Two choices to check:
+
+- The pattern runs in the page rather than in omp, as the WebKit path already did. One that backtracks for long can cost that tab, not the session. Each poll builds it anew, so a reused `/g` pattern starts over.
+- WebKit's engine tests the elements inside the selected one and skips that element itself, so a scoped wait missed its own text. The page test covers that; the engine's query stays beside it because it reaches closed shadow roots and frames.
+
+A hidden first match (say, a mobile menu) does not block the wait while a later match shows the text; closed shadow roots and frames on WebKit are searched in the first match only. Following "rendered text", a wait scoped to something that never shows (`title`, `script`, a child its shadow host does not slot), or run while `<body>` is `display: none`, now times out on Chromium as it already did on WebKit.
 
 ## Testing
 
-- `bun test test/tools/browser-queries.test.ts`, on real Chromium: a pattern in the prelude's encoding resolves, a reused `/hello/gi` resolves twice, a timed-out pattern is named, and the Tern kit matches `gi`, refuses a sticky pattern that does not start the text, and refuses a miss. `browser-tern-tab.test.ts`: Tern sends a pattern as `{ source, flags }`. Reverted, the first fails with `Argument to String.prototype.includes cannot be a RegExp` and Tern sends `{}`.
-- Probes, `/a*a*b/` on 3,000 characters, `timeout: 300`, body and scoped: Chromium returned at 304 ms (1.4 s with the match in the worker); cmux over a Chromium page as the surface at ~300 ms (4.1 s before the race); Tern's fake daemon with a 3 s kit answer at ~300 ms (before, the late answer resolved the wait at 3 s). Only wall-clock time shows this, so no test pins it.
-- Not run: a model sample set. A string target behaves as on `main`; only sessions passing a pattern differ, and on `main` those all failed.
+- Ran 28 waits through the browser tool on a local page, on `main` and on this branch: headless Chromium, my own Chrome through the relay, the cmux tab code with a WebKit page standing in for its surface, omp's WebKit, and WebKit with native DOM reads turned off. `main` got 18, 18, 18, 8 and 12 wrong; this branch got none wrong.
+- On WebKit, scoped waits for text in open and closed shadow roots and in an iframe resolve as on `main`. Clicking a link, then waiting for a heading's text on the next page, takes 0.6 s; `main` timed out after 5 s.
+- Three tests, one per path (Chromium, cmux, native reads). All three fail with the source reverted:
+
+```sh
+cd packages/coding-agent && bun test test/tools/browser-queries.test.ts test/tools/browser-tern-dom.test.ts test/tools/puppeteer-main-wait-navigation.test.ts
+```
+
+Not run: the cmux app and a Tern pane. Tern runs the same `TernTab.waitForText` as the WebKit host.
 
 ---
 
 - [x] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
-
