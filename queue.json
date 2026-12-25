@@ -123460,13 +123460,13 @@
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/gateway-model-limits.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24394,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-model-limits",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:12:39Z",
-   "updated": "2026-12-25T13:23:00Z",
+   "updated": "2026-12-25T15:07:55Z",
    "note": "",
    "built": [
     {
@@ -123499,7 +123499,8 @@
      "host": "MacBook-Pro",
      "tree": "17bcf911773022971bbe65c5b7515a1bf586f634"
     }
-   ]
+   ],
+   "opened": "2026-12-25T15:07:55Z"
   },
   {
    "id": "retry-hint-multipart",
