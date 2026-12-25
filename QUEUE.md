@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 14:11Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 14:13Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 2 of 8 ready events used in the hour before the last plan, 6 left (plan of 2026-12-25 12:34Z on goliath; groups below are from it, states from the manifest)
@@ -18,12 +18,12 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | read-url-error-flag | fix(coding-agent): mark failed web reads as errors | other | P1 | 2h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-url-error-flag) |
 | transcript-budget-fits | fix(session): keep messages that fit when one exceeds a transcript budget | other | P1 | 2h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/transcript-budget-fits) |
 | eval-incomplete-output | fix(eval): say when sh() lost the end of a command's output | other | P1 | 2h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-incomplete-output) |
-| proc-kill-report | fix(coding-agent): report a killed & job or subagent once, by how it ended | other | P1 | 1h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/proc-kill-report) |
-| search-url-names | fix(coding-agent): named web pages by URL in search results | other | P1 | 1h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/search-url-names) |
-| observe-listbox-options | fix(coding-agent): listed the options of custom dropdowns in tab.observe() | browser | P1 | 1h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/observe-listbox-options) |
-| gateway-model-limits | fix(catalog): read Kilo's model limits and both gateways' image input | catalog | P1 | 1h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-model-limits) |
-| retry-hint-multipart | fix(utils): add up every unit of a stated rate-limit wait | other | P1 | 1h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/retry-hint-multipart) |
-| spotlight-test-outcomes | fix(spotlight): keep tsc errors and Bun counts in shortened test logs | other | P1 | 1h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-test-outcomes) |
+| proc-kill-report | fix(coding-agent): report a killed & job or subagent once, by how it ended | other | P1 | 2h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/proc-kill-report) |
+| search-url-names | fix(coding-agent): named web pages by URL in search results | other | P1 | 2h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/search-url-names) |
+| observe-listbox-options | fix(coding-agent): listed the options of custom dropdowns in tab.observe() | browser | P1 | 2h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/observe-listbox-options) |
+| gateway-model-limits | fix(catalog): read Kilo's model limits and both gateways' image input | catalog | P1 | 2h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-model-limits) |
+| retry-hint-multipart | fix(utils): add up every unit of a stated rate-limit wait | other | P1 | 2h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/retry-hint-multipart) |
+| spotlight-test-outcomes | fix(spotlight): keep tsc errors and Bun counts in shortened test logs | other | P1 | 2h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-test-outcomes) |
 | seen-rows | fix(edit): refused edits to lines a shortened result never showed | other | P1 | 1h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/seen-rows) |
 
 ## Conflict-held (16)

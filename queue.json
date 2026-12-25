@@ -127256,6 +127256,11 @@
     "sha": "6ba80873a8af328abfb9f44dab70600f714ab9b3",
     "at": "2026-12-25T14:11:57Z",
     "host": "goliath"
+   },
+   "windows": {
+    "sha": "6ba80873a8af328abfb9f44dab70600f714ab9b3",
+    "at": "2026-12-25T14:13:14Z",
+    "host": "goliath"
    }
   }
  },
