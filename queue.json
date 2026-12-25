@@ -121329,7 +121329,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/transcript-budget-fits",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:11:36Z",
-   "updated": "2026-12-25T13:23:00Z",
+   "updated": "2026-12-25T13:37:01Z",
    "note": "",
    "built": [
     {
@@ -121621,6 +121621,24 @@
      "at": "2026-12-25T13:22:59Z",
      "host": "MacBook-Pro",
      "tree": "17bcf911773022971bbe65c5b7515a1bf586f634"
+    },
+    {
+     "with": "#21223",
+     "code": "10fd6f623e1e68af147d9c53582af3f47fe3e75b",
+     "with_code": "f3a524696c3d1ee5a9d704c4c42aa7104d4d023f",
+     "tip": "4a65fe440f81ee9b3a7f6ef7903cae56797c4fa6",
+     "with_tip": "426ec082439f763f9b0d82aa8d33b7c10fcec8c9",
+     "at": "2026-12-25T13:36:57Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#23419",
+     "code": "10fd6f623e1e68af147d9c53582af3f47fe3e75b",
+     "with_code": "478cc53132dc74432b4621cf3c8184010c729a68",
+     "tip": "4a65fe440f81ee9b3a7f6ef7903cae56797c4fa6",
+     "with_tip": "56df0c35ae4cc56868211f8a831759dcd2f8d721",
+     "at": "2026-12-25T13:37:01Z",
+     "host": "MacBook-Pro"
     }
    ]
   },
