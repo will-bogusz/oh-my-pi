@@ -124093,5 +124093,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "task-registration-error",
+  "token": "ca3599f0b95f45f09b9f4006d1646187",
+  "host": "MacBook-Pro",
+  "at": "2026-12-25T13:06:07Z"
  }
 }
