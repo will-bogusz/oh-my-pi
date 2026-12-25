@@ -123239,7 +123239,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/search-url-names",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:12:14Z",
-   "updated": "2026-12-25T16:21:43Z",
+   "updated": "2026-12-25T16:22:28Z",
    "note": "",
    "built": [
     {
@@ -123653,7 +123653,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-25T16:21:43Z"
+   "opened": "2026-12-25T16:21:43Z",
+   "readied": "2026-12-25T16:22:27Z"
   },
   {
    "id": "observe-listbox-options",
