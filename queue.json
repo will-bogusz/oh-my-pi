@@ -127654,7 +127654,23 @@
     }
    ],
    "opened": "2026-12-25T17:53:20Z",
-   "readied": "2026-12-25T17:53:46Z"
+   "readied": "2026-12-25T17:53:46Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-25T18:33:15Z",
+     "reason": "Main, 2026-12-25: roboomp showed the zero-thickness rule refuses clickable controls; replaced on purpose",
+     "old": "971d3e2ef09c90aaaa209246b418ce1b237380fc",
+     "new": "86295ce4a5efe26f4f0253554229ec13147a534a",
+     "dropped": {
+      "crates/natives/src/desktop/macos/ax/placement.rs": [
+       "/// size: it takes clicks itself, or it is the dot pages make of the hidden",
+       "/// input behind a drawn switch, whose click goes to the switch.",
+       "\tbounds.width.min(bounds.height) > 0.0",
+       "\t\t&& (bounds.width.max(bounds.height) <= 2.0 || app.hit(x, y).as_ref() == Some(element))"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "spotlight-section-labels",
