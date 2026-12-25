@@ -124021,7 +124021,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/lsp-result-error",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:45:12Z",
-   "updated": "2026-12-25T13:23:00Z",
+   "updated": "2026-12-25T13:38:03Z",
    "note": "",
    "built": [
     {
@@ -124313,6 +124313,24 @@
      "at": "2026-12-25T13:22:59Z",
      "host": "MacBook-Pro",
      "tree": "17bcf911773022971bbe65c5b7515a1bf586f634"
+    },
+    {
+     "with": "#21223",
+     "code": "f8b59c28e1d5b59f1dda29197b34ecac2f7c694c",
+     "with_code": "f3a524696c3d1ee5a9d704c4c42aa7104d4d023f",
+     "tip": "c9882f03e8c47967ce97abb6b0f3fa10d84507f6",
+     "with_tip": "426ec082439f763f9b0d82aa8d33b7c10fcec8c9",
+     "at": "2026-12-25T13:37:59Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#23419",
+     "code": "f8b59c28e1d5b59f1dda29197b34ecac2f7c694c",
+     "with_code": "478cc53132dc74432b4621cf3c8184010c729a68",
+     "tip": "c9882f03e8c47967ce97abb6b0f3fa10d84507f6",
+     "with_tip": "56df0c35ae4cc56868211f8a831759dcd2f8d721",
+     "at": "2026-12-25T13:38:03Z",
+     "host": "MacBook-Pro"
     }
    ]
   },
