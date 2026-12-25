@@ -133956,12 +133956,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T22:44:40.900733Z",
+  "at": "2026-12-25T23:15:13.121814Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 6,
-   "left": 2
+   "used": 1,
+   "left": 7
   },
   "rows": [
    {
@@ -134917,7 +134917,7 @@
     "area": "other",
     "priority": "P2",
     "title": "fix(eval): refuse a commit draft when chdir left its repository unclear",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
@@ -135228,7 +135228,7 @@
      "needs #19633 (open)",
      "conflicts with #24405 in docs/tools/browser.md",
      "conflicts with #24449 in docs/tools/browser.md",
-     "conflicts with #24451 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md",
+     "conflicts with #24451 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #24450 in docs/tools/browser.md",
@@ -135290,7 +135290,7 @@
     "action": "wait",
     "reasons": [
      "conflicts with #24405 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #24451 in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24451 in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts",
      "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
@@ -135323,7 +135323,7 @@
     "reasons": [
      "held: Main, 2026-11-12: opens after CursorDemo's VM re-check of the built branch and Will's multi-display check",
      "conflicts with #24405 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #24449 in packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24449 in packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-tern-tab.test.ts",
      "conflicts with #24451 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-tern-tab.test.ts",
      "conflicts with #21661 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
@@ -135533,7 +135533,7 @@
      "needs act-look-prompt (queued)",
      "conflicts with #24405 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24449 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "conflicts with #24451 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24451 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #24450 in docs/tools/browser.md",
@@ -135576,7 +135576,7 @@
      "conflicts with #24405 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21724 in packages/coding-agent/src/tools/browser/interactions.ts",
      "conflicts with #24449 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "conflicts with #24451 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24451 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser-core.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #24450 in docs/tools/browser.md",
@@ -136085,7 +136085,7 @@
     "area": "other",
     "priority": null,
     "title": "feat(coding-agent): record the parent task index in child sessions",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
