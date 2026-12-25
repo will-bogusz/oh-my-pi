@@ -86827,7 +86827,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-ax-cancel-before-send",
    "host": "MacBook-Pro",
    "added": "2026-11-11T09:59:13Z",
-   "updated": "2026-12-25T13:35:23Z",
+   "updated": "2026-12-25T13:40:01Z",
    "note": "",
    "built": [
     {
@@ -87008,6 +87008,24 @@
      "tip": "4b37dac48d8b5a1b560b5c3a489ff2767a8f7f2a",
      "with_tip": "44cb2814ada040e8d46f7fdc6c7f01a63e11eae6",
      "at": "2026-11-11T12:31:54Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19531",
+     "code": "4f5d374d41847345de88c937323e759bd4d93331",
+     "with_code": "478f10ee178e43d3db3e23fd100bd959f6cfd56c",
+     "tip": "62538198ad4713af60094e52d3d4e0fc7220c778",
+     "with_tip": "3e6beac22891258ee6240aa42e6e3af77a5a4ff9",
+     "at": "2026-12-25T13:39:57Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "macos-app-running-copy",
+     "code": "4f5d374d41847345de88c937323e759bd4d93331",
+     "with_code": "95a31108f199b5f850b9a08e411c753c7cc17ee1",
+     "tip": "62538198ad4713af60094e52d3d4e0fc7220c778",
+     "with_tip": "f30e946adae44a52a2b88bd1f0e64c500d055a7c",
+     "at": "2026-12-25T13:40:01Z",
      "host": "MacBook-Pro"
     }
    ]
