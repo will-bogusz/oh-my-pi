@@ -125369,7 +125369,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-app-running-copy",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:45:38Z",
-   "updated": "2026-12-25T15:09:44Z",
+   "updated": "2026-12-25T15:10:10Z",
    "note": "",
    "built": [
     {
@@ -125661,7 +125661,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-25T15:09:44Z"
+   "opened": "2026-12-25T15:09:44Z",
+   "readied": "2026-12-25T15:10:09Z"
   },
   {
    "id": "macos-web-press-outcome",
