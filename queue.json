@@ -124674,7 +124674,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/lsp-result-error",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:45:12Z",
-   "updated": "2026-12-25T15:00:12Z",
+   "updated": "2026-12-25T15:17:40Z",
    "note": "",
    "built": [
     {
@@ -125056,7 +125056,8 @@
       ]
      }
     }
-   ]
+   ],
+   "advanced": "2026-12-25T15:17:40Z"
   },
   {
    "id": "browser-fill-formatted",
