@@ -123466,7 +123466,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-model-limits",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:12:39Z",
-   "updated": "2026-12-25T15:07:55Z",
+   "updated": "2026-12-25T15:08:21Z",
    "note": "",
    "built": [
     {
@@ -123500,7 +123500,8 @@
      "tree": "17bcf911773022971bbe65c5b7515a1bf586f634"
     }
    ],
-   "opened": "2026-12-25T15:07:55Z"
+   "opened": "2026-12-25T15:07:55Z",
+   "readied": "2026-12-25T15:08:20Z"
   },
   {
    "id": "retry-hint-multipart",
