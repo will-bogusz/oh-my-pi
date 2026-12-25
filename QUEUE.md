@@ -20,7 +20,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | spotlight-test-outcomes | fix(spotlight): keep tsc errors and Bun counts in shortened test logs | other | P1 | 3h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-test-outcomes) |
 | seen-rows | fix(edit): refused edits to lines a shortened result never showed | other | P1 | 3h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/seen-rows) |
 | wait-task-silence | fix(wait): stop calling a working subagent silent | other | P1 | 3h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wait-task-silence) |
-| browser-fill-formatted | fix(browser): accepted fill and type values a page only formatted | browser | P1 | 2h | open (over #19633) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-fill-formatted) |
+| browser-fill-formatted | fix(browser): accepted fill and type values a page only formatted | browser | P1 | 3h | open (over #19633) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-fill-formatted) |
 | spotlight-section-labels | fix(spotlight): keep section labels above the lines they name in shortened bash output | other | P1 | 1h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-section-labels) |
 
 ## Conflict-held (17)
