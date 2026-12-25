@@ -111456,6 +111456,17 @@
        "import { type AuthAccountPolicies, AuthStorage } from \"@oh-my-pi/pi-ai/auth-storage\";"
       ]
      }
+    },
+    {
+     "at": "2026-12-25T21:09:29Z",
+     "reason": "OpenHeldPRs, 2026-12-25: the reservePct paragraph in docs/auth-broker-gateway.md was reworded, not dropped; its claim about reusing an old usage report was wrong",
+     "old": "426ec082439f763f9b0d82aa8d33b7c10fcec8c9",
+     "new": "dc8041e619bd45d55563b6ac62ac6222dab789f6",
+     "dropped": {
+      "docs/auth-broker-gateway.md": [
+       "- `reservePct` (0\u2013100) is the share of each listed account's usage window the client is not served from. It means what `reservePct` in [`auth.accountPolicies`](#configyml-keys) means: remaining quota from the provider's own usage report, on the windows that apply to the requested model (a Fable request also reads the Fable weekly window). The larger of the client's value and the account's own reserve (its account policy, else `retry.usageReservePct`) applies, so `0` makes the accounts' own reserves binding for the client. While a listed account is above it, the client's requests go there; once none is, they are refused before any upstream inference call with `429` in the route's error format, a message naming the client and reserve, and, when the usage reports give one, `Retry-After` at the earliest reset of a window holding one of those accounts. A client running omp treats that as a usage limit, so its `retry.fallbackChains` apply under `retry.fallbackOn: usage-limit` too. An account whose usage cannot be measured does not serve the client; when none has a usable report and none is blocked, the `429` says so and is not a usage limit. The check reads the latest report, reused for about 5 minutes; a request that finds none or an older one waits for a fresh fetch, up to the usage timeout (after a failed fetch the last good one still counts: up to 24 hours old when the gateway fetches usage itself, with no age limit when it reads usage from a broker), and holds nothing back for requests already in flight, so a window can end a little below the reserve. `reservePct` needs `accounts` naming at least one account, and a listed provider that reports no usage rejects the file. The gateway token and clients without `reservePct` are never held."
+      ]
+     }
     }
    ]
   },
