@@ -123694,13 +123694,13 @@
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/observe-listbox-options.md",
-   "state": "open",
+   "state": "closed",
    "pr": 24402,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/observe-listbox-options",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:12:26Z",
-   "updated": "2026-12-25T16:57:22Z",
+   "updated": "2026-12-25T17:09:53Z",
    "note": "Main, 2026-12-25: closed. Two Opus 5.6 paired runs saved no cells; sound version needs clipping, viewport filter and path order. Evidence: ~/tmp/adhoc/2026-12-25-omp-mining/ObserveOptions, attempt e77af6edbbe",
    "built": [
     {
@@ -124741,7 +124741,7 @@
    "branch": "will/seen-rows",
    "title": "fix(edit): refused edits to lines a shortened result never showed",
    "area": "other",
-   "priority": "P1",
+   "priority": "P0",
    "needs": [],
    "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/seen-rows.md",
@@ -124751,7 +124751,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/seen-rows",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:15:26Z",
-   "updated": "2026-12-25T16:16:15Z",
+   "updated": "2026-12-25T17:09:53Z",
    "note": "",
    "built": [
     {
