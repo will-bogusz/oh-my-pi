@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 17:20Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 17:23Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 5 of 8 ready events used in the hour before the last plan, 3 left (plan of 2026-12-25 17:09Z on goliath; groups below are from it, states from the manifest)
@@ -19,7 +19,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | wait-task-silence | fix(wait): stop calling a working subagent silent | other | P1 | 4h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wait-task-silence) |
 | browser-fill-formatted | fix(browser): accepted fill and type values a page only formatted | browser | P1 | 4h | open (over #19633) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-fill-formatted) |
 | spotlight-section-labels | fix(spotlight): keep section labels above the lines they name in shortened bash output | other | P1 | 3h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-section-labels) |
-| gateway-missing-limits | fix(catalog): fill in limits and image input for new Kilo and NanoGPT models | catalog | P1 | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-missing-limits) |
+| gateway-missing-limits | fix(catalog): fill in limits and image input for new Kilo and NanoGPT models | catalog | P1 | 2h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-missing-limits) |
 
 ## Conflict-held (17)
 
@@ -119,9 +119,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | [#24385](https://github.com/can1357/oh-my-pi/pull/24385) | eval-url-whole | fix(eval): return whole web pages to read() in eval cells | other | P1 | 3h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-url-whole) |
 | [#24397](https://github.com/can1357/oh-my-pi/pull/24397) | eval-incomplete-output | fix(eval): say when sh() lost the end of a command's output | other | P0 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-incomplete-output) |
 | [#24403](https://github.com/can1357/oh-my-pi/pull/24403) | proc-kill-report | fix(coding-agent): report a killed & job or subagent once, by how it ended | other | P2 | 1h | draft | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/proc-kill-report) |
-| [#24404](https://github.com/can1357/oh-my-pi/pull/24404) | search-url-names | fix(coding-agent): named web pages by URL in search results | other | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/search-url-names) |
+| [#24404](https://github.com/can1357/oh-my-pi/pull/24404) | search-url-names | fix(coding-agent): named web pages by URL in search results | other | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/search-url-names) |
 | [#24394](https://github.com/can1357/oh-my-pi/pull/24394) | gateway-model-limits | fix(catalog): read Kilo's model limits and both gateways' image input | catalog | P2 | 2h | draft | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-model-limits) |
 | [#24401](https://github.com/can1357/oh-my-pi/pull/24401) | seen-rows | fix(edit): refused edits to lines a shortened result never showed | other | P0 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/seen-rows) |
 | [#24393](https://github.com/can1357/oh-my-pi/pull/24393) | lsp-result-error | fix(lsp): report failed lookups as tool errors | other | P2 | 2h | draft | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/lsp-result-error) |
 | [#24395](https://github.com/can1357/oh-my-pi/pull/24395) | macos-app-running-copy | fix(natives): open the running copy when two installed copies of an app share a name | computer | P1 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-app-running-copy) |
-| [#24405](https://github.com/can1357/oh-my-pi/pull/24405) | browser-wait-text-match | fix(browser): take a RegExp and ignore case in waitForText on Chromium and cmux | browser | P0 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-wait-text-match) |
+| [#24405](https://github.com/can1357/oh-my-pi/pull/24405) | browser-wait-text-match | fix(browser): take a RegExp and ignore case in waitForText on Chromium and cmux | browser | P0 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-wait-text-match) |
