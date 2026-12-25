@@ -73532,7 +73532,7 @@
    "branch": "will/browser-wait-text-regexp",
    "title": "fix(browser): wait for the text a page shows, in any case or by RegExp, on every backend",
    "area": "browser",
-   "priority": "P1",
+   "priority": "P2",
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/browser-wait-text-regexp.md",
@@ -73542,7 +73542,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-text-regexp",
    "host": "MacBook-Pro",
    "added": "2026-11-10T16:35:28Z",
-   "updated": "2026-12-25T14:58:23Z",
+   "updated": "2026-12-25T16:08:32Z",
    "note": "Main, 2026-12-25: rebuilt alone from main in the small shape at e28637708d",
    "built": [
     {
@@ -86869,7 +86869,7 @@
    "branch": "will/macos-ax-cancel-before-send",
    "title": "fix(natives): send no macOS AX action or write once its run is cancelled",
    "area": "natives",
-   "priority": "P0",
+   "priority": "P1",
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/macos-ax-cancel-before-send.md",
@@ -86879,7 +86879,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-ax-cancel-before-send",
    "host": "MacBook-Pro",
    "added": "2026-11-11T09:59:13Z",
-   "updated": "2026-12-25T14:14:00Z",
+   "updated": "2026-12-25T16:08:32Z",
    "note": "",
    "built": [
     {
@@ -113103,7 +113103,7 @@
    "branch": "will/secure-field-readback-mask",
    "title": "fix(natives): count a macOS secure text field's own mask character as a confirmed setValue",
    "area": "computer",
-   "priority": "P0",
+   "priority": "P1",
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/secure-field-readback-mask.md",
@@ -113113,7 +113113,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/secure-field-readback-mask",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:03:11Z",
-   "updated": "2026-12-25T14:14:16Z",
+   "updated": "2026-12-25T16:08:32Z",
    "note": "",
    "built": [
     {
@@ -120999,7 +120999,7 @@
    "branch": "will/bash-service-failed-result",
    "title": "fix(bash): report a service that fails before it is ready as an error",
    "area": "other",
-   "priority": "P0",
+   "priority": "P1",
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/bash-service-failed-result.md",
@@ -121009,7 +121009,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/bash-service-failed-result",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:10:58Z",
-   "updated": "2026-12-25T13:47:14Z",
+   "updated": "2026-12-25T16:08:32Z",
    "note": "",
    "built": [
     {
@@ -122417,7 +122417,7 @@
    "branch": "will/eval-incomplete-output",
    "title": "fix(eval): say when sh() lost the end of a command's output",
    "area": "other",
-   "priority": "P1",
+   "priority": "P0",
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/eval-incomplete-output.md",
@@ -122427,7 +122427,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/eval-incomplete-output",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:11:49Z",
-   "updated": "2026-12-25T15:12:05Z",
+   "updated": "2026-12-25T16:08:32Z",
    "note": "",
    "built": [
     {
@@ -124087,7 +124087,7 @@
    "branch": "will/gateway-model-limits",
    "title": "fix(catalog): read Kilo's model limits and both gateways' image input",
    "area": "catalog",
-   "priority": "P1",
+   "priority": "P2",
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/gateway-model-limits.md",
@@ -124097,7 +124097,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-model-limits",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:12:39Z",
-   "updated": "2026-12-25T15:08:21Z",
+   "updated": "2026-12-25T16:08:32Z",
    "note": "",
    "built": [
     {
@@ -125565,7 +125565,7 @@
    "branch": "will/lsp-result-error",
    "title": "fix(lsp): report failed lookups as tool errors",
    "area": "other",
-   "priority": "P1",
+   "priority": "P2",
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/lsp-result-error.md",
@@ -125575,7 +125575,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/lsp-result-error",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:45:12Z",
-   "updated": "2026-12-25T15:17:40Z",
+   "updated": "2026-12-25T16:08:32Z",
    "note": "",
    "built": [
     {
