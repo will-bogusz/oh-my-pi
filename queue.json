@@ -133767,5 +133767,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "proc-kill-once",
+  "token": "53eacfa41b554a078da349d28efc68ed",
+  "host": "MacBook-Pro",
+  "at": "2026-12-25T17:35:18Z"
  }
 }
