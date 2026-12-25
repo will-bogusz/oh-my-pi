@@ -126059,6 +126059,24 @@
    "added": "2026-12-25T15:23:44Z",
    "updated": "2026-12-25T15:23:44Z",
    "note": ""
+  },
+  {
+   "id": "browser-wait-text-match",
+   "branch": "will/browser-wait-text-match",
+   "title": "fix(browser): take a RegExp and ignore case in waitForText on Chromium and cmux",
+   "area": "browser",
+   "priority": "P1",
+   "needs": [],
+   "base": "3766207235cff9469925705895436938820722e6",
+   "body": "bodies/browser-wait-text-match.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-text-match",
+   "host": "MacBook-Pro",
+   "added": "2026-12-25T15:40:14Z",
+   "updated": "2026-12-25T15:40:14Z",
+   "note": ""
   }
  ],
  "watch": {
