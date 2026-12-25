@@ -129075,7 +129075,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-25T17:09:57Z",
+  "checked": "2026-12-25T17:40:31Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -129102,10 +129102,6 @@
    "stats-live-appends": {
     "since": "2026-12-25T12:34:41Z",
     "title": "fix(stats): poll recent transcripts for appends macOS does not report"
-   },
-   "transcript-budget-fits": {
-    "since": "2026-12-25T12:34:41Z",
-    "title": "fix(session): keep messages that fit when one exceeds a transcript budget"
    },
    "wait-task-silence": {
     "since": "2026-12-25T16:08:36Z",
@@ -129168,7 +129164,9 @@
    24397,
    24401,
    24404,
-   24405
+   24405,
+   24421,
+   24422
   ],
   "post_merge": {
    "18632": {
@@ -129815,6 +129813,13 @@
     "id": "seen-rows",
     "title": "fix(edit): refused edits to lines a shortened result never showed",
     "why": "opened as #24401"
+   },
+   {
+    "at": "2026-12-25T17:40:31Z",
+    "kind": "unopenable",
+    "id": "transcript-budget-fits",
+    "title": "fix(session): keep messages that fit when one exceeds a transcript budget",
+    "why": "opened as #24421"
    }
   ]
  },
@@ -131961,12 +131966,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T17:09:58.297597Z",
+  "at": "2026-12-25T17:40:32.712230Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 5,
-   "left": 3
+   "used": 3,
+   "left": 5
   },
   "rows": [
    {
@@ -132293,6 +132298,40 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-25T16:21:42Z"
+   },
+   {
+    "id": "transcript-budget-fits",
+    "label": "#24421",
+    "number": 24421,
+    "state": "open",
+    "area": "other",
+    "priority": "P1",
+    "title": "fix(session): keep messages that fit when one exceeds a transcript budget",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-25T17:26:14Z"
+   },
+   {
+    "id": "proc-kill-once",
+    "label": "#24422",
+    "number": 24422,
+    "state": "open",
+    "area": "other",
+    "priority": "P1",
+    "title": "fix(coding-agent): report a killed & job or subagent once, by how it ended",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-25T17:36:36Z"
    },
    {
     "id": "sdk-test-repair",
@@ -132661,7 +132700,7 @@
     "area": "other",
     "priority": "P1",
     "title": "fix(spotlight): keep section labels above the lines they name in shortened bash output",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
@@ -132678,7 +132717,7 @@
     "area": "other",
     "priority": "P1",
     "title": "fix(spotlight): keep tsc errors and Bun counts in shortened test logs",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
@@ -132703,23 +132742,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-11-13T02:56:27Z"
-   },
-   {
-    "id": "transcript-budget-fits",
-    "label": "transcript-budget-fits",
-    "number": null,
-    "state": "queued",
-    "area": "other",
-    "priority": "P1",
-    "title": "fix(session): keep messages that fit when one exceeds a transcript budget",
-    "action": "next-hour",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-25T12:11:36Z"
    },
    {
     "id": "wait-task-silence",
@@ -133871,10 +133893,6 @@
    }
   ],
   "drafts": [
-   {
-    "label": "#24403",
-    "created": "2026-12-25T16:19:32Z"
-   },
    {
     "label": "#24394",
     "created": "2026-12-25T15:07:53Z"
