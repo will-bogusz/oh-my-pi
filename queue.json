@@ -126006,13 +126006,13 @@
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/wait-task-silence.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24430,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/wait-task-silence",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:44:59Z",
-   "updated": "2026-12-25T17:42:57Z",
+   "updated": "2026-12-25T18:47:52Z",
    "note": "",
    "built": [
     {
@@ -126514,7 +126514,8 @@
      "at": "2026-12-25T17:42:56Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-25T18:47:52Z"
   },
   {
    "id": "lsp-result-error",
