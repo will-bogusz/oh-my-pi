@@ -132520,11 +132520,5 @@
     "wake": ""
    }
   ]
- },
- "opening": {
-  "id": "browser-wait-text-match",
-  "token": "5f212779418e4ad7a63d4d93f2928455",
-  "host": "MacBook-Pro",
-  "at": "2026-12-25T16:24:15Z"
  }
 }
