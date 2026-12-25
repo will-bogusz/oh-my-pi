@@ -28,7 +28,7 @@ Pressing Esc during that wait leaves the job's end to be delivered as usual. Nam
 
 ## Testing
 
-I ran the real `bash`, `wait` and `write` tools on `main` and on this branch with an `&` job that exits on SIGTERM, one that ignores it, one already finished, one killed twice in a row and twice in parallel, and one killed while a `wait` watched it. Every kill of a running job that no `wait` was watching produced a later completion message on `main`, and none did on this branch. On this branch I also ran a SIGTERM cleanup handler, a kill while the same shell was busy, and Esc in the middle of a kill, which delivered the job's end once.
+Ran the real `bash`, `wait` and `write` tools on `main` and on this branch with an `&` job that exits on SIGTERM, one that ignores it, one already finished, one killed twice in a row and twice in parallel, and one killed while a `wait` watched it. Every kill of a running job that no `wait` was watching produced a later completion message on `main`, and none did on this branch. On this branch I also ran a SIGTERM cleanup handler, a kill while the same shell was busy, and Esc in the middle of a kill, which delivered the job's end once.
 
 The subagent row uses a real agent session with a stand-in for its job. The row for a job that outlives SIGKILL is tested only with a stand-in job, since no ordinary process does that.
 
