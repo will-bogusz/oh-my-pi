@@ -129553,7 +129553,7 @@
    "area": "browser",
    "priority": "P2",
    "needs": [],
-   "base": "3766207235cff9469925705895436938820722e6",
+   "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/browser-tab-snapshot.md",
    "state": "open",
    "pr": 24450,
@@ -129561,7 +129561,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-tab-snapshot",
    "host": "MacBook-Pro",
    "added": "2026-12-25T20:35:30Z",
-   "updated": "2026-12-25T22:44:36Z",
+   "updated": "2026-12-25T22:47:03Z",
    "note": "",
    "built": [
     {
@@ -129840,7 +129840,8 @@
       ]
      }
     }
-   ]
+   ],
+   "advanced": "2026-12-25T22:47:03Z"
   },
   {
    "id": "browser-null-body",
