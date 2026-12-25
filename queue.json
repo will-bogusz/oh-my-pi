@@ -132346,5 +132346,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "seen-rows",
+  "token": "dc8e8e52a21c4b88a3f1556f856ac29b",
+  "host": "MacBook-Pro",
+  "at": "2026-12-25T16:09:15Z"
  }
 }
