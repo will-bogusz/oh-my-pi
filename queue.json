@@ -130596,5 +130596,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "retry-hint-multipart",
+  "token": "a6656d321d8a4940a9f65e5386967590",
+  "host": "MacBook-Pro",
+  "at": "2026-12-25T14:33:03Z"
  }
 }
