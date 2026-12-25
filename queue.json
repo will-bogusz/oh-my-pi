@@ -123239,13 +123239,13 @@
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/proc-kill-report.md",
-   "state": "open",
+   "state": "closed",
    "pr": 24403,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/proc-kill-report",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:12:01Z",
-   "updated": "2026-12-25T16:39:12Z",
+   "updated": "2026-12-25T17:40:27Z",
    "note": "",
    "built": [
     {
