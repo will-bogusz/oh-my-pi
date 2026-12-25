@@ -123654,7 +123654,35 @@
     }
    ],
    "opened": "2026-12-25T16:21:43Z",
-   "readied": "2026-12-25T16:22:27Z"
+   "readied": "2026-12-25T16:22:27Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-25T16:47:11Z",
+     "reason": "Main, 2026-12-25: roboomp asked for one resolved lookup; the direct map reads it replaces are gone on purpose",
+     "old": "19b8dd09fb8ffe5ad6d16500e0bc8e6b20280c99",
+     "new": "5fbfdecffa89f8fbb344f7c64783516796222b06",
+     "dropped": {
+      "packages/coding-agent/src/tools/ast-grep.ts": [
+       "\tresolveSearchResultPath,",
+       "\t\t\t\t\tpageNames.get(isDirectory ? resolveSearchResultPath(searchPath, match.path) : searchPath) ??"
+      ],
+      "packages/coding-agent/src/tools/grep.ts": [
+       "\t\t\t\t\tresolvedPaths.length === 1 && displayMap.get(searchPath)",
+       "\t\t\t\t\t\t? (displayMap.get(searchPath) as string)",
+       "\t\t\t\t\t\tconst display = displayMap.get(resolveSearchResultPath(searchPath, match.path));",
+       "\t\t\t\t\t\t\t\t\toversized.push(displayMap.get(target) ?? formatPathRelativeToCwd(target, this.session.cwd));"
+      ],
+      "packages/coding-agent/src/tools/path-utils.ts": [
+       "\t\tscopePath = pageNames.get(searchPath) ?? formatPathRelativeToCwd(searchPath, cwd);"
+      ],
+      "packages/coding-agent/test/tools/search-url-paths.test.ts": [
+       "\t/** The `name` tool of a session whose fetches answer `pages` and 404 for the rest. */",
+       "\tasync function toolWithPages(name: string, pages: Record<string, string>) {",
+       "\t\t\tconst url = String(input).split(\"#\", 1)[0];"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "observe-listbox-options",
