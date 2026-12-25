@@ -119003,7 +119003,7 @@
    "area": "auth-gateway",
    "priority": null,
    "needs": [],
-   "base": "6259f6795b7c0f28665ff973957047270044e850",
+   "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/gateway-chat-retry-after.md",
    "state": "queued",
    "pr": null,
@@ -119011,9 +119011,10 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-chat-retry-after",
    "host": "MacBook-Pro",
    "added": "2026-12-23T09:03:11Z",
-   "updated": "2026-12-23T09:20:10Z",
+   "updated": "2026-12-25T11:10:42Z",
    "note": "",
-   "hold": "Main, 2026-12-23: code, tests (56 pass on Bun 1.5.0), and Astra review-stamp (ready at acab5998d1) complete; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215)"
+   "hold": "Main, 2026-12-23: code, tests (56 pass on Bun 1.5.0), and Astra review-stamp (ready at acab5998d1) complete; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215)",
+   "advanced": "2026-12-25T11:10:42Z"
   },
   {
    "id": "client-usage-buckets",
@@ -119022,7 +119023,7 @@
    "area": "broker",
    "priority": null,
    "needs": [],
-   "base": "6259f6795b7c0f28665ff973957047270044e850",
+   "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/client-usage-buckets.md",
    "state": "queued",
    "pr": null,
@@ -119030,9 +119031,10 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/client-usage-buckets",
    "host": "MacBook-Pro",
    "added": "2026-12-23T09:05:06Z",
-   "updated": "2026-12-23T09:20:14Z",
+   "updated": "2026-12-25T11:10:42Z",
    "note": "",
-   "hold": "Main, 2026-12-23: code, tests (78 pass on Bun 1.5.0), and Astra technical review (approve at d78b7f1fc1, body.md:22 tightened) complete; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215)"
+   "hold": "Main, 2026-12-23: code, tests (78 pass on Bun 1.5.0), and Astra technical review (approve at d78b7f1fc1, body.md:22 tightened) complete; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215)",
+   "advanced": "2026-12-25T11:10:42Z"
   },
   {
    "id": "client-usage-attribution",
