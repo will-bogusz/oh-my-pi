@@ -122799,7 +122799,28 @@
     }
    ],
    "opened": "2026-12-25T17:26:15Z",
-   "readied": "2026-12-25T17:26:41Z"
+   "readied": "2026-12-25T17:26:41Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-25T17:38:35Z",
+     "reason": "Main, 2026-12-25: roboomp showed the two-marker reservation drops a message that fits; replaced on purpose",
+     "old": "2506a1ea5b7cf1dc84e17855d3f6458eec793764",
+     "new": "5e8b9120439eab79c2870b82f5c20ba047e12ae7",
+     "dropped": {
+      "packages/coding-agent/src/session/transcript-view.ts": [
+       " * each dropped run leaves a marker counting what it held. A block too large to",
+       " * show even alone is left out before any that fits.",
+       " * each dropped run becomes one marker of at most `markerChars`. A block too",
+       " * large for `room` alone is left out before any of them.",
+       "\t\tconst distance = (index: number) => {",
+       "\t\t\t// A block too large to show even alone, between markers for the rest, goes before any that fits.",
+       "\t\t\tconst gapsBeside = Number(index > 0) + Number(index < count - 1);",
+       "\t\t\tif (blocks[index].text.length + 1 + gapsBeside * markerChars > room) return -1;",
+       "\t\t\treturn Math.abs(index - middle) / count + (blocks[index].prompt === undefined ? 0 : PROMPT_KEEP_BIAS);"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "eval-incomplete-output",
