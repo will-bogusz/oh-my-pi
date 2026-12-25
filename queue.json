@@ -129315,6 +129315,24 @@
    "added": "2026-12-25T20:36:06Z",
    "updated": "2026-12-25T20:36:06Z",
    "note": ""
+  },
+  {
+   "id": "browser-wait-text-shadow",
+   "branch": "will/browser-wait-text-shadow",
+   "title": "fix(browser): find text inside web components in waitForText",
+   "area": "browser",
+   "priority": "P1",
+   "needs": [],
+   "base": "3766207235cff9469925705895436938820722e6",
+   "body": "bodies/browser-wait-text-shadow.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-text-shadow",
+   "host": "MacBook-Pro",
+   "added": "2026-12-25T20:36:18Z",
+   "updated": "2026-12-25T20:36:18Z",
+   "note": ""
   }
  ],
  "watch": {

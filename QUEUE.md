@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 
 **Opening:** not paused
 **Ready budget:** 2 of 8 ready events used in the hour before the last plan, 6 left (plan of 2026-12-25 20:12Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 17, stacked 8, held 19, parked 1, open PRs 42, queued since the last plan 5; merged 494, closed 75
+**Counts:** openable now 2, conflict-held 17, stacked 8, held 19, parked 1, open PRs 42, queued since the last plan 6; merged 494, closed 75
 
 ## Openable now (2)
 
@@ -125,7 +125,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | [#24405](https://github.com/can1357/oh-my-pi/pull/24405) | browser-wait-text-match | fix(browser): take a RegExp and ignore case in waitForText on Chromium and cmux | browser | P0 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-wait-text-match) |
 | [#24422](https://github.com/can1357/oh-my-pi/pull/24422) | proc-kill-once | fix(coding-agent): report a killed & job or subagent once, by how it ended | other | P1 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/proc-kill-once) |
 
-## Queued since the last plan (5)
+## Queued since the last plan (6)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
@@ -134,3 +134,4 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | browser-null-body | fix(browser): stop whole-page reads answering null while a page is arriving | browser | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-null-body) |
 | browser-aria-ref-stable | fix(browser): keep an ariaSnapshot ref on its element | browser | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-aria-ref-stable) |
 | commit-draft-kernel-cwd | fix(eval): refuse a commit draft when chdir left its repository unclear | other | P2 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/commit-draft-kernel-cwd) |
+| browser-wait-text-shadow | fix(browser): find text inside web components in waitForText | browser | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-wait-text-shadow) |
