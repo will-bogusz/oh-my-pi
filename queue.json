@@ -126012,7 +126012,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/wait-task-silence",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:44:59Z",
-   "updated": "2026-12-25T18:47:52Z",
+   "updated": "2026-12-25T18:48:19Z",
    "note": "",
    "built": [
     {
@@ -126515,7 +126515,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-25T18:47:52Z"
+   "opened": "2026-12-25T18:47:52Z",
+   "readied": "2026-12-25T18:48:18Z"
   },
   {
    "id": "lsp-result-error",
