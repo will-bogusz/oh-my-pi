@@ -73536,13 +73536,13 @@
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/browser-wait-text-regexp.md",
-   "state": "open",
+   "state": "closed",
    "pr": 24392,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-text-regexp",
    "host": "MacBook-Pro",
    "added": "2026-11-10T16:35:28Z",
-   "updated": "2026-12-25T16:08:32Z",
+   "updated": "2026-12-25T16:39:12Z",
    "note": "Main, 2026-12-25: rebuilt alone from main in the small shape at e28637708d",
    "built": [
     {
@@ -122797,7 +122797,7 @@
    "branch": "will/proc-kill-report",
    "title": "fix(coding-agent): report a killed & job or subagent once, by how it ended",
    "area": "other",
-   "priority": "P1",
+   "priority": "P2",
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/proc-kill-report.md",
@@ -122807,7 +122807,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/proc-kill-report",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:12:01Z",
-   "updated": "2026-12-25T16:20:01Z",
+   "updated": "2026-12-25T16:39:12Z",
    "note": "",
    "built": [
     {
@@ -123661,7 +123661,7 @@
    "branch": "will/observe-listbox-options",
    "title": "fix(coding-agent): listed the options of custom dropdowns in tab.observe()",
    "area": "browser",
-   "priority": "P1",
+   "priority": "P3",
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/observe-listbox-options.md",
@@ -123671,7 +123671,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/observe-listbox-options",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:12:26Z",
-   "updated": "2026-12-25T16:18:09Z",
+   "updated": "2026-12-25T16:39:12Z",
    "note": "",
    "built": [
     {
@@ -127353,7 +127353,7 @@
    "branch": "will/browser-wait-text-match",
    "title": "fix(browser): take a RegExp and ignore case in waitForText on Chromium and cmux",
    "area": "browser",
-   "priority": "P1",
+   "priority": "P0",
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/browser-wait-text-match.md",
@@ -127363,7 +127363,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-text-match",
    "host": "MacBook-Pro",
    "added": "2026-12-25T15:40:14Z",
-   "updated": "2026-12-25T16:24:20Z",
+   "updated": "2026-12-25T16:39:12Z",
    "note": "",
    "built": [
     {
