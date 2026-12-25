@@ -60061,7 +60061,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/text-reader-usage-shift",
    "host": "MacBook-Pro",
    "added": "2026-10-31T21:07:28Z",
-   "updated": "2026-12-25T11:06:17Z",
+   "updated": "2026-12-25T11:07:19Z",
    "note": "QueueSteward, 2026-11-02: waits for #17747 (switch-remote-reexpand) to merge: both change contextFitsModel's tail in session-maintenance.ts (#17747 hoists fitBudget and drops the compactionSettings line; this branch inserts the archive-form shift there). Then pr-queue advance text-reader-usage-shift and open.\nQF54, 2026-11-25, restack onto v19.2.0+ (b7fed994075/43215265750): new conflict packages/coding-agent/src/session/session-stats.ts.",
    "advanced": "2026-11-02T01:40:04Z",
    "built": [
@@ -60214,6 +60214,16 @@
      "at": "2026-12-25T11:06:16Z",
      "host": "MacBook-Pro",
      "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#21223",
+     "code": "9a64fbec98cf3dee5175d1cc382366d33aabb30b",
+     "with_code": "f3a524696c3d1ee5a9d704c4c42aa7104d4d023f",
+     "tip": "a5a68033c5333a3450f8b0f6d4754bbc40827313",
+     "with_tip": "426ec082439f763f9b0d82aa8d33b7c10fcec8c9",
+     "at": "2026-12-25T11:07:18Z",
+     "host": "MacBook-Pro",
+     "tree": "5b1b94421b1f2cc0e57aed6ea7dd7bba7fa7b1c2"
     }
    ]
   },
@@ -115577,7 +115587,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/task-session-item",
    "host": "MacBook-Pro",
    "added": "2026-12-12T22:19:06Z",
-   "updated": "2026-12-25T11:06:17Z",
+   "updated": "2026-12-25T11:07:19Z",
    "note": "2026-12-12: BatchReview findings addressed (negative test, parent results in Why). Required merge with 21724, 21881, 21675 and 19633 on fb6cda8186 passed coding-agent/catalog types and 264 focused tests, one macOS-only skip. Root bun run check:ts stops at browser-relay (27 errors identical on freshly installed main, Bun 1.4.5). No built stamp claimed; repeat merged gate before opening.",
    "built": [
     {
@@ -115729,6 +115739,16 @@
      "at": "2026-12-25T11:06:16Z",
      "host": "MacBook-Pro",
      "tree": "11713ade63347504bc07bc29bdd85e03c1aa3052"
+    },
+    {
+     "with": "#21223",
+     "code": "75e533a7621ccaf874e3dfabb8020a7e605f0707",
+     "with_code": "f3a524696c3d1ee5a9d704c4c42aa7104d4d023f",
+     "tip": "09639d09b2f80a14f12285c72341a5beb683955d",
+     "with_tip": "426ec082439f763f9b0d82aa8d33b7c10fcec8c9",
+     "at": "2026-12-25T11:07:18Z",
+     "host": "MacBook-Pro",
+     "tree": "5b1b94421b1f2cc0e57aed6ea7dd7bba7fa7b1c2"
     }
    ]
   },
