@@ -129243,6 +129243,24 @@
    "added": "2026-12-25T20:35:17Z",
    "updated": "2026-12-25T20:35:17Z",
    "note": ""
+  },
+  {
+   "id": "browser-tab-snapshot",
+   "branch": "will/browser-tab-snapshot",
+   "title": "fix(browser): answer tab.snapshot() with the accessibility snapshot",
+   "area": "browser",
+   "priority": "P1",
+   "needs": [],
+   "base": "3766207235cff9469925705895436938820722e6",
+   "body": "bodies/browser-tab-snapshot.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-tab-snapshot",
+   "host": "MacBook-Pro",
+   "added": "2026-12-25T20:35:30Z",
+   "updated": "2026-12-25T20:35:30Z",
+   "note": ""
   }
  ],
  "watch": {
