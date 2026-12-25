@@ -123035,5 +123035,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "text-reader-usage-shift",
+  "token": "0cd8a881d8b54dcbbc62bd3230789e6a",
+  "host": "MacBook-Pro",
+  "at": "2026-12-25T11:07:24Z"
  }
 }
