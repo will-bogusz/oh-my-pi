@@ -121476,12 +121476,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T11:09:20.901982Z",
+  "at": "2026-12-25T11:14:24.094428Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 0,
-   "left": 8
+   "used": 1,
+   "left": 7
   },
   "rows": [
    {
@@ -121587,6 +121587,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-18T23:59:19Z"
+   },
+   {
+    "id": "text-reader-usage-shift",
+    "label": "#24363",
+    "number": 24363,
+    "state": "open",
+    "area": "coding-agent",
+    "priority": "P1",
+    "title": "fix(coding-agent): price a text-only fallback's archive text, not billed frames, in the fit check",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-25T11:09:00Z"
    },
    {
     "id": "x11-xtest-release",
@@ -121791,10 +121808,8 @@
     "area": "sdk",
     "priority": "P0",
     "title": "test(sdk): repaired the Rust, Python and Go omp-rpc tests",
-    "action": "held",
-    "reasons": [
-     "held: Main for Will, 2026-12-25: upstream requires a sentence written by the contributor and Will has not written one for this change. The body is ready except that line; pr-queue refuses to store it with the placeholder, so it is at ~/tmp/adhoc/2026-12-25-auth-followups/SdkTestRepair/body.md on the Mac: replace [Will's sentence], then set --body and --unhold"
-    ],
+    "action": "open",
+    "reasons": [],
     "note": "",
     "over": [],
     "paired": [],
@@ -122258,6 +122273,7 @@
      "held: Main for InputDiffFix, 2026-11-12: held; the fix round failed two Opus acceptance lines fixed beforehand (Finder steps 1.47x, Automator tokens 1.26x vs main); code branch stays local and unpushed; see note",
      "needs computer-ui-quiet (queued)",
      "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with #24363 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
@@ -122267,6 +122283,7 @@
     "paired": [],
     "blocked_by": [
      "#23394",
+     "#24363",
      "#19531"
     ],
     "needs": [
@@ -122339,6 +122356,7 @@
      "held: Will, 2026-11-02: account-broker cluster on hold for redesign (Codex flagged codex-auto-reset.ts over 9 rounds on #15128); do not open or advance",
      "conflicts with #23211 in docs/settings.md, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in packages/ai/src/auth/health.ts, packages/ai/test/auth-storage-model-usage-health.test.ts",
      "conflicts with #23419 in packages/coding-agent/src/session/agent-session.ts",
@@ -122351,6 +122369,7 @@
     "blocked_by": [
      "#23211",
      "#23394",
+     "#24363",
      "#19623",
      "#19700",
      "#23419",
@@ -122455,6 +122474,7 @@
     "action": "wait",
     "reasons": [
      "conflicts with #23211 in packages/coding-agent/src/session/agent-session.ts",
+     "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in docs/auth-broker-gateway.md, packages/ai/src/auth-broker/discover.ts, packages/ai/test/auth-broker-config-discovery.test.ts, packages/coding-agent/src/cli/usage-cli.ts",
      "conflicts with #23397 in packages/coding-agent/src/cli/usage-cli.ts",
@@ -122466,6 +122486,7 @@
     "paired": [],
     "blocked_by": [
      "#23211",
+     "#24363",
      "#19623",
      "#19700",
      "#23397",
@@ -122528,10 +122549,8 @@
     "area": "broker",
     "priority": null,
     "title": "fix(ai): keep a busy client's old requests out of recent usage windows",
-    "action": "held",
-    "reasons": [
-     "held: Main, 2026-12-23: code, tests (78 pass on Bun 1.5.0), and Astra technical review (approve at d78b7f1fc1, body.md:22 tightened) complete; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215)"
-    ],
+    "action": "open",
+    "reasons": [],
     "note": "",
     "over": [],
     "paired": [],
@@ -122551,6 +122570,7 @@
     "reasons": [
      "needs token-count-policy (queued), wire-delta-count (queued)",
      "conflicts with #23211 in packages/ai/src/providers/openai-codex-responses.ts, packages/coding-agent/src/session/agent-session.ts",
+     "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-stats.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23419 in packages/coding-agent/src/session/agent-session.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
@@ -122562,6 +122582,7 @@
     "paired": [],
     "blocked_by": [
      "#23211",
+     "#24363",
      "#19623",
      "#23419"
     ],
@@ -122579,10 +122600,8 @@
     "area": "auth-gateway",
     "priority": null,
     "title": "fix(ai): forward the provider's retry wait on auth-gateway chat 429s",
-    "action": "held",
-    "reasons": [
-     "held: Main, 2026-12-23: code, tests (56 pass on Bun 1.5.0), and Astra review-stamp (ready at acab5998d1) complete; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215)"
-    ],
+    "action": "open",
+    "reasons": [],
     "note": "",
     "over": [],
     "paired": [],
@@ -122861,13 +122880,15 @@
     "action": "wait",
     "reasons": [
      "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with #24363 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/settings-stream-fn.ts, packages/coding-agent/test/modes/context-view.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#23394"
+     "#23394",
+     "#24363"
     ],
     "needs": [],
     "created": "2026-11-03T01:33:54Z"
@@ -122883,12 +122904,15 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-12-25: stacked behind client-usage-buckets; Astra technical review approved at 38933567ca (not stamped); held unpublished because origin/main CONTRIBUTING.md and AGENTS.md require a contributor-authored opening sentence",
-     "needs client-usage-buckets (queued)"
+     "needs client-usage-buckets (queued)",
+     "conflicts with gateway-chat-retry-after in docs/auth-broker-gateway.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "gateway-chat-retry-after"
+    ],
     "needs": [
      "client-usage-buckets"
     ],
@@ -122932,6 +122956,7 @@
     "reasons": [
      "conflicts with #23211 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23394 in docs/compaction.md, packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #19623 in packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23419 in docs/compaction.md, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with main in docs/compaction.md, packages/agent/src/compaction/messages.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-context.ts, packages/coding-agent/src/session/session-entries.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts, packages/tui/src/chat/compaction-summary-message.ts, packages/tui/test/compaction-divider.test.ts"
@@ -122942,6 +122967,7 @@
     "blocked_by": [
      "#23211",
      "#23394",
+     "#24363",
      "#19623",
      "#23419"
     ],
@@ -123000,6 +123026,7 @@
     "reasons": [
      "conflicts with #23211 in packages/catalog/src/compat/rules/README.md, packages/catalog/src/types.ts",
      "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
+     "conflicts with #24363 in packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts",
      "conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts"
     ],
     "note": "",
@@ -123007,18 +123034,14 @@
     "paired": [],
     "blocked_by": [
      "#23211",
-     "#23394"
+     "#23394",
+     "#24363"
     ],
     "needs": [],
     "created": "2026-11-03T01:24:37Z"
    }
   ],
-  "drafts": [
-   {
-    "label": "#24363",
-    "created": "2026-12-25T11:09:00Z"
-   }
-  ],
+  "drafts": [],
   "parked": [
    {
     "label": "#16611",
