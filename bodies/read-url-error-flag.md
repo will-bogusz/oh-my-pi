@@ -20,7 +20,7 @@ The "you have received this identical output 3 times" hint skipped error results
 
 ## Testing
 
-I read a loaded page, a 404, the 404 with `:raw` and with a line range, and a list of both, through the real `read` tool on main and on this branch. Only the three failed reads changed, and only in the flag and the card.
+Read a loaded page, a 404, the 404 with `:raw` and with a line range, and a list of both, through the real `read` tool on main and on this branch. Only the three failed reads changed, and only in the flag and the card.
 
 The 503 and login-wall tests now assert the error flag and fail without the fix; the 204 test asserts there is none. A new test checks that the third identical failure still carries the hint:
 
