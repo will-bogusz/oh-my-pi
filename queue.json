@@ -121451,7 +121451,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T09:40:02.055231Z",
+  "at": "2026-12-25T09:48:03.085989Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -121467,10 +121467,8 @@
     "area": "other",
     "priority": "P1",
     "title": "fix(ai,agent): say how far a request body uploaded when any provider's connection drops",
-    "action": "rebase",
-    "reasons": [
-     "conflicts with main in packages/ai/src/utils/transport-fetch.ts"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "tests-over: Main, 2026-11-17: each test pins a distinct user-visible behaviour: upload progress named for bodies of 1 MiB or more (mid-body, after body, below threshold, Anthropic fetch fallback), resend semantics per redirect status (only the five real redirect codes resend; 300 returned), credentials dropped cross-origin, and redirected on the response and its clones; plus remote compaction retrying the new error",
     "over": [],
     "paired": [],
@@ -121768,6 +121766,25 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-19T03:53:45Z"
+   },
+   {
+    "id": "sdk-test-repair",
+    "label": "sdk-test-repair",
+    "number": null,
+    "state": "queued",
+    "area": "sdk",
+    "priority": "P0",
+    "title": "test(sdk): repaired the Rust, Python and Go omp-rpc tests",
+    "action": "held",
+    "reasons": [
+     "held: Main for Will, 2026-12-25: upstream requires a sentence written by the contributor and Will has not written one for this change. The body is ready except that line; pr-queue refuses to store it with the placeholder, so it is at ~/tmp/adhoc/2026-12-25-auth-followups/SdkTestRepair/body.md on the Mac: replace [Will's sentence], then set --body and --unhold"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-25T09:46:49Z"
    },
    {
     "id": "cursor-win-placement",
