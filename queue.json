@@ -86821,13 +86821,13 @@
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/macos-ax-cancel-before-send.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24382,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-ax-cancel-before-send",
    "host": "MacBook-Pro",
    "added": "2026-11-11T09:59:13Z",
-   "updated": "2026-12-25T13:40:01Z",
+   "updated": "2026-12-25T13:43:13Z",
    "note": "",
    "built": [
     {
@@ -87028,7 +87028,8 @@
      "at": "2026-12-25T13:40:01Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-25T13:43:13Z"
   },
   {
    "id": "macos-layout-chords",
