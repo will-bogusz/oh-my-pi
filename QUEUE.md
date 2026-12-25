@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 17:52Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 17:53Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 3 of 8 ready events used in the hour before the last plan, 5 left (plan of 2026-12-25 17:40Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 6, conflict-held 17, stacked 8, held 19, parked 1, open PRs 38, queued since the last plan 1; merged 494, closed 74
+**Counts:** openable now 6, conflict-held 17, stacked 8, held 19, parked 1, open PRs 39; merged 494, closed 74
 
 ## Openable now (6)
 
@@ -82,7 +82,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 37d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (38)
+## Open PRs (39)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -121,12 +121,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | [#24401](https://github.com/can1357/oh-my-pi/pull/24401) | seen-rows | fix(edit): refused edits to lines a shortened result never showed | other | P0 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/seen-rows) |
 | [#24393](https://github.com/can1357/oh-my-pi/pull/24393) | lsp-result-error | fix(lsp): report failed lookups as tool errors | other | P2 | 2h | draft | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/lsp-result-error) |
 | [#24395](https://github.com/can1357/oh-my-pi/pull/24395) | macos-app-running-copy | fix(natives): open the running copy when two installed copies of an app share a name | computer | P1 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-app-running-copy) |
+| [#24426](https://github.com/can1357/oh-my-pi/pull/24426) | macos-web-press-outcome | fix(natives): deliver macOS presses and clicks that Chromium pages silently dropped | computer | P1 | 4h | held | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-web-press-outcome) |
 | [#24424](https://github.com/can1357/oh-my-pi/pull/24424) | gateway-missing-limits | fix(catalog): fill in limits and image input for new Kilo and NanoGPT models | catalog | P1 | 2h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-missing-limits) |
 | [#24405](https://github.com/can1357/oh-my-pi/pull/24405) | browser-wait-text-match | fix(browser): take a RegExp and ignore case in waitForText on Chromium and cmux | browser | P0 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-wait-text-match) |
 | [#24422](https://github.com/can1357/oh-my-pi/pull/24422) | proc-kill-once | fix(coding-agent): report a killed & job or subagent once, by how it ended | other | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/proc-kill-once) |
-
-## Queued since the last plan (1)
-
-| id | title | area | priority | age | branch |
-|---|---|---|---|---|---|
-| macos-web-press-outcome | fix(natives): deliver macOS presses and clicks that Chromium pages silently dropped | computer | P1 | 4h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-web-press-outcome) |

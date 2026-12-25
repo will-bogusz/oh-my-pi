@@ -127587,13 +127587,13 @@
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/macos-web-press-outcome.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24426,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-web-press-outcome",
    "host": "MacBook-Pro",
    "added": "2026-12-25T13:10:08Z",
-   "updated": "2026-12-25T17:47:50Z",
+   "updated": "2026-12-25T17:53:20Z",
    "note": "Main, 2026-12-25: rechecked with secure input free: 12/12 on the branch, 4/12 on 19.8.14; front app unchanged",
    "built": [
     {
@@ -127632,7 +127632,8 @@
      "at": "2026-12-25T17:47:49Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-25T17:53:20Z"
   },
   {
    "id": "spotlight-section-labels",
