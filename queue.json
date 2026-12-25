@@ -128721,5 +128721,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "secure-field-readback-mask",
+  "token": "52e2c17e7c5b4ef5a7ca923f3d494b79",
+  "host": "MacBook-Pro",
+  "at": "2026-12-25T13:25:16Z"
  }
 }
