@@ -127804,6 +127804,24 @@
    "opened": "2026-12-25T16:23:52Z",
    "readied": "2026-12-25T16:24:20Z",
    "advanced": "2026-12-25T16:47:00Z"
+  },
+  {
+   "id": "proc-kill-once",
+   "branch": "will/proc-kill-once",
+   "title": "fix(coding-agent): report a killed & job or subagent once, by how it ended",
+   "area": "other",
+   "priority": "P1",
+   "needs": [],
+   "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
+   "body": "bodies/proc-kill-once.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/proc-kill-once",
+   "host": "MacBook-Pro",
+   "added": "2026-12-25T17:26:06Z",
+   "updated": "2026-12-25T17:26:06Z",
+   "note": ""
   }
  ],
  "watch": {
