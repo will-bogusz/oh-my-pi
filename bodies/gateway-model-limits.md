@@ -27,7 +27,7 @@ A gateway lists a new model before omp ships a row for it. With no window, auto-
 ## Testing
 
 - **Real discovery on `main` and on this branch**, with both gateways' public lists from today plus one Claude id omp does not know. Of 476 Kilo rows matched, those with no window went from 32 to 0, no output limit from 33 to 0, and missing images from 25 to 0. NanoGPT rows missing images went from 9 to 0 of 583.
-- **Real turns** through the CLI, with the two chat endpoints faked: I read the requests omp sent for an attached image, and for a second turn after the host reported 990K prompt tokens.
+- **Real turns** through the CLI, with the two chat endpoints faked: checked the requests omp sent for an attached image, and for a second turn after the host reported 990K prompt tokens.
 - **Regression tests:** `bun test packages/catalog/test/kilo-discovery.test.ts packages/catalog/test/nanogpt-model-limits.test.ts`. One test in each file fails with the source change reverted.
 - **Not run:** a paid turn on either gateway.
 
