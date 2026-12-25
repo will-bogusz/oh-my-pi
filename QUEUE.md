@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 10:46Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 10:47Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-25 10:26Z on MacBook-Pro; groups below are from it, states from the manifest)
@@ -78,7 +78,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | gateway-chat-retry-after | fix(ai): forward the provider's retry wait on auth-gateway chat 429s | auth-gateway |  | 2d | Main, 2026-12-23: code, tests (56 pass on Bun 1.5.0), and Astra review-stamp (ready at acab5998d1) complete; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-chat-retry-after) |
 | client-usage-buckets | fix(ai): keep a busy client's old requests out of recent usage windows | broker |  | 2d | Main, 2026-12-23: code, tests (78 pass on Bun 1.5.0), and Astra technical review (approve at d78b7f1fc1, body.md:22 tightened) complete; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-buckets) |
 | client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker |  | 2d | Main, 2026-12-25: stacked behind client-usage-buckets; Astra technical review approved at 38933567ca (not stamped); held unpublished because origin/main CONTRIBUTING.md and AGENTS.md require a contributor-authored opening sentence | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |
-| sdk-test-repair | test(sdk): repaired the Rust, Python and Go omp-rpc tests | sdk | P0 | 0h | Main for Will, 2026-12-25: upstream requires a sentence written by the contributor and Will has not written one for this change. The body is ready except that line; pr-queue refuses to store it with the placeholder, so it is at ~/tmp/adhoc/2026-12-25-auth-followups/SdkTestRepair/body.md on the Mac: replace [Will's sentence], then set --body and --unhold | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/sdk-test-repair) |
+| sdk-test-repair | test(sdk): repaired the Rust, Python and Go omp-rpc tests | sdk | P0 | 1h | Main for Will, 2026-12-25: upstream requires a sentence written by the contributor and Will has not written one for this change. The body is ready except that line; pr-queue refuses to store it with the placeholder, so it is at ~/tmp/adhoc/2026-12-25-auth-followups/SdkTestRepair/body.md on the Mac: replace [Will's sentence], then set --body and --unhold | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/sdk-test-repair) |
 
 ## Parked (1)
 
