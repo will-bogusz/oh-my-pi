@@ -119011,9 +119011,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-chat-retry-after",
    "host": "MacBook-Pro",
    "added": "2026-12-23T09:03:11Z",
-   "updated": "2026-12-25T11:13:55Z",
+   "updated": "2026-12-25T11:14:00Z",
    "note": "",
-   "hold": "Main, 2026-12-23: code, tests (56 pass on Bun 1.5.0), and Astra review-stamp (ready at acab5998d1) complete; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215)",
    "advanced": "2026-12-25T11:10:42Z"
   },
   {
