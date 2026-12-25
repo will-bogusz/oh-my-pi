@@ -2,45 +2,39 @@
 
 I want the stats dashboard to pick up what my running sessions write within a second, since on my Mac it sat up to five minutes behind while the Live chip said "just now".
 
-On macOS, a request from a running session reached `omp stats` up to 5 min later (the next full resync) → about 0.4 s later.
+On macOS, a request from a running session reached `omp stats` up to 5 min later (the next full resync) → within about 1 s.
 
-| Held-open writer, 10 entries 1 s apart | `main` | This PR |
+| One session writing 20 entries, 1.4 s apart | `main` | This PR |
 |---|---|---|
-| Rows in `stats.db` within 15 s | 1 / 10 (the file creation's event) | 10 / 10 |
-| Lag per row | until the 5-min resync | 337–383 ms |
-| 40 real transcripts being written, ~1 min in | every one 51–85 s behind | 0 s (only appends from the last second pending) |
+| Rows in `stats.db` within 15 s of the last write | 1 / 20 (the file's creation) | 20 / 20 |
+| Lag per row | until the 5-min resync | 0.04–1.03 s, mean 0.57 s |
 
-**Cost:** about 2 µs of CPU per tracked transcript per poll. Idle server CPU over 120 s: 0.47% of a core with 2,000 transcripts all touched today, 0.09% with 150 (about a day of my sessions), against 0.07% on `main`, which does no per-file work while idle.
+**Cost:** one `stat` per second for each transcript written in the last 24 h. An idle server uses 0.60% of a core with 2,000 such transcripts and 0.10% with 150, against 0.06% on `main` with 2,000. On macOS, writing sessions now cause up to one sync per second, of the changed files only.
 
 ## Why
 
-The coding agent opens each session file once and appends through that descriptor. On macOS, Bun's recursive `fs.watch` reports no event for those writes (10 writes, 0 events; one when the file closes). Live ingest only re-synced files the watcher named, so running sessions waited for the 5-minute full sync, while the Live chip read "just now" because syncing any new file moved `lastSyncedAt`.
+A session opens its transcript once and appends through that descriptor. On macOS, Bun's recursive `fs.watch` reports no event for those writes, and live ingest only re-syncs files the watcher names.
 
-Live ingest now polls for appends:
+`StatsLive` now also polls. Once a second it compares the mtime of each recent transcript with the one last handed to a sync, and syncs those that moved. Each full sync supplies the list from the mtimes it stored; the watcher adds new files.
 
-- Once a second it stats the transcripts modified in the last 24 h and syncs those whose size or mtime moved.
-- Each full sync adds the recent transcripts it stored to that set, with the stored size and mtime as the baseline.
-- The watcher only adds new and rewritten files to the set; the 800 ms debounce is gone.
-- Every targeted sync now comes from a poll, so `lastSyncedAt` moves only when a full sync or the ingest of changed transcripts finishes.
+- The watcher, its 800 ms debounce and its 5 s cap are unchanged. The poll skips a file the watcher has already queued, so where watch events arrive they almost always still decide. It also waits out a running sync and a failed one's retry, so it never replaces a full resync's retry.
+- A failed sync clears the recorded mtimes of its files, so the poll offers them again instead of leaving them to the next full sync.
+- Rejected: polling every transcript. Only recent ones can belong to a running session. A session resumed after a day idle is picked up by the next full sync, then polled.
 
-Decisions:
+Related: #16729 (headless live ingestion) runs on this loop.
 
-- Polling every transcript: rejected, listing and statting 11,500 files costs 0.75–1.1 s of CPU per pass; the 24 h set was 142 files here.
-- A session resumed after a day idle is picked up by the next full sync (up to 5 min), then polled.
-
-Non-goal: Spotlight rebuilds on every data-version bump, so an open Spotlight tab now rebuilds as often as it already did on Linux. That rebuild cost is a separate fix.
-
-Related: #16729 (headless live ingestion runs on this same loop).
+**Review first:** `#poll` in `live.ts` and the three other places that set `#polled`: full-sync success, sync failure and the watcher's flush.
 
 ## Testing
 
-- `bun test packages/stats/test/live-external-writes.test.ts`: the new case starts with no sessions directory (so no watcher), ingests two transcripts, makes one unreadable, appends to the other and advances fake timers one poll. It times out with the `src` changes reverted, and the poll throws `EACCES` without its per-file catch.
-- `bun test packages/stats`: 240 pass, 1 fail (`db-cost.test.ts`, failing on `main` too); `bun run check` passes.
-- Live on an isolated config, server from `main` and from this branch with the event stream open: a writer appending through one held-open descriptor (table above); 40 of my active transcripts hard-linked in, lag = file mtime minus stored cursor mtime; idle CPU from `ps` over 120 s.
-- Not run: Linux and Windows. Linux's inotify reports every `write(2)` as `IN_MODIFY`, so the watcher already saw these appends there; the poll is the same code on every platform.
+- Live server from `main` and from this branch on an isolated config, event stream open, a writer appending through one open descriptor: the table above. The servers also followed real running sessions: in one sample of the 11 most recently written transcripts, this branch lacked only an entry under a second old, while `main` was missing entries from 9.
+- `bun test packages/stats/test/live-external-writes.test.ts`: the new case has no watcher (no sessions directory at start), deletes one polled transcript, appends to another and advances one poll. With the `src` change reverted it never sees the append.
+- Two targeted syncs failing back to back, the second replacing the first's retry: both files' rows arrived after the 10 s retry delay. A full resync that failed on a lock while a session kept writing still got its retry.
+- `bun test` in `packages/stats`: 355 pass. `bun run check:ts` passes; no Rust changed.
+- Not run: Linux and Windows. The poll is the same code there.
 
 ---
 
-- [x] `bun check` passes
+- [ ] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)

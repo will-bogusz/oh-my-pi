@@ -95260,9 +95260,9 @@
   {
    "id": "stats-live-appends",
    "branch": "will/stats-live-appends",
-   "title": "fix(stats): show running sessions' new requests within a second on macOS",
+   "title": "fix(stats): poll recent transcripts for appends macOS does not report",
    "area": "other",
-   "priority": null,
+   "priority": "P1",
    "needs": [
     "stats-spotlight-freeze"
    ],
@@ -95274,7 +95274,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stats-live-appends",
    "host": "MacBook-Pro",
    "added": "2026-11-13T02:56:27Z",
-   "updated": "2026-11-13T03:08:38Z",
+   "updated": "2026-12-25T12:13:22Z",
    "note": ""
   },
   {
