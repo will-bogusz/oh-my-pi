@@ -130596,11 +130596,5 @@
     "wake": ""
    }
   ]
- },
- "opening": {
-  "id": "wait-task-silence",
-  "token": "52c67daba4a542ed8d0792b3421cba91",
-  "host": "MacBook-Pro",
-  "at": "2026-12-25T14:30:35Z"
  }
 }
