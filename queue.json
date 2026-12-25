@@ -130889,7 +130889,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-25T22:44:40Z",
+  "checked": "2026-12-25T23:45:21Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -130995,18 +130995,6 @@
     "title": "feat(coding-agent): return to the preferred model when its quota recovers",
     "merge_commit": "1c855893a1c49919cfe734ddc4f70d4413c9f41e",
     "merged_at": "2026-12-24T18:02:40Z",
-    "findings": []
-   },
-   "23429": {
-    "title": "fix(agent,coding-agent): track applied patch files in compaction and handoffs",
-    "merge_commit": "76199ea426b6869fe7471599244b44e6efa5a731",
-    "merged_at": "2026-12-23T23:30:51Z",
-    "findings": []
-   },
-   "23432": {
-    "title": "fix(spotlight): keep changes under their file headers in shortened Git diffs",
-    "merge_commit": "f3f3911d3818883112aae4f6187494081bcabfc8",
-    "merged_at": "2026-12-23T23:30:51Z",
     "findings": []
    }
   },
@@ -133961,12 +133949,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T23:15:21.647913Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-25T23:45:21.608692Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 1,
-   "left": 7
+   "used": 0,
+   "left": 8
   },
   "rows": [
    {
