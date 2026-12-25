@@ -1,12 +1,12 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 16:18Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 16:19Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 2 of 8 ready events used in the hour before the last plan, 6 left (plan of 2026-12-25 16:08Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 13, conflict-held 17, stacked 8, held 20, parked 1, open PRs 33; merged 494, closed 71
+**Counts:** openable now 12, conflict-held 17, stacked 8, held 20, parked 1, open PRs 34; merged 494, closed 71
 
-## Openable now (13)
+## Openable now (12)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
@@ -14,7 +14,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog | P1 | 24d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 12d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
 | transcript-budget-fits | fix(session): keep messages that fit when one exceeds a transcript budget | other | P1 | 4h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/transcript-budget-fits) |
-| proc-kill-report | fix(coding-agent): report a killed & job or subagent once, by how it ended | other | P1 | 4h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/proc-kill-report) |
 | search-url-names | fix(coding-agent): named web pages by URL in search results | other | P1 | 4h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/search-url-names) |
 | retry-hint-multipart | fix(utils): add up every unit of a stated rate-limit wait | other | P1 | 4h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/retry-hint-multipart) |
 | spotlight-test-outcomes | fix(spotlight): keep tsc errors and Bun counts in shortened test logs | other | P1 | 4h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-test-outcomes) |
@@ -90,7 +89,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 37d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (33)
+## Open PRs (34)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -122,6 +121,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | [#24384](https://github.com/can1357/oh-my-pi/pull/24384) | bash-service-failed-result | fix(bash): report a service that fails before it is ready as an error | other | P1 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/bash-service-failed-result) |
 | [#24385](https://github.com/can1357/oh-my-pi/pull/24385) | eval-url-whole | fix(eval): return whole web pages to read() in eval cells | other | P1 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-url-whole) |
 | [#24397](https://github.com/can1357/oh-my-pi/pull/24397) | eval-incomplete-output | fix(eval): say when sh() lost the end of a command's output | other | P0 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-incomplete-output) |
+| [#24403](https://github.com/can1357/oh-my-pi/pull/24403) | proc-kill-report | fix(coding-agent): report a killed & job or subagent once, by how it ended | other | P1 | 4h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/proc-kill-report) |
 | [#24402](https://github.com/can1357/oh-my-pi/pull/24402) | observe-listbox-options | fix(coding-agent): listed the options of custom dropdowns in tab.observe() | browser | P1 | 4h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/observe-listbox-options) |
 | [#24394](https://github.com/can1357/oh-my-pi/pull/24394) | gateway-model-limits | fix(catalog): read Kilo's model limits and both gateways' image input | catalog | P2 | 1h | draft | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-model-limits) |
 | [#24401](https://github.com/can1357/oh-my-pi/pull/24401) | seen-rows | fix(edit): refused edits to lines a shortened result never showed | other | P1 | 4h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/seen-rows) |
