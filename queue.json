@@ -122010,13 +122010,13 @@
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/transcript-budget-fits.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24421,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/transcript-budget-fits",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:11:36Z",
-   "updated": "2026-12-25T17:24:05Z",
+   "updated": "2026-12-25T17:26:15Z",
    "note": "",
    "built": [
     {
@@ -122446,7 +122446,8 @@
      "at": "2026-12-25T17:24:05Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-25T17:26:15Z"
   },
   {
    "id": "eval-incomplete-output",
