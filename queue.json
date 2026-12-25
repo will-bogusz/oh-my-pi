@@ -119251,14 +119251,10 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-25T11:03:32Z",
+  "checked": "2026-12-25T12:03:55Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
-   "text-reader-usage-shift": {
-    "since": "2026-12-25T11:03:32Z",
-    "title": "fix(coding-agent): price a text-only fallback's archive text, not billed frames, in the fit check"
-   },
    "devin-flash-promo-card-drop": {
     "since": "2026-12-01T11:09:42Z",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card"
@@ -119294,7 +119290,11 @@
    23397,
    23419,
    23424,
-   23426
+   23426,
+   24363,
+   24365,
+   24366,
+   24367
   ],
   "post_merge": {
    "18632": {
@@ -119688,6 +119688,13 @@
     "kind": "openable",
     "id": "text-reader-usage-shift",
     "title": "fix(coding-agent): price a text-only fallback's archive text, not billed frames, in the fit check"
+   },
+   {
+    "at": "2026-12-25T12:03:55Z",
+    "kind": "unopenable",
+    "id": "text-reader-usage-shift",
+    "title": "fix(coding-agent): price a text-only fallback's archive text, not billed frames, in the fit check",
+    "why": "opened as #24363"
    }
   ]
  },
@@ -121710,7 +121717,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T12:02:55.449331Z",
+  "at": "2026-12-25T12:03:55.920066Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
