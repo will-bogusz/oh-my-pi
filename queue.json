@@ -112653,8 +112653,37 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/secure-field-readback-mask",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:03:11Z",
-   "updated": "2026-12-25T13:35:19Z",
-   "note": ""
+   "updated": "2026-12-25T13:39:51Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#19531",
+     "code": "21896c467dfd2165d7dee11995be671366ece765",
+     "with_code": "478f10ee178e43d3db3e23fd100bd959f6cfd56c",
+     "tip": "893c0405f98f088b86873c3fb01b9d1f2d0d6f04",
+     "with_tip": "3e6beac22891258ee6240aa42e6e3af77a5a4ff9",
+     "at": "2026-12-25T13:39:47Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "macos-ax-cancel-before-send",
+     "code": "21896c467dfd2165d7dee11995be671366ece765",
+     "with_code": "4f5d374d41847345de88c937323e759bd4d93331",
+     "tip": "893c0405f98f088b86873c3fb01b9d1f2d0d6f04",
+     "with_tip": "62538198ad4713af60094e52d3d4e0fc7220c778",
+     "at": "2026-12-25T13:39:51Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "macos-app-running-copy",
+     "code": "21896c467dfd2165d7dee11995be671366ece765",
+     "with_code": "95a31108f199b5f850b9a08e411c753c7cc17ee1",
+     "tip": "893c0405f98f088b86873c3fb01b9d1f2d0d6f04",
+     "with_tip": "f30e946adae44a52a2b88bd1f0e64c500d055a7c",
+     "at": "2026-12-25T13:39:51Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   },
   {
    "id": "webkit-action-refusal-reasons",
