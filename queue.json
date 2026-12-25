@@ -130611,5 +130611,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "macos-app-running-copy",
+  "token": "f8c324623b0146828c67f222a9f69893",
+  "host": "MacBook-Pro",
+  "at": "2026-12-25T15:08:31Z"
  }
 }
