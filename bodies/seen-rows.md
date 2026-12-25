@@ -35,8 +35,8 @@ Related: #20054 adds the same credit for numbered `bash` output, #16455 numbers 
 ## Testing
 
 - Ran the real `read`, `grep`, `ast_grep` and `edit` tools through the tool wrapper on `main` and on this branch. The table is that run.
-- Read 81 of this repo's source files three at a time, numbered and raw, and compared by position with the saved full text. All 47,466 shown lines stayed editable and none of the 48,968 hidden ones did (12 files of the numbered run could not be aligned and are left out).
-- With Spotlight on, a shortened `read` had 97 of 97 hidden lines accepted on `main`, and `grep` 46 of 106. Both are 0 now. Over 100 shortened greps of this repo, all 2,008 rows shown whole stayed editable.
+- Read 81 of this repo's source files three at a time, numbered and raw, and compared by position with the saved full text. All 47,466 shown lines stayed editable and none of the 49,228 hidden ones did (12 files of the numbered run could not be aligned and are left out).
+- With Spotlight on, a shortened `read` had 97 of 97 hidden lines accepted on `main`, and `grep` 46 of 106. Both are 0 now. Over 100 shortened greps of this repo, all 2,000 rows shown whole stayed editable.
 - Seven of the nine new test cases fail on `main`. The other two, an aborted read and identical files read whole, keep what already worked: `bun test test/read-edit-seen-lines.test.ts test/spotlight/wire.test.ts` in `packages/coding-agent`.
 
 ---
