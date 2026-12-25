@@ -129336,6 +129336,24 @@
    "added": "2026-12-25T20:36:18Z",
    "updated": "2026-12-25T20:36:18Z",
    "note": ""
+  },
+  {
+   "id": "win-ax-cached-reads",
+   "branch": "will/win-ax-cached-reads",
+   "title": "fix(natives): read each Windows accessibility element in one request",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [],
+   "base": "3766207235cff9469925705895436938820722e6",
+   "body": "bodies/win-ax-cached-reads.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-ax-cached-reads",
+   "host": "MacBook-Pro",
+   "added": "2026-12-25T20:54:42Z",
+   "updated": "2026-12-25T20:54:42Z",
+   "note": ""
   }
  ],
  "watch": {
