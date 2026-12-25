@@ -121077,7 +121077,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T09:49:54.145899Z",
+  "at": "2026-12-25T09:57:43.093230Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -121559,29 +121559,6 @@
     "created": "2026-11-11T09:59:13Z"
    },
    {
-    "id": "macos-drag-no-change-note",
-    "label": "macos-drag-no-change-note",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": "P2",
-    "title": "fix(natives): note a macOS background drag that changed nothing readable",
-    "action": "held",
-    "reasons": [
-     "held: Main, 2026-11-18: rework against #19195's new drag logic after it merges (not a mechanical restack; drag_control.rs moved)",
-     "conflicts with #19531 in docs/computer-use.md",
-     "conflicts with main in crates/natives/src/desktop/macos/ax/drag_control.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md"
-    ],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [
-     "#19531"
-    ],
-    "needs": [],
-    "created": "2026-11-14T12:00:22Z"
-   },
-   {
     "id": "macos-web-type-background",
     "label": "macos-web-type-background",
     "number": null,
@@ -121900,26 +121877,6 @@
     "created": "2026-12-12T08:01:52Z"
    },
    {
-    "id": "computer-guide-first-reply",
-    "label": "computer-guide-first-reply",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": "P2",
-    "title": "feat(coding-agent): send the computer guide with the first computer call",
-    "action": "held",
-    "reasons": [
-     "held: Main, 2026-12-05: not opened. (1) The September case (a wasted first step reading the doc) is gone, since main inlines the guide; what is left is a token trade. (2) Arm B: without a new model-facing line the first call fails 9/10 on Haiku, so the description carries load, and the fix rests on one sentence sampled on one model at n=10. (3) Cost goes the wrong way for sessions that use the tool (~1.5x on a short desktop task: a cache write per conversation vs a shared cached prefix); the saving for sessions that never call computer is cache-read tokens. (4) A default change with a Breaking line and a P2 forecast is the shape that waits. Reopen only if a maintainer moves the computer guide to the first-call channel or asks for it, then with Sol and Gemini samples and the post-review fixes re-reviewed. A/B: ~/tmp/oh-my-pi/queuesixtyfive/GuideFirstUse/ab/RESULTS.md",
-     "conflicts with main in packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/eval-doc-topics.ts, packages/coding-agent/src/tools/eval.ts"
-    ],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-05T18:55:36Z"
-   },
-   {
     "id": "computer-input-diff-report",
     "label": "computer-input-diff-report",
     "number": null,
@@ -121973,29 +121930,6 @@
      "computer-ui-quiet"
     ],
     "created": "2026-10-13T21:47:19Z"
-   },
-   {
-    "id": "cursor-agent-accent",
-    "label": "cursor-agent-accent",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": "P2",
-    "title": "feat(natives,coding-agent): colour the agent cursor's heel with the agent's theme colour",
-    "action": "held",
-    "reasons": [
-     "held: Will, 2026-12-18: replaced the cyan-heel direction with Pass gradients in cursor-pass-colors; do not open the old accent proposal.",
-     "needs #23064 (closed)",
-     "conflicts with main in crates/natives/src/desktop/cursor/darwin.rs, crates/natives/src/desktop/cursor/helper.m, crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/sprite.rs, crates/natives/src/desktop/cursor/windows.rs, crates/natives/src/desktop/cursor/x11.rs, crates/natives/src/desktop/mod.rs, docs/tools/computer.md, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts"
-    ],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [
-     "cursor-flush-art"
-    ],
-    "created": "2026-12-15T21:38:09Z"
    },
    {
     "id": "deadline-ranking",
@@ -122685,32 +122619,6 @@
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
-   },
-   {
-    "id": "gemma-tokenizer",
-    "label": "gemma-tokenizer",
-    "number": null,
-    "state": "queued",
-    "area": "catalog",
-    "priority": null,
-    "title": "feat(natives,catalog): count Gemini in the Gemma vocabulary",
-    "action": "wait",
-    "reasons": [
-     "needs token-count-policy (queued)",
-     "conflicts with #23211 in packages/catalog/src/types.ts",
-     "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
-     "conflicts with main in crates/natives/data/LICENSE.gemma4, crates/natives/data/gemma4.bin.zst, crates/natives/fixtures/gemma4.json, crates/natives/src/tokens.rs, crates/natives/src/utok/bpe.rs, crates/natives/src/utok/gemma.rs, crates/natives/src/utok/tables.rs, crates/natives/src/utok/tests/gemma.rs, crates/natives/tools/bench-natives.ts, crates/natives/tools/gen-gemma-fixtures.py, crates/natives/tools/pack-gemma.ts, crates/pi-natives/data/README.md, crates/pi-natives/src/utok/mod.rs, docs/models.md, packages/agent/src/tokenizer.ts, packages/agent/test/tokenizer.test.ts, packages/coding-agent/src/config/models-config-schema-bundle.ts, packages/coding-agent/test/config/models-config-validation.test.ts, packages/natives/THIRD-PARTY-NOTICES.txt, packages/natives/native/index.d.ts"
-    ],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [
-     "#23211"
-    ],
-    "needs": [
-     "token-count-policy"
-    ],
-    "created": "2026-11-03T01:29:02Z"
    },
    {
     "id": "task-session-item",
