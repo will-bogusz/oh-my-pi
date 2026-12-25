@@ -119266,6 +119266,24 @@
    "added": "2026-12-25T12:10:46Z",
    "updated": "2026-12-25T12:10:46Z",
    "note": ""
+  },
+  {
+   "id": "bash-service-failed-result",
+   "branch": "will/bash-service-failed-result",
+   "title": "fix(bash): report a service that fails before it is ready as an error",
+   "area": "other",
+   "priority": "P0",
+   "needs": [],
+   "base": "3766207235cff9469925705895436938820722e6",
+   "body": "bodies/bash-service-failed-result.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/bash-service-failed-result",
+   "host": "MacBook-Pro",
+   "added": "2026-12-25T12:10:58Z",
+   "updated": "2026-12-25T12:10:58Z",
+   "note": ""
   }
  ],
  "watch": {
