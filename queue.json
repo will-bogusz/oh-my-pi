@@ -127355,7 +127355,7 @@
    "area": "browser",
    "priority": "P0",
    "needs": [],
-   "base": "3766207235cff9469925705895436938820722e6",
+   "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/browser-wait-text-match.md",
    "state": "open",
    "pr": 24405,
@@ -127363,7 +127363,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-text-match",
    "host": "MacBook-Pro",
    "added": "2026-12-25T15:40:14Z",
-   "updated": "2026-12-25T16:39:12Z",
+   "updated": "2026-12-25T16:47:00Z",
    "note": "",
    "built": [
     {
@@ -127665,7 +127665,8 @@
     }
    ],
    "opened": "2026-12-25T16:23:52Z",
-   "readied": "2026-12-25T16:24:20Z"
+   "readied": "2026-12-25T16:24:20Z",
+   "advanced": "2026-12-25T16:47:00Z"
   }
  ],
  "watch": {
