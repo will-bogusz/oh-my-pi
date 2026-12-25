@@ -127605,7 +127605,7 @@
    "area": "computer",
    "priority": "P1",
    "needs": [],
-   "base": "3766207235cff9469925705895436938820722e6",
+   "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/macos-web-press-outcome.md",
    "state": "open",
    "pr": 24426,
@@ -127613,7 +127613,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-web-press-outcome",
    "host": "MacBook-Pro",
    "added": "2026-12-25T13:10:08Z",
-   "updated": "2026-12-25T17:53:46Z",
+   "updated": "2026-12-25T18:33:22Z",
    "note": "Main, 2026-12-25: rechecked with secure input free: 12/12 on the branch, 4/12 on 19.8.14; front app unchanged",
    "built": [
     {
@@ -127670,7 +127670,8 @@
       ]
      }
     }
-   ]
+   ],
+   "advanced": "2026-12-25T18:33:22Z"
   },
   {
    "id": "spotlight-section-labels",
