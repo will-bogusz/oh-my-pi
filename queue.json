@@ -119481,6 +119481,24 @@
    "added": "2026-12-25T12:15:26Z",
    "updated": "2026-12-25T12:15:26Z",
    "note": ""
+  },
+  {
+   "id": "wait-task-silence",
+   "branch": "will/wait-task-silence",
+   "title": "fix(wait): stop calling a working subagent silent",
+   "area": "other",
+   "priority": "P1",
+   "needs": [],
+   "base": "3766207235cff9469925705895436938820722e6",
+   "body": "bodies/wait-task-silence.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/wait-task-silence",
+   "host": "MacBook-Pro",
+   "added": "2026-12-25T12:44:59Z",
+   "updated": "2026-12-25T12:44:59Z",
+   "note": ""
   }
  ],
  "watch": {
