@@ -129339,13 +129339,33 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-25T19:42:18Z",
+  "checked": "2026-12-25T20:43:30Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
+   "browser-aria-ref-stable": {
+    "since": "2026-12-25T20:43:30Z",
+    "title": "fix(browser): keep an ariaSnapshot ref on its element"
+   },
    "browser-fill-formatted": {
     "since": "2026-12-25T16:08:36Z",
     "title": "fix(browser): accepted fill and type values a page only formatted"
+   },
+   "browser-null-body": {
+    "since": "2026-12-25T20:43:30Z",
+    "title": "fix(browser): stop whole-page reads answering null while a page is arriving"
+   },
+   "browser-tab-snapshot": {
+    "since": "2026-12-25T20:43:30Z",
+    "title": "fix(browser): answer tab.snapshot() with the accessibility snapshot"
+   },
+   "webkit-open-keeps-tab": {
+    "since": "2026-12-25T20:43:30Z",
+    "title": "fix(browser): keep a WebKit tab whose page never finishes loading"
+   },
+   "commit-draft-kernel-cwd": {
+    "since": "2026-12-25T20:43:30Z",
+    "title": "fix(eval): refuse a commit draft when chdir left its repository unclear"
    },
    "task-session-item": {
     "since": "2026-12-12T22:42:12Z",
@@ -130112,6 +130132,36 @@
     "id": "devin-flash-promo-card-drop",
     "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card",
     "why": "opened as #24434"
+   },
+   {
+    "at": "2026-12-25T20:43:30Z",
+    "kind": "openable",
+    "id": "browser-aria-ref-stable",
+    "title": "fix(browser): keep an ariaSnapshot ref on its element"
+   },
+   {
+    "at": "2026-12-25T20:43:30Z",
+    "kind": "openable",
+    "id": "browser-null-body",
+    "title": "fix(browser): stop whole-page reads answering null while a page is arriving"
+   },
+   {
+    "at": "2026-12-25T20:43:30Z",
+    "kind": "openable",
+    "id": "browser-tab-snapshot",
+    "title": "fix(browser): answer tab.snapshot() with the accessibility snapshot"
+   },
+   {
+    "at": "2026-12-25T20:43:30Z",
+    "kind": "openable",
+    "id": "webkit-open-keeps-tab",
+    "title": "fix(browser): keep a WebKit tab whose page never finishes loading"
+   },
+   {
+    "at": "2026-12-25T20:43:30Z",
+    "kind": "openable",
+    "id": "commit-draft-kernel-cwd",
+    "title": "fix(eval): refuse a commit draft when chdir left its repository unclear"
    }
   ]
  },
