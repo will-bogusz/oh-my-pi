@@ -1,12 +1,12 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 13:40Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 13:41Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 2 of 8 ready events used in the hour before the last plan, 6 left (plan of 2026-12-25 12:34Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 20, conflict-held 16, stacked 8, held 19, parked 1, open PRs 21, queued since the last plan 4; merged 494, closed 71
+**Counts:** openable now 19, conflict-held 16, stacked 8, held 19, parked 1, open PRs 22, queued since the last plan 4; merged 494, closed 71
 
-## Openable now (20)
+## Openable now (19)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
@@ -14,7 +14,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | macos-ax-cancel-before-send | fix(natives): send no macOS AX action or write once its run is cancelled | natives | P0 | 44d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-ax-cancel-before-send) |
 | stats-live-appends | fix(stats): poll recent transcripts for appends macOS does not report | other | P1 | 42d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/stats-live-appends) |
 | devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog | P1 | 24d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
-| secure-field-readback-mask | fix(natives): count a macOS secure text field's own mask character as a confirmed setValue | computer | P0 | 21d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/secure-field-readback-mask) |
 | browser-doc-return-shapes | docs(coding-agent): say that browser screenshots take a path and return the saved one | browser | P1 | 21d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-doc-return-shapes) |
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 12d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
 | task-registration-error | fix(task): report an error when no background agent could start | other | P0 | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-registration-error) |
@@ -95,7 +94,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 37d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (21)
+## Open PRs (22)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -109,6 +108,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | [#21223](https://github.com/can1357/oh-my-pi/pull/21223) | gateway-client-reserve | feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve | auth-gateway | P2 | 24d | keep; accepted pair with #19700: Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it; accepted pair with #19623: Main, 2026-11-30: #19623 only records why a session's account switched, beside the restriction this PR extends; combined form keeps both; whichever merges second rebases | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-client-reserve) |
 | [#21661](https://github.com/can1357/oh-my-pi/pull/21661) | frame-url-substring | fix(coding-agent): find a browser frame by part of its URL | browser | P2 | 21d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/frame-url-substring) |
 | [#21675](https://github.com/can1357/oh-my-pi/pull/21675) | text-selector-rendered | fix(coding-agent): match browser text/ selectors ignoring case and whitespace when the exact text matches nothing | browser | P2 | 21d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-rendered) |
+| [#24381](https://github.com/can1357/oh-my-pi/pull/24381) | secure-field-readback-mask | fix(natives): count a macOS secure text field's own mask character as a confirmed setValue | computer | P0 | 21d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/secure-field-readback-mask) |
 | [#21724](https://github.com/can1357/oh-my-pi/pull/21724) | hidden-control-names-label | fix(browser): name the label of a hidden checkbox or radio when its click times out | browser | P1 | 21d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/hidden-control-names-label) |
 | [#21921](https://github.com/can1357/oh-my-pi/pull/21921) | subagent-list-reread | fix(coding-agent): stop re-reading the whole session file after each subagent finishes | other | P1 | 19d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/subagent-list-reread) |
 | [#23211](https://github.com/can1357/oh-my-pi/pull/23211) | codex-cache-evidence | fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit | coding-agent | P1 | 8d | keep; accepted pair with #19623: Main, 2026-12-16: only generated RPC clients collide. Keep the Usage.cacheReadMissing field in content.ts and the account_switched event in events.ts; rerun bun run gen:rpc. Tested both definitions together and the generated-artifact check passed. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-cache-evidence) |
