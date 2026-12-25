@@ -124093,5 +124093,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "bash-service-failed-result",
+  "token": "d3089edcc0184660b9817b2b8f551b56",
+  "host": "MacBook-Pro",
+  "at": "2026-12-25T13:07:18Z"
  }
 }
