@@ -121097,7 +121097,7 @@
    "area": "sdk",
    "priority": "P1",
    "needs": [],
-   "base": "3766207235cff9469925705895436938820722e6",
+   "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/sdk-test-repair.md",
    "state": "open",
    "pr": 24365,
@@ -121105,10 +121105,11 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/sdk-test-repair",
    "host": "MacBook-Pro",
    "added": "2026-12-25T09:46:49Z",
-   "updated": "2026-12-25T12:03:51Z",
+   "updated": "2026-12-25T20:43:47Z",
    "note": "",
    "opened": "2026-12-25T11:30:56Z",
-   "readied": "2026-12-25T11:31:17Z"
+   "readied": "2026-12-25T11:31:17Z",
+   "advanced": "2026-12-25T20:43:47Z"
   },
   {
    "id": "task-registration-error",
