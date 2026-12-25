@@ -60227,7 +60227,33 @@
     }
    ],
    "opened": "2026-12-25T11:09:01Z",
-   "readied": "2026-12-25T11:09:53Z"
+   "readied": "2026-12-25T11:09:53Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-25T11:37:21Z",
+     "reason": "Main, 2026-12-25: roboomp asked for one accounting pass and sent-frame credit; the separate breakdown lookup and full-archive credit were replaced",
+     "old": "2f35e7109ca3ae1118977e7f435e2ab926115265",
+     "new": "4430adbdc476ff7ec22cb06c240e2a644fae9982",
+     "dropped": {
+      "packages/coding-agent/src/session/session-maintenance.ts": [
+       "\t\t\t\t\tthis.#archiveTextShift(messages, sentMessages, branch, model, tokenizer),",
+       "\t * the usage priced. Zero for a reader of frames.",
+       "\t\t// Billed usage priced what the replying model read, which need not be the active one (a fallback that failed",
+       "\t\t// without replying). A local count priced the messages as they stand.",
+       "\t\tconst reply = this.#host.getContextBreakdown()?.anchor;",
+       "\t\tconst biller = reply && (this.#host.modelRegistry.find(reply.provider, reply.model) ?? this.#model);",
+       "\t\t\tconst priced = pricedMessages[index]!;"
+      ],
+      "packages/coding-agent/test/agent-session-snapcompact-reader.test.ts": [
+       "\tit(\"falls back to text-only models that fit the archive's text, not the frames the last reply was billed for\", async () => {",
+       "\t\tawait seedArchive(sessionManager, undefined, glmFlash, filler);",
+       "\t\t// Mostly the archive's frames.",
+       "\t\tconst input = 70_000;",
+       "\t\texpect([...failed, session.model?.id]).toEqual([\"glm-5.3-flash\", \"glm-5\", \"glm-5.1\"]);"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "claude-refusal-strip-retry",
