@@ -1,18 +1,17 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 11:31Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 11:32Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 1 of 8 ready events used in the hour before the last plan, 7 left (plan of 2026-12-25 11:14Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 4, conflict-held 20, stacked 8, held 19, parked 1, open PRs 19; merged 494, closed 71
+**Counts:** openable now 3, conflict-held 20, stacked 8, held 19, parked 1, open PRs 20; merged 494, closed 71
 
-## Openable now (4)
+## Openable now (3)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog |  | 24d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 12d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
-| gateway-chat-retry-after | fix(ai): forward the provider's retry wait on auth-gateway chat 429s | auth-gateway |  | 2d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-chat-retry-after) |
 | client-usage-buckets | fix(ai): keep a busy client's old requests out of recent usage windows | broker |  | 2d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-buckets) |
 
 ## Conflict-held (20)
@@ -83,7 +82,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 37d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (19)
+## Open PRs (20)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -105,4 +104,5 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | [#23419](https://github.com/can1357/oh-my-pi/pull/23419) | searchable-snap | feat(coding-agent): recover shortened tool output after SnapCompact | coding-agent | P2 | 6d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/searchable-snap) |
 | [#23424](https://github.com/can1357/oh-my-pi/pull/23424) | spotlight-search-passages | feat(web-search): show Spotlight-ranked passages of long search snippets | other | P2 | 6d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-search-passages) |
 | [#23426](https://github.com/can1357/oh-my-pi/pull/23426) | web-search-excerpts | feat(coding-agent): saved full web_search excerpts behind a local:// range per shortened source | other | P2 | 6d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/web-search-excerpts) |
+| [#24366](https://github.com/can1357/oh-my-pi/pull/24366) | gateway-chat-retry-after | fix(ai): forward the provider's retry wait on auth-gateway chat 429s | auth-gateway |  | 2d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-chat-retry-after) |
 | [#24365](https://github.com/can1357/oh-my-pi/pull/24365) | sdk-test-repair | test(sdk): repaired the Rust, Python and Go omp-rpc tests | sdk | P0 | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/sdk-test-repair) |

@@ -119005,13 +119005,13 @@
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/gateway-chat-retry-after.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24366,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-chat-retry-after",
    "host": "MacBook-Pro",
    "added": "2026-12-23T09:03:11Z",
-   "updated": "2026-12-25T11:20:06Z",
+   "updated": "2026-12-25T11:32:35Z",
    "note": "",
    "advanced": "2026-12-25T11:10:42Z",
    "built": [
@@ -119085,7 +119085,8 @@
      "host": "MacBook-Pro",
      "tree": "9aface009168122b4d5e58e6b3823ce2f0c31f51"
     }
-   ]
+   ],
+   "opened": "2026-12-25T11:32:35Z"
   },
   {
    "id": "client-usage-buckets",
