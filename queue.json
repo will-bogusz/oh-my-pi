@@ -124710,13 +124710,13 @@
    "needs": [],
    "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/seen-rows.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24401,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/seen-rows",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:15:26Z",
-   "updated": "2026-12-25T15:57:54Z",
+   "updated": "2026-12-25T16:15:45Z",
    "note": "",
    "built": [
     {
@@ -125128,7 +125128,8 @@
      "at": "2026-12-25T15:57:54Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-25T16:15:45Z"
   },
   {
    "id": "wait-task-silence",
