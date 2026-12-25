@@ -127699,7 +127699,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-25T16:39:16Z",
+  "checked": "2026-12-25T17:09:57Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -127791,7 +127791,6 @@
    24395,
    24397,
    24401,
-   24403,
    24404,
    24405
   ],
@@ -130586,7 +130585,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T16:39:17.438177Z",
+  "at": "2026-12-25T17:09:58.297597Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -130644,6 +130643,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-25T15:11:35Z"
+   },
+   {
+    "id": "seen-rows",
+    "label": "#24401",
+    "number": 24401,
+    "state": "open",
+    "area": "other",
+    "priority": "P0",
+    "title": "fix(edit): refused edits to lines a shortened result never showed",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-25T16:15:44Z"
    },
    {
     "id": "browser-wait-text-match",
@@ -130886,23 +130902,6 @@
     "created": "2026-12-25T15:09:43Z"
    },
    {
-    "id": "seen-rows",
-    "label": "#24401",
-    "number": 24401,
-    "state": "open",
-    "area": "other",
-    "priority": "P1",
-    "title": "fix(edit): refused edits to lines a shortened result never showed",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-25T16:15:44Z"
-   },
-   {
     "id": "search-url-names",
     "label": "#24404",
     "number": 24404,
@@ -130986,23 +130985,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T03:40:19Z"
-   },
-   {
-    "id": "proc-kill-report",
-    "label": "#24403",
-    "number": 24403,
-    "state": "open",
-    "area": "other",
-    "priority": "P2",
-    "title": "fix(coding-agent): report a killed & job or subagent once, by how it ended",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-25T16:19:32Z"
    },
    {
     "id": "account-switch-reason",
@@ -132514,8 +132496,8 @@
   ],
   "drafts": [
    {
-    "label": "#24402",
-    "created": "2026-12-25T16:17:38Z"
+    "label": "#24403",
+    "created": "2026-12-25T16:19:32Z"
    },
    {
     "label": "#24394",
