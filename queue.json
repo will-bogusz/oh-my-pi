@@ -128089,7 +128089,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-missing-limits",
    "host": "MacBook-Pro",
    "added": "2026-12-25T15:23:44Z",
-   "updated": "2026-12-25T17:47:00Z",
+   "updated": "2026-12-25T17:47:26Z",
    "note": "",
    "built": [
     {
@@ -128399,7 +128399,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-25T17:47:00Z"
+   "opened": "2026-12-25T17:47:00Z",
+   "readied": "2026-12-25T17:47:25Z"
   },
   {
    "id": "browser-wait-text-match",
