@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 09:41Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25 09:46Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-25 09:40Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 21, stacked 9, held 25, parked 1, open PRs 17; merged 494, closed 66
+**Counts:** openable now 2, conflict-held 21, stacked 9, held 25, parked 1, open PRs 17, queued since the last plan 1; merged 494, closed 66
 
 ## Openable now (2)
 
@@ -110,3 +110,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-25
 | [#23419](https://github.com/can1357/oh-my-pi/pull/23419) | searchable-snap | feat(coding-agent): recover shortened tool output after SnapCompact | coding-agent | P2 | 6d | rebase | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/searchable-snap) |
 | [#23424](https://github.com/can1357/oh-my-pi/pull/23424) | spotlight-search-passages | feat(web-search): show Spotlight-ranked passages of long search snippets | other | P2 | 6d | requeue | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-search-passages) |
 | [#23426](https://github.com/can1357/oh-my-pi/pull/23426) | web-search-excerpts | feat(coding-agent): saved full web_search excerpts behind a local:// range per shortened source | other | P2 | 6d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/web-search-excerpts) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| sdk-test-repair | test(sdk): repaired the Rust, Python and Go omp-rpc tests | sdk | P0 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/sdk-test-repair) |
