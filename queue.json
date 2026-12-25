@@ -119248,6 +119248,24 @@
    "note": "",
    "opened": "2026-12-25T11:30:56Z",
    "readied": "2026-12-25T11:31:17Z"
+  },
+  {
+   "id": "task-registration-error",
+   "branch": "will/task-registration-error",
+   "title": "fix(task): report an error when no background agent could start",
+   "area": "other",
+   "priority": "P0",
+   "needs": [],
+   "base": "3766207235cff9469925705895436938820722e6",
+   "body": "bodies/task-registration-error.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/task-registration-error",
+   "host": "MacBook-Pro",
+   "added": "2026-12-25T12:10:46Z",
+   "updated": "2026-12-25T12:10:46Z",
+   "note": ""
   }
  ],
  "watch": {
