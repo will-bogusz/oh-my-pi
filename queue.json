@@ -129368,7 +129368,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-25T20:43:30Z",
+  "checked": "2026-12-25T21:13:51Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -129392,6 +129392,10 @@
     "since": "2026-12-25T20:43:30Z",
     "title": "fix(browser): keep a WebKit tab whose page never finishes loading"
    },
+   "win-ax-cached-reads": {
+    "since": "2026-12-25T21:13:51Z",
+    "title": "fix(natives): read each Windows accessibility element in one request"
+   },
    "commit-draft-kernel-cwd": {
     "since": "2026-12-25T20:43:30Z",
     "title": "fix(eval): refuse a commit draft when chdir left its repository unclear"
@@ -129401,15 +129405,7 @@
     "title": "feat(coding-agent): record the parent task index in child sessions"
    }
   },
-  "conflicts": {
-   "#21223": {
-    "since": "2026-12-25T16:08:36Z",
-    "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
-    "files": [
-     "packages/coding-agent/src/thread/services/auth.ts"
-    ]
-   }
-  },
+  "conflicts": {},
   "merged_through": "2026-12-24T18:02:40Z",
   "unreleased": {
    "23395": {
@@ -130191,6 +130187,12 @@
     "kind": "openable",
     "id": "commit-draft-kernel-cwd",
     "title": "fix(eval): refuse a commit draft when chdir left its repository unclear"
+   },
+   {
+    "at": "2026-12-25T21:13:51Z",
+    "kind": "openable",
+    "id": "win-ax-cached-reads",
+    "title": "fix(natives): read each Windows accessibility element in one request"
    }
   ]
  },
@@ -132330,8 +132332,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-25T20:55:45.891469Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-25T21:13:52.160781Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -132948,10 +132950,8 @@
     "area": "auth-gateway",
     "priority": "P2",
     "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
-    "action": "rebase",
-    "reasons": [
-     "conflicts with main in packages/coding-agent/src/thread/services/auth.ts"
-    ],
+    "action": "keep",
+    "reasons": [],
     "note": "accepted pair with #19700: Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it; accepted pair with #19623: Main, 2026-11-30: #19623 only records why a session's account switched, beside the restriction this PR extends; combined form keeps both; whichever merges second rebases",
     "over": [],
     "paired": [
@@ -134332,7 +134332,7 @@
     "reasons": [
      "needs #23397 (open)",
      "conflicts with #19700 in docs/auth-broker-gateway.md, packages/ai/src/auth-broker/discover.ts, packages/ai/src/auth/policy.ts, packages/ai/src/auth/select.ts, packages/coding-agent/src/cli/usage-cli.ts",
-     "conflicts with #21223 in packages/ai/src/auth/select.ts, packages/coding-agent/src/thread/services/auth.ts",
+     "conflicts with #21223 in packages/ai/src/auth/select.ts, packages/ai/src/error/auth.ts, packages/coding-agent/src/thread/services/auth.ts",
      "conflicts with main in packages/ai/src/auth/cascade.ts, packages/ai/src/error/auth.ts, packages/coding-agent/src/config/model-registry.ts"
     ],
     "note": "",
