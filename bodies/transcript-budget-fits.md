@@ -13,9 +13,9 @@ Reading an agent's history with a size budget no longer comes back empty because
 
 ## Why
 
-To fit a budget, the view drops messages from the middle outwards and keeps prompts longest. If the first prompt is larger than the whole budget, nothing fits until that prompt goes, and it goes last, after everything else. A long pasted first prompt is a common way to start a session. The default detail level shortens messages and never hits this; asking for `detail=full` or `detail=user:full` does. `session://` and `archive` transcripts use the same view.
+To fit a budget, the view drops messages from the middle outwards and keeps prompts longest. If the first prompt is larger than the whole budget, nothing fits until that prompt goes, and it goes last, after everything else. A long pasted first prompt is a common way to start a session. The default detail level shortens every message, so this comes from asking for whole ones with `detail=full` or `detail=user:full`. `session://` and `archive` transcripts use the same view.
 
-Messages that could not be shown even alone, counting the "dropped" markers beside them, now go first (`dropToFit` in `transcript-view.ts`). The order for everything else is unchanged. The caption no longer says "from the middle", since that is not always where the gap is; the 16 characters that frees can occasionally let one more message fit. The `archive` tool description states the new order.
+Messages that could not be shown even alone, counting the "dropped" markers beside them, are now left out first (`dropToFit` in `transcript-view.ts`). Everything else still drops from the middle outwards, agent work before prompts. The caption no longer says "from the middle", since that is not always where the gap is; the 16 characters that frees can occasionally let one more message fit.
 
 ## Testing
 
