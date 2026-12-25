@@ -127357,13 +127357,13 @@
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/browser-wait-text-match.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24405,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-text-match",
    "host": "MacBook-Pro",
    "added": "2026-12-25T15:40:14Z",
-   "updated": "2026-12-25T15:58:39Z",
+   "updated": "2026-12-25T16:23:52Z",
    "note": "",
    "built": [
     {
@@ -127663,7 +127663,8 @@
      "at": "2026-12-25T15:58:38Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-25T16:23:52Z"
   }
  ],
  "watch": {
