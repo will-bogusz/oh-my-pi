@@ -133118,6 +133118,24 @@
    "updated": "2026-12-26T05:07:34Z",
    "note": "",
    "hold": "Main, 2026-12-25: its macOS rust-check waits for Will"
+  },
+  {
+   "id": "screenshot-hung-stylesheet",
+   "branch": "will/screenshot-hung-stylesheet",
+   "title": "fix(browser): screenshot a page whose stylesheet never arrives",
+   "area": "browser",
+   "priority": "P1",
+   "needs": [],
+   "base": "af39403e89fc21250eee47f11e692aab788a7b06",
+   "body": "bodies/screenshot-hung-stylesheet.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/screenshot-hung-stylesheet",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T05:35:11Z",
+   "updated": "2026-12-26T05:35:11Z",
+   "note": ""
   }
  ],
  "watch": {
