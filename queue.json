@@ -132133,7 +132133,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stencil-shared-prompt-head",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:45:20Z",
-   "updated": "2026-12-26T04:32:36Z",
+   "updated": "2026-12-26T04:33:07Z",
    "note": "",
    "built": [
     {
@@ -132604,7 +132604,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-26T04:32:36Z"
+   "opened": "2026-12-26T04:32:36Z",
+   "readied": "2026-12-26T04:33:07Z"
   },
   {
    "id": "stencil-claude-cache-warming",
