@@ -132589,7 +132589,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/linux-shortcut-layout",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:53:00Z",
-   "updated": "2026-12-26T03:13:00Z",
+   "updated": "2026-12-26T03:13:29Z",
    "note": "",
    "built": [
     {
@@ -132656,7 +132656,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-26T03:13:00Z"
+   "opened": "2026-12-26T03:13:00Z",
+   "readied": "2026-12-26T03:13:29Z"
   }
  ],
  "watch": {
