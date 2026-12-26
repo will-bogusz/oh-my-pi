@@ -141738,11 +141738,5 @@
     "wake": ""
    }
   ]
- },
- "opening": {
-  "id": "revoked-login-fallback",
-  "token": "fd62bd7873cd4c21b6d5b2a34145b24d",
-  "host": "MacBook-Pro",
-  "at": "2026-12-26T07:55:11Z"
  }
 }
