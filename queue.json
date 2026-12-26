@@ -135832,13 +135832,13 @@
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/mac-find-action-reads.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24512,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/mac-find-action-reads",
    "host": "MacBook-Pro",
    "added": "2026-12-26T07:46:32Z",
-   "updated": "2026-12-26T08:21:27Z",
+   "updated": "2026-12-26T08:24:53Z",
    "note": "",
    "built": [
     {
@@ -135985,7 +135985,8 @@
      "at": "2026-12-26T08:21:27Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-26T08:24:53Z"
   },
   {
    "id": "mac-screen-grant",
