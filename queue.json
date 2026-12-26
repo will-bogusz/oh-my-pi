@@ -111289,18 +111289,16 @@
    "needs": [],
    "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/gateway-client-reserve.md",
-   "state": "open",
-   "pr": 21223,
-   "closed_prs": [],
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [
+    21223
+   ],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-client-reserve",
    "host": "MacBook-Pro",
    "added": "2026-12-01T03:07:48Z",
-   "updated": "2026-12-26T05:51:44Z",
+   "updated": "2026-12-26T05:51:51Z",
    "note": "",
-   "rebases_after": [
-    19700,
-    19623
-   ],
    "pair_reasons": {
     "19700": "Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it",
     "19623": "Main, 2026-11-30: #19623 only records why a session's account switched, beside the restriction this PR extends; combined form keeps both; whichever merges second rebases"
@@ -111470,8 +111468,7 @@
       ]
      }
     }
-   ],
-   "requeue": 21223
+   ]
   },
   {
    "id": "retry-hint-hours-minutes",
