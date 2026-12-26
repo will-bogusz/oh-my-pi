@@ -132546,7 +132546,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stencil-claude-cache-warming",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:45:34Z",
-   "updated": "2026-12-26T03:22:23Z",
+   "updated": "2026-12-26T04:08:00Z",
    "note": "",
    "built": [
     {
@@ -132634,7 +132634,8 @@
       ]
      }
     }
-   ]
+   ],
+   "advanced": "2026-12-26T04:08:00Z"
   },
   {
    "id": "linux-shortcut-layout",
