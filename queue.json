@@ -137706,8 +137706,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-load-cap",
    "host": "MacBook-Pro",
    "added": "2026-12-26T22:06:12Z",
-   "updated": "2026-12-26T22:06:12Z",
-   "note": ""
+   "updated": "2026-12-26T22:06:19Z",
+   "note": "",
+   "hold": "Will, 2026-12-26: open only after #24449 and #24451 merge; it also builds on #24492, #24493 and #24516. Then rebase, rerun both engines, and get a fresh review: the ready stamp is for 1539373ef0f, older than the head"
   }
  ],
  "watch": {

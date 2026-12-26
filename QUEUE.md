@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-26 21:08Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 1, conflict-held 18, stacked 8, held 21, parked 0, open PRs 69, queued since the last plan 1; merged 494, closed 81
+**Counts:** openable now 1, conflict-held 18, stacked 8, held 22, parked 0, open PRs 69; merged 494, closed 81
 
 ## Openable now (1)
 
@@ -48,7 +48,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | observe-stable-ids | feat(browser): keep observe() ids stable across observations | browser | P2 | 46d | act-look-prompt | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-observe-stable-ids) |
 | codex-overage-policy | feat(ai,coding-agent): let account policies withhold purchased Codex credits | broker |  | 7d | codex-credit-visibility ([#23397](https://github.com/can1357/oh-my-pi/pull/23397)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-overage-policy) |
 
-## Held (21)
+## Held (22)
 
 | id | title | area | priority | age | hold | branch |
 |---|---|---|---|---|---|---|
@@ -73,6 +73,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | browser-dialog-notes | feat(coding-agent): print the browser dialogs omp answers on its own | browser | P2 | 14d | Main, 2026-12-12: separate review of the new output and extra WebKit event read before opening; act and expect still drop notices. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-dialog-notes) |
 | usage-plan-weights | fix(coding-agent,catalog): count pooled usage by each account's plan size | catalog | P2 | 7d | Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/usage-plan-weights) |
 | client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker |  | 3d | Main for Will, 2026-12-25: depends on client-usage-buckets; opens only after that PR merges (Open-PR rule). Opening sentence and body are ready | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |
+| browser-load-cap | fix(browser): return a readable page that never finishes loading | browser | P2 | 0h | Will, 2026-12-26: open only after #24449 and #24451 merge; it also builds on #24492, #24493 and #24516. Then rebase, rerun both engines, and get a fresh review: the ready stamp is for 1539373ef0f, older than the head | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-load-cap) |
 
 ## Parked (0)
 
@@ -151,9 +152,3 @@ none
 | [#24506](https://github.com/can1357/oh-my-pi/pull/24506) | browser-profile-leak | fix(browser): remove a temporary browser profile when omp exits before closing it | browser | P0 | 14h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-profile-leak) |
 | [#24517](https://github.com/can1357/oh-my-pi/pull/24517) | browser-expect-settle | fix(browser): made tab.expect() judge the page a step brought, not the one before it | browser | P2 | 12h | requeue | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-expect-settle) |
 | [#24516](https://github.com/can1357/oh-my-pi/pull/24516) | browser-busy-result | fix(browser): answer a finished call while the page is busy | browser | P1 | 13h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-busy-result) |
-
-## Queued since the last plan (1)
-
-| id | title | area | priority | age | branch |
-|---|---|---|---|---|---|
-| browser-load-cap | fix(browser): return a readable page that never finishes loading | browser | P2 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-load-cap) |
