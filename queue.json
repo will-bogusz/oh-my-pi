@@ -137725,7 +137725,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-cache-cap",
    "host": "MacBook-Pro",
    "added": "2026-12-26T22:06:38Z",
-   "updated": "2026-12-26T22:17:36Z",
+   "updated": "2026-12-26T22:18:08Z",
    "note": "",
    "built": [
     {
@@ -138071,7 +138071,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-26T22:17:36Z"
+   "opened": "2026-12-26T22:17:36Z",
+   "readied": "2026-12-26T22:18:07Z"
   }
  ],
  "watch": {
