@@ -131622,7 +131622,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/side-turn-cache-lifetime",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:44:52Z",
-   "updated": "2026-12-26T04:17:14Z",
+   "updated": "2026-12-26T05:08:38Z",
    "note": "",
    "built": [
     {
@@ -132033,7 +132033,13 @@
      }
     }
    ],
-   "advanced": "2026-12-26T04:17:14Z"
+   "advanced": "2026-12-26T04:17:14Z",
+   "rebases_after": [
+    23211
+   ],
+   "pair_reasons": {
+    "23211": "Main, 2026-12-25: independent fixes in one scan function; combined form keeps #24480's per-entry fold and one requestedModelId, and sets #23211's lastReply inside the fold (cleared at reset_boundary). Merged tree type-checked and tested today"
+   }
   },
   {
    "id": "gpt-cache-lifetime",
