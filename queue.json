@@ -137335,7 +137335,7 @@
    "area": "browser",
    "priority": "P1",
    "needs": [],
-   "base": "af39403e89fc21250eee47f11e692aab788a7b06",
+   "base": "72e2ad2d61ca198791e7159b9815c37d46a2edac",
    "body": "bodies/browser-busy-result.md",
    "state": "open",
    "pr": 24516,
@@ -137343,7 +137343,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-busy-result",
    "host": "MacBook-Pro",
    "added": "2026-12-26T08:44:47Z",
-   "updated": "2026-12-26T09:03:27Z",
+   "updated": "2026-12-26T09:56:19Z",
    "note": "",
    "built": [
     {
@@ -137672,7 +137672,8 @@
     }
    ],
    "opened": "2026-12-26T09:02:55Z",
-   "readied": "2026-12-26T09:03:26Z"
+   "readied": "2026-12-26T09:03:26Z",
+   "advanced": "2026-12-26T09:56:19Z"
   }
  ],
  "watch": {
