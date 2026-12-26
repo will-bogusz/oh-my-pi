@@ -76004,7 +76004,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-settle-reads",
    "host": "MacBook-Pro",
    "added": "2026-11-10T18:56:55Z",
-   "updated": "2026-12-15T05:03:14Z",
+   "updated": "2026-12-26T06:18:50Z",
    "note": "",
    "kind": "proposal",
    "built": [
@@ -76456,7 +76456,10 @@
     "at": "2026-11-17T23:38:37Z"
    },
    "opened": "2026-11-18T04:43:52Z",
-   "readied": "2026-11-18T04:44:32Z"
+   "readied": "2026-11-18T04:44:32Z",
+   "rebases_after": [
+    24495
+   ]
   },
   {
    "id": "act-look-prompt",
@@ -127105,13 +127108,13 @@
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/browser-fill-formatted.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24495,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-fill-formatted",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:45:25Z",
-   "updated": "2026-12-26T06:16:29Z",
+   "updated": "2026-12-26T06:18:50Z",
    "note": "",
    "built": [
     {
@@ -127623,7 +127626,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "advanced": "2026-12-26T05:48:01Z"
+   "advanced": "2026-12-26T05:48:01Z",
+   "opened": "2026-12-26T06:18:50Z"
   },
   {
    "id": "macos-app-running-copy",
