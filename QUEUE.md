@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-26 21:08Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 1, conflict-held 18, stacked 8, held 22, parked 0, open PRs 69; merged 494, closed 81
+**Counts:** openable now 1, conflict-held 18, stacked 8, held 22, parked 0, open PRs 69, queued since the last plan 1; merged 494, closed 81
 
 ## Openable now (1)
 
@@ -138,7 +138,7 @@ none
 | [#24489](https://github.com/can1357/oh-my-pi/pull/24489) | win-takeover-new-window | fix(natives): report a Windows takeover that opened a window as done | computer | P1 | 17h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-takeover-new-window) |
 | [#24518](https://github.com/can1357/oh-my-pi/pull/24518) | win-type-hung-app | fix(natives): say when the target of Windows background typing is not responding | computer | P1 | 12h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-type-hung-app) |
 | [#24492](https://github.com/can1357/oh-my-pi/pull/24492) | screenshot-hung-stylesheet | fix(browser): keep a tab's screenshots working after a stylesheet never arrives | browser | P2 | 16h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/screenshot-hung-stylesheet) |
-| [#24493](https://github.com/can1357/oh-my-pi/pull/24493) | webkit-late-load | fix(browser): stop goto on WebKit from returning the page it left | browser | P1 | 15h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/webkit-late-load) |
+| [#24493](https://github.com/can1357/oh-my-pi/pull/24493) | webkit-late-load | fix(browser): stop goto on WebKit from returning the page it left | browser | P1 | 16h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/webkit-late-load) |
 | [#24496](https://github.com/can1357/oh-my-pi/pull/24496) | win-return-closes-window | fix(natives): let a background Return close its window on Windows | computer | P1 | 15h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-return-closes-window) |
 | [#24498](https://github.com/can1357/oh-my-pi/pull/24498) | account-switch-note | feat(ai): log which rule moved a session to another OAuth account | broker | P2 | 15h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/account-switch-note) |
 | [#24497](https://github.com/can1357/oh-my-pi/pull/24497) | text-selector-shown | fix(browser): match text/ by the label the page shows on Chromium | browser | P1 | 15h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-shown) |
@@ -152,3 +152,9 @@ none
 | [#24506](https://github.com/can1357/oh-my-pi/pull/24506) | browser-profile-leak | fix(browser): remove a temporary browser profile when omp exits before closing it | browser | P0 | 14h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-profile-leak) |
 | [#24517](https://github.com/can1357/oh-my-pi/pull/24517) | browser-expect-settle | fix(browser): made tab.expect() judge the page a step brought, not the one before it | browser | P2 | 12h | requeue | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-expect-settle) |
 | [#24516](https://github.com/can1357/oh-my-pi/pull/24516) | browser-busy-result | fix(browser): answer a finished call while the page is busy | browser | P1 | 13h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-busy-result) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| browser-cache-cap | fix(browser): cap the page caches of the browser profiles omp keeps | browser | P2 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-cache-cap) |

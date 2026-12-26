@@ -137709,6 +137709,24 @@
    "updated": "2026-12-26T22:06:19Z",
    "note": "",
    "hold": "Will, 2026-12-26: open only after #24449 and #24451 merge; it also builds on #24492, #24493 and #24516. Then rebase, rerun both engines, and get a fresh review: the ready stamp is for 1539373ef0f, older than the head"
+  },
+  {
+   "id": "browser-cache-cap",
+   "branch": "will/browser-cache-cap",
+   "title": "fix(browser): cap the page caches of the browser profiles omp keeps",
+   "area": "browser",
+   "priority": "P2",
+   "needs": [],
+   "base": "af39403e89fc21250eee47f11e692aab788a7b06",
+   "body": "bodies/browser-cache-cap.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-cache-cap",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T22:06:38Z",
+   "updated": "2026-12-26T22:06:38Z",
+   "note": ""
   }
  ],
  "watch": {
