@@ -130453,18 +130453,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/commit-draft-kernel-cwd",
    "host": "MacBook-Pro",
    "added": "2026-12-25T20:36:06Z",
-   "updated": "2026-12-26T00:42:45Z",
+   "updated": "2026-12-26T00:58:11Z",
    "note": "",
    "built": [
-    {
-     "with": "#23419",
-     "code": "628ffc8c62ef0a2718219b5c2cfffcfedfd12735",
-     "with_code": "478cc53132dc74432b4621cf3c8184010c729a68",
-     "tip": "ef5407a93ede44c30d5c30b374b704680c0e233f",
-     "with_tip": "56df0c35ae4cc56868211f8a831759dcd2f8d721",
-     "at": "2026-12-25T21:58:31Z",
-     "host": "MacBook-Pro"
-    },
     {
      "with": "#19623",
      "code": "db4b46460d3a39c0403f76a175229e7e2f22c53d",
@@ -130742,6 +130733,15 @@
      "tip": "4a25dbd0b703abb8e50f72d70572cb56a41568ae",
      "with_tip": "a2e299166f52edc5e218e28628d922633c4c101d",
      "at": "2026-12-26T00:42:44Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#23419",
+     "code": "db4b46460d3a39c0403f76a175229e7e2f22c53d",
+     "with_code": "478cc53132dc74432b4621cf3c8184010c729a68",
+     "tip": "4a25dbd0b703abb8e50f72d70572cb56a41568ae",
+     "with_tip": "56df0c35ae4cc56868211f8a831759dcd2f8d721",
+     "at": "2026-12-26T00:58:03Z",
      "host": "MacBook-Pro"
     }
    ],
