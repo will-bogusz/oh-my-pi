@@ -130918,14 +130918,10 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-25T23:45:21Z",
+  "checked": "2026-12-26T00:15:57Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
-   "atspi-read-ahead": {
-    "since": "2026-12-25T22:44:40Z",
-    "title": "fix(natives): ask about the next AT-SPI element of a walk sooner"
-   },
    "browser-fill-formatted": {
     "since": "2026-12-25T16:08:36Z",
     "title": "fix(browser): accepted fill and type values a page only formatted"
@@ -130994,7 +130990,8 @@
    24449,
    24450,
    24451,
-   24453
+   24453,
+   24458
   ],
   "post_merge": {
    "18632": {
@@ -131028,18 +131025,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-18T23:53:51Z",
-    "kind": "openable",
-    "id": "snapcompact-async-results",
-    "title": "fix(coding-agent): preserve background job results in SnapCompact archives"
-   },
-   {
-    "at": "2026-12-18T23:53:51Z",
-    "kind": "openable",
-    "id": "stencil-image-budget",
-    "title": "fix(catalog): use measured image budgets for omp pass models"
-   },
    {
     "at": "2026-12-19T00:24:55Z",
     "kind": "unopenable",
@@ -131762,6 +131747,13 @@
     "kind": "openable",
     "id": "atspi-read-ahead",
     "title": "fix(natives): ask about the next AT-SPI element of a walk sooner"
+   },
+   {
+    "at": "2026-12-26T00:15:57Z",
+    "kind": "unopenable",
+    "id": "atspi-read-ahead",
+    "title": "fix(natives): ask about the next AT-SPI element of a walk sooner",
+    "why": "opened as #24458"
    }
   ]
  },
