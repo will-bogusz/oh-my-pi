@@ -131987,7 +131987,43 @@
     }
    ],
    "opened": "2026-12-26T03:25:38Z",
-   "readied": "2026-12-26T03:26:18Z"
+   "readied": "2026-12-26T03:26:18Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-26T04:17:03Z",
+     "reason": "Main, 2026-12-25: our own test stub rewritten to hold a side turn before and after dispatch",
+     "old": "54e1b438c7779f831868edaca7fecaa2edf0a2c6",
+     "new": "b344ee387a068f0e160bf9953af86dfeed3da548",
+     "dropped": {
+      "packages/coding-agent/src/session/agent-session.ts": [
+       "\t\t\tconst observed = scan.byModel.get(cacheModelKey(entry.provider, entry.model)) ?? observation;",
+       "\t\t\tif (!observed) continue;",
+       "\t\t\t// Recorded once complete: a refresh and a side turn that overlap can land out of send order.",
+       "\t\t\tif (sentAt < observed.warmedAt) continue;",
+       "\t\t\tobserved.warmedAt = cached ? sentAt : 0;",
+       "\t\t\t\tthis.#sessionGeneration === sessionGeneration ? this.#cacheWarmer?.onSideTurn(model, message) : undefined;"
+      ],
+      "packages/coding-agent/src/session/cache-warmer.ts": [
+       "\t * A side turn (recap, composer prediction, `/btw`) on `model` replayed the live conversation. One that read all",
+       "\t * `model`'s entry holds shows it cached and restarts its lifetime from the send, as a refresh hit does. A shorter",
+       "\t * read says nothing: a side turn can miss for reasons of its own.",
+       "\tonSideTurn(model: Model<Api>, message: AssistantMessage): CacheRefreshOutcome | undefined {",
+       "\t\tif (entry?.cachedTokens === undefined || message.usage.cacheRead < entry.cachedTokens) return undefined;",
+       "\t\tconst sentAt = message.timestamp;",
+       "\t\tentry.refreshMissed = false;",
+       "\t\t\t\telse if (run.entry.touchedAt <= sentAt) run.entry.refreshMissed = true;"
+      ],
+      "packages/coding-agent/test/session/prompt-cache-status.test.ts": [
+       "\t\tconst sideStreamFn: StreamFn = sideModel => {",
+       "\t\t\tstream.push({",
+       "\t\t\t\ttype: \"done\",",
+       "\t\t\t\treason: \"stop\",",
+       "\t\t\t\tmessage: { ...reply(sideModel, sideUsage), timestamp: Date.now() },",
+       "\t\tsession = harness.create({ model, settings, cacheWarmer: warmer, sideStreamFn }).session;"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "gpt-cache-lifetime",
