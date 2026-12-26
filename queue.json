@@ -132788,6 +132788,24 @@
     }
    ],
    "advanced": "2026-12-26T04:10:50Z"
+  },
+  {
+   "id": "wayland-shortcut-layout",
+   "branch": "will/wayland-shortcut-layout",
+   "title": "fix(natives): press Wayland shortcuts the active layout has no letters for",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [],
+   "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
+   "body": "bodies/wayland-shortcut-layout.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/wayland-shortcut-layout",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T04:17:01Z",
+   "updated": "2026-12-26T04:17:01Z",
+   "note": ""
   }
  ],
  "watch": {
