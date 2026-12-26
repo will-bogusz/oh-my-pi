@@ -4312,7 +4312,9 @@ export class WorkerCore {
 		let captured: { comparison: Uint8Array; image: Uint8Array };
 		try {
 			captured = await whileDrawing(page, signal, async () => {
-				const comparison = await captureScreenshotBuffer(page, opts, signal, resolveSelector, "png");
+				const comparison = await captureScreenshotBuffer(page, opts, signal, resolveSelector, "png", text =>
+					this.#notice(text),
+				);
 				const image =
 					captureFormat === "png"
 						? comparison
@@ -4356,7 +4358,16 @@ export class WorkerCore {
 	): Promise<DiffScreenshotResult> {
 		const page = this.#requirePage();
 		return await emitScreenshotDiff(baselinePath, opts, { session, output, screenshots, signal }, () =>
-			whileDrawing(page, signal, () => captureScreenshotBuffer(page, {}, signal, async () => null, "png")),
+			whileDrawing(page, signal, () =>
+				captureScreenshotBuffer(
+					page,
+					{},
+					signal,
+					async () => null,
+					"png",
+					text => this.#notice(text),
+				),
+			),
 		);
 	}
 
