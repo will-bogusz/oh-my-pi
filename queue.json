@@ -135295,13 +135295,13 @@
    "needs": [],
    "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/macos27-click-resizes-window.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24508,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos27-click-resizes-window",
    "host": "MacBook-Pro",
    "added": "2026-12-26T07:36:05Z",
-   "updated": "2026-12-26T08:08:56Z",
+   "updated": "2026-12-26T08:10:49Z",
    "note": "",
    "built": [
     {
@@ -135412,7 +135412,8 @@
      "at": "2026-12-26T08:08:56Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-26T08:10:49Z"
   },
   {
    "id": "revoked-login-fallback",
