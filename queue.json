@@ -137673,7 +137673,71 @@
    ],
    "opened": "2026-12-26T09:02:55Z",
    "readied": "2026-12-26T09:03:26Z",
-   "advanced": "2026-12-26T09:56:19Z"
+   "advanced": "2026-12-26T09:56:19Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-26T09:57:17Z",
+     "reason": "the redirect test was removed on purpose, as review comment 5059768234 asks",
+     "old": "7ec78cf7cd74c8e94145892a4a736c978f22a5a0",
+     "new": "39e227a7587c2c07bef78e27d835a75f1376fe14",
+     "dropped": {
+      "packages/coding-agent/src/tools/browser/tab-worker.ts": [
+       "\tCELL_BUDGET_SLACK_MS,",
+       " * How long a finished run's result waits for the title and size of a page kept busy by its own script. With the dialog",
+       " * look before it, this stays inside {@link CELL_BUDGET_SLACK_MS}.",
+       "\t * The tab's address, title and size. With `budgetMs`, what the page has not answered in time is left out: it gets",
+       "\t * {@link READY_INFO_WAIT_MS}, or all of `budgetMs` while Chromium holds the question for a navigation in flight.",
+       "\tasync #currentReadyInfo(budgetMs?: number): Promise<ReadyInfo> {",
+       "\t\tlet title: string | undefined;",
+       "\t\tlet viewport = page.viewport() ?? this.#lastViewport ?? DEFAULT_VIEWPORT;",
+       "\t\t\tconst asked = (async () => {",
+       "\t\t\t\ttitle = await page.title().catch(() => undefined);",
+       "\t\t\t\tviewport = await this.#viewport().catch(() => this.#lastViewport ?? DEFAULT_VIEWPORT);",
+       "\t\t\t})();",
+       "\t\t\tif (budgetMs === undefined) await asked;",
+       "\t\t\t\tconst within = (ms: number) => withTimeout(asked, ms, \"The page did not answer\").catch(() => false);",
+       "\t\t\t\tif (!(await within(READY_INFO_WAIT_MS)) && this.#network?.hasPendingMainFrameNavigation())",
+       "\t\t\t\t\tawait within(Math.max(0, budgetMs - READY_INFO_WAIT_MS));",
+       "\t\treturn { url: redactUrlCredentials(page.url()), title, viewport, targetId };",
+       "\tasync #postReadyInfo(budgetMs: number): Promise<void> {",
+       "\t\t\tthis.#transport.send({ type: \"ready\", info: await this.#currentReadyInfo(budgetMs) });",
+       "\t\tconst startedAt = Date.now();",
+       "\t\t\tawait this.#postReadyInfo(startedAt + msg.timeoutMs - CELL_BUDGET_SLACK_MS - Date.now());"
+      ],
+      "packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts": [
+       "import { afterAll, describe, expect, spyOn, test } from \"bun:test\";",
+       "import { BrowserNetworkManager } from \"@oh-my-pi/pi-coding-agent/tools/browser/network\";",
+       "const signedIn = Promise.withResolvers<void>();",
+       "\t\tif (pathname === \"/signed-in\") {",
+       "\t\t\tawait signedIn.promise;",
+       "\t\t\treturn new Response(\"<p>Signed in</p>\", { headers: { \"content-type\": \"text/html\" } });",
+       "\t\tif (pathname === \"/signing-in\") {",
+       "\t\t\t\t`<p>Signing in</p><script>addEventListener(\"load\", () => setTimeout(() => location.replace(\"/signed-in\"), 0));</script>`,",
+       "\t\texpect(await tab.run<string>(`await tab.goto(${JSON.stringify(url(\"busy\"))}); return \"arrived\";`, 3)).toBe(",
+       "\t\t\t\"arrived\",",
+       "\ttest(\"answers a finished call after the redirect its page has asked for\", async () => {",
+       "\t\t// The spy below only reaches a tab on the inline worker, where a failing worker thread puts it.",
+       "\t\tconst threads = Object.getOwnPropertyDescriptor(globalThis, \"Worker\")!;",
+       "\t\tObject.defineProperty(globalThis, \"Worker\", {",
+       "\t\t\t...threads,",
+       "\t\t\tvalue: function UnavailableWorker(): never {",
+       "\t\t\t\tthrow new Error(\"Worker threads unavailable\");",
+       "\t\tconst tab = await open(\"redirect\", \"one\").finally(() => Object.defineProperty(globalThis, \"Worker\", threads));",
+       "\t\tconst isLeaving = BrowserNetworkManager.prototype.hasPendingMainFrameNavigation;",
+       "\t\t// The next page arrives only once the finished call has found the redirect in flight.",
+       "\t\tusing _ = spyOn(BrowserNetworkManager.prototype, \"hasPendingMainFrameNavigation\").mockImplementation(function (",
+       "\t\t\tthis: BrowserNetworkManager,",
+       "\t\t) {",
+       "\t\t\tconst leaving = isLeaving.call(this);",
+       "\t\t\tif (leaving) signedIn.resolve();",
+       "\t\t\treturn leaving;",
+       "\t\t\tawait tab.call(\"goto\", url(\"signing-in\"));",
+       "\t\t\texpect(await tab.call(\"url\")).toBe(url(\"signed-in\"));",
+       "\t\t\tsignedIn.resolve();"
+      ]
+     }
+    }
+   ]
   }
  ],
  "watch": {
