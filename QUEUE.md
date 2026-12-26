@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 
 **Opening:** not paused
 **Ready budget:** 3 of 8 ready events used in the hour before the last plan, 5 left (plan of 2026-12-26 07:47Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 7, conflict-held 18, stacked 8, held 22, parked 1, open PRs 60, queued since the last plan 1; merged 494, closed 79
+**Counts:** openable now 7, conflict-held 18, stacked 8, held 22, parked 1, open PRs 58, queued since the last plan 1; merged 494, closed 81
 
 ## Openable now (7)
 
@@ -87,7 +87,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 38d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (60)
+## Open PRs (58)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -137,9 +137,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24447](https://github.com/can1357/oh-my-pi/pull/24447) | win-ax-cached-reads | fix(natives): read each Windows accessibility element in one request | computer | P0 | 9h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-ax-cached-reads) |
 | [#24458](https://github.com/can1357/oh-my-pi/pull/24458) | atspi-read-ahead | fix(natives): ask about the next AT-SPI element of a walk sooner | natives | P2 | 7h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-read-ahead) |
 | [#24472](https://github.com/can1357/oh-my-pi/pull/24472) | darwin-sdk-pin | fix(bazel): macOS builds no longer fail when Apple deletes the pinned SDK | other | P0 | 5h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/darwin-sdk-pin) |
-| [#24474](https://github.com/can1357/oh-my-pi/pull/24474) | browser-stream-settle | fix(browser): stopped a look waiting for a reply that has arrived | browser | P2 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-stream-settle) |
 | [#24475](https://github.com/can1357/oh-my-pi/pull/24475) | win-shortcut-layout | fix(natives): press Windows shortcuts on the key each layout uses for them | computer | P1 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-shortcut-layout) |
-| [#24480](https://github.com/can1357/oh-my-pi/pull/24480) | side-turn-cache-lifetime | fix(coding-agent): keep Spotlight off a prompt cache a side turn just used | broker | P3 | 4h |  | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/side-turn-cache-lifetime) |
 | [#24478](https://github.com/can1357/oh-my-pi/pull/24478) | gpt-cache-lifetime | fix(catalog): stop treating GPT prompt caches as expired after five minutes | catalog | P1 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gpt-cache-lifetime) |
 | [#24479](https://github.com/can1357/oh-my-pi/pull/24479) | stencil-claude-cache-warming | fix(catalog): keep Claude's prompt cache warm on Stencil | catalog | P2 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/stencil-claude-cache-warming) |
 | [#24477](https://github.com/can1357/oh-my-pi/pull/24477) | linux-shortcut-layout | fix(natives): press X11 shortcuts in a layout with Latin letters | computer | P1 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/linux-shortcut-layout) |

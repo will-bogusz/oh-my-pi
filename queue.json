@@ -131457,13 +131457,13 @@
    "needs": [],
    "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/browser-stream-settle.md",
-   "state": "open",
+   "state": "closed",
    "pr": 24474,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-stream-settle",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:35:14Z",
-   "updated": "2026-12-26T07:49:12Z",
+   "updated": "2026-12-26T07:49:33Z",
    "note": "Main, 2026-12-26 (agreed with 01a28c13's P2 pass): closed. The pushed head reads a reply too early when the page reads it over 1 s after it arrives (20/20 stale at 1,200 ms). The only rework at 0 stale forces GC and searches the page heap; the network record alone cannot tell an r.ok-only save from a late reader. Evidence: mac ~/tmp/adhoc/2026-12-25-spotlight-cu-perf/StreamHeldLook/ (mac5-shapes.txt, census1.jsonl); rework on a local backup branch.",
    "built": [
     {
@@ -131893,13 +131893,13 @@
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/side-turn-cache-lifetime.md",
-   "state": "open",
+   "state": "closed",
    "pr": 24480,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/side-turn-cache-lifetime",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:44:52Z",
-   "updated": "2026-12-26T07:31:21Z",
+   "updated": "2026-12-26T07:49:33Z",
    "note": "Main, 2026-12-26: superseded by #24502 (smaller design); do not reopen",
    "built": [
     {
