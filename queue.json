@@ -130760,6 +130760,23 @@
        "\t\t\tfor (const args of [\"\", from(\".\")]) {"
       ]
      }
+    },
+    {
+     "at": "2026-12-26T01:57:12Z",
+     "reason": "CommitCwd, 2026-12-26: 9a0c62437b1 rewrites these five lines on purpose (error wording, test refactored for roboomp's two nits); range-diff shows the rebase changed nothing",
+     "old": "606868c2070effa87344066e2386b3cac8c7aa36",
+     "new": "9a0c62437b1bf79421ac15a7b2db68a2182199b8",
+     "dropped": {
+      "packages/coding-agent/src/commit/selective/prelude-definition.ts": [
+       "\t\t\t\t\t\t`${repo === undefined ? \"No repo given\" : `repo ${JSON.stringify(repo)} is relative`}, and the session directory and eval's current directory lead to different places: ` +"
+      ],
+      "packages/coding-agent/test/commit-selective-prelude.test.ts": [
+       "\t\t\t\tconst refusal = await run(`${chdir(other)}\\n${caught}`);",
+       "\t\t\t\texpect(refusal).toContain(`${await fs.realpath(cwd)} from ${cwd}, ${await fs.realpath(other)} from `);",
+       "\t\t\t\texpect(refusal).toContain(\"absolute `repo`\");",
+       "\t\t\tif (language === \"py\") return;"
+      ]
+     }
     }
    ],
    "advanced": "2026-12-26T00:05:26Z",
