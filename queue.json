@@ -134822,12 +134822,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T02:46:52.731825Z",
-  "host": "goliath",
+  "at": "2026-12-26T03:00:25.788327Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 1,
-   "left": 7
+   "used": 2,
+   "left": 6
   },
   "rows": [
    {
@@ -135530,6 +135530,23 @@
     "created": "2026-12-26T00:59:56Z"
    },
    {
+    "id": "browser-stream-settle",
+    "label": "#24474",
+    "number": 24474,
+    "state": "open",
+    "area": "browser",
+    "priority": "P2",
+    "title": "fix(browser): stopped a look waiting for a reply that has arrived",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T02:53:45Z"
+   },
+   {
     "id": "account-switch-reason",
     "label": "#19623",
     "number": 19623,
@@ -135697,23 +135714,6 @@
     "created": "2026-12-25T12:45:25Z"
    },
    {
-    "id": "browser-stream-settle",
-    "label": "browser-stream-settle",
-    "number": null,
-    "state": "queued",
-    "area": "browser",
-    "priority": "P1",
-    "title": "fix(browser): stopped a look waiting for a reply that has arrived",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-26T02:35:14Z"
-   },
-   {
     "id": "browser-wait-text-shadow",
     "label": "browser-wait-text-shadow",
     "number": null,
@@ -135802,6 +135802,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-26T02:45:06Z"
+   },
+   {
+    "id": "linux-shortcut-layout",
+    "label": "linux-shortcut-layout",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): press X11 shortcuts in a layout with Latin letters",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T02:53:00Z"
    },
    {
     "id": "read-url-error-flag",
@@ -135957,9 +135974,9 @@
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #24450 in docs/tools/browser.md",
      "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24474 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with browser-fill-formatted in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-stream-settle in docs/tools/browser.md",
      "conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts"
     ],
     "note": "",
@@ -135973,9 +135990,9 @@
      "#21675",
      "#24450",
      "#24453",
+     "#24474",
      "#19633",
-     "browser-fill-formatted",
-     "browser-stream-settle"
+     "browser-fill-formatted"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -135998,9 +136015,9 @@
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #24450 in docs/tools/browser.md",
      "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24474 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with browser-fill-formatted in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-stream-settle in docs/tools/browser.md",
      "its need r2/relay-own-only conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "conflicts with main in packages/browser-relay/extension/background.ts, packages/browser-relay/extension/chrome.d.ts, packages/browser-relay/extension/manifest.json, packages/coding-agent/src/tools/browser/relay/extension-assets/manifest.json.txt, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/test/cli/browser-relay-cli.test.ts"
     ],
@@ -136015,9 +136032,9 @@
      "#21675",
      "#24450",
      "#24453",
+     "#24474",
      "#19633",
-     "browser-fill-formatted",
-     "browser-stream-settle"
+     "browser-fill-formatted"
     ],
     "needs": [
      "r2/relay-own-only"
@@ -136042,9 +136059,9 @@
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #24450 in docs/tools/browser.md",
      "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24474 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/network.ts",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with browser-fill-formatted in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-stream-settle in docs/tools/browser.md, packages/coding-agent/src/tools/browser/network.ts",
      "its need r2/relay-popup-owned conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/browser-relay/extension/background.ts, packages/browser-relay/extension/chrome.d.ts, packages/browser-relay/extension/manifest.json, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/extension-assets/manifest.json.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/cli/browser-relay-cli.test.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "its need r2/page-waiting conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/dialogs.ts, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts, packages/coding-agent/test/tools/browser-upload-chooser.test.ts, packages/coding-agent/test/tools/browser-upload-contents.test.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser.ts, packages/coding-agent/src/tools/browser/console-capture.ts, packages/coding-agent/src/tools/browser/downloads.ts, packages/coding-agent/src/tools/browser/emulation.ts, packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/test/tools/browser-relay-detach.test.ts"
@@ -136060,9 +136077,9 @@
      "#21675",
      "#24450",
      "#24453",
+     "#24474",
      "#19633",
-     "browser-fill-formatted",
-     "browser-stream-settle"
+     "browser-fill-formatted"
     ],
     "needs": [
      "r2/relay-popup-owned",
@@ -136127,7 +136144,7 @@
     "area": "catalog",
     "priority": "P2",
     "title": "fix(catalog): share the cached system prompt between GPT sessions on Stencil",
-    "action": "open",
+    "action": "next-hour",
     "reasons": [],
     "note": "",
     "over": [],
@@ -136173,6 +136190,7 @@
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with linux-shortcut-layout in docs/tools/computer.md",
      "conflicts with win-shortcut-layout in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
@@ -136184,6 +136202,7 @@
      "#24395",
      "#24426",
      "#19531",
+     "linux-shortcut-layout",
      "win-shortcut-layout"
     ],
     "needs": [],
@@ -136226,9 +136245,9 @@
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #24450 in docs/tools/browser.md",
      "conflicts with #24453 in docs/tools/browser.md",
+     "conflicts with #24474 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md",
      "conflicts with browser-fill-formatted in docs/tools/browser.md",
-     "conflicts with browser-stream-settle in docs/tools/browser.md",
      "conflicts with main in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md"
     ],
     "note": "",
@@ -136242,9 +136261,9 @@
      "#21675",
      "#24450",
      "#24453",
+     "#24474",
      "#19633",
-     "browser-fill-formatted",
-     "browser-stream-settle"
+     "browser-fill-formatted"
     ],
     "needs": [
      "settle-reads"
@@ -136378,6 +136397,7 @@
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
+     "conflicts with linux-shortcut-layout in docs/tools/computer.md",
      "conflicts with win-shortcut-layout in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
@@ -136392,6 +136412,7 @@
      "#24395",
      "#24426",
      "#19531",
+     "linux-shortcut-layout",
      "win-shortcut-layout"
     ],
     "needs": [
@@ -136414,6 +136435,7 @@
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with linux-shortcut-layout in docs/tools/computer.md",
      "conflicts with win-shortcut-layout in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/pi-natives/src/desktop/backend.rs, docs/tools/computer.md, packages/natives/native/desktop-adapter.js"
@@ -136426,6 +136448,7 @@
      "#24395",
      "#24426",
      "#19531",
+     "linux-shortcut-layout",
      "win-shortcut-layout"
     ],
     "needs": [
@@ -136541,9 +136564,9 @@
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #24450 in docs/tools/browser.md",
      "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/page-kit.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24474 in docs/tools/browser.md, packages/coding-agent/test/tools/browser-observe.test.ts",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-observe.test.ts",
      "conflicts with browser-fill-formatted in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-stream-settle in docs/tools/browser.md, packages/coding-agent/test/tools/browser-observe.test.ts",
      "its need act-look-prompt conflicts with main in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-observe.test.ts"
     ],
@@ -136558,9 +136581,9 @@
      "#21675",
      "#24450",
      "#24453",
+     "#24474",
      "#19633",
-     "browser-fill-formatted",
-     "browser-stream-settle"
+     "browser-fill-formatted"
     ],
     "needs": [
      "act-look-prompt"
@@ -136586,9 +136609,9 @@
      "conflicts with #21675 in docs/tools/browser.md",
      "conflicts with #24450 in docs/tools/browser.md",
      "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24474 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with browser-fill-formatted in docs/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with browser-stream-settle in docs/tools/browser.md",
      "its need r2/relay-own-only conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/dialogs.ts, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts, packages/coding-agent/test/tools/browser-upload-chooser.test.ts, packages/coding-agent/test/tools/browser-upload-contents.test.ts"
     ],
@@ -136604,9 +136627,9 @@
      "#21675",
      "#24450",
      "#24453",
+     "#24474",
      "#19633",
-     "browser-fill-formatted",
-     "browser-stream-settle"
+     "browser-fill-formatted"
     ],
     "needs": [
      "r2/relay-own-only"
@@ -136660,6 +136683,7 @@
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with linux-shortcut-layout in docs/tools/computer.md",
      "conflicts with win-shortcut-layout in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
@@ -136671,6 +136695,7 @@
      "#24395",
      "#24426",
      "#19531",
+     "linux-shortcut-layout",
      "win-shortcut-layout"
     ],
     "needs": [],
@@ -136925,6 +136950,7 @@
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with linux-shortcut-layout in docs/tools/computer.md",
      "conflicts with win-shortcut-layout in crates/natives/src/desktop/win32/input.rs, docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
@@ -136936,6 +136962,7 @@
      "#24395",
      "#24426",
      "#19531",
+     "linux-shortcut-layout",
      "win-shortcut-layout"
     ],
     "needs": [],
@@ -136956,6 +136983,7 @@
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in crates/natives/src/desktop/mod.rs, docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with linux-shortcut-layout in docs/tools/computer.md",
      "conflicts with win-shortcut-layout in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
@@ -136968,6 +136996,7 @@
      "#24395",
      "#24426",
      "#19531",
+     "linux-shortcut-layout",
      "win-shortcut-layout"
     ],
     "needs": [],
