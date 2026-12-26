@@ -137719,13 +137719,13 @@
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/browser-cache-cap.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24581,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-cache-cap",
    "host": "MacBook-Pro",
    "added": "2026-12-26T22:06:38Z",
-   "updated": "2026-12-26T22:15:29Z",
+   "updated": "2026-12-26T22:17:36Z",
    "note": "",
    "built": [
     {
@@ -138070,7 +138070,8 @@
      "at": "2026-12-26T22:15:23Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-26T22:17:36Z"
   }
  ],
  "watch": {
