@@ -133864,13 +133864,13 @@
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/win-return-closes-window.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24496,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-return-closes-window",
    "host": "MacBook-Pro",
    "added": "2026-12-26T05:48:17Z",
-   "updated": "2026-12-26T06:07:00Z",
+   "updated": "2026-12-26T06:32:37Z",
    "note": "",
    "built": [
     {
@@ -133972,7 +133972,8 @@
      "at": "2026-12-26T06:06:54Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-26T06:32:37Z"
   },
   {
    "id": "account-switch-note",
