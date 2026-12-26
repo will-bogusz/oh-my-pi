@@ -136896,13 +136896,13 @@
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/browser-expect-settle.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24517,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-expect-settle",
    "host": "MacBook-Pro",
    "added": "2026-12-26T08:43:07Z",
-   "updated": "2026-12-26T09:10:07Z",
+   "updated": "2026-12-26T09:12:19Z",
    "note": "",
    "built": [
     {
@@ -137238,7 +137238,8 @@
      "at": "2026-12-26T09:10:07Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-26T09:12:19Z"
   },
   {
    "id": "browser-busy-result",
