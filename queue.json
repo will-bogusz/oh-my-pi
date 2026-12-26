@@ -136886,12 +136886,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T05:35:53.609895Z",
+  "at": "2026-12-26T05:51:46.697325Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 1,
-   "left": 7
+   "used": 2,
+   "left": 6
   },
   "rows": [
    {
@@ -137612,6 +137612,23 @@
     "created": "2026-12-04T03:40:19Z"
    },
    {
+    "id": "lsp-result-error",
+    "label": "#24393",
+    "number": 24393,
+    "state": "open",
+    "area": "other",
+    "priority": "P2",
+    "title": "fix(lsp): report failed lookups as tool errors",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-25T14:59:45Z"
+   },
+   {
     "id": "browser-tab-snapshot",
     "label": "#24450",
     "number": 24450,
@@ -137751,25 +137768,6 @@
     "created": "2026-11-18T04:43:51Z"
    },
    {
-    "id": "reserve-per-model-family",
-    "label": "#19700",
-    "number": 19700,
-    "state": "open",
-    "area": "broker",
-    "priority": "P2",
-    "title": "feat(ai): reserve per usage limit in account policies",
-    "action": "keep",
-    "reasons": [],
-    "note": "accepted pair with #21223: Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it",
-    "over": [],
-    "paired": [
-     "#21223"
-    ],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-11-18T18:34:38Z"
-   },
-   {
     "id": "gateway-client-reserve",
     "label": "#21223",
     "number": 21223,
@@ -137779,10 +137777,9 @@
     "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
     "action": "keep",
     "reasons": [],
-    "note": "accepted pair with #19700: Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it; accepted pair with #19623: Main, 2026-11-30: #19623 only records why a session's account switched, beside the restriction this PR extends; combined form keeps both; whichever merges second rebases",
+    "note": "accepted pair with #19623: Main, 2026-11-30: #19623 only records why a session's account switched, beside the restriction this PR extends; combined form keeps both; whichever merges second rebases",
     "over": [],
     "paired": [
-     "#19700",
      "#19623"
     ],
     "blocked_by": [],
@@ -138010,23 +138007,6 @@
     "created": "2026-12-25T12:11:23Z"
    },
    {
-    "id": "screenshot-hung-stylesheet",
-    "label": "screenshot-hung-stylesheet",
-    "number": null,
-    "state": "queued",
-    "area": "browser",
-    "priority": "P1",
-    "title": "fix(browser): screenshot a page whose stylesheet never arrives",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-26T05:35:11Z"
-   },
-   {
     "id": "webkit-late-load",
     "label": "webkit-late-load",
     "number": null,
@@ -138044,6 +138024,23 @@
     "created": "2026-12-26T05:35:34Z"
    },
    {
+    "id": "win-return-closes-window",
+    "label": "win-return-closes-window",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): let a background Return close its window on Windows",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T05:48:17Z"
+   },
+   {
     "id": "win-type-hung-app",
     "label": "win-type-hung-app",
     "number": null,
@@ -138053,12 +138050,15 @@
     "title": "fix(natives): say when the target of Windows background typing is not responding",
     "action": "held",
     "reasons": [
-     "held: Main, 2026-12-25: its macOS rust-check waits for Will"
+     "held: Main, 2026-12-25: its macOS rust-check waits for Will",
+     "conflicts with #24489 in crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "#24489"
+    ],
     "needs": [],
     "created": "2026-12-26T05:07:24Z"
    },
@@ -138164,7 +138164,6 @@
      "conflicts with #24474 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with browser-fill-formatted in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with screenshot-hung-stylesheet in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts"
     ],
     "note": "",
@@ -138180,8 +138179,7 @@
      "#24453",
      "#24474",
      "#19633",
-     "browser-fill-formatted",
-     "screenshot-hung-stylesheet"
+     "browser-fill-formatted"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -138207,7 +138205,6 @@
      "conflicts with #24474 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with browser-fill-formatted in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with screenshot-hung-stylesheet in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "its need r2/relay-own-only conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "conflicts with main in packages/browser-relay/extension/background.ts, packages/browser-relay/extension/chrome.d.ts, packages/browser-relay/extension/manifest.json, packages/coding-agent/src/tools/browser/relay/extension-assets/manifest.json.txt, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/test/cli/browser-relay-cli.test.ts"
     ],
@@ -138224,8 +138221,7 @@
      "#24453",
      "#24474",
      "#19633",
-     "browser-fill-formatted",
-     "screenshot-hung-stylesheet"
+     "browser-fill-formatted"
     ],
     "needs": [
      "r2/relay-own-only"
@@ -138253,7 +138249,6 @@
      "conflicts with #24474 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/network.ts",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with browser-fill-formatted in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with screenshot-hung-stylesheet in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "its need r2/relay-popup-owned conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/browser-relay/extension/background.ts, packages/browser-relay/extension/chrome.d.ts, packages/browser-relay/extension/manifest.json, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/extension-assets/manifest.json.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/cli/browser-relay-cli.test.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "its need r2/page-waiting conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/dialogs.ts, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts, packages/coding-agent/test/tools/browser-upload-chooser.test.ts, packages/coding-agent/test/tools/browser-upload-contents.test.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser.ts, packages/coding-agent/src/tools/browser/console-capture.ts, packages/coding-agent/src/tools/browser/downloads.ts, packages/coding-agent/src/tools/browser/emulation.ts, packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/test/tools/browser-relay-detach.test.ts"
@@ -138271,8 +138266,7 @@
      "#24453",
      "#24474",
      "#19633",
-     "browser-fill-formatted",
-     "screenshot-hung-stylesheet"
+     "browser-fill-formatted"
     ],
     "needs": [
      "r2/relay-popup-owned",
@@ -138296,7 +138290,6 @@
      "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with browser-fill-formatted in packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with screenshot-hung-stylesheet in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in packages/browser-relay/extension/background.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-detach.test.ts"
     ],
     "note": "",
@@ -138308,8 +138301,7 @@
      "#21661",
      "#24453",
      "#19633",
-     "browser-fill-formatted",
-     "screenshot-hung-stylesheet"
+     "browser-fill-formatted"
     ],
     "needs": [],
     "created": "2026-11-11T07:04:56Z"
@@ -138474,7 +138466,6 @@
      "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with browser-fill-formatted in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with screenshot-hung-stylesheet in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts"
     ],
     "note": "",
@@ -138486,8 +138477,7 @@
      "#21661",
      "#24453",
      "#19633",
-     "browser-fill-formatted",
-     "screenshot-hung-stylesheet"
+     "browser-fill-formatted"
     ],
     "needs": [],
     "created": "2026-11-10T19:19:48Z"
@@ -138510,7 +138500,6 @@
      "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with browser-fill-formatted in packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with screenshot-hung-stylesheet in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with webkit-late-load in packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-tern-tab.test.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-tern-tab.test.ts"
     ],
@@ -138525,7 +138514,6 @@
      "#24453",
      "#19633",
      "browser-fill-formatted",
-     "screenshot-hung-stylesheet",
      "webkit-late-load"
     ],
     "needs": [],
@@ -138646,7 +138634,6 @@
     "action": "wait",
     "reasons": [
      "conflicts with #19623 in packages/ai/src/auth/select.ts, packages/ai/test/auth-storage-account-reclaim.test.ts",
-     "conflicts with #19700 in docs/auth-broker-gateway.md, packages/ai/src/auth-broker/discover.ts, packages/ai/src/auth/policy.ts, packages/ai/src/auth/select.ts, packages/ai/test/auth-broker-config-discovery.test.ts, packages/ai/test/auth-storage-account-reclaim.test.ts",
      "conflicts with #21223 in packages/ai/src/auth/select.ts",
      "conflicts with main in packages/ai/src/auth/rank.ts, packages/ai/src/auth/select.ts, packages/ai/test/auth-broker-config-discovery.test.ts, packages/ai/test/auth-storage-account-reclaim.test.ts"
     ],
@@ -138655,7 +138642,6 @@
     "paired": [],
     "blocked_by": [
      "#19623",
-     "#19700",
      "#21223"
     ],
     "needs": [],
@@ -138678,7 +138664,6 @@
      "conflicts with #24432 in docs/settings.md",
      "conflicts with #24479 in docs/settings.md",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with #19700 in packages/ai/src/auth/health.ts, packages/ai/test/auth-storage-model-usage-health.test.ts",
      "conflicts with #23424 in docs/settings.md",
      "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/turn-recovery.ts",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/agent-session-types.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
@@ -138693,7 +138678,6 @@
      "#24432",
      "#24479",
      "#19623",
-     "#19700",
      "#23424",
      "#24480"
     ],
@@ -138746,7 +138730,6 @@
      "conflicts with #24474 in docs/tools/browser.md, packages/coding-agent/test/tools/browser-observe.test.ts",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-observe.test.ts",
      "conflicts with browser-fill-formatted in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with screenshot-hung-stylesheet in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with webkit-late-load in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "its need act-look-prompt conflicts with main in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-observe.test.ts"
@@ -138765,7 +138748,6 @@
      "#24474",
      "#19633",
      "browser-fill-formatted",
-     "screenshot-hung-stylesheet",
      "webkit-late-load"
     ],
     "needs": [
@@ -138795,7 +138777,6 @@
      "conflicts with #24474 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with browser-fill-formatted in docs/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with screenshot-hung-stylesheet in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with webkit-late-load in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "its need r2/relay-own-only conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/dialogs.ts, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts, packages/coding-agent/test/tools/browser-upload-chooser.test.ts, packages/coding-agent/test/tools/browser-upload-contents.test.ts"
@@ -138815,13 +138796,33 @@
      "#24474",
      "#19633",
      "browser-fill-formatted",
-     "screenshot-hung-stylesheet",
      "webkit-late-load"
     ],
     "needs": [
      "r2/relay-own-only"
     ],
     "created": "2026-10-13T21:47:19Z"
+   },
+   {
+    "id": "reserve-per-model-family",
+    "label": "reserve-per-model-family",
+    "number": null,
+    "state": "queued",
+    "area": "broker",
+    "priority": "P2",
+    "title": "feat(ai): reserve per usage limit in account policies",
+    "action": "wait",
+    "reasons": [
+     "conflicts with #21223 in packages/ai/src/auth/select.ts, packages/ai/src/auth/usage-report.ts"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [
+     "#21223"
+    ],
+    "needs": [],
+    "created": "2026-11-17T21:13:06Z"
    },
    {
     "id": "reset-consent-per-account",
@@ -138836,7 +138837,6 @@
      "conflicts with #23211 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with #19700 in docs/auth-broker-gateway.md, packages/ai/src/auth-broker/discover.ts, packages/ai/test/auth-broker-config-discovery.test.ts, packages/coding-agent/src/cli/usage-cli.ts",
      "conflicts with #23397 in packages/coding-agent/src/cli/usage-cli.ts",
      "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with main in packages/ai/src/auth/resets.ts, packages/coding-agent/src/cli/usage-cli.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/claude-auto-reset.ts"
@@ -138848,7 +138848,6 @@
      "#23211",
      "#24363",
      "#19623",
-     "#19700",
      "#23397",
      "#24480"
     ],
@@ -138909,7 +138908,6 @@
      "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with browser-fill-formatted in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with screenshot-hung-stylesheet in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tab-worker.ts"
     ],
     "note": "",
@@ -138921,8 +138919,7 @@
      "#24450",
      "#24453",
      "#19633",
-     "browser-fill-formatted",
-     "screenshot-hung-stylesheet"
+     "browser-fill-formatted"
     ],
     "needs": [],
     "created": "2026-12-04T00:02:05Z"
@@ -139050,7 +139047,6 @@
      "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #19633 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with browser-fill-formatted in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with screenshot-hung-stylesheet in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with webkit-late-load in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts"
     ],
@@ -139065,7 +139061,6 @@
      "#24453",
      "#19633",
      "browser-fill-formatted",
-     "screenshot-hung-stylesheet",
      "webkit-late-load"
     ],
     "needs": [],
@@ -139122,6 +139117,7 @@
      "needs win-takeover-settle (queued)",
      "conflicts with #24475 in crates/natives/src/desktop/win32/input.rs",
      "conflicts with #24489 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs",
+     "conflicts with win-return-closes-window in crates/natives/src/desktop/win32/input.rs",
      "its need win-takeover-settle conflicts with main in crates/natives/src/desktop/win32/activity.rs, crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/natives/native/index.d.ts"
     ],
     "note": "",
@@ -139129,7 +139125,8 @@
     "paired": [],
     "blocked_by": [
      "#24475",
-     "#24489"
+     "#24489",
+     "win-return-closes-window"
     ],
     "needs": [
      "win-takeover-settle"
@@ -139155,6 +139152,7 @@
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #24489 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with win-return-closes-window in crates/natives/src/desktop/win32/input.rs",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
@@ -139168,7 +139166,8 @@
      "#24477",
      "#24486",
      "#24489",
-     "#19531"
+     "#19531",
+     "win-return-closes-window"
     ],
     "needs": [],
     "created": "2026-11-20T13:55:57Z"
@@ -139268,7 +139267,6 @@
     "action": "wait",
     "reasons": [
      "needs #23397 (open)",
-     "conflicts with #19700 in docs/auth-broker-gateway.md, packages/ai/src/auth-broker/discover.ts, packages/ai/src/auth/policy.ts, packages/ai/src/auth/select.ts, packages/coding-agent/src/cli/usage-cli.ts",
      "conflicts with #21223 in packages/ai/src/auth/select.ts, packages/ai/src/error/auth.ts, packages/coding-agent/src/thread/services/auth.ts",
      "conflicts with main in packages/ai/src/auth/cascade.ts, packages/ai/src/error/auth.ts, packages/coding-agent/src/config/model-registry.ts"
     ],
@@ -139276,7 +139274,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19700",
      "#21223"
     ],
     "needs": [
@@ -139383,8 +139380,8 @@
   ],
   "drafts": [
    {
-    "label": "#24393",
-    "created": "2026-12-25T14:59:45Z"
+    "label": "#24492",
+    "created": "2026-12-26T05:50:37Z"
    }
   ],
   "parked": [
