@@ -134293,7 +134293,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/text-selector-shown",
    "host": "MacBook-Pro",
    "added": "2026-12-26T06:15:57Z",
-   "updated": "2026-12-26T06:47:11Z",
+   "updated": "2026-12-26T07:47:54Z",
    "note": "",
    "built": [
     {
@@ -134679,7 +134679,8 @@
       ]
      }
     }
-   ]
+   ],
+   "advanced": "2026-12-26T07:47:54Z"
   },
   {
    "id": "side-turn-cache-read",
