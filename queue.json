@@ -131009,6 +131009,24 @@
    "added": "2026-12-26T02:44:52Z",
    "updated": "2026-12-26T02:44:52Z",
    "note": ""
+  },
+  {
+   "id": "gpt-cache-lifetime",
+   "branch": "will/gpt-cache-lifetime",
+   "title": "fix(catalog): stop treating GPT prompt caches as expired after five minutes",
+   "area": "catalog",
+   "priority": "P1",
+   "needs": [],
+   "base": "af39403e89fc21250eee47f11e692aab788a7b06",
+   "body": "bodies/gpt-cache-lifetime.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stencil-image-caps",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T02:45:06Z",
+   "updated": "2026-12-26T02:45:06Z",
+   "note": ""
   }
  ],
  "watch": {
