@@ -135815,13 +135815,13 @@
    "needs": [],
    "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/mac-screen-grant.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24511,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/mac-screen-grant",
    "host": "MacBook-Pro",
    "added": "2026-12-26T07:46:50Z",
-   "updated": "2026-12-26T08:18:29Z",
+   "updated": "2026-12-26T08:20:23Z",
    "note": "",
    "built": [
     {
@@ -135959,7 +135959,8 @@
      "at": "2026-12-26T08:18:29Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-26T08:20:23Z"
   },
   {
    "id": "browser-profile-leak",
