@@ -133475,7 +133475,7 @@
    "area": "computer",
    "priority": "P1",
    "needs": [],
-   "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
+   "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/win-type-hung-app.md",
    "state": "queued",
    "pr": null,
@@ -133483,7 +133483,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-type-hung-app",
    "host": "MacBook-Pro",
    "added": "2026-12-26T05:07:24Z",
-   "updated": "2026-12-26T08:28:00Z",
+   "updated": "2026-12-26T08:30:11Z",
    "note": "",
    "built": [
     {
@@ -133654,7 +133654,8 @@
       ]
      }
     }
-   ]
+   ],
+   "advanced": "2026-12-26T08:30:11Z"
   },
   {
    "id": "screenshot-hung-stylesheet",
