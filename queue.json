@@ -132127,13 +132127,13 @@
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/stencil-shared-prompt-head.md",
-   "state": "open",
+   "state": "closed",
    "pr": 24488,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stencil-shared-prompt-head",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:45:20Z",
-   "updated": "2026-12-26T04:37:01Z",
+   "updated": "2026-12-26T04:37:23Z",
    "note": "Will, 2026-12-25: closed on review:p2; reopen only if Stencil confirms account-scoped caching without prompt_cache_key",
    "built": [
     {
