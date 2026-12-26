@@ -133870,7 +133870,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-return-closes-window",
    "host": "MacBook-Pro",
    "added": "2026-12-26T05:48:17Z",
-   "updated": "2026-12-26T06:32:37Z",
+   "updated": "2026-12-26T06:33:22Z",
    "note": "",
    "built": [
     {
@@ -133973,7 +133973,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-26T06:32:37Z"
+   "opened": "2026-12-26T06:32:37Z",
+   "readied": "2026-12-26T06:33:21Z"
   },
   {
    "id": "account-switch-note",
