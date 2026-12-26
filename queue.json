@@ -130973,6 +130973,24 @@
    "added": "2026-12-26T02:35:14Z",
    "updated": "2026-12-26T02:35:14Z",
    "note": ""
+  },
+  {
+   "id": "win-shortcut-layout",
+   "branch": "will/win-shortcut-layout",
+   "title": "fix(natives): press Windows shortcuts on the key each layout uses for them",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [],
+   "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
+   "body": "bodies/win-shortcut-layout.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-shortcut-layout",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T02:39:44Z",
+   "updated": "2026-12-26T02:39:44Z",
+   "note": ""
   }
  ],
  "watch": {
