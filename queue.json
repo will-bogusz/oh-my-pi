@@ -135192,6 +135192,24 @@
    "added": "2026-12-26T07:46:50Z",
    "updated": "2026-12-26T07:46:50Z",
    "note": ""
+  },
+  {
+   "id": "browser-profile-leak",
+   "branch": "will/browser-profile-leak",
+   "title": "fix(browser): remove a temporary browser profile when omp exits before closing it",
+   "area": "browser",
+   "priority": "P1",
+   "needs": [],
+   "base": "af39403e89fc21250eee47f11e692aab788a7b06",
+   "body": "bodies/browser-profile-leak.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-profile-leak",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T07:48:28Z",
+   "updated": "2026-12-26T07:48:28Z",
+   "note": ""
   }
  ],
  "watch": {
