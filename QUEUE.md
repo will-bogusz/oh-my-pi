@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 04:31Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 04:32Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 1 of 8 ready events used in the hour before the last plan, 7 left (plan of 2026-12-26 04:29Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 3, conflict-held 18, stacked 8, held 19, parked 1, open PRs 57; merged 494, closed 75
+**Counts:** openable now 3, conflict-held 18, stacked 8, held 19, parked 1, open PRs 57, queued since the last plan 1; merged 494, closed 75
 
 ## Openable now (3)
 
@@ -141,3 +141,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24479](https://github.com/can1357/oh-my-pi/pull/24479) | stencil-claude-cache-warming | fix(catalog): keep Claude's prompt cache warm on Stencil | catalog | P2 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/stencil-claude-cache-warming) |
 | [#24477](https://github.com/can1357/oh-my-pi/pull/24477) | linux-shortcut-layout | fix(natives): press X11 shortcuts in a layout with Latin letters | computer | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/linux-shortcut-layout) |
 | [#24486](https://github.com/can1357/oh-my-pi/pull/24486) | wayland-shortcut-layout | fix(natives): press Wayland shortcuts the active layout has no letters for | computer | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wayland-shortcut-layout) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| win-takeover-new-window | fix(natives): report a Windows takeover that opened a window as done | computer | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-takeover-new-window) |

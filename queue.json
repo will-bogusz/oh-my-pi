@@ -132920,6 +132920,24 @@
    ],
    "opened": "2026-12-26T04:20:46Z",
    "readied": "2026-12-26T04:21:17Z"
+  },
+  {
+   "id": "win-takeover-new-window",
+   "branch": "will/win-takeover-new-window",
+   "title": "fix(natives): report a Windows takeover that opened a window as done",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [],
+   "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
+   "body": "bodies/win-takeover-new-window.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-takeover-new-window",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T04:32:22Z",
+   "updated": "2026-12-26T04:32:22Z",
+   "note": ""
   }
  ],
  "watch": {
