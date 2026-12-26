@@ -137687,7 +137687,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-26T16:00:56Z",
+  "checked": "2026-12-26T17:02:21Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -137808,12 +137808,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-19T16:38:59Z",
-    "kind": "openable",
-    "id": "cursor-pass",
-    "title": "feat(browser-relay,coding-agent,natives): unify agent cursors and keep Mac clicks behind covering windows"
-   },
    {
     "at": "2026-12-19T17:09:29Z",
     "kind": "unopenable",
@@ -141237,7 +141231,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T16:00:57.005868Z",
+  "at": "2026-12-26T17:02:22.335782Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
