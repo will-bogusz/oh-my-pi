@@ -138259,5 +138259,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "gpt-cache-lifetime",
+  "token": "97f3eac32a964e298f29fad40a323ea7",
+  "host": "MacBook-Pro",
+  "at": "2026-12-26T03:15:42Z"
  }
 }
