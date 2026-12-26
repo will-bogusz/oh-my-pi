@@ -134475,7 +134475,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/side-turn-cache-read",
    "host": "MacBook-Pro",
    "added": "2026-12-26T06:36:48Z",
-   "updated": "2026-12-26T07:29:34Z",
+   "updated": "2026-12-26T07:30:45Z",
    "note": "",
    "rebases_after": [
     24480
@@ -134845,7 +134845,8 @@
      "tree": "8b8e8dc8a73104a2b7f10b3213094c90449597b1"
     }
    ],
-   "opened": "2026-12-26T07:29:34Z"
+   "opened": "2026-12-26T07:29:34Z",
+   "readied": "2026-12-26T07:30:44Z"
   }
  ],
  "watch": {
