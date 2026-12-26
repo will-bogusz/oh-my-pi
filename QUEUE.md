@@ -1,17 +1,16 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 07:27Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 07:29Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 3 of 8 ready events used in the hour before the last plan, 5 left (plan of 2026-12-26 07:22Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 18, stacked 8, held 22, parked 1, open PRs 59; merged 494, closed 79
+**Counts:** openable now 1, conflict-held 18, stacked 8, held 22, parked 1, open PRs 60; merged 494, closed 79
 
-## Openable now (2)
+## Openable now (1)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 13d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
-| side-turn-cache-read | fix(coding-agent): count side turns toward the prompt cache lifetime | broker | P1 | 0h | open; accepted pair with #24480: Main, 2026-12-26: this PR supersedes #24480, which closes as soon as this one opens; never both merged | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/side-turn-cache-read) |
 
 ## Conflict-held (18)
 
@@ -82,7 +81,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 38d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (59)
+## Open PRs (60)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -131,7 +130,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24463](https://github.com/can1357/oh-my-pi/pull/24463) | commit-draft-kernel-cwd | fix(eval): refuse a commit draft when chdir left its repository unclear | other | P2 | 6h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/commit-draft-kernel-cwd) |
 | [#24447](https://github.com/can1357/oh-my-pi/pull/24447) | win-ax-cached-reads | fix(natives): read each Windows accessibility element in one request | computer | P0 | 9h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-ax-cached-reads) |
 | [#24458](https://github.com/can1357/oh-my-pi/pull/24458) | atspi-read-ahead | fix(natives): ask about the next AT-SPI element of a walk sooner | natives | P2 | 7h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-read-ahead) |
-| [#24472](https://github.com/can1357/oh-my-pi/pull/24472) | darwin-sdk-pin | fix(bazel): macOS builds no longer fail when Apple deletes the pinned SDK | other | P0 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/darwin-sdk-pin) |
+| [#24472](https://github.com/can1357/oh-my-pi/pull/24472) | darwin-sdk-pin | fix(bazel): macOS builds no longer fail when Apple deletes the pinned SDK | other | P0 | 5h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/darwin-sdk-pin) |
 | [#24474](https://github.com/can1357/oh-my-pi/pull/24474) | browser-stream-settle | fix(browser): stopped a look waiting for a reply that has arrived | browser | P2 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-stream-settle) |
 | [#24475](https://github.com/can1357/oh-my-pi/pull/24475) | win-shortcut-layout | fix(natives): press Windows shortcuts on the key each layout uses for them | computer | P1 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-shortcut-layout) |
 | [#24480](https://github.com/can1357/oh-my-pi/pull/24480) | side-turn-cache-lifetime | fix(coding-agent): keep Spotlight off a prompt cache a side turn just used | broker | P3 | 4h | keep; accepted pair with #23211: Main, 2026-12-25: independent fixes in one scan function; combined form keeps #24480's per-entry fold and one requestedModelId, and sets #23211's lastReply inside the fold (cleared at reset_boundary). Merged tree type-checked and tested today | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/side-turn-cache-lifetime) |
@@ -145,3 +144,4 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24496](https://github.com/can1357/oh-my-pi/pull/24496) | win-return-closes-window | fix(natives): let a background Return close its window on Windows | computer | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-return-closes-window) |
 | [#24498](https://github.com/can1357/oh-my-pi/pull/24498) | account-switch-note | feat(ai): log which rule moved a session to another OAuth account | broker | P2 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/account-switch-note) |
 | [#24497](https://github.com/can1357/oh-my-pi/pull/24497) | text-selector-shown | fix(browser): match text/ by the label the page shows on Chromium | browser | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-shown) |
+| [#24502](https://github.com/can1357/oh-my-pi/pull/24502) | side-turn-cache-read | fix(coding-agent): count side turns toward the prompt cache lifetime | broker | P1 | 0h | open; accepted pair with #24480: Main, 2026-12-26: this PR supersedes #24480, which closes as soon as this one opens; never both merged | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/side-turn-cache-read) |
