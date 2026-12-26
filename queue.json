@@ -45465,7 +45465,7 @@
    "area": "catalog",
    "priority": "P2",
    "needs": [],
-   "base": "6364864c1102930ebd13092ff91fdb02553f3f73",
+   "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/read-audio-transcripts.md",
    "state": "open",
    "pr": 16611,
@@ -45473,7 +45473,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/read-audio-transcripts",
    "host": "MacBook-Pro",
    "added": "2026-10-21T03:04:56Z",
-   "updated": "2026-12-26T08:31:03Z",
+   "updated": "2026-12-26T08:31:52Z",
    "note": "",
    "built": [
     {
