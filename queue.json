@@ -133129,13 +133129,13 @@
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/screenshot-hung-stylesheet.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24492,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/screenshot-hung-stylesheet",
    "host": "MacBook-Pro",
    "added": "2026-12-26T05:35:11Z",
-   "updated": "2026-12-26T05:47:37Z",
+   "updated": "2026-12-26T05:50:39Z",
    "note": "",
    "built": [
     {
@@ -133453,7 +133453,8 @@
      "at": "2026-12-26T05:47:36Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-26T05:50:39Z"
   },
   {
    "id": "webkit-late-load",
