@@ -131735,8 +131735,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/side-turn-cache-lifetime",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:44:52Z",
-   "updated": "2026-12-26T05:16:34Z",
-   "note": "",
+   "updated": "2026-12-26T07:31:21Z",
+   "note": "Main, 2026-12-26: superseded by #24502 (smaller design); do not reopen",
    "built": [
     {
      "with": "#19623",
