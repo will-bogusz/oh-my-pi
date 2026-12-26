@@ -39,5 +39,5 @@ Not run: macOS 15 or older, macOS 27.2, and Electron apps.
 ---
 
 - [x] `bun check` passes
-- [x] Tested locally
+- [ ] Tested locally (run on GitHub's macOS machines instead, see Testing)
 - [ ] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
