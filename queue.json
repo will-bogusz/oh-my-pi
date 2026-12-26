@@ -130866,7 +130866,7 @@
    "area": "natives",
    "priority": "P2",
    "needs": [],
-   "base": "3766207235cff9469925705895436938820722e6",
+   "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/atspi-read-ahead.md",
    "state": "open",
    "pr": 24458,
@@ -130874,7 +130874,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/atspi-read-ahead",
    "host": "MacBook-Pro",
    "added": "2026-12-25T22:15:49Z",
-   "updated": "2026-12-26T01:48:25Z",
+   "updated": "2026-12-26T01:57:27Z",
    "note": "",
    "built": [
     {
@@ -130933,7 +130933,8 @@
     }
    ],
    "opened": "2026-12-25T23:59:11Z",
-   "readied": "2026-12-25T23:59:40Z"
+   "readied": "2026-12-25T23:59:40Z",
+   "advanced": "2026-12-26T01:57:27Z"
   }
  ],
  "watch": {
