@@ -138632,12 +138632,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T07:47:01.727153Z",
+  "at": "2026-12-26T07:48:14.203311Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 3,
-   "left": 5
+   "used": 2,
+   "left": 6
   },
   "rows": [
    {
@@ -139887,7 +139887,7 @@
     "area": "computer",
     "priority": "P1",
     "title": "perf(natives): read macOS action names only for the elements find() returns",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
