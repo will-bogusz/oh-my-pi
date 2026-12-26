@@ -136265,11 +136265,5 @@
     "wake": ""
    }
   ]
- },
- "opening": {
-  "id": "darwin-sdk-pin",
-  "token": "eb980c5732054124b5fd91cfbb0bf95a",
-  "host": "MacBook-Pro",
-  "at": "2026-12-26T02:29:14Z"
  }
 }
