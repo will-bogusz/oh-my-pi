@@ -137192,7 +137192,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-busy-result",
    "host": "MacBook-Pro",
    "added": "2026-12-26T08:44:47Z",
-   "updated": "2026-12-26T09:02:55Z",
+   "updated": "2026-12-26T09:03:27Z",
    "note": "",
    "built": [
     {
@@ -137520,7 +137520,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-26T09:02:55Z"
+   "opened": "2026-12-26T09:02:55Z",
+   "readied": "2026-12-26T09:03:26Z"
   }
  ],
  "watch": {
