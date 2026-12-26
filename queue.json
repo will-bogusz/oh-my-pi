@@ -138259,5 +138259,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "side-turn-cache-lifetime",
+  "token": "4934f9748de241c48be245cdc5bccf08",
+  "host": "MacBook-Pro",
+  "at": "2026-12-26T03:13:53Z"
  }
 }
