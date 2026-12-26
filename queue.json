@@ -132720,7 +132720,28 @@
     }
    ],
    "opened": "2026-12-26T03:13:00Z",
-   "readied": "2026-12-26T03:13:29Z"
+   "readied": "2026-12-26T03:13:29Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-26T04:10:38Z",
+     "reason": "roboomp's nit on #24477: lock_group now calls latch_lock, whose group argument is an Option, so the duplicated request lines are gone on purpose",
+     "old": "4a8b11d2ca0a333ab16f62cc985c14dd5e09e4bb",
+     "new": "09c87990496200f9ea16ecde5119b4b685a6d233",
+     "dropped": {
+      "crates/natives/src/desktop/linux/x11/keyboard_state.rs": [
+       "\t\t\tbefore.locked_group != group,",
+       "\t\t\tgroup,",
+       "\t\tlet group = before.locked_group != self.group && now.locked_group == self.group;",
+       "\t\t\tModMask::default(),",
+       "\t\t\ttrue,",
+       "\t\t\txkb::Group::from(group),",
+       "\t\t\tfalse,",
+       "\t\t.map_err(|error| failed(error.to_string()))?",
+       "\t\t.map_err(|error| failed(error.to_string()))?;"
+      ]
+     }
+    }
+   ]
   }
  ],
  "watch": {
