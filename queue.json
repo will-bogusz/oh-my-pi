@@ -130453,7 +130453,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/commit-draft-kernel-cwd",
    "host": "MacBook-Pro",
    "added": "2026-12-25T20:36:06Z",
-   "updated": "2026-12-26T00:59:57Z",
+   "updated": "2026-12-26T01:00:26Z",
    "note": "",
    "built": [
     {
@@ -130763,7 +130763,8 @@
     }
    ],
    "advanced": "2026-12-26T00:05:26Z",
-   "opened": "2026-12-26T00:59:57Z"
+   "opened": "2026-12-26T00:59:57Z",
+   "readied": "2026-12-26T01:00:26Z"
   },
   {
    "id": "browser-wait-text-shadow",
