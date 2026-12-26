@@ -131505,7 +131505,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-shortcut-layout",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:39:44Z",
-   "updated": "2026-12-26T03:57:39Z",
+   "updated": "2026-12-26T04:17:31Z",
    "note": "",
    "built": [
     {
@@ -131578,6 +131578,15 @@
      "tip": "7d4b14742f4081bb0d01adc887297fc58369f2d4",
      "with_tip": "0e154bfecef8553d4afcb1733d1ef7be8f56bdc4",
      "at": "2026-12-26T02:59:25Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24477",
+     "code": "84fb79f118f24a0b7f05bf2e56eac10769a7c34f",
+     "with_code": "622a0ace77e19965329feaa286b00e7ac7cd43c0",
+     "tip": "20701d3e8502a413d8c955472e0ff9856354c2e1",
+     "with_tip": "09c87990496200f9ea16ecde5119b4b685a6d233",
+     "at": "2026-12-26T04:17:26Z",
      "host": "MacBook-Pro"
     }
    ],
