@@ -21,6 +21,7 @@ import type {
 	Realm,
 	SerializedAXNode,
 	Target,
+	WaitForOptions,
 } from "puppeteer-core";
 import { CSSQueryHandler } from "puppeteer-core/internal/common/CSSQueryHandler.js";
 import { getQueryHandlerAndSelector } from "puppeteer-core/internal/common/GetQueryHandler.js";
@@ -279,8 +280,7 @@ import {
 	navigateMainFrame,
 	parseUrlPattern,
 	pushState,
-	reloadPage,
-	traverseHistory,
+	stillLoadingNote,
 	waitForMainFrameDocument,
 } from "./navigation";
 
@@ -3395,6 +3395,15 @@ export class WorkerCore {
 			if (warning) this.#notice(warning);
 			return warning;
 		};
+		const navigate = async (
+			waitUntil: NavigationWaitUntil | undefined,
+			sig: AbortSignal,
+			start: (options: WaitForOptions) => Promise<unknown>,
+		): Promise<void> => {
+			const leaving = (): boolean => this.#network?.hasPendingMainFrameNavigation() ?? false;
+			if (await navigateMainFrame(page, waitUntil, budgetBound, sig, start, leaving))
+				this.#notice(stillLoadingNote(name));
+		};
 		return {
 			name,
 			page,
@@ -3406,12 +3415,10 @@ export class WorkerCore {
 					this.#clearElementCache();
 					await this.#consoleCapture.prepareNavigation(url);
 					try {
-						// Default to "load" because dev servers with HMR/WS never reach networkidle.
+						// The default waits for "load" because dev servers with HMR/WS never reach networkidle.
 						// budgetBound (not the full cell) so a hung navigation fails named and
 						// catchable inside the run instead of dying with the whole cell.
-						await navigateMainFrame(page, opts?.waitUntil ?? "load", budgetBound, sig, options =>
-							page.goto(url, options),
-						);
+						await navigate(opts?.waitUntil, sig, options => page.goto(url, options));
 					} catch (err) {
 						if (isPuppeteerTimeout(err)) {
 							// Abandon the hung navigation NOW — a still-pending load stalls every
@@ -3791,17 +3798,20 @@ export class WorkerCore {
 			back: opts =>
 				input("tab.back()", INF, async sig => {
 					this.#clearElementCache();
-					return await traverseHistory(page, "back", opts?.waitUntil ?? "load", budgetBound, sig);
+					await navigate(opts?.waitUntil, sig, options => page.goBack(options));
+					return page.url();
 				}),
 			forward: opts =>
 				input("tab.forward()", INF, async sig => {
 					this.#clearElementCache();
-					return await traverseHistory(page, "forward", opts?.waitUntil ?? "load", budgetBound, sig);
+					await navigate(opts?.waitUntil, sig, options => page.goForward(options));
+					return page.url();
 				}),
 			reload: opts =>
 				input("tab.reload()", INF, async sig => {
 					this.#clearElementCache();
-					return await reloadPage(page, opts?.waitUntil ?? "load", budgetBound, sig);
+					await navigate(opts?.waitUntil, sig, options => page.reload(options));
+					return page.url();
 				}),
 			pushState: url =>
 				input(`tab.pushState(${JSON.stringify(url)})`, actionOpMs, async sig => {

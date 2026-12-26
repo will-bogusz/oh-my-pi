@@ -40,6 +40,8 @@ export type NavigationWaitUntil = "load" | "domcontentloaded" | "networkidle0" |
 const MAIN_FRAME_LIFECYCLE_EVENTS = { load: "load", domcontentloaded: "DOMContentLoaded" } as const;
 /** How often the main-frame wait re-reads the frame's lifecycle events. */
 const MAIN_FRAME_POLL_MS = 50;
+/** How long a navigation with no `waitUntil` of its own keeps waiting for `load` once the page is parsed. */
+export const LOAD_GRACE_MS = 2_000;
 const NAVIGATED_CONTEXT_ERROR =
 	/Execution context was destroyed|Cannot find context with specified id|should belong to the same JavaScript world/;
 
@@ -59,6 +61,11 @@ interface PageNavigationGlobal {
 	dispatchEvent(event: unknown): boolean;
 	Event: new (type: string) => unknown;
 	PopStateEvent: new (type: string, init: { state: unknown }) => unknown;
+}
+
+/** What a navigation tells its caller when it returned a parsed page that had not finished loading. */
+export function stillLoadingNote(tabName: string): string {
+	return `Tab ${JSON.stringify(tabName)} is readable but still loading: something on the page has not finished, so parts may be missing. Wait for what you need, or navigate with waitUntil: "load" (wait_until on open) to wait for all of it.`;
 }
 
 /** Invoke `history.back()` inside a browser page. */
@@ -160,55 +167,46 @@ export async function pushStateInPage(destination: string): Promise<string> {
  * the main frame's lifecycle events, which Puppeteer's own wait reads too, decide the rest.
  * Any other `waitUntil` (`networkidle*`, arrays, invalid values) keeps Puppeteer's own wait,
  * which also validates the value.
+ *
+ * With no `waitUntil`, the wait is for `load`, but a parsed page gets only {@link LOAD_GRACE_MS} more
+ * for it: one image or script that never finishes would otherwise hold a readable page for the whole
+ * `timeout`. That time starts over while `leaving` says the page is on its way to another one (a
+ * redirect, a sign-in hop). Resolves true when it ended the wait, the page still loading.
  */
 export async function navigateMainFrame(
 	page: Page,
-	waitUntil: NonNullable<WaitForOptions["waitUntil"]>,
+	waitUntil: WaitForOptions["waitUntil"],
 	timeout: number,
 	signal: AbortSignal | undefined,
 	navigate: (options: WaitForOptions) => Promise<unknown>,
-): Promise<void> {
-	if (waitUntil !== "load" && waitUntil !== "domcontentloaded") {
+	leaving: () => boolean = () => false,
+): Promise<boolean> {
+	if (waitUntil !== undefined && waitUntil !== "load" && waitUntil !== "domcontentloaded") {
 		await untilAborted(signal, () => navigate({ waitUntil, timeout }));
-		return;
+		return false;
 	}
 	const deadline = Date.now() + timeout;
 	await untilAborted(signal, () => navigate({ waitUntil: [], timeout }));
-	const event = MAIN_FRAME_LIFECYCLE_EVENTS[waitUntil];
+	const event = MAIN_FRAME_LIFECYCLE_EVENTS[waitUntil ?? "load"];
+	let graceEnds: number | undefined;
 	for (;;) {
 		if (page.isClosed() || !page.browser().connected || page.mainFrame().detached) {
 			throw new Error("Navigating frame was detached");
 		}
-		if (page.mainFrame()._lifecycleEvents.has(event)) return;
-		const remaining = deadline - Date.now();
+		const reached = page.mainFrame()._lifecycleEvents;
+		if (reached.has(event)) return false;
+		const now = Date.now();
+		if (waitUntil === undefined && reached.has(MAIN_FRAME_LIFECYCLE_EVENTS.domcontentloaded) && !leaving()) {
+			graceEnds ??= Math.min(now + LOAD_GRACE_MS, deadline);
+			if (now >= graceEnds) return true;
+		} else {
+			graceEnds = undefined;
+		}
+		const remaining = (graceEnds ?? deadline) - now;
 		if (remaining <= 0) throw puppeteerTimeoutError(`Navigation timeout of ${timeout} ms exceeded`);
 		// The last read lands on the deadline, so an event that arrives after it is a timeout.
 		await untilAborted(signal, () => Bun.sleep(Math.min(MAIN_FRAME_POLL_MS, remaining)));
 	}
-}
-
-/** Navigate through session history and return the resulting page URL. */
-export async function traverseHistory(
-	page: Page,
-	direction: "back" | "forward",
-	waitUntil: NavigationWaitUntil,
-	timeout: number,
-	signal?: AbortSignal,
-): Promise<string> {
-	const navigate = direction === "back" ? page.goBack.bind(page) : page.goForward.bind(page);
-	await navigateMainFrame(page, waitUntil, timeout, signal, navigate);
-	return page.url();
-}
-
-/** Reload the current document and return the resulting page URL. */
-export async function reloadPage(
-	page: Page,
-	waitUntil: NavigationWaitUntil,
-	timeout: number,
-	signal?: AbortSignal,
-): Promise<string> {
-	await navigateMainFrame(page, waitUntil, timeout, signal, options => page.reload(options));
-	return page.url();
 }
 
 /** Perform client-side navigation through Next.js when available, otherwise the History API. */

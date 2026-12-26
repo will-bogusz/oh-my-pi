@@ -311,6 +311,39 @@ describe("TernTab", () => {
 		expect(page.eventBatches).toEqual([]);
 	});
 
+	it.each([
+		["returns a parsed page still loading after a while, and says so", false],
+		["waits for the page a redirect is on its way to, however slow", true],
+	])("%s", async (_case, redirects) => {
+		const next = `${URL}next`;
+		const page = (url: string, id: number) => [
+			{ type: "request", url, id, main: true },
+			{ type: "committed", url },
+		];
+		const [asked, arrived] = page(next, 2);
+		const log: Record<string, unknown>[] = [...BLANK_LOAD];
+		let looks = 0;
+		const fake = await startFakeDaemon(
+			(op): FakeAnswer => {
+				if (op.op === "open") return OPEN;
+				if (op.op === "eval") return { ok: { value: "interactive" } };
+				if (op.op === "state") return { ok: { url: URL, loading: true, width: 800, height: 600 } };
+				if (op.op === "goto") log.push(...page(URL, 1), ...(redirects ? [asked!] : []));
+				if (op.op !== "events") return { ok: {} };
+				// The tab looks at most every 100 ms: the redirect's page takes longer than a page may stay loading.
+				if (redirects && ++looks === 40) log.push(arrived!, { type: "loaded", url: next });
+				const after = Number(op.after ?? 0);
+				const events = log.map((event, index) => ({ seq: index + 1, ...event })).slice(after);
+				return { ok: { events, next: log.length, dropped: 0 } };
+			},
+			{ welcome: { ops: ["browser", "network"] } },
+		);
+		daemon = fake;
+		const tab = await openTab(fake, { url: URL, timeoutMs: 20_000 });
+		expect(log.at(-1)?.url).toBe(redirects ? next : URL);
+		expect(tab.takeOpenNote() !== undefined).toBe(!redirects);
+	});
+
 	it("fails a navigation Tern reports as failed", async () => {
 		const fake = await startPage({
 			eventBatches: [

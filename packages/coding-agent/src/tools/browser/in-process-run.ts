@@ -36,6 +36,8 @@ export interface InProcessRunContext {
 	timeoutMs: number;
 	/** The run's absolute deadline in milliseconds since the epoch. */
 	deadline: number;
+	/** Shows the caller `text` at once, ahead of the run's result. */
+	onNotice?: (text: string) => void;
 }
 
 /** A backend tab whose `run` code executes in this process. */
@@ -64,6 +66,7 @@ export interface CallInProcessOptions {
 	signal?: AbortSignal;
 	/** Session facts for the facades. */
 	snapshot: SessionSnapshot;
+	onNotice?: (text: string) => void;
 }
 
 /** Inputs of {@link runInProcessTab}. */
@@ -78,6 +81,7 @@ export interface RunInProcessOptions {
 	snapshot: SessionSnapshot;
 	/** Managed tab name, used in diagnostics when a run times out waiting for the shared JS realm. */
 	tabName?: string;
+	onNotice?: (text: string) => void;
 }
 
 interface ActiveRun {
@@ -268,6 +272,7 @@ export async function callInProcessTab(tab: InProcessRunTab, opts: CallInProcess
 		signal,
 		timeoutMs: opts.timeoutMs,
 		deadline,
+		onNotice: opts.onNotice,
 	};
 	tab.setRunContext(runContext);
 	try {
@@ -349,6 +354,7 @@ export async function runInProcessTab(tab: InProcessRunTab, opts: RunInProcessOp
 			signal,
 			timeoutMs: remainingMs,
 			deadline: budget.deadline,
+			onNotice: opts.onNotice,
 		};
 		tab.setRunContext(runContext);
 

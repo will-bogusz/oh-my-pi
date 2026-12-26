@@ -53,7 +53,7 @@ import {
 import { type BrowserFrameInfo, noFrameError } from "../frames";
 import type { InProcessRunContext, InProcessRunTab } from "../in-process-run";
 import { loadedKnownDevices, loadPuppeteer } from "../launch";
-import { parseUrlPattern, pushStateInPage, sameAddress } from "../navigation";
+import { LOAD_GRACE_MS, parseUrlPattern, pushStateInPage, sameAddress, stillLoadingNote } from "../navigation";
 import type {
 	HarContentPolicy,
 	NetworkPattern,
@@ -572,6 +572,8 @@ export class TernTab implements InProcessRunTab {
 	readonly #events: TernEvent[] = [];
 	#pulling: Promise<void> | undefined;
 	#runContext: InProcessRunContext | undefined;
+	/** What the open's own navigation, made outside any run, has to tell the opener. */
+	#openNote: string | undefined;
 	readonly #readScope = new AsyncLocalStorage<{ deadline: number; signal?: AbortSignal }>();
 	#rendererFailure: ToolError | undefined;
 	#rendererProbe: Promise<void> | undefined;
@@ -689,7 +691,7 @@ export class TernTab implements InProcessRunTab {
 			await tab.#configure(opts, remainingMs());
 			// The PiP already shows about:blank, and a Tern web view never reloads an unchanged address.
 			if (opts.url && opts.url !== "about:blank") {
-				await tab.goto(opts.url, { waitUntil: opts.waitUntil ?? "load", timeoutMs: remainingMs() });
+				await tab.goto(opts.url, { waitUntil: opts.waitUntil, timeoutMs: remainingMs() });
 			}
 		} catch (error) {
 			await tab.close({ timeoutMs: 5_000 }).catch(() => undefined);
@@ -725,7 +727,7 @@ export class TernTab implements InProcessRunTab {
 			if (opts.viewport && opts.block.owner !== null) await tab.setViewport(opts.viewport);
 			await tab.#applyCapture();
 			if (opts.url) {
-				await tab.goto(opts.url, { waitUntil: opts.waitUntil ?? "load", timeoutMs: remainingMs() });
+				await tab.goto(opts.url, { waitUntil: opts.waitUntil, timeoutMs: remainingMs() });
 			}
 		} catch (error) {
 			await tab.close({ timeoutMs: 5_000 }).catch(() => undefined);
@@ -781,6 +783,13 @@ export class TernTab implements InProcessRunTab {
 	/** Forget finished run `context`; a later run's context stays. */
 	clearRunContext(context: InProcessRunContext): void {
 		if (this.#runContext === context) this.#runContext = undefined;
+	}
+
+	/** What the open's navigation has to tell the opener, once. */
+	takeOpenNote(): string | undefined {
+		const note = this.#openNote;
+		this.#openNote = undefined;
+		return note;
 	}
 
 	/** Page facts the supervisor records for the tab. */
@@ -1609,7 +1618,9 @@ export class TernTab implements InProcessRunTab {
 	 * Wait for a navigation started after `since`: `load` = Tern's `loaded`
 	 * event, `domcontentloaded` = committed and parsed, `networkidle*` = loaded
 	 * and at most 0/2 page fetch/XHR in flight for 500 ms (page requests only;
-	 * every resource load on a server that reports loads itself).
+	 * every resource load on a server that reports loads itself). With no
+	 * `waitUntil`, `load`, but a parsed page gets only {@link LOAD_GRACE_MS}
+	 * more for it; the caller is told when the page is still loading then.
 	 * A load failure or allowlist block throws. When a navigation reports no
 	 * events (same-document, cached), a settled `state` ends the wait.
 	 * With `leavesBlank` (a goto to an address other than about:blank) the
@@ -1620,13 +1631,16 @@ export class TernTab implements InProcessRunTab {
 	async #awaitNavigation(
 		label: string,
 		since: number,
-		waitUntil: WaitUntil,
+		waitUntil: WaitUntil | undefined,
 		timeoutMs: number,
 		opts: { requireChange: boolean; startUrl: string; leavesBlank: boolean },
 	): Promise<TernRequestEntry | null> {
 		const deadline = Date.now() + timeoutMs;
 		/** The host's id of the response the document shown came with. */
 		let arrivedId: unknown;
+		/** The document asked whether it is parsed, by its commit; once it is, when its grace for `load` ends. */
+		let parsed: { commit?: number; graceEnds?: number } | undefined;
+		let stillLoading = false;
 		/**
 		 * The load of the document committed at `commit` that a redirect may have cut off: when it first looked
 		 * finished, and since when no request for another document has been in flight.
@@ -1721,8 +1735,42 @@ export class TernTab implements InProcessRunTab {
 					);
 					return ready === "loading" ? undefined : true;
 				}
-				if (!loaded) return undefined;
-				if (waitUntil === "load") return true;
+				if (!loaded) {
+					// Only a host that reports its loads shows a page being left for another, which must not be returned.
+					if (waitUntil !== undefined || !this.nativeNetwork) return undefined;
+					// A goto to a `#section` stays in a document that commits nothing.
+					const sameDocument = changed && this.#url.split("#", 1)[0] === opts.startUrl.split("#", 1)[0];
+					if (!(committed || sameDocument) || leaving) {
+						parsed = undefined;
+						return undefined;
+					}
+					if (!parsed || parsed.commit !== document?.seq) {
+						// Asked beside the poll: a page answers late while it starts, and its `loaded` must not wait for that.
+						// Not through `#eval`, whose watch for dialogs and the poll would keep ending each other's waits.
+						const asked: typeof parsed = { commit: document?.seq };
+						parsed = asked;
+						const askAgain = (): void => {
+							if (parsed === asked) parsed = undefined;
+						};
+						const question = {
+							op: "eval",
+							block: this.block,
+							function: "function () { return document.readyState; }",
+						};
+						void this.#client
+							.request(
+								{ ...question, args: [], world: "page" },
+								{ timeoutMs: LOAD_GRACE_MS, signal: this.#signal },
+							)
+							.then(answer => {
+								if (!isRecord(answer) || answer.value === "loading") askAgain();
+								else asked.graceEnds = Math.min(Date.now() + LOAD_GRACE_MS, deadline);
+							}, askAgain);
+					}
+					stillLoading = parsed?.graceEnds !== undefined && Date.now() >= parsed.graceEnds;
+					return stillLoading || undefined;
+				}
+				if (waitUntil === undefined || waitUntil === "load") return true;
 				// A server that reports loads itself counts every resource; the capture counts the page's fetch/XHR.
 				const inflight = this.nativeNetwork
 					? this.#network.inflight
@@ -1761,6 +1809,11 @@ export class TernTab implements InProcessRunTab {
 			mainResponses.at(-1) ??
 			null;
 		await this.#refreshState().catch(() => undefined);
+		if (stillLoading) {
+			const text = stillLoadingNote(this.#name);
+			if (this.#runContext) this.#runContext.onNotice?.(text);
+			else this.#openNote = text;
+		}
 		return response;
 	}
 
@@ -1778,7 +1831,7 @@ export class TernTab implements InProcessRunTab {
 		const responseCursor = this.#network.cursor;
 		const startUrl = this.#url;
 		await start();
-		const response = await this.#awaitNavigation(label, since, waitUntil ?? "load", timeoutMs, {
+		const response = await this.#awaitNavigation(label, since, waitUntil, timeoutMs, {
 			requireChange: false,
 			startUrl,
 			leavesBlank,
@@ -1786,7 +1839,7 @@ export class TernTab implements InProcessRunTab {
 		return response && response.seq >= responseCursor ? response : null;
 	}
 
-	/** Navigate and wait for `waitUntil` (default `load`). */
+	/** Navigate and wait for `waitUntil` (default `load`, bounded as {@link #awaitNavigation} says). */
 	async goto(url: string, opts?: { waitUntil?: WaitUntil; timeoutMs?: number }): Promise<void> {
 		await this.gotoResponse(url, opts);
 	}
@@ -5012,22 +5065,23 @@ export class TernPageFacade {
 		await this.#tab.emulate({ userAgent });
 	}
 
+	// Raw navigations wait for `load` itself unless told otherwise, as Puppeteer's do.
 	async goto(url: string, opts?: { waitUntil?: WaitUntil; timeout?: number }): Promise<TernResponse | null> {
-		return await this.#tab.gotoResponse(url, { waitUntil: opts?.waitUntil, timeoutMs: opts?.timeout });
+		return await this.#tab.gotoResponse(url, { waitUntil: opts?.waitUntil ?? "load", timeoutMs: opts?.timeout });
 	}
 
 	async reload(opts?: { waitUntil?: WaitUntil }): Promise<null> {
-		await this.#tab.reload(opts);
+		await this.#tab.reload({ waitUntil: opts?.waitUntil ?? "load" });
 		return null;
 	}
 
 	async goBack(opts?: { waitUntil?: WaitUntil }): Promise<null> {
-		await this.#tab.back(opts);
+		await this.#tab.back({ waitUntil: opts?.waitUntil ?? "load" });
 		return null;
 	}
 
 	async goForward(opts?: { waitUntil?: WaitUntil }): Promise<null> {
-		await this.#tab.forward(opts);
+		await this.#tab.forward({ waitUntil: opts?.waitUntil ?? "load" });
 		return null;
 	}
 

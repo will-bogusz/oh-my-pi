@@ -29,6 +29,7 @@ import type * as Cmux from "./cmux/cmux-tab";
 import { CmuxUnavailableError, mapWaitUntil } from "./cmux/rpc";
 import { browserConnection, DEFAULT_VIEWPORT, privateTargetId, targetIdForPage, targetIdForTarget } from "./launch";
 import type { FrontTabSource, NativeTabWindow, PopupTab } from "./native-windows";
+import { stillLoadingNote } from "./navigation";
 import {
 	closeCdpTarget,
 	closeRelayTarget,
@@ -650,6 +651,10 @@ export function acquireTab(name: string, browser: BrowserHandle, opts: AcquireTa
 			}
 			const hidden = takeHiddenFramesNotice(value.tab);
 			if (hidden) notes.push(hidden);
+			if (value.tab.backend === "tern" || value.tab.backend === "webkit") {
+				const openNote = value.tab.ternTab.takeOpenNote();
+				if (openNote) notes.push(openNote);
+			}
 			if (notes.length > 0) return { ...value, note: [...notes, value.note].filter(Boolean).join("\n") };
 			return value;
 		},
@@ -1002,15 +1007,23 @@ async function navigateOpenedTab(
 ): Promise<string | undefined> {
 	const remainingMs = opts.timeoutMs - (performance.now() - startedAt);
 	const gotoMs = Math.max(1, Math.round(remainingMs - Math.min(OPEN_NAVIGATION_REPORT_MS, remainingMs / 2)));
+	// cmux's own goto waits for nothing unless told to.
+	const waitUntil = opts.waitUntil ?? (tabs.get(name)?.backend === "cmux" ? "load" : undefined);
+	const stillLoading = stillLoadingNote(name);
+	let note: string | undefined;
 	try {
 		await runInTabWithSnapshot(
 			name,
 			{
-				callChain: [{ method: "goto", args: [url, { waitUntil: opts.waitUntil ?? "load" }] }],
+				callChain: [{ method: "goto", args: [url, { waitUntil }] }],
 				// tab.goto bounds itself to the cell budget less CELL_BUDGET_SLACK_MS.
 				timeoutMs: gotoMs + CELL_BUDGET_SLACK_MS,
 				replyBy: Date.now() + opts.timeoutMs - (performance.now() - startedAt),
 				signal: opts.signal,
+				// The open reports only this one of its navigation's notices.
+				onNotice: text => {
+					if (text === stillLoading) note = text;
+				},
 			},
 			{ cwd: getProjectDir() },
 		);
@@ -1047,6 +1060,7 @@ async function navigateOpenedTab(
 		await rollBackCreatedTab(name, created);
 		throw new ToolAbortError("Browser tab open aborted");
 	}
+	return note;
 }
 
 /** Close a tab its failed open created, unless something already replaced or closed it. */
@@ -1310,7 +1324,7 @@ async function acquireWebKitTab(
 		if (opts.url && opts.url !== "about:blank") {
 			try {
 				await ternTab.goto(opts.url, {
-					waitUntil: opts.waitUntil ?? "load",
+					waitUntil: opts.waitUntil,
 					timeoutMs: Math.max(1, opts.timeoutMs - (performance.now() - startedAt)),
 				});
 			} catch (error) {
@@ -1629,6 +1643,7 @@ async function dispatchRun(
 						timeoutMs: opts.timeoutMs,
 						signal: runSignal,
 						snapshot,
+						onNotice: opts.onNotice,
 					})
 				: runInProcessTab(targetTab, {
 						code: opts.code,
@@ -1637,6 +1652,7 @@ async function dispatchRun(
 						session: pending.session,
 						snapshot,
 						tabName: name,
+						onNotice: opts.onNotice,
 					});
 			execution.then(pending.resolve, pending.reject);
 			return await boundInProcessRun(promise, closeAc, name, opts.timeoutMs, opts.signal).catch((error: unknown) => {

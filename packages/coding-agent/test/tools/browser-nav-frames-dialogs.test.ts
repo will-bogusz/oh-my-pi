@@ -17,6 +17,8 @@ import { chromiumAvailable } from "./chromium-probe";
 const CHROMIUM_AVAILABLE = await chromiumAvailable();
 const busy = Promise.withResolvers<void>();
 const busyUntil = Promise.withResolvers<void>();
+const heldImage = Promise.withResolvers<void>();
+const heldPage = Promise.withResolvers<void>();
 const server = Bun.serve({
 	port: 0,
 	// `/never-ends` must outlive the run budget instead of Bun's 10s idle cut.
@@ -38,6 +40,24 @@ const server = Bun.serve({
 				`<p>Busy page</p><script>addEventListener("load", () => setTimeout(() => { const wait = new XMLHttpRequest(); wait.open("GET", "/busy-until", false); wait.send(); }, 0));</script>`,
 				{ headers: { "content-type": "text/html" } },
 			);
+		}
+		if (pathname === "/held-image") {
+			await heldImage.promise;
+			return new Response(null, { status: 204 });
+		}
+		if (pathname === "/held-page") {
+			await heldPage.promise;
+			return new Response("<p>Arrived</p>", { headers: { "content-type": "text/html" } });
+		}
+		if (pathname === "/leaving") {
+			return new Response(`<p>Leaving</p><img src="/held-image"><script>location.replace("/held-page")</script>`, {
+				headers: { "content-type": "text/html" },
+			});
+		}
+		if (pathname === "/story") {
+			return new Response(`<!doctype html><title>story</title><p>Story</p><img src="/held-image">`, {
+				headers: { "content-type": "text/html" },
+			});
 		}
 		if (pathname === "/never-ends") {
 			// A frame document whose body never closes, like an ad or chat widget that keeps streaming.
@@ -215,6 +235,24 @@ describe.skipIf(!CHROMIUM_AVAILABLE)("browser navigation, frames, and dialogs", 
 			await Bun.file(await tab.call<string>("screenshot", { silent: true })).bytes(),
 		);
 		expect([...pixels.subarray(0, 3)]).toEqual([0, 128, 0]);
+	}, 30_000);
+
+	test("returns a parsed page that is still loading, unless the caller asked for load or the page is leaving", async () => {
+		const asked = await open("asked", "one");
+		const leaving = await open("leaving", "one");
+		// Both start first, so they are still waiting once the default wait below has given up on the image.
+		const left = leaving.call("goto", url("leaving")).then(() => leaving.call("text"));
+		const loaded = asked.call("goto", url("story"), { waitUntil: "load" }).then(() => "loaded");
+		const opened = await host.tab("story").open(url("story"));
+		expect(opened.content).toMatchObject([
+			{ text: expect.stringContaining('Tab "story" is readable but still loading') },
+		]);
+		expect(await host.tab("story").call("text")).toBe("Story");
+		expect(await Promise.race([loaded, Promise.resolve("waiting")])).toBe("waiting");
+		heldPage.resolve();
+		expect(await left).toBe("Arrived");
+		heldImage.resolve();
+		expect(await loaded).toBe("loaded");
 	}, 30_000);
 
 	test("navigates while a child frame never finishes loading", async () => {
