@@ -31,12 +31,12 @@ Still refused, as on `main`: letters when no Latin layout is configured (GTK and
 `main`'s released addon against this branch, on Xvfb. Each app logs the shortcut it received.
 
 - **Takeover:** GTK 3, GTK 4, Qt 6 and Chrome, 13 layout setups, 8 shortcuts. 266 of 416 arrived as named, now 380, and none that was right changed. The other 36 behave as on `main`: 28 are refused, all with a single layout configured, and 8 reach only Chrome differently, such as `ctrl+/` on German as Ctrl+Shift+7.
-- **Desktop target and `holdKeys`:** GTK 3 with four setups. `ctrl+a`, `ctrl+/` and `a` arrive as named in all of them.
-- **Background, sent events:** xev gets `ctrl+a` with `ru,us` and `il,us`, refused on `main`.
+- **Desktop target and `holdKeys`:** GTK 3 with four setups. `ctrl+a`, `ctrl+/` and `a` arrive in all of them.
+- **Background, sent events:** xev gets `ctrl+a` with `ru,us` and `il,us`.
 - **`press("ф")` with `ru,us`** works in all four toolkits, as on `main`.
-- **The user's layout** was active again after every run.
-- **Background, virtual keyboard:** an earlier build of this branch delivered `ctrl+c` and `ctrl+a` to GTK 3 on an isolated Xorg with `ru,us`. That run predates the final layout choice.
-- `a_chord_uses_the_layout_with_latin_letters` covers the choice. `xtest_text_types_through_a_neutral_keyboard_state` (`--ignored`, starts Xvfb) now also presses `ctrl+/` with Russian active and checks that the layout comes back. Clippy, rustfmt and 165 Linux desktop tests pass.
+- **The user's layout** was back after every run.
+- **Background, virtual keyboard:** GTK 3 on an isolated Xorg with `ru,us`, one session: `ctrl+c`, `type("привет")`, `ctrl+a`, `press("ф")`, `ctrl+/`, `type("Мир")`, `ctrl+c`. All arrive as named; `main` refuses the Latin letters.
+- `a_chord_uses_the_layout_with_latin_letters` covers the choice. `xtest_text_types_through_a_neutral_keyboard_state` (`--ignored`, starts Xvfb) now also presses `ctrl+/` with `us,ru` and `ctrl+c` with `ru,us` while Russian is active. Clippy, rustfmt and 165 Linux desktop tests pass.
 
 ---
 
