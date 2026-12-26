@@ -137684,6 +137684,30 @@
      }
     }
    ]
+  },
+  {
+   "id": "browser-load-cap",
+   "branch": "will/browser-load-cap",
+   "title": "fix(browser): return a readable page that never finishes loading",
+   "area": "browser",
+   "priority": "P2",
+   "needs": [
+    "#24449",
+    "#24451",
+    "#24492",
+    "#24493",
+    "#24516"
+   ],
+   "base": "392781c36dd83ebbdc5f18b115176fad137d366b",
+   "body": "bodies/browser-load-cap.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-load-cap",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T22:06:12Z",
+   "updated": "2026-12-26T22:06:12Z",
+   "note": ""
   }
  ],
  "watch": {
