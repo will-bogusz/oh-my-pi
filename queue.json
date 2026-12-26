@@ -135301,8 +135301,118 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos27-click-resizes-window",
    "host": "MacBook-Pro",
    "added": "2026-12-26T07:36:05Z",
-   "updated": "2026-12-26T08:04:47Z",
-   "note": ""
+   "updated": "2026-12-26T08:08:56Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#24458",
+     "code": "2064c49f6ce5466151fe31bcc7507a47029adb53",
+     "with_code": "55364fadab3d194efa55caf7087cd400c3ef8957",
+     "tip": "008efa5313dcf913488aaadde7dc17cae8394f5b",
+     "with_tip": "b5aaefd433814cad1a2d9a8d5357230796ad76d3",
+     "at": "2026-12-26T08:08:50Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24496",
+     "code": "2064c49f6ce5466151fe31bcc7507a47029adb53",
+     "with_code": "24240de2bdf6b7409517cc311edb9dcbc4355623",
+     "tip": "008efa5313dcf913488aaadde7dc17cae8394f5b",
+     "with_tip": "a115e1a0411526ba5c67743964ac0e3f95dfeea0",
+     "at": "2026-12-26T08:08:55Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24489",
+     "code": "2064c49f6ce5466151fe31bcc7507a47029adb53",
+     "with_code": "46d80174a2212b75572414048c11412c78ead00f",
+     "tip": "008efa5313dcf913488aaadde7dc17cae8394f5b",
+     "with_tip": "5771080479774532cdd7e5fea916866066edc350",
+     "at": "2026-12-26T08:08:55Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24486",
+     "code": "2064c49f6ce5466151fe31bcc7507a47029adb53",
+     "with_code": "fd4e99a385d03266937df962e9619e506893e484",
+     "tip": "008efa5313dcf913488aaadde7dc17cae8394f5b",
+     "with_tip": "438d58bbe48b9fc8332d2b74bad062a14883f90e",
+     "at": "2026-12-26T08:08:55Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24477",
+     "code": "2064c49f6ce5466151fe31bcc7507a47029adb53",
+     "with_code": "622a0ace77e19965329feaa286b00e7ac7cd43c0",
+     "tip": "008efa5313dcf913488aaadde7dc17cae8394f5b",
+     "with_tip": "09c87990496200f9ea16ecde5119b4b685a6d233",
+     "at": "2026-12-26T08:08:55Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24475",
+     "code": "2064c49f6ce5466151fe31bcc7507a47029adb53",
+     "with_code": "84fb79f118f24a0b7f05bf2e56eac10769a7c34f",
+     "tip": "008efa5313dcf913488aaadde7dc17cae8394f5b",
+     "with_tip": "20701d3e8502a413d8c955472e0ff9856354c2e1",
+     "at": "2026-12-26T08:08:56Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24447",
+     "code": "2064c49f6ce5466151fe31bcc7507a47029adb53",
+     "with_code": "e3cf854ef29b39fd2fc75a0f9f68085b55e9434c",
+     "tip": "008efa5313dcf913488aaadde7dc17cae8394f5b",
+     "with_tip": "ee39e997e1b05220b7764899294f39c212eb9147",
+     "at": "2026-12-26T08:08:56Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24426",
+     "code": "2064c49f6ce5466151fe31bcc7507a47029adb53",
+     "with_code": "53b5f0e33163d650590ab6d81f72938a75436a85",
+     "tip": "008efa5313dcf913488aaadde7dc17cae8394f5b",
+     "with_tip": "ea10a37a9a7ac0f5c9895cdfb66e9bd83102fb41",
+     "at": "2026-12-26T08:08:56Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24395",
+     "code": "2064c49f6ce5466151fe31bcc7507a47029adb53",
+     "with_code": "0705f6fe2d24e964734cba1bbcf3e0d233c07b24",
+     "tip": "008efa5313dcf913488aaadde7dc17cae8394f5b",
+     "with_tip": "07ac7af0bf46852a030bea7e2b50a52ea9d4de31",
+     "at": "2026-12-26T08:08:56Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24382",
+     "code": "2064c49f6ce5466151fe31bcc7507a47029adb53",
+     "with_code": "004962c17aed7495840de6df8216294267c8c487",
+     "tip": "008efa5313dcf913488aaadde7dc17cae8394f5b",
+     "with_tip": "6ba80873a8af328abfb9f44dab70600f714ab9b3",
+     "at": "2026-12-26T08:08:56Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24381",
+     "code": "2064c49f6ce5466151fe31bcc7507a47029adb53",
+     "with_code": "5264f1775a05537ae56b216977aadb2ea360d247",
+     "tip": "008efa5313dcf913488aaadde7dc17cae8394f5b",
+     "with_tip": "b61c0a756a53002c57e2fd2b87b4bf16187ea1c0",
+     "at": "2026-12-26T08:08:56Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19531",
+     "code": "2064c49f6ce5466151fe31bcc7507a47029adb53",
+     "with_code": "478f10ee178e43d3db3e23fd100bd959f6cfd56c",
+     "tip": "008efa5313dcf913488aaadde7dc17cae8394f5b",
+     "with_tip": "3e6beac22891258ee6240aa42e6e3af77a5a4ff9",
+     "at": "2026-12-26T08:08:56Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   },
   {
    "id": "revoked-login-fallback",
