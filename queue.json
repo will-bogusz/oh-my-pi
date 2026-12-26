@@ -133093,6 +133093,24 @@
    ],
    "opened": "2026-12-26T05:04:54Z",
    "readied": "2026-12-26T05:05:22Z"
+  },
+  {
+   "id": "win-type-hung-app",
+   "branch": "will/win-type-hung-app",
+   "title": "fix(natives): say when the target of Windows background typing is not responding",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [],
+   "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
+   "body": "bodies/win-type-hung-app.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-type-hung-app",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T05:07:24Z",
+   "updated": "2026-12-26T05:07:24Z",
+   "note": ""
   }
  ],
  "watch": {
