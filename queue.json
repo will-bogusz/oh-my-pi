@@ -137186,11 +137186,5 @@
     "wake": ""
    }
   ]
- },
- "opening": {
-  "id": "stencil-claude-cache-warming",
-  "token": "1c3eacf5ec694111ad94c2a97093553c",
-  "host": "MacBook-Pro",
-  "at": "2026-12-26T03:04:29Z"
  }
 }
