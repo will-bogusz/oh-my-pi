@@ -134865,6 +134865,24 @@
    "added": "2026-12-26T07:36:05Z",
    "updated": "2026-12-26T07:36:05Z",
    "note": ""
+  },
+  {
+   "id": "revoked-login-fallback",
+   "branch": "will/revoked-login-fallback",
+   "title": "fix(ai): keep a request on its account when an earlier login is revoked",
+   "area": "broker",
+   "priority": "P0",
+   "needs": [],
+   "base": "af39403e89fc21250eee47f11e692aab788a7b06",
+   "body": "bodies/revoked-login-fallback.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/revoked-login-fallback",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T07:37:03Z",
+   "updated": "2026-12-26T07:37:03Z",
+   "note": ""
   }
  ],
  "watch": {
