@@ -111295,7 +111295,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/gateway-client-reserve",
    "host": "MacBook-Pro",
    "added": "2026-12-01T03:07:48Z",
-   "updated": "2026-12-25T21:09:37Z",
+   "updated": "2026-12-26T05:51:44Z",
    "note": "",
    "rebases_after": [
     19700,
@@ -111470,7 +111470,8 @@
       ]
      }
     }
-   ]
+   ],
+   "requeue": 21223
   },
   {
    "id": "retry-hint-hours-minutes",
