@@ -131505,7 +131505,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-shortcut-layout",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:39:44Z",
-   "updated": "2026-12-26T03:10:22Z",
+   "updated": "2026-12-26T03:10:57Z",
    "note": "",
    "built": [
     {
@@ -131581,7 +131581,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-26T03:10:22Z"
+   "opened": "2026-12-26T03:10:22Z",
+   "readied": "2026-12-26T03:10:56Z"
   },
   {
    "id": "side-turn-cache-lifetime",
