@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 
 **Opening:** not paused
 **Ready budget:** 1 of 8 ready events used in the hour before the last plan, 7 left (plan of 2026-12-26 05:35Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 3, conflict-held 18, stacked 8, held 20, parked 1, open PRs 59, queued since the last plan 1; merged 494, closed 76
+**Counts:** openable now 3, conflict-held 19, stacked 8, held 20, parked 1, open PRs 58, queued since the last plan 1; merged 494, closed 76
 
 ## Openable now (3)
 
@@ -14,7 +14,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | browser-fill-formatted | fix(browser): accepted fill and type values a page only formatted | browser | P1 | 17h | open (over #19633) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-fill-formatted) |
 | webkit-late-load | fix(browser): stop goto on WebKit from returning the page it left | browser | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/webkit-late-load) |
 
-## Conflict-held (18)
+## Conflict-held (19)
 
 | id | title | area | priority | age | blocked by | branch |
 |---|---|---|---|---|---|---|
@@ -29,6 +29,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | win-minimised-windows | fix(natives,coding-agent): show a minimized Windows app's window from apps.open instead of launching it again | computer | P2 | 44d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-minimised-windows) |
 | win-ax-states | fix(natives): expose Windows control state and stale-reference matches | computer | P2 | 44d | [#24381](https://github.com/can1357/oh-my-pi/pull/24381), [#24395](https://github.com/can1357/oh-my-pi/pull/24395), [#24426](https://github.com/can1357/oh-my-pi/pull/24426), [#24475](https://github.com/can1357/oh-my-pi/pull/24475), [#24477](https://github.com/can1357/oh-my-pi/pull/24477), [#24486](https://github.com/can1357/oh-my-pi/pull/24486), [#24489](https://github.com/can1357/oh-my-pi/pull/24489), [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-ax-states) |
 | macos-web-type-background | fix(natives): type into a background macOS web page field without a takeover | computer | P2 | 41d | [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-web-type-background) |
+| reserve-per-model-family | feat(ai): reserve per usage limit in account policies | broker | P2 | 38d |  | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/reserve-per-model-family) |
 | deadline-ranking | feat(ai): rank an account priority by quota deadline | ai/auth | P2 | 38d | [#19623](https://github.com/can1357/oh-my-pi/pull/19623), [#19700](https://github.com/can1357/oh-my-pi/pull/19700), [#21223](https://github.com/can1357/oh-my-pi/pull/21223), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/deadline-ranking) |
 | reset-consent-per-account | feat(ai,coding-agent): let an account policy decide its own saved-reset spending | broker | P2 | 38d | [#23211](https://github.com/can1357/oh-my-pi/pull/23211), [#24363](https://github.com/can1357/oh-my-pi/pull/24363), [#19623](https://github.com/can1357/oh-my-pi/pull/19623), [#19700](https://github.com/can1357/oh-my-pi/pull/19700), [#23397](https://github.com/can1357/oh-my-pi/pull/23397), [#24480](https://github.com/can1357/oh-my-pi/pull/24480), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/reset-consent-per-account) |
 | win-wpf-set-background | fix(natives): set WPF text boxes, sliders and combo boxes behind other windows | computer |  | 35d | [#24447](https://github.com/can1357/oh-my-pi/pull/24447), [#24381](https://github.com/can1357/oh-my-pi/pull/24381), [#24395](https://github.com/can1357/oh-my-pi/pull/24395), [#24426](https://github.com/can1357/oh-my-pi/pull/24426), [#24475](https://github.com/can1357/oh-my-pi/pull/24475), [#24477](https://github.com/can1357/oh-my-pi/pull/24477), [#24486](https://github.com/can1357/oh-my-pi/pull/24486), [#24489](https://github.com/can1357/oh-my-pi/pull/24489), [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-set-background) |
@@ -81,7 +82,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 38d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (59)
+## Open PRs (58)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -91,7 +92,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#19531](https://github.com/can1357/oh-my-pi/pull/19531) | x11-xtest-release | fix(natives): release X11 XTest keys and buttons a killed omp held | computer | P2 | 38d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/x11-xtest-release) |
 | [#24382](https://github.com/can1357/oh-my-pi/pull/24382) | macos-ax-cancel-before-send | fix(natives): send no macOS AX action or write once its run is cancelled | natives | P1 | 16h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-ax-cancel-before-send) |
 | [#24433](https://github.com/can1357/oh-my-pi/pull/24433) | stats-live-appends | fix(stats): poll recent transcripts for appends macOS does not report | other | P1 | 10h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/stats-live-appends) |
-| [#19700](https://github.com/can1357/oh-my-pi/pull/19700) | reserve-per-model-family | feat(ai): reserve per usage limit in account policies | broker | P2 | 37d | keep; accepted pair with #21223: Main, 2026-11-30: both change how an account's reserve is computed for a request; combined form applies the client's floor on top of the per-limit reserve (larger of the two); whichever merges second rebases onto it | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/reserve-per-model-family) |
 | [#19623](https://github.com/can1357/oh-my-pi/pull/19623) | account-switch-reason | feat(ai,coding-agent): record why a session's OAuth account switched | auth | P2 | 38d | keep; accepted pair with #21223: Main, 2026-11-30: #19623 only records why a session's account switched, beside the restriction this PR extends; combined form keeps both; whichever merges second rebases; accepted pair with #23211: Main, 2026-12-16: only generated RPC clients collide. Keep the Usage.cacheReadMissing field in content.ts and the account_switched event in events.ts; rerun bun run gen:rpc. Tested both definitions together and the generated-artifact check passed. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/account-switch-reason) |
 | [#21881](https://github.com/can1357/oh-my-pi/pull/21881) | devin-gemini-image-count-80 | fix(catalog): let Gemini 4 Carbon, Hydrogen and Neon on Devin's own host carry 80 images | catalog | P1 | 20d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-gemini-image-count-80) |
 | [#24434](https://github.com/can1357/oh-my-pi/pull/24434) | devin-flash-promo-card-drop | chore(catalog): drop Devin SWE-2 Flash's ended promo card | catalog | P0 | 10h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/devin-flash-promo-card-drop) |

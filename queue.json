@@ -104522,13 +104522,15 @@
    "needs": [],
    "base": "6259f6795b7c0f28665ff973957047270044e850",
    "body": "bodies/reserve-per-model-family.md",
-   "state": "open",
-   "pr": 19700,
-   "closed_prs": [],
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [
+    19700
+   ],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/reserve-per-model-family",
    "host": "MacBook-Pro",
    "added": "2026-11-17T21:13:06Z",
-   "updated": "2026-12-26T05:51:11Z",
+   "updated": "2026-12-26T05:51:20Z",
    "note": "Will, 2026-11-17: go-ahead to open",
    "kind": "proposal",
    "advanced": "2026-12-23T09:05:47Z",
@@ -104716,8 +104718,7 @@
     }
    ],
    "opened": "2026-11-18T18:34:40Z",
-   "readied": "2026-11-18T18:35:23Z",
-   "requeue": 19700
+   "readied": "2026-11-18T18:35:23Z"
   },
   {
    "id": "deadline-ranking",
