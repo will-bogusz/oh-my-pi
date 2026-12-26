@@ -133121,17 +133121,13 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-26T04:48:52Z",
+  "checked": "2026-12-26T05:19:33Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
    "browser-fill-formatted": {
     "since": "2026-12-25T16:08:36Z",
     "title": "fix(browser): accepted fill and type values a page only formatted"
-   },
-   "win-takeover-new-window": {
-    "since": "2026-12-26T04:48:52Z",
-    "title": "fix(natives): report a Windows takeover that opened a window as done"
    },
    "task-session-item": {
     "since": "2026-12-12T22:42:12Z",
@@ -133203,7 +133199,8 @@
    24478,
    24479,
    24480,
-   24486
+   24486,
+   24489
   ],
   "post_merge": {
    "18632": {
@@ -134028,6 +134025,13 @@
     "id": "stencil-shared-prompt-head",
     "title": "fix(catalog): share the cached system prompt between GPT sessions on Stencil",
     "why": "closed"
+   },
+   {
+    "at": "2026-12-26T05:19:33Z",
+    "kind": "unopenable",
+    "id": "win-takeover-new-window",
+    "title": "fix(natives): report a Windows takeover that opened a window as done",
+    "why": "opened as #24489"
    }
   ]
  },
@@ -136494,12 +136498,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T04:48:53.867706Z",
+  "at": "2026-12-26T05:19:33.776580Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 2,
-   "left": 6
+   "used": 3,
+   "left": 5
   },
   "rows": [
    {
@@ -136767,10 +136771,11 @@
     "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
     "action": "keep",
     "reasons": [],
-    "note": "accepted pair with #19623: Main, 2026-12-16: only generated RPC clients collide. Keep the Usage.cacheReadMissing field in content.ts and the account_switched event in events.ts; rerun bun run gen:rpc. Tested both definitions together and the generated-artifact check passed.",
+    "note": "accepted pair with #19623: Main, 2026-12-16: only generated RPC clients collide. Keep the Usage.cacheReadMissing field in content.ts and the account_switched event in events.ts; rerun bun run gen:rpc. Tested both definitions together and the generated-artifact check passed.; accepted pair with #24480: Main, 2026-12-25: independent fixes in one scan function; combined form keeps #24480's per-entry fold and one requestedModelId, and sets #23211's lastReply inside the fold (cleared at reset_boundary). Merged tree type-checked and tested today",
     "over": [],
     "paired": [
-     "#19623"
+     "#19623",
+     "#24480"
     ],
     "blocked_by": [],
     "needs": [],
@@ -137134,6 +137139,23 @@
     "created": "2026-12-26T04:20:45Z"
    },
    {
+    "id": "win-takeover-new-window",
+    "label": "#24489",
+    "number": 24489,
+    "state": "open",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): report a Windows takeover that opened a window as done",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T05:04:53Z"
+   },
+   {
     "id": "sdk-test-repair",
     "label": "#24365",
     "number": 24365,
@@ -137459,16 +137481,14 @@
     "area": "broker",
     "priority": "P3",
     "title": "fix(coding-agent): keep Spotlight off a prompt cache a side turn just used",
-    "action": "requeue",
-    "reasons": [
-     "conflicts with #23211 in packages/coding-agent/src/session/agent-session.ts"
-    ],
-    "note": "",
+    "action": "keep",
+    "reasons": [],
+    "note": "accepted pair with #23211: Main, 2026-12-25: independent fixes in one scan function; combined form keeps #24480's per-entry fold and one requestedModelId, and sets #23211's lastReply inside the fold (cleared at reset_boundary). Merged tree type-checked and tested today",
     "over": [],
-    "paired": [],
-    "blocked_by": [
+    "paired": [
      "#23211"
     ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-12-26T03:25:37Z"
    },
@@ -137528,6 +137548,7 @@
      "conflicts with #24475 in docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
+     "conflicts with #24489 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -137539,7 +137560,8 @@
      "#24426",
      "#24475",
      "#24477",
-     "#24486"
+     "#24486",
+     "#24489"
     ],
     "needs": [],
     "created": "2026-12-15T21:36:17Z"
@@ -137560,6 +137582,7 @@
      "conflicts with #24475 in docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
+     "conflicts with #24489 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/x11.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -137571,7 +137594,8 @@
      "#24426",
      "#24475",
      "#24477",
-     "#24486"
+     "#24486",
+     "#24489"
     ],
     "needs": [],
     "created": "2026-12-15T21:38:54Z"
@@ -137598,21 +137622,23 @@
     "created": "2026-12-25T12:11:23Z"
    },
    {
-    "id": "win-takeover-new-window",
-    "label": "win-takeover-new-window",
+    "id": "win-type-hung-app",
+    "label": "win-type-hung-app",
     "number": null,
     "state": "queued",
     "area": "computer",
     "priority": "P1",
-    "title": "fix(natives): report a Windows takeover that opened a window as done",
-    "action": "open",
-    "reasons": [],
+    "title": "fix(natives): say when the target of Windows background typing is not responding",
+    "action": "held",
+    "reasons": [
+     "held: Main, 2026-12-25: its macOS rust-check waits for Will"
+    ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [],
     "needs": [],
-    "created": "2026-12-26T04:32:22Z"
+    "created": "2026-12-26T05:07:24Z"
    },
    {
     "id": "browser-doc-return-shapes",
@@ -137897,8 +137923,8 @@
      "conflicts with #24475 in docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
+     "conflicts with #24489 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with win-takeover-new-window in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -137911,8 +137937,8 @@
      "#24475",
      "#24477",
      "#24486",
-     "#19531",
-     "win-takeover-new-window"
+     "#24489",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-11T10:16:04Z"
@@ -138108,8 +138134,8 @@
      "conflicts with #24475 in docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
+     "conflicts with #24489 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
-     "conflicts with win-takeover-new-window in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -138125,8 +138151,8 @@
      "#24475",
      "#24477",
      "#24486",
-     "#19531",
-     "win-takeover-new-window"
+     "#24489",
+     "#19531"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -138150,8 +138176,8 @@
      "conflicts with #24475 in docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
+     "conflicts with #24489 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with win-takeover-new-window in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/pi-natives/src/desktop/backend.rs, docs/tools/computer.md, packages/natives/native/desktop-adapter.js"
     ],
@@ -138165,8 +138191,8 @@
      "#24475",
      "#24477",
      "#24486",
-     "#19531",
-     "win-takeover-new-window"
+     "#24489",
+     "#19531"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -138218,6 +138244,7 @@
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in packages/ai/src/auth/health.ts, packages/ai/test/auth-storage-model-usage-health.test.ts",
      "conflicts with #23424 in docs/settings.md",
+     "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/turn-recovery.ts",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/agent-session-types.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
     ],
     "note": "",
@@ -138231,7 +138258,8 @@
      "#24479",
      "#19623",
      "#19700",
-     "#23424"
+     "#23424",
+     "#24480"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -138366,6 +138394,7 @@
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in docs/auth-broker-gateway.md, packages/ai/src/auth-broker/discover.ts, packages/ai/test/auth-broker-config-discovery.test.ts, packages/coding-agent/src/cli/usage-cli.ts",
      "conflicts with #23397 in packages/coding-agent/src/cli/usage-cli.ts",
+     "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with main in packages/ai/src/auth/resets.ts, packages/coding-agent/src/cli/usage-cli.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/claude-auto-reset.ts"
     ],
     "note": "",
@@ -138376,7 +138405,8 @@
      "#24363",
      "#19623",
      "#19700",
-     "#23397"
+     "#23397",
+     "#24480"
     ],
     "needs": [],
     "created": "2026-11-17T21:24:43Z"
@@ -138398,8 +138428,8 @@
      "conflicts with #24475 in docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
+     "conflicts with #24489 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with win-takeover-new-window in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -138412,8 +138442,8 @@
      "#24475",
      "#24477",
      "#24486",
-     "#19531",
-     "win-takeover-new-window"
+     "#24489",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-12T04:40:13Z"
@@ -138465,6 +138495,7 @@
      "conflicts with #23211 in packages/ai/src/providers/openai-codex-responses.ts, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-stats.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
+     "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
      "its need wire-delta-count conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/settings-stream-fn.ts, packages/coding-agent/test/modes/context-view.test.ts",
      "conflicts with main in packages/agent/test/normalize-tools-prune.test.ts, packages/ai/src/providers/amazon-bedrock.ts, packages/ai/src/providers/anthropic.ts, packages/ai/src/providers/azure-openai-responses.ts, packages/ai/src/providers/google-gemini-cli.ts, packages/ai/src/providers/google-shared.ts, packages/ai/src/providers/openai-codex-responses.ts, packages/ai/src/providers/openai-responses.ts, packages/coding-agent/scripts/measure-prompt-tokens.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/context-usage.ts, packages/coding-agent/src/session/context-view.ts, packages/coding-agent/test/modes/context-usage.test.ts, packages/coding-agent/test/status-line-context-cache.test.ts, packages/tui/src/status-line/component.ts, packages/tui/test/context-usage.test.ts"
@@ -138475,7 +138506,8 @@
     "blocked_by": [
      "#23211",
      "#24363",
-     "#19623"
+     "#19623",
+     "#24480"
     ],
     "needs": [
      "token-count-policy",
@@ -138637,7 +138669,7 @@
      "held: Main, 2026-11-21: waits on a restack lane onto cut C via win-takeover-settle: needs the \"person input since the takeover started\" veto in its caret loops and a restack on the new restore code (cut C removed activity::check). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "needs win-takeover-settle (queued)",
      "conflicts with #24475 in crates/natives/src/desktop/win32/input.rs",
-     "conflicts with win-takeover-new-window in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs",
+     "conflicts with #24489 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs",
      "its need win-takeover-settle conflicts with main in crates/natives/src/desktop/win32/activity.rs, crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/natives/native/index.d.ts"
     ],
     "note": "",
@@ -138645,7 +138677,7 @@
     "paired": [],
     "blocked_by": [
      "#24475",
-     "win-takeover-new-window"
+     "#24489"
     ],
     "needs": [
      "win-takeover-settle"
@@ -138669,8 +138701,8 @@
      "conflicts with #24475 in crates/natives/src/desktop/win32/input.rs, docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
+     "conflicts with #24489 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with win-takeover-new-window in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
@@ -138683,8 +138715,8 @@
      "#24475",
      "#24477",
      "#24486",
-     "#19531",
-     "win-takeover-new-window"
+     "#24489",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-20T13:55:57Z"
@@ -138706,8 +138738,8 @@
      "conflicts with #24475 in docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
+     "conflicts with #24489 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with win-takeover-new-window in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -138721,8 +138753,8 @@
      "#24475",
      "#24477",
      "#24486",
-     "#19531",
-     "win-takeover-new-window"
+     "#24489",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"
@@ -138814,6 +138846,7 @@
      "conflicts with #23394 in docs/compaction.md, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts",
      "conflicts with #19623 in packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts",
+     "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-entries.ts",
      "conflicts with main in docs/compaction.md, packages/agent/src/compaction/messages.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-context.ts, packages/coding-agent/src/session/session-entries.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts, packages/tui/src/chat/compaction-summary-message.ts, packages/tui/test/compaction-divider.test.ts"
     ],
     "note": "",
@@ -138823,7 +138856,8 @@
      "#23211",
      "#23394",
      "#24363",
-     "#19623"
+     "#19623",
+     "#24480"
     ],
     "needs": [],
     "created": "2026-10-20T23:41:41Z"
