@@ -132133,7 +132133,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stencil-shared-prompt-head",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:45:20Z",
-   "updated": "2026-12-26T04:27:06Z",
+   "updated": "2026-12-26T04:30:36Z",
    "note": "",
    "built": [
     {
@@ -132165,15 +132165,6 @@
      "at": "2026-12-26T03:10:17Z",
      "host": "MacBook-Pro",
      "tree": "8d96d17b1a14a2a14d581ffa1f1328cc2c271108"
-    },
-    {
-     "with": "#23419",
-     "code": "dee4ff4a537589fc72682c4005326328c03a69dd",
-     "with_code": "478cc53132dc74432b4621cf3c8184010c729a68",
-     "tip": "8f7fff914a68f8362b0716cdc7005ad0c9c8d017",
-     "with_tip": "56df0c35ae4cc56868211f8a831759dcd2f8d721",
-     "at": "2026-12-26T03:26:29Z",
-     "host": "MacBook-Pro"
     },
     {
      "with": "#24478",
@@ -132593,6 +132584,24 @@
      "at": "2026-12-26T04:27:06Z",
      "host": "MacBook-Pro",
      "tree": "33d99a57668203ec7bc63cd8d2ff13a34bc7fd7b"
+    },
+    {
+     "with": "#23419",
+     "code": "e2dbe3e3580968c99c8fc67ebf6846f157c8df8c",
+     "with_code": "478cc53132dc74432b4621cf3c8184010c729a68",
+     "tip": "22329776dcec890b69f05fd42f5aeddcefb5e18c",
+     "with_tip": "56df0c35ae4cc56868211f8a831759dcd2f8d721",
+     "at": "2026-12-26T04:30:31Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24480",
+     "code": "e2dbe3e3580968c99c8fc67ebf6846f157c8df8c",
+     "with_code": "e2e55ba3a8823a4686345b41d543b2fd782b043b",
+     "tip": "22329776dcec890b69f05fd42f5aeddcefb5e18c",
+     "with_tip": "b344ee387a068f0e160bf9953af86dfeed3da548",
+     "at": "2026-12-26T04:30:36Z",
+     "host": "MacBook-Pro"
     }
    ]
   },
