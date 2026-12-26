@@ -104753,13 +104753,13 @@
    "needs": [],
    "base": "6259f6795b7c0f28665ff973957047270044e850",
    "body": "bodies/account-switch-reason.md",
-   "state": "open",
+   "state": "closed",
    "pr": 19623,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/account-switch-reason",
    "host": "MacBook-Pro",
    "added": "2026-11-17T21:19:21Z",
-   "updated": "2026-12-23T09:10:43Z",
+   "updated": "2026-12-26T06:52:07Z",
    "note": "Will, 2026-11-17: go-ahead to open",
    "kind": "proposal",
    "built": [
@@ -113259,13 +113259,13 @@
    "needs": [],
    "base": "4428cb0c569f19507cea63d0390d4e2ba7706771",
    "body": "bodies/text-selector-rendered.md",
-   "state": "open",
+   "state": "closed",
    "pr": 21675,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/text-selector-rendered",
    "host": "MacBook-Pro",
    "added": "2026-12-04T00:00:50Z",
-   "updated": "2026-12-21T01:13:45Z",
+   "updated": "2026-12-26T06:52:07Z",
    "note": "",
    "built": [
     {
@@ -133175,9 +133175,9 @@
   {
    "id": "screenshot-hung-stylesheet",
    "branch": "will/screenshot-hung-stylesheet",
-   "title": "fix(browser): screenshot a page whose stylesheet never arrives",
+   "title": "fix(browser): keep a tab's screenshots working after a stylesheet never arrives",
    "area": "browser",
-   "priority": "P1",
+   "priority": "P2",
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/screenshot-hung-stylesheet.md",
@@ -133187,7 +133187,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/screenshot-hung-stylesheet",
    "host": "MacBook-Pro",
    "added": "2026-12-26T05:35:11Z",
-   "updated": "2026-12-26T06:36:33Z",
+   "updated": "2026-12-26T06:52:07Z",
    "note": "",
    "built": [
     {
