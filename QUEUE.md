@@ -4,16 +4,15 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 
 **Opening:** not paused
 **Ready budget:** 2 of 8 ready events used in the hour before the last plan, 6 left (plan of 2026-12-26 04:18Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 4, conflict-held 18, stacked 8, held 19, parked 1, open PRs 56; merged 494, closed 75
+**Counts:** openable now 3, conflict-held 18, stacked 8, held 19, parked 1, open PRs 57; merged 494, closed 75
 
-## Openable now (4)
+## Openable now (3)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 13d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
 | browser-fill-formatted | fix(browser): accepted fill and type values a page only formatted | browser | P1 | 15h | open (over #19633) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-fill-formatted) |
 | stencil-shared-prompt-head | fix(catalog): share the cached system prompt between GPT sessions on Stencil | catalog | P2 | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/stencil-shared-prompt-head) |
-| wayland-shortcut-layout | fix(natives): press Wayland shortcuts the active layout has no letters for | computer | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wayland-shortcut-layout) |
 
 ## Conflict-held (18)
 
@@ -81,7 +80,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 38d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (56)
+## Open PRs (57)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -141,3 +140,4 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24478](https://github.com/can1357/oh-my-pi/pull/24478) | gpt-cache-lifetime | fix(catalog): stop treating GPT prompt caches as expired after five minutes | catalog | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gpt-cache-lifetime) |
 | [#24479](https://github.com/can1357/oh-my-pi/pull/24479) | stencil-claude-cache-warming | fix(catalog): keep Claude's prompt cache warm on Stencil | catalog | P2 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/stencil-claude-cache-warming) |
 | [#24477](https://github.com/can1357/oh-my-pi/pull/24477) | linux-shortcut-layout | fix(natives): press X11 shortcuts in a layout with Latin letters | computer | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/linux-shortcut-layout) |
+| [#24486](https://github.com/can1357/oh-my-pi/pull/24486) | wayland-shortcut-layout | fix(natives): press Wayland shortcuts the active layout has no letters for | computer | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wayland-shortcut-layout) |
