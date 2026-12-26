@@ -132127,13 +132127,13 @@
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/stencil-shared-prompt-head.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24488,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stencil-shared-prompt-head",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:45:20Z",
-   "updated": "2026-12-26T04:30:36Z",
+   "updated": "2026-12-26T04:32:36Z",
    "note": "",
    "built": [
     {
@@ -132603,7 +132603,8 @@
      "at": "2026-12-26T04:30:36Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-26T04:32:36Z"
   },
   {
    "id": "stencil-claude-cache-warming",
