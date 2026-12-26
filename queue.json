@@ -134916,6 +134916,24 @@
    "added": "2026-12-26T07:46:06Z",
    "updated": "2026-12-26T07:46:06Z",
    "note": ""
+  },
+  {
+   "id": "macos-press-outcome",
+   "branch": "will/macos-press-outcome",
+   "title": "fix(natives): report a macOS press the app answered with an error as unconfirmed, not failed",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [],
+   "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
+   "body": "bodies/macos-press-outcome.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-press-outcome",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T07:46:19Z",
+   "updated": "2026-12-26T07:46:19Z",
+   "note": ""
   }
  ],
  "watch": {
