@@ -136485,13 +136485,13 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-26T07:22:35Z",
+  "checked": "2026-12-26T08:23:33Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
-   "side-turn-cache-read": {
-    "since": "2026-12-26T06:52:12Z",
-    "title": "fix(coding-agent): count side turns toward the prompt cache lifetime"
+   "mac-find-action-reads": {
+    "since": "2026-12-26T08:23:33Z",
+    "title": "perf(natives): read macOS action names only for the elements find() returns"
    },
    "task-session-item": {
     "since": "2026-12-12T22:42:12Z",
@@ -136553,12 +136553,10 @@
    24458,
    24463,
    24472,
-   24474,
    24475,
    24477,
    24478,
    24479,
-   24480,
    24486,
    24489,
    24492,
@@ -136566,7 +136564,14 @@
    24495,
    24496,
    24497,
-   24498
+   24498,
+   24502,
+   24506,
+   24507,
+   24508,
+   24509,
+   24510,
+   24511
   ],
   "post_merge": {
    "18632": {
@@ -137397,6 +137402,19 @@
     "id": "browser-fill-formatted",
     "title": "fix(browser): accepted fill and type values a page only formatted",
     "why": "opened as #24495"
+   },
+   {
+    "at": "2026-12-26T08:23:33Z",
+    "kind": "openable",
+    "id": "mac-find-action-reads",
+    "title": "perf(natives): read macOS action names only for the elements find() returns"
+   },
+   {
+    "at": "2026-12-26T08:23:33Z",
+    "kind": "unopenable",
+    "id": "side-turn-cache-read",
+    "title": "fix(coding-agent): count side turns toward the prompt cache lifetime",
+    "why": "opened as #24502"
    }
   ]
  },
@@ -139934,12 +139952,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T07:49:32.110200Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-26T08:23:33.742486Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 2,
-   "left": 6
+   "used": 7,
+   "left": 1
   },
   "rows": [
    {
@@ -140111,6 +140129,57 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-26T02:28:52Z"
+   },
+   {
+    "id": "browser-profile-leak",
+    "label": "#24506",
+    "number": 24506,
+    "state": "open",
+    "area": "browser",
+    "priority": "P0",
+    "title": "fix(browser): remove a temporary browser profile when omp exits before closing it",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T08:00:07Z"
+   },
+   {
+    "id": "revoked-login-fallback",
+    "label": "#24507",
+    "number": 24507,
+    "state": "open",
+    "area": "broker",
+    "priority": "P0",
+    "title": "fix(ai): keep a request on its account when an earlier login is revoked",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T08:02:59Z"
+   },
+   {
+    "id": "macos-takeover-click-hover",
+    "label": "#24509",
+    "number": 24509,
+    "state": "open",
+    "area": "computer",
+    "priority": "P0",
+    "title": "fix(natives): move the pointer to a macOS takeover click before pressing",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T08:15:03Z"
    },
    {
     "id": "devin-flash-promo-card-drop",
@@ -140674,6 +140743,57 @@
     "created": "2026-12-26T07:29:32Z"
    },
    {
+    "id": "macos27-click-resizes-window",
+    "label": "#24508",
+    "number": 24508,
+    "state": "open",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): stop background clicks on macOS 27 from resizing the window",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T08:10:48Z"
+   },
+   {
+    "id": "macos-press-outcome",
+    "label": "#24510",
+    "number": 24510,
+    "state": "open",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): report a macOS press the app answered with an error as unconfirmed, not failed",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T08:17:40Z"
+   },
+   {
+    "id": "mac-screen-grant",
+    "label": "#24511",
+    "number": 24511,
+    "state": "open",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): stop repeating a slow permission check in macOS screenshots and window lists",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T08:20:22Z"
+   },
+   {
     "id": "sdk-test-repair",
     "label": "#24365",
     "number": 24365,
@@ -140929,74 +141049,6 @@
     "created": "2026-12-26T06:49:58Z"
    },
    {
-    "id": "macos-takeover-click-hover",
-    "label": "macos-takeover-click-hover",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": "P0",
-    "title": "fix(natives): move the pointer to a macOS takeover click before pressing",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-26T07:46:06Z"
-   },
-   {
-    "id": "macos27-click-resizes-window",
-    "label": "macos27-click-resizes-window",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": "P0",
-    "title": "fix(natives): stop background clicks on macOS 27 from resizing the window",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-26T07:36:05Z"
-   },
-   {
-    "id": "revoked-login-fallback",
-    "label": "revoked-login-fallback",
-    "number": null,
-    "state": "queued",
-    "area": "broker",
-    "priority": "P0",
-    "title": "fix(ai): keep a request on its account when an earlier login is revoked",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-26T07:37:03Z"
-   },
-   {
-    "id": "browser-profile-leak",
-    "label": "browser-profile-leak",
-    "number": null,
-    "state": "queued",
-    "area": "browser",
-    "priority": "P1",
-    "title": "fix(browser): remove a temporary browser profile when omp exits before closing it",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-26T07:48:28Z"
-   },
-   {
     "id": "browser-wait-text-shadow",
     "label": "browser-wait-text-shadow",
     "number": null,
@@ -141034,6 +141086,7 @@
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #24489 in docs/tools/computer.md",
+     "conflicts with #24510 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -141046,7 +141099,8 @@
      "#24475",
      "#24477",
      "#24486",
-     "#24489"
+     "#24489",
+     "#24510"
     ],
     "needs": [],
     "created": "2026-12-15T21:36:17Z"
@@ -141068,6 +141122,7 @@
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #24489 in docs/tools/computer.md",
+     "conflicts with #24510 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/x11.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -141080,44 +141135,11 @@
      "#24475",
      "#24477",
      "#24486",
-     "#24489"
+     "#24489",
+     "#24510"
     ],
     "needs": [],
     "created": "2026-12-15T21:38:54Z"
-   },
-   {
-    "id": "mac-screen-grant",
-    "label": "mac-screen-grant",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): stop repeating a slow permission check in macOS screenshots and window lists",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-26T07:46:50Z"
-   },
-   {
-    "id": "macos-press-outcome",
-    "label": "macos-press-outcome",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): report a macOS press the app answered with an error as unconfirmed, not failed",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-26T07:46:19Z"
    },
    {
     "id": "read-url-error-flag",
@@ -141148,9 +141170,8 @@
     "area": "computer",
     "priority": "P1",
     "title": "fix(natives): say when the target of Windows background typing is not responding",
-    "action": "held",
+    "action": "wait",
     "reasons": [
-     "held: Main, 2026-12-25: its macOS rust-check waits for Will",
      "conflicts with #24489 in crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
@@ -141189,7 +141210,7 @@
     "area": "computer",
     "priority": "P1",
     "title": "perf(natives): read macOS action names only for the elements find() returns",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
@@ -141227,16 +141248,16 @@
     "title": "fix(computer): wait for the app to finish reacting before the next read or input",
     "action": "wait",
     "reasons": [
+     "conflicts with #24510 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
-     "conflicts with macos-press-outcome in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531",
-     "macos-press-outcome"
+     "#24510",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-10-19T07:26:45Z"
@@ -141251,16 +141272,16 @@
     "title": "fix(natives): type into a background macOS web page field without a takeover",
     "action": "wait",
     "reasons": [
+     "conflicts with #24510 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
-     "conflicts with macos-press-outcome in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531",
-     "macos-press-outcome"
+     "#24510",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-14T20:50:44Z"
@@ -141461,8 +141482,8 @@
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #24489 in docs/tools/computer.md",
+     "conflicts with #24510 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with macos-press-outcome in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -141476,8 +141497,8 @@
      "#24477",
      "#24486",
      "#24489",
-     "#19531",
-     "macos-press-outcome"
+     "#24510",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-11T10:16:04Z"
@@ -141551,16 +141572,16 @@
     "action": "held",
     "reasons": [
      "held: Main, 2026-11-18: needs an independent review and a VM row before it can open; no work on it now",
+     "conflicts with #24510 in docs/computer-use.md",
      "conflicts with #19531 in docs/computer-use.md",
-     "conflicts with macos-press-outcome in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531",
-     "macos-press-outcome"
+     "#24510",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-18T18:02:46Z"
@@ -141672,8 +141693,8 @@
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #24489 in docs/tools/computer.md",
+     "conflicts with #24510 in docs/computer-use.md, docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
-     "conflicts with macos-press-outcome in docs/computer-use.md, docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -141690,8 +141711,8 @@
      "#24477",
      "#24486",
      "#24489",
-     "#19531",
-     "macos-press-outcome"
+     "#24510",
+     "#19531"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -141716,8 +141737,8 @@
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #24489 in docs/tools/computer.md",
+     "conflicts with #24510 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with macos-press-outcome in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/pi-natives/src/desktop/backend.rs, docs/tools/computer.md, packages/natives/native/desktop-adapter.js"
     ],
@@ -141732,8 +141753,8 @@
      "#24477",
      "#24486",
      "#24489",
-     "#19531",
-     "macos-press-outcome"
+     "#24510",
+     "#19531"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -141750,16 +141771,16 @@
     "title": "feat(ai): rank an account priority by quota deadline",
     "action": "wait",
     "reasons": [
+     "conflicts with #24507 in packages/ai/src/auth/select.ts",
      "conflicts with #24498 in docs/auth-broker-gateway.md, packages/ai/src/auth/select.ts, packages/ai/test/auth-storage-account-reclaim.test.ts",
-     "conflicts with revoked-login-fallback in packages/ai/src/auth/select.ts",
      "conflicts with main in packages/ai/src/auth/rank.ts, packages/ai/src/auth/select.ts, packages/ai/test/auth-broker-config-discovery.test.ts, packages/ai/test/auth-storage-account-reclaim.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#24498",
-     "revoked-login-fallback"
+     "#24507",
+     "#24498"
     ],
     "needs": [],
     "created": "2026-11-17T21:17:58Z"
@@ -142001,8 +142022,8 @@
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #24489 in docs/tools/computer.md",
+     "conflicts with #24510 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with macos-press-outcome in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -142016,8 +142037,8 @@
      "#24477",
      "#24486",
      "#24489",
-     "#19531",
-     "macos-press-outcome"
+     "#24510",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-12T04:40:13Z"
@@ -142101,9 +142122,9 @@
     "reasons": [
      "held: LinuxUpstream2, 2026-11-20: delta review ReviewHyprList (gpt-6.2-sol) on 50e036edcd6 needs-changes, 3 must-fixes in new code (positional j/clients rows accepted; Hyprland::detect connects at backend startup and caches a failed probe; accept-queue test hits the FD limit); parked for Main/Will",
      "conflicts with #24426 in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/mod.rs",
+     "conflicts with #24510 in crates/natives/src/desktop/mod.rs",
+     "conflicts with #24511 in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/mod.rs",
      "conflicts with #24458 in crates/natives/src/desktop/backend.rs",
-     "conflicts with mac-screen-grant in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/mod.rs",
-     "conflicts with macos-press-outcome in crates/natives/src/desktop/mod.rs",
      "conflicts with mac-find-action-reads in crates/natives/src/desktop/backend.rs",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/mod.rs"
     ],
@@ -142112,9 +142133,9 @@
     "paired": [],
     "blocked_by": [
      "#24426",
+     "#24510",
+     "#24511",
      "#24458",
-     "mac-screen-grant",
-     "macos-press-outcome",
      "mac-find-action-reads"
     ],
     "needs": [],
@@ -142287,8 +142308,8 @@
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #24489 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
      "conflicts with #24496 in crates/natives/src/desktop/win32/input.rs",
+     "conflicts with #24510 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with macos-press-outcome in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
@@ -142303,8 +142324,8 @@
      "#24486",
      "#24489",
      "#24496",
-     "#19531",
-     "macos-press-outcome"
+     "#24510",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-20T13:55:57Z"
@@ -142327,9 +142348,9 @@
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #24489 in docs/tools/computer.md",
+     "conflicts with #24510 in crates/natives/src/desktop/mod.rs, docs/tools/computer.md",
+     "conflicts with #24511 in crates/natives/src/desktop/mod.rs",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with mac-screen-grant in crates/natives/src/desktop/mod.rs",
-     "conflicts with macos-press-outcome in crates/natives/src/desktop/mod.rs, docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -142344,9 +142365,9 @@
      "#24477",
      "#24486",
      "#24489",
-     "#19531",
-     "mac-screen-grant",
-     "macos-press-outcome"
+     "#24510",
+     "#24511",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"
