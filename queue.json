@@ -141237,12 +141237,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T09:55:21.098461Z",
+  "at": "2026-12-26T10:25:59.174995Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 4,
-   "left": 4
+   "used": 1,
+   "left": 7
   },
   "rows": [
    {
@@ -142307,12 +142307,16 @@
     "area": "browser",
     "priority": "P2",
     "title": "fix(browser): made tab.expect() judge the page a step brought, not the one before it",
-    "action": "keep",
-    "reasons": [],
+    "action": "requeue",
+    "reasons": [
+     "conflicts with #24516 in packages/coding-agent/src/tools/browser/tab-protocol.ts"
+    ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "#24516"
+    ],
     "needs": [],
     "created": "2026-12-26T09:12:18Z"
    },
@@ -142642,11 +142646,10 @@
      "conflicts with #24493 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24495 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24497 in docs/tools/browser.md",
-     "conflicts with #24516 in packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24516 in packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #24450 in docs/tools/browser.md",
      "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #24517 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts"
     ],
     "note": "",
@@ -142662,8 +142665,7 @@
      "#24516",
      "#21661",
      "#24450",
-     "#24453",
-     "#24517"
+     "#24453"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -142689,7 +142691,6 @@
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #24450 in docs/tools/browser.md",
      "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #24517 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "its need r2/relay-own-only conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "conflicts with main in packages/browser-relay/extension/background.ts, packages/browser-relay/extension/chrome.d.ts, packages/browser-relay/extension/manifest.json, packages/coding-agent/src/tools/browser/relay/extension-assets/manifest.json.txt, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/test/cli/browser-relay-cli.test.ts"
     ],
@@ -142706,8 +142707,7 @@
      "#24516",
      "#21661",
      "#24450",
-     "#24453",
-     "#24517"
+     "#24453"
     ],
     "needs": [
      "r2/relay-own-only"
@@ -142731,11 +142731,10 @@
      "conflicts with #24493 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24495 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24497 in docs/tools/browser.md",
-     "conflicts with #24516 in packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24516 in packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #24450 in docs/tools/browser.md",
      "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #24517 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "its need r2/relay-popup-owned conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/browser-relay/extension/background.ts, packages/browser-relay/extension/chrome.d.ts, packages/browser-relay/extension/manifest.json, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/extension-assets/manifest.json.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/cli/browser-relay-cli.test.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "its need r2/page-waiting conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/dialogs.ts, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts, packages/coding-agent/test/tools/browser-upload-chooser.test.ts, packages/coding-agent/test/tools/browser-upload-contents.test.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser.ts, packages/coding-agent/src/tools/browser/console-capture.ts, packages/coding-agent/src/tools/browser/downloads.ts, packages/coding-agent/src/tools/browser/emulation.ts, packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/test/tools/browser-relay-detach.test.ts"
@@ -142753,8 +142752,7 @@
      "#24516",
      "#21661",
      "#24450",
-     "#24453",
-     "#24517"
+     "#24453"
     ],
     "needs": [
      "r2/relay-popup-owned",
@@ -142776,10 +142774,9 @@
      "conflicts with #24451 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24493 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24495 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #24516 in packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24516 in packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #24517 in packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in packages/browser-relay/extension/background.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-detach.test.ts"
     ],
     "note": "",
@@ -142792,8 +142789,7 @@
      "#24495",
      "#24516",
      "#21661",
-     "#24453",
-     "#24517"
+     "#24453"
     ],
     "needs": [],
     "created": "2026-11-11T07:04:56Z"
@@ -142899,7 +142895,6 @@
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md",
      "conflicts with #24450 in docs/tools/browser.md",
      "conflicts with #24453 in docs/tools/browser.md",
-     "conflicts with #24517 in docs/tools/browser.md",
      "conflicts with main in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md"
     ],
     "note": "",
@@ -142913,8 +142908,7 @@
      "#24497",
      "#21661",
      "#24450",
-     "#24453",
-     "#24517"
+     "#24453"
     ],
     "needs": [
      "settle-reads"
@@ -142963,7 +142957,6 @@
      "conflicts with #24516 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts",
      "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #24517 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts"
     ],
     "note": "",
@@ -142976,8 +142969,7 @@
      "#24495",
      "#24516",
      "#21661",
-     "#24453",
-     "#24517"
+     "#24453"
     ],
     "needs": [],
     "created": "2026-11-10T19:19:48Z"
@@ -142998,10 +142990,9 @@
      "conflicts with #24451 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-tern-tab.test.ts",
      "conflicts with #24493 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-tern-tab.test.ts",
      "conflicts with #24495 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #24516 in packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24516 in packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "conflicts with #24517 in packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-tern-tab.test.ts"
     ],
     "note": "",
@@ -143015,8 +143006,7 @@
      "#24495",
      "#24516",
      "#21661",
-     "#24453",
-     "#24517"
+     "#24453"
     ],
     "needs": [],
     "created": "2026-11-10T23:39:37Z"
@@ -143262,7 +143252,6 @@
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24450 in docs/tools/browser.md",
      "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/page-kit.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "conflicts with #24517 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "its need act-look-prompt conflicts with main in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-observe.test.ts"
     ],
@@ -143279,8 +143268,7 @@
      "#24516",
      "#21661",
      "#24450",
-     "#24453",
-     "#24517"
+     "#24453"
     ],
     "needs": [
      "act-look-prompt"
@@ -143305,12 +143293,11 @@
      "conflicts with #24493 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24495 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24497 in docs/tools/browser.md",
-     "conflicts with #24516 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
+     "conflicts with #24516 in packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser-core.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with #24450 in docs/tools/browser.md",
      "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24492 in packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
-     "conflicts with #24517 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "its need r2/relay-own-only conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/dialogs.ts, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts, packages/coding-agent/test/tools/browser-upload-chooser.test.ts, packages/coding-agent/test/tools/browser-upload-contents.test.ts"
     ],
@@ -143329,8 +143316,7 @@
      "#21661",
      "#24450",
      "#24453",
-     "#24492",
-     "#24517"
+     "#24492"
     ],
     "needs": [
      "r2/relay-own-only"
@@ -143445,7 +143431,6 @@
      "conflicts with #24516 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24450 in packages/coding-agent/src/tools/browser/prelude.js",
      "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with #24517 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tab-worker.ts"
     ],
     "note": "",
@@ -143458,8 +143443,7 @@
      "#24495",
      "#24516",
      "#24450",
-     "#24453",
-     "#24517"
+     "#24453"
     ],
     "needs": [],
     "created": "2026-12-04T00:02:05Z"
@@ -143592,7 +143576,6 @@
      "conflicts with #24516 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "conflicts with #24517 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts"
     ],
     "note": "",
@@ -143606,8 +143589,7 @@
      "#24495",
      "#24516",
      "#21661",
-     "#24453",
-     "#24517"
+     "#24453"
     ],
     "needs": [],
     "created": "2026-12-04T01:20:38Z"
@@ -143664,7 +143646,7 @@
      "conflicts with #24475 in crates/natives/src/desktop/win32/input.rs",
      "conflicts with #24489 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs",
      "conflicts with #24496 in crates/natives/src/desktop/win32/input.rs",
-     "conflicts with #24518 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs",
+     "conflicts with #24518 in crates/natives/src/desktop/win32/input.rs",
      "its need win-takeover-settle conflicts with main in crates/natives/src/desktop/win32/activity.rs, crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/natives/native/index.d.ts"
     ],
     "note": "",
@@ -143701,7 +143683,7 @@
      "conflicts with #24489 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
      "conflicts with #24496 in crates/natives/src/desktop/win32/input.rs",
      "conflicts with #24510 in docs/tools/computer.md",
-     "conflicts with #24518 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
+     "conflicts with #24518 in crates/natives/src/desktop/win32/input.rs, docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
