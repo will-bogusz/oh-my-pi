@@ -135655,7 +135655,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-press-outcome",
    "host": "MacBook-Pro",
    "added": "2026-12-26T07:46:19Z",
-   "updated": "2026-12-26T08:17:41Z",
+   "updated": "2026-12-26T08:18:13Z",
    "note": "",
    "built": [
     {
@@ -135785,7 +135785,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-26T08:17:41Z"
+   "opened": "2026-12-26T08:17:41Z",
+   "readied": "2026-12-26T08:18:12Z"
   },
   {
    "id": "mac-find-action-reads",
