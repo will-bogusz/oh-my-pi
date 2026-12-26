@@ -136902,7 +136902,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-expect-settle",
    "host": "MacBook-Pro",
    "added": "2026-12-26T08:43:07Z",
-   "updated": "2026-12-26T09:12:19Z",
+   "updated": "2026-12-26T09:12:59Z",
    "note": "",
    "built": [
     {
@@ -137239,7 +137239,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-26T09:12:19Z"
+   "opened": "2026-12-26T09:12:19Z",
+   "readied": "2026-12-26T09:12:58Z"
   },
   {
    "id": "browser-busy-result",
