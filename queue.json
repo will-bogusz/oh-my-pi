@@ -135821,7 +135821,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/mac-screen-grant",
    "host": "MacBook-Pro",
    "added": "2026-12-26T07:46:50Z",
-   "updated": "2026-12-26T08:20:23Z",
+   "updated": "2026-12-26T08:20:52Z",
    "note": "",
    "built": [
     {
@@ -135960,7 +135960,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-26T08:20:23Z"
+   "opened": "2026-12-26T08:20:23Z",
+   "readied": "2026-12-26T08:20:51Z"
   },
   {
    "id": "browser-profile-leak",
