@@ -134846,7 +134846,21 @@
     }
    ],
    "opened": "2026-12-26T07:29:34Z",
-   "readied": "2026-12-26T07:30:44Z"
+   "readied": "2026-12-26T07:30:44Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-26T07:37:22Z",
+     "reason": "Main, 2026-12-26: our own test row replaced by one row per switch kind",
+     "old": "a50666b2049142bd9c2d6f19736d3abef1bc7303",
+     "new": "5f7aaf6fe4fca5cd623c01d2e142b5e71b8e94cb",
+     "dropped": {
+      "packages/coding-agent/test/session/prompt-cache-status.test.ts": [
+       "\t\t\tname: \"another thinking level's entry\",",
+       "\t\t\t\tsession.sessionManager.appendThinkingLevelChange(\"low\");"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "macos27-click-resizes-window",
