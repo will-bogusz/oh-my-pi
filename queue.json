@@ -138072,7 +138072,28 @@
     }
    ],
    "opened": "2026-12-26T22:17:36Z",
-   "readied": "2026-12-26T22:18:07Z"
+   "readied": "2026-12-26T22:18:07Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-26T22:22:41Z",
+     "reason": "roboomp findings on 24581: the switch check became a pattern, its test cases and the changelog line were rewritten",
+     "old": "9a6c2955d3a812ba7057597f14f5779a21e08af4",
+     "new": "13b3d688ccc52f8aa0dbab07d3efb1bb35dde600",
+     "dropped": {
+      "packages/coding-agent/src/tools/browser/attach.ts": [
+       "\tif (!appArgs.some(arg => arg.startsWith(\"--disk-cache-size\") || arg.startsWith(\"--disk-cache-dir\"))) {",
+       "\t\tlaunchArgs.push(KEPT_PROFILE_CACHE_ARG);"
+      ],
+      "packages/coding-agent/test/tools/browser-attach.test.ts": [
+       "\t\tconst sizes = (appArgs: string[]) =>",
+       "\t\t\tbuildSpawnArgs(\"/usr/bin/google-chrome-stable\", appArgs).filter(arg => arg.startsWith(\"--disk-cache-size=\"));",
+       "\t\texpect(sizes([])).toEqual([\"--disk-cache-size=104857600\"]);",
+       "\t\texpect(sizes([\"--disk-cache-size=1\"])).toEqual([\"--disk-cache-size=1\"]);",
+       "\t\texpect(sizes([\"--disk-cache-dir=/home/me/cache\"])).toEqual([]);"
+      ]
+     }
+    }
+   ]
   }
  ],
  "watch": {
