@@ -40,6 +40,6 @@ Still refused, as on `main`: letters when no Latin layout is configured (GTK and
 
 ---
 
-- [ ] `bun check` passes
+- [x] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution
