@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 
 **Opening:** not paused
 **Ready budget:** 1 of 8 ready events used in the hour before the last plan, 7 left (plan of 2026-12-26 05:35Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 4, conflict-held 18, stacked 8, held 20, parked 1, open PRs 58; merged 494, closed 76
+**Counts:** openable now 4, conflict-held 18, stacked 8, held 20, parked 1, open PRs 58, queued since the last plan 1; merged 494, closed 76
 
 ## Openable now (4)
 
@@ -144,3 +144,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24477](https://github.com/can1357/oh-my-pi/pull/24477) | linux-shortcut-layout | fix(natives): press X11 shortcuts in a layout with Latin letters | computer | P1 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/linux-shortcut-layout) |
 | [#24486](https://github.com/can1357/oh-my-pi/pull/24486) | wayland-shortcut-layout | fix(natives): press Wayland shortcuts the active layout has no letters for | computer | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wayland-shortcut-layout) |
 | [#24489](https://github.com/can1357/oh-my-pi/pull/24489) | win-takeover-new-window | fix(natives): report a Windows takeover that opened a window as done | computer | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-takeover-new-window) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| win-return-closes-window | fix(natives): let a background Return close its window on Windows | computer | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-return-closes-window) |

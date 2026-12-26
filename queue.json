@@ -133473,6 +133473,24 @@
    "updated": "2026-12-26T05:40:47Z",
    "note": "",
    "advanced": "2026-12-26T05:40:47Z"
+  },
+  {
+   "id": "win-return-closes-window",
+   "branch": "will/win-return-closes-window",
+   "title": "fix(natives): let a background Return close its window on Windows",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [],
+   "base": "af39403e89fc21250eee47f11e692aab788a7b06",
+   "body": "bodies/win-return-closes-window.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-return-closes-window",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T05:48:17Z",
+   "updated": "2026-12-26T05:48:17Z",
+   "note": ""
   }
  ],
  "watch": {
