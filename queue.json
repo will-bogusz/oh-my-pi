@@ -134425,13 +134425,13 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-26T05:19:33Z",
+  "checked": "2026-12-26T06:52:12Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
-   "browser-fill-formatted": {
-    "since": "2026-12-25T16:08:36Z",
-    "title": "fix(browser): accepted fill and type values a page only formatted"
+   "side-turn-cache-read": {
+    "since": "2026-12-26T06:52:12Z",
+    "title": "fix(coding-agent): count side turns toward the prompt cache lifetime"
    },
    "task-session-item": {
     "since": "2026-12-12T22:42:12Z",
@@ -134450,12 +134450,8 @@
   "ready": [
    19513,
    19531,
-   19623,
    19633,
-   19700,
-   21223,
    21661,
-   21675,
    21724,
    21881,
    21921,
@@ -134474,6 +134470,7 @@
    24383,
    24384,
    24385,
+   24393,
    24395,
    24397,
    24401,
@@ -134504,7 +134501,13 @@
    24479,
    24480,
    24486,
-   24489
+   24489,
+   24492,
+   24493,
+   24495,
+   24496,
+   24497,
+   24498
   ],
   "post_merge": {
    "18632": {
@@ -134538,20 +134541,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-19T05:28:31Z",
-    "kind": "unopenable",
-    "id": "cursor-pass-native",
-    "title": "feat(natives): show a held press with a pixel arrow that fills toward the tip",
-    "why": "opened as #23435"
-   },
-   {
-    "at": "2026-12-19T05:28:31Z",
-    "kind": "unopenable",
-    "id": "cursor-pass-relay",
-    "title": "feat(browser-relay): show button presses and held drags with a pixel arrow",
-    "why": "opened as #23436"
-   },
    {
     "at": "2026-12-19T16:38:59Z",
     "kind": "openable",
@@ -135336,6 +135325,19 @@
     "id": "win-takeover-new-window",
     "title": "fix(natives): report a Windows takeover that opened a window as done",
     "why": "opened as #24489"
+   },
+   {
+    "at": "2026-12-26T06:52:12Z",
+    "kind": "openable",
+    "id": "side-turn-cache-read",
+    "title": "fix(coding-agent): count side turns toward the prompt cache lifetime"
+   },
+   {
+    "at": "2026-12-26T06:52:12Z",
+    "kind": "unopenable",
+    "id": "browser-fill-formatted",
+    "title": "fix(browser): accepted fill and type values a page only formatted",
+    "why": "opened as #24495"
    }
   ]
  },
@@ -137814,12 +137816,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T06:37:08.697664Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-26T06:52:12.805490Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 5,
-   "left": 3
+   "used": 6,
+   "left": 2
   },
   "rows": [
    {
@@ -138087,10 +138089,9 @@
     "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
     "action": "keep",
     "reasons": [],
-    "note": "accepted pair with #19623: Main, 2026-12-16: only generated RPC clients collide. Keep the Usage.cacheReadMissing field in content.ts and the account_switched event in events.ts; rerun bun run gen:rpc. Tested both definitions together and the generated-artifact check passed.; accepted pair with #24480: Main, 2026-12-25: independent fixes in one scan function; combined form keeps #24480's per-entry fold and one requestedModelId, and sets #23211's lastReply inside the fold (cleared at reset_boundary). Merged tree type-checked and tested today",
+    "note": "accepted pair with #24480: Main, 2026-12-25: independent fixes in one scan function; combined form keeps #24480's per-entry fold and one requestedModelId, and sets #23211's lastReply inside the fold (cleared at reset_boundary). Merged tree type-checked and tested today",
     "over": [],
     "paired": [
-     "#19623",
      "#24480"
     ],
     "blocked_by": [],
@@ -138525,6 +138526,23 @@
     "created": "2026-12-26T06:32:36Z"
    },
    {
+    "id": "text-selector-shown",
+    "label": "#24497",
+    "number": 24497,
+    "state": "open",
+    "area": "browser",
+    "priority": "P1",
+    "title": "fix(browser): match text/ by the label the page shows on Chromium",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T06:46:35Z"
+   },
+   {
     "id": "sdk-test-repair",
     "label": "#24365",
     "number": 24365,
@@ -138540,6 +138558,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-25T11:30:55Z"
+   },
+   {
+    "id": "account-switch-note",
+    "label": "#24498",
+    "number": 24498,
+    "state": "open",
+    "area": "broker",
+    "priority": "P1",
+    "title": "feat(ai): log which rule moved a session to another OAuth account",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T06:49:58Z"
    },
    {
     "id": "x11-xtest-release",
@@ -138710,25 +138745,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-26T05:50:37Z"
-   },
-   {
-    "id": "account-switch-reason",
-    "label": "#19623",
-    "number": 19623,
-    "state": "open",
-    "area": "auth",
-    "priority": "P2",
-    "title": "feat(ai,coding-agent): record why a session's OAuth account switched",
-    "action": "keep",
-    "reasons": [],
-    "note": "accepted pair with #23211: Main, 2026-12-16: only generated RPC clients collide. Keep the Usage.cacheReadMissing field in content.ts and the account_switched event in events.ts; rerun bun run gen:rpc. Tested both definitions together and the generated-artifact check passed.",
-    "over": [],
-    "paired": [
-     "#23211"
-    ],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-11-18T02:27:27Z"
    },
    {
     "id": "settle-reads",
@@ -138954,35 +138970,16 @@
     "area": "broker",
     "priority": "P1",
     "title": "fix(coding-agent): count side turns toward the prompt cache lifetime",
-    "action": "wait",
-    "reasons": [
-     "conflicts with #24480 in docs/models.md, packages/coding-agent/src/modes/controllers/composer-prediction-controller.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/model-usage-journal.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/src/task/completion-probe.ts, packages/coding-agent/test/session/prompt-cache-status.test.ts"
-    ],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [
-     "#24480"
-    ],
-    "needs": [],
-    "created": "2026-12-26T06:36:48Z"
-   },
-   {
-    "id": "text-selector-shown",
-    "label": "text-selector-shown",
-    "number": null,
-    "state": "queued",
-    "area": "browser",
-    "priority": "P1",
-    "title": "fix(browser): match text/ by the label the page shows on Chromium",
     "action": "open",
     "reasons": [],
-    "note": "",
+    "note": "accepted pair with #24480: Main, 2026-12-26: this PR supersedes #24480, which closes as soon as this one opens; never both merged",
     "over": [],
-    "paired": [],
+    "paired": [
+     "#24480"
+    ],
     "blocked_by": [],
     "needs": [],
-    "created": "2026-12-26T06:15:57Z"
+    "created": "2026-12-26T06:36:48Z"
    },
    {
     "id": "win-type-hung-app",
@@ -139024,27 +139021,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T01:39:57Z"
-   },
-   {
-    "id": "account-switch-note",
-    "label": "account-switch-note",
-    "number": null,
-    "state": "queued",
-    "area": "broker",
-    "priority": "P1",
-    "title": "feat(ai): log which rule moved a session to another OAuth account",
-    "action": "wait",
-    "reasons": [
-     "conflicts with #19623 in packages/ai/src/auth/affinity.ts, packages/ai/src/auth/select.ts, packages/ai/test/auth-storage-account-reclaim.test.ts"
-    ],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [
-     "#19623"
-    ],
-    "needs": [],
-    "created": "2026-12-26T06:15:10Z"
    },
    {
     "id": "computer-filter-types",
@@ -139122,13 +139098,14 @@
      "conflicts with #24405 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24449 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts",
      "conflicts with #24451 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24493 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24495 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24497 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #24450 in docs/tools/browser.md",
      "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24474 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with text-selector-shown in docs/tools/browser.md",
      "conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts"
     ],
     "note": "",
@@ -139138,13 +139115,14 @@
      "#24405",
      "#24449",
      "#24451",
+     "#24493",
      "#24495",
+     "#24497",
      "#21661",
      "#24450",
      "#24453",
      "#24474",
-     "#19633",
-     "text-selector-shown"
+     "#19633"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -139163,13 +139141,14 @@
      "conflicts with #24405 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24449 in docs/tools/browser.md",
      "conflicts with #24451 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24493 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24495 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24497 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #24450 in docs/tools/browser.md",
      "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24474 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with text-selector-shown in docs/tools/browser.md",
      "its need r2/relay-own-only conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "conflicts with main in packages/browser-relay/extension/background.ts, packages/browser-relay/extension/chrome.d.ts, packages/browser-relay/extension/manifest.json, packages/coding-agent/src/tools/browser/relay/extension-assets/manifest.json.txt, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/test/cli/browser-relay-cli.test.ts"
     ],
@@ -139180,13 +139159,14 @@
      "#24405",
      "#24449",
      "#24451",
+     "#24493",
      "#24495",
+     "#24497",
      "#21661",
      "#24450",
      "#24453",
      "#24474",
-     "#19633",
-     "text-selector-shown"
+     "#19633"
     ],
     "needs": [
      "r2/relay-own-only"
@@ -139207,13 +139187,14 @@
      "conflicts with #24405 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24449 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts",
      "conflicts with #24451 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24493 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24495 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24497 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #24450 in docs/tools/browser.md",
      "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24474 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/network.ts",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
-     "conflicts with text-selector-shown in docs/tools/browser.md",
      "its need r2/relay-popup-owned conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/browser-relay/extension/background.ts, packages/browser-relay/extension/chrome.d.ts, packages/browser-relay/extension/manifest.json, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/extension-assets/manifest.json.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/cli/browser-relay-cli.test.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "its need r2/page-waiting conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/dialogs.ts, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts, packages/coding-agent/test/tools/browser-upload-chooser.test.ts, packages/coding-agent/test/tools/browser-upload-contents.test.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser.ts, packages/coding-agent/src/tools/browser/console-capture.ts, packages/coding-agent/src/tools/browser/downloads.ts, packages/coding-agent/src/tools/browser/emulation.ts, packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/test/tools/browser-relay-detach.test.ts"
@@ -139225,13 +139206,14 @@
      "#24405",
      "#24449",
      "#24451",
+     "#24493",
      "#24495",
+     "#24497",
      "#21661",
      "#24450",
      "#24453",
      "#24474",
-     "#19633",
-     "text-selector-shown"
+     "#19633"
     ],
     "needs": [
      "r2/relay-popup-owned",
@@ -139251,6 +139233,7 @@
     "reasons": [
      "conflicts with #24405 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24451 in packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24493 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24495 in packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts",
@@ -139263,6 +139246,7 @@
     "blocked_by": [
      "#24405",
      "#24451",
+     "#24493",
      "#24495",
      "#21661",
      "#24453",
@@ -139364,12 +139348,12 @@
      "conflicts with #24449 in docs/tools/browser.md",
      "conflicts with #24451 in docs/tools/browser.md",
      "conflicts with #24495 in docs/tools/browser.md",
+     "conflicts with #24497 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md",
      "conflicts with #24450 in docs/tools/browser.md",
      "conflicts with #24453 in docs/tools/browser.md",
      "conflicts with #24474 in docs/tools/browser.md",
      "conflicts with #19633 in docs/tools/browser.md",
-     "conflicts with text-selector-shown in docs/tools/browser.md",
      "conflicts with main in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md"
     ],
     "note": "",
@@ -139380,12 +139364,12 @@
      "#24449",
      "#24451",
      "#24495",
+     "#24497",
      "#21661",
      "#24450",
      "#24453",
      "#24474",
-     "#19633",
-     "text-selector-shown"
+     "#19633"
     ],
     "needs": [
      "settle-reads"
@@ -139427,6 +139411,7 @@
     "reasons": [
      "conflicts with #24405 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24451 in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24493 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24495 in packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts",
      "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts",
@@ -139439,6 +139424,7 @@
     "blocked_by": [
      "#24405",
      "#24451",
+     "#24493",
      "#24495",
      "#21661",
      "#24453",
@@ -139461,7 +139447,7 @@
      "conflicts with #24405 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24449 in packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-tern-tab.test.ts",
      "conflicts with #24451 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-tern-tab.test.ts",
-     "conflicts with #24493 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-tern-tab.test.ts",
+     "conflicts with #24493 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-tern-tab.test.ts",
      "conflicts with #24495 in packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
@@ -139598,14 +139584,14 @@
     "title": "feat(ai): rank an account priority by quota deadline",
     "action": "wait",
     "reasons": [
-     "conflicts with #19623 in packages/ai/src/auth/select.ts, packages/ai/test/auth-storage-account-reclaim.test.ts",
+     "conflicts with #24498 in docs/auth-broker-gateway.md, packages/ai/src/auth/select.ts, packages/ai/test/auth-storage-account-reclaim.test.ts",
      "conflicts with main in packages/ai/src/auth/rank.ts, packages/ai/src/auth/select.ts, packages/ai/test/auth-broker-config-discovery.test.ts, packages/ai/test/auth-storage-account-reclaim.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19623"
+     "#24498"
     ],
     "needs": [],
     "created": "2026-11-17T21:17:58Z"
@@ -139626,10 +139612,10 @@
      "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #24432 in docs/settings.md",
      "conflicts with #24479 in docs/settings.md",
-     "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23419 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23424 in docs/settings.md",
      "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/turn-recovery.ts",
+     "conflicts with side-turn-cache-read in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/turn-recovery.ts",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/agent-session-types.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
     ],
     "note": "",
@@ -139641,10 +139627,10 @@
      "#24363",
      "#24432",
      "#24479",
-     "#19623",
      "#23419",
      "#23424",
-     "#24480"
+     "#24480",
+     "side-turn-cache-read"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -139683,13 +139669,13 @@
     "action": "held",
     "reasons": [
      "held: Main for Will, 2026-12-26: same pattern; reopen as a new PR on a yes from Brit to a hard cutoff for gateway clients",
-     "conflicts with #19623 in packages/ai/src/auth/affinity.ts"
+     "conflicts with #24498 in packages/ai/src/auth/affinity.ts, packages/ai/src/auth/select.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19623"
+     "#24498"
     ],
     "needs": [],
     "created": "2026-12-01T03:07:48Z"
@@ -139708,14 +139694,14 @@
      "conflicts with #24405 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24449 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24451 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "conflicts with #24493 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24493 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24495 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24497 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24450 in docs/tools/browser.md",
      "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/page-kit.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24474 in docs/tools/browser.md, packages/coding-agent/test/tools/browser-observe.test.ts",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-observe.test.ts",
-     "conflicts with text-selector-shown in docs/tools/browser.md",
      "its need act-look-prompt conflicts with main in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-observe.test.ts"
     ],
@@ -139728,12 +139714,12 @@
      "#24451",
      "#24493",
      "#24495",
+     "#24497",
      "#21661",
      "#24450",
      "#24453",
      "#24474",
-     "#19633",
-     "text-selector-shown"
+     "#19633"
     ],
     "needs": [
      "act-look-prompt"
@@ -139755,15 +139741,15 @@
      "conflicts with #21724 in packages/coding-agent/src/tools/browser/interactions.ts",
      "conflicts with #24449 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24451 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "conflicts with #24493 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24493 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24495 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with #24497 in docs/tools/browser.md",
      "conflicts with #21661 in docs/tools/browser.md, packages/coding-agent/src/prompts/tools/browser-core.md, packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with #24450 in docs/tools/browser.md",
      "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24474 in docs/tools/browser.md",
      "conflicts with #24492 in packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
      "conflicts with #19633 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
-     "conflicts with text-selector-shown in docs/tools/browser.md",
      "its need r2/relay-own-only conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "conflicts with main in packages/coding-agent/src/prompts/tools/browser.md, packages/coding-agent/src/tools/browser/dialogs.ts, packages/coding-agent/src/tools/browser/frames.ts, packages/coding-agent/src/tools/browser/interactions.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts, packages/coding-agent/test/tools/browser-upload-chooser.test.ts, packages/coding-agent/test/tools/browser-upload-contents.test.ts"
     ],
@@ -139777,13 +139763,13 @@
      "#24451",
      "#24493",
      "#24495",
+     "#24497",
      "#21661",
      "#24450",
      "#24453",
      "#24474",
      "#24492",
-     "#19633",
-     "text-selector-shown"
+     "#19633"
     ],
     "needs": [
      "r2/relay-own-only"
@@ -139821,10 +139807,10 @@
     "reasons": [
      "conflicts with #23211 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23397 in packages/coding-agent/src/cli/usage-cli.ts",
      "conflicts with #23419 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts",
+     "conflicts with side-turn-cache-read in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with main in packages/ai/src/auth/resets.ts, packages/coding-agent/src/cli/usage-cli.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/claude-auto-reset.ts"
     ],
     "note": "",
@@ -139833,10 +139819,10 @@
     "blocked_by": [
      "#23211",
      "#24363",
-     "#19623",
      "#23397",
      "#23419",
-     "#24480"
+     "#24480",
+     "side-turn-cache-read"
     ],
     "needs": [],
     "created": "2026-11-17T21:24:43Z"
@@ -139891,6 +139877,7 @@
      "held: Main, 2026-12-03: built and reviewed, not opened. Model replay (Haiku 5.5 + GPT-6.1 Sol, next cell after the failed call, run live) recovered 39/40 on main and 40/40 on the branch: at ceiling, no measured gain, and optional-chained calls (tab.snapshot?.()) now throw instead of falling through. Will's bar for this round is a measured net improvement; reopen only with a case where main's bare TypeError costs more than one cell.",
      "conflicts with #24405 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24451 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24493 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24495 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24450 in packages/coding-agent/src/tools/browser/prelude.js",
      "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts",
@@ -139903,6 +139890,7 @@
     "blocked_by": [
      "#24405",
      "#24451",
+     "#24493",
      "#24495",
      "#24450",
      "#24453",
@@ -139924,9 +139912,9 @@
      "needs token-count-policy (queued), wire-delta-count (queued)",
      "conflicts with #23211 in packages/ai/src/providers/openai-codex-responses.ts, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-stats.ts",
-     "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23419 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts",
+     "conflicts with side-turn-cache-read in packages/coding-agent/src/session/agent-session.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
      "its need wire-delta-count conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/settings-stream-fn.ts, packages/coding-agent/test/modes/context-view.test.ts",
      "conflicts with main in packages/agent/test/normalize-tools-prune.test.ts, packages/ai/src/providers/amazon-bedrock.ts, packages/ai/src/providers/anthropic.ts, packages/ai/src/providers/azure-openai-responses.ts, packages/ai/src/providers/google-gemini-cli.ts, packages/ai/src/providers/google-shared.ts, packages/ai/src/providers/openai-codex-responses.ts, packages/ai/src/providers/openai-responses.ts, packages/coding-agent/scripts/measure-prompt-tokens.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/context-usage.ts, packages/coding-agent/src/session/context-view.ts, packages/coding-agent/test/modes/context-usage.test.ts, packages/coding-agent/test/status-line-context-cache.test.ts, packages/tui/src/status-line/component.ts, packages/tui/test/context-usage.test.ts"
@@ -139937,9 +139925,9 @@
     "blocked_by": [
      "#23211",
      "#24363",
-     "#19623",
      "#23419",
-     "#24480"
+     "#24480",
+     "side-turn-cache-read"
     ],
     "needs": [
      "token-count-policy",
@@ -139984,14 +139972,14 @@
     "reasons": [
      "held: Main, 2026-12-03: built and reviewed, not opened. Model replay (Haiku 5.5 12/arm, GPT-6.1 Sol 11/arm, next cell after the failed chain selector, run live): intended element reached 12/12 vs 12/12 (Haiku) and 10/11 vs 11/11 (Sol), cells 12 vs 14 and 15 vs 11: neutral, the models point opposite ways. Will's bar for this round is a measured net improvement; the raw error already gets fixed in one cell. Data: ~/tmp/oh-my-pi/playwright-chain-selector/replay/",
      "conflicts with #21724 in packages/coding-agent/src/tools/browser/aria/aria-snapshot.ts",
-     "conflicts with text-selector-shown in docs/tools/browser.md"
+     "conflicts with #24497 in docs/tools/browser.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
      "#21724",
-     "text-selector-shown"
+     "#24497"
     ],
     "needs": [],
     "created": "2026-12-03T23:40:41Z"
@@ -140032,7 +140020,7 @@
      "conflicts with #24405 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #24449 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24451 in packages/coding-agent/src/tools/browser/navigation.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "conflicts with #24493 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24493 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24495 in packages/coding-agent/src/tools/browser/tab-worker.ts",
      "conflicts with #21661 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24453 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
@@ -140071,9 +140059,9 @@
      "conflicts with #24451 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24493 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24495 in packages/coding-agent/test/tools/browser-interactions.test.ts",
+     "conflicts with #24497 in packages/coding-agent/test/tools/browser-interactions.test.ts",
      "conflicts with #21661 in packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
      "conflicts with #24453 in packages/coding-agent/src/tools/browser/tern/page-kit.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-     "conflicts with text-selector-shown in packages/coding-agent/test/tools/browser-interactions.test.ts",
      "conflicts with main in packages/coding-agent/src/tools/browser/tern/page-kit.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-interactions.test.ts, packages/coding-agent/test/tools/browser-tern-dom.test.ts"
     ],
     "note": "",
@@ -140085,9 +140073,9 @@
      "#24451",
      "#24493",
      "#24495",
+     "#24497",
      "#21661",
-     "#24453",
-     "text-selector-shown"
+     "#24453"
     ],
     "needs": [],
     "created": "2026-12-04T00:07:09Z"
@@ -140256,12 +140244,15 @@
     "action": "wait",
     "reasons": [
      "needs #23397 (open)",
+     "conflicts with #24498 in packages/ai/src/auth/cascade.ts, packages/ai/src/auth/select.ts",
      "conflicts with main in packages/ai/src/auth/cascade.ts, packages/ai/src/error/auth.ts, packages/coding-agent/src/config/model-registry.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "#24498"
+    ],
     "needs": [
      "codex-credit-visibility"
     ],
@@ -140280,9 +140271,9 @@
      "conflicts with #23211 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23394 in docs/compaction.md, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts",
-     "conflicts with #19623 in packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23419 in docs/compaction.md, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-entries.ts",
+     "conflicts with side-turn-cache-read in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-entries.ts",
      "conflicts with main in docs/compaction.md, packages/agent/src/compaction/messages.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-context.ts, packages/coding-agent/src/session/session-entries.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts, packages/tui/src/chat/compaction-summary-message.ts, packages/tui/test/compaction-divider.test.ts"
     ],
     "note": "",
@@ -140292,9 +140283,9 @@
      "#23211",
      "#23394",
      "#24363",
-     "#19623",
      "#23419",
-     "#24480"
+     "#24480",
+     "side-turn-cache-read"
     ],
     "needs": [],
     "created": "2026-10-20T23:41:41Z"
