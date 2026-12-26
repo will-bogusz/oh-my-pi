@@ -133992,7 +133992,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/account-switch-note",
    "host": "MacBook-Pro",
    "added": "2026-12-26T06:15:10Z",
-   "updated": "2026-12-26T06:49:59Z",
+   "updated": "2026-12-26T06:50:42Z",
    "note": "",
    "built": [
     {
@@ -134050,7 +134050,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-26T06:49:59Z"
+   "opened": "2026-12-26T06:49:59Z",
+   "readied": "2026-12-26T06:50:41Z"
   },
   {
    "id": "text-selector-shown",
