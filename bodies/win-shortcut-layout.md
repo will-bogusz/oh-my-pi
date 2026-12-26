@@ -23,7 +23,7 @@ Review first: `shortcut_key` in `win32/keyboard.rs`, the whole decision. `foregr
 `main` asks the layout which key *types* the character. That is right for text and wrong for shortcuts: a Russian layout types no `c`, and Hebrew types `/` with the Q key.
 
 - **Letters, digits, `=`, `-`, `,` and `.`** press that fixed virtual key.
-- **Other punctuation keeps the layout's own key**, as on `main`, unless the layout has no Latin letters or needs AltGr, an extra Shift or a digit key for it. Then the US key is pressed.
+- **Other punctuation keeps the layout's own key**, as on `main`, unless the layout has no Latin letters or needs AltGr, an extra Shift or an unshifted digit key for it. Then the US key is pressed.
 - **What that leaves as on `main`:** 55 of Windows' 111 Latin layouts still have a punctuation key that apps can know by another US name. Swedish `ctrl+'` is the US `/` key, French `ctrl+;` the US `.` key. A person there presses the same key.
 - **The cost** is in web pages that match `event.key`. German `ctrl+/` gave them `/` with Shift and now gives `#`. French `ctrl+-` and Swiss `ctrl+=` now give `Unidentified`, because those layouts have no such key. All three carry the right `keyCode`, which Edge's own zoom uses.
 - **Default background calls** looked the key up before refusing the modifier, so a missing letter threw instead of falling back to takeover. The checks are swapped.
