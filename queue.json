@@ -142921,5 +142921,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "win-type-hung-app",
+  "token": "075329ff82af4ff69118e0d88811ced1",
+  "host": "MacBook-Pro",
+  "at": "2026-12-26T08:33:39Z"
  }
 }
