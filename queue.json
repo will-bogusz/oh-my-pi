@@ -130965,13 +130965,13 @@
    "needs": [],
    "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/browser-stream-settle.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24474,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-stream-settle",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:35:14Z",
-   "updated": "2026-12-26T02:51:40Z",
+   "updated": "2026-12-26T02:53:46Z",
    "note": "",
    "built": [
     {
@@ -131271,7 +131271,8 @@
      "at": "2026-12-26T02:51:34Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-26T02:53:46Z"
   },
   {
    "id": "win-shortcut-layout",
