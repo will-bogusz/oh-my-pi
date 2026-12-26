@@ -132902,13 +132902,17 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-26T03:48:09Z",
+  "checked": "2026-12-26T04:18:40Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
    "browser-fill-formatted": {
     "since": "2026-12-25T16:08:36Z",
     "title": "fix(browser): accepted fill and type values a page only formatted"
+   },
+   "wayland-shortcut-layout": {
+    "since": "2026-12-26T04:18:40Z",
+    "title": "fix(natives): press Wayland shortcuts the active layout has no letters for"
    },
    "stencil-shared-prompt-head": {
     "since": "2026-12-26T02:46:52Z",
@@ -133794,6 +133798,12 @@
     "id": "stencil-claude-cache-warming",
     "title": "fix(catalog): keep Claude's prompt cache warm on Stencil",
     "why": "opened as #24479"
+   },
+   {
+    "at": "2026-12-26T04:18:40Z",
+    "kind": "openable",
+    "id": "wayland-shortcut-layout",
+    "title": "fix(natives): press Wayland shortcuts the active layout has no letters for"
    }
   ]
  },
@@ -136193,12 +136203,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T04:16:49.368388Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-26T04:18:40.955112Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 3,
-   "left": 5
+   "used": 2,
+   "left": 6
   },
   "rows": [
    {
@@ -137141,12 +137151,16 @@
     "area": "broker",
     "priority": "P3",
     "title": "fix(coding-agent): keep Spotlight off a prompt cache a side turn just used",
-    "action": "keep",
-    "reasons": [],
+    "action": "requeue",
+    "reasons": [
+     "conflicts with #23211 in packages/coding-agent/src/session/agent-session.ts"
+    ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "#23211"
+    ],
     "needs": [],
     "created": "2026-12-26T03:25:37Z"
    },
@@ -137270,6 +137284,23 @@
     ],
     "needs": [],
     "created": "2026-12-25T12:11:23Z"
+   },
+   {
+    "id": "wayland-shortcut-layout",
+    "label": "wayland-shortcut-layout",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): press Wayland shortcuts the active layout has no letters for",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T04:17:01Z"
    },
    {
     "id": "browser-doc-return-shapes",
@@ -137571,6 +137602,7 @@
      "conflicts with #24475 in docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with wayland-shortcut-layout in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -137582,7 +137614,8 @@
      "#24426",
      "#24475",
      "#24477",
-     "#19531"
+     "#19531",
+     "wayland-shortcut-layout"
     ],
     "needs": [],
     "created": "2026-11-11T10:16:04Z"
@@ -137778,6 +137811,7 @@
      "conflicts with #24475 in docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
+     "conflicts with wayland-shortcut-layout in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -137792,7 +137826,8 @@
      "#24426",
      "#24475",
      "#24477",
-     "#19531"
+     "#19531",
+     "wayland-shortcut-layout"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -137816,6 +137851,7 @@
      "conflicts with #24475 in docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with wayland-shortcut-layout in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/pi-natives/src/desktop/backend.rs, docs/tools/computer.md, packages/natives/native/desktop-adapter.js"
     ],
@@ -137828,7 +137864,8 @@
      "#24426",
      "#24475",
      "#24477",
-     "#19531"
+     "#19531",
+     "wayland-shortcut-layout"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -137880,7 +137917,6 @@
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in packages/ai/src/auth/health.ts, packages/ai/test/auth-storage-model-usage-health.test.ts",
      "conflicts with #23424 in docs/settings.md",
-     "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/turn-recovery.ts",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/agent-session-types.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
     ],
     "note": "",
@@ -137894,8 +137930,7 @@
      "#24479",
      "#19623",
      "#19700",
-     "#23424",
-     "#24480"
+     "#23424"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -138030,7 +138065,6 @@
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in docs/auth-broker-gateway.md, packages/ai/src/auth-broker/discover.ts, packages/ai/test/auth-broker-config-discovery.test.ts, packages/coding-agent/src/cli/usage-cli.ts",
      "conflicts with #23397 in packages/coding-agent/src/cli/usage-cli.ts",
-     "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with main in packages/ai/src/auth/resets.ts, packages/coding-agent/src/cli/usage-cli.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/claude-auto-reset.ts"
     ],
     "note": "",
@@ -138041,8 +138075,7 @@
      "#24363",
      "#19623",
      "#19700",
-     "#23397",
-     "#24480"
+     "#23397"
     ],
     "needs": [],
     "created": "2026-11-17T21:24:43Z"
@@ -138064,6 +138097,7 @@
      "conflicts with #24475 in docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with wayland-shortcut-layout in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -138075,7 +138109,8 @@
      "#24426",
      "#24475",
      "#24477",
-     "#19531"
+     "#19531",
+     "wayland-shortcut-layout"
     ],
     "needs": [],
     "created": "2026-11-12T04:40:13Z"
@@ -138127,7 +138162,6 @@
      "conflicts with #23211 in packages/ai/src/providers/openai-codex-responses.ts, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-stats.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
      "its need wire-delta-count conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/settings-stream-fn.ts, packages/coding-agent/test/modes/context-view.test.ts",
      "conflicts with main in packages/agent/test/normalize-tools-prune.test.ts, packages/ai/src/providers/amazon-bedrock.ts, packages/ai/src/providers/anthropic.ts, packages/ai/src/providers/azure-openai-responses.ts, packages/ai/src/providers/google-gemini-cli.ts, packages/ai/src/providers/google-shared.ts, packages/ai/src/providers/openai-codex-responses.ts, packages/ai/src/providers/openai-responses.ts, packages/coding-agent/scripts/measure-prompt-tokens.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/context-usage.ts, packages/coding-agent/src/session/context-view.ts, packages/coding-agent/test/modes/context-usage.test.ts, packages/coding-agent/test/status-line-context-cache.test.ts, packages/tui/src/status-line/component.ts, packages/tui/test/context-usage.test.ts"
@@ -138138,8 +138172,7 @@
     "blocked_by": [
      "#23211",
      "#24363",
-     "#19623",
-     "#24480"
+     "#19623"
     ],
     "needs": [
      "token-count-policy",
@@ -138331,6 +138364,7 @@
      "conflicts with #24475 in crates/natives/src/desktop/win32/input.rs, docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with wayland-shortcut-layout in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
@@ -138342,7 +138376,8 @@
      "#24426",
      "#24475",
      "#24477",
-     "#19531"
+     "#19531",
+     "wayland-shortcut-layout"
     ],
     "needs": [],
     "created": "2026-11-20T13:55:57Z"
@@ -138364,6 +138399,7 @@
      "conflicts with #24475 in docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with wayland-shortcut-layout in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -138376,7 +138412,8 @@
      "#24426",
      "#24475",
      "#24477",
-     "#19531"
+     "#19531",
+     "wayland-shortcut-layout"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"
@@ -138468,7 +138505,6 @@
      "conflicts with #23394 in docs/compaction.md, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts",
      "conflicts with #19623 in packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-entries.ts",
      "conflicts with main in docs/compaction.md, packages/agent/src/compaction/messages.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-context.ts, packages/coding-agent/src/session/session-entries.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts, packages/tui/src/chat/compaction-summary-message.ts, packages/tui/test/compaction-divider.test.ts"
     ],
     "note": "",
@@ -138478,8 +138514,7 @@
      "#23211",
      "#23394",
      "#24363",
-     "#19623",
-     "#24480"
+     "#19623"
     ],
     "needs": [],
     "created": "2026-10-20T23:41:41Z"
