@@ -133639,6 +133639,21 @@
      "at": "2026-12-26T08:27:59Z",
      "host": "MacBook-Pro"
     }
+   ],
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-26T08:30:03Z",
+     "reason": "test import moved in place so it merges with 24489; no behaviour lost",
+     "old": "7ac27901bfdcbb5af9fb9f75fd28449dc4d47db9",
+     "new": "3d0db880ba6dca4dfcd44876582cfc26199ebdf3",
+     "dropped": {
+      "crates/natives/src/desktop/win32/mod.rs": [
+       "\t\t\t\tTranslateMessage, WM_APP, WM_CHAR, WM_GETTEXT, WM_KEYDOWN, WM_SETTEXT,",
+       "\t\t\t\tWS_OVERLAPPEDWINDOW, WS_VISIBLE,",
+       "\t\t\t\t\tif matches!(message.message, WM_KEYDOWN | WM_CHAR) && hang != 0 {"
+      ]
+     }
+    }
    ]
   },
   {
