@@ -138563,5 +138563,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "wayland-shortcut-layout",
+  "token": "09599dc074474e8aa6b30294b56d9299",
+  "host": "MacBook-Pro",
+  "at": "2026-12-26T04:18:59Z"
  }
 }
