@@ -17,10 +17,10 @@ On GNOME 50, across seven layout setups and ten shortcuts in GTK 4 and Qt 6, 119
 
 `plan_keys` still asks `char_stroke` first, so whatever `main` can press is pressed the same way. Only when that fails, for a chord holding Ctrl, Alt or Super, does `KeyboardLayout::latin_shortcut_key` take over: it presses the first Latin layout's key for the character.
 
-It refuses, as `main` does, when any configured layout types different ASCII with that key, because apps can take that shortcut instead:
+It refuses, as `main` does, when any configured layout reads that key as ASCII but not as the Latin one does, since apps can take that shortcut instead:
 
 - Greek has `;` on the Q key and Hebrew has `/`, so `ctrl+q` could arrive as Ctrl+; or Ctrl+/.
-- Arabic types `}` with Shift+C, so `ctrl+shift+c` would fire an app's Ctrl+}.
+- With Shift, Arabic's C key types `}`, so `ctrl+shift+c` would fire Ctrl+}. Hebrew types capitals, which Qt reads without Shift: `ctrl+shift+q` would quit.
 - With US and French both configured beside Russian, `ctrl+a` is Ctrl+Q in one of them. GNOME adds the system locale's layout, so Russian and French on a US-English system counts. KDE may not report the active layout; this covers it.
 
 Left as on `main`:
@@ -32,15 +32,15 @@ Left as on `main`:
 
 ## Testing
 
-`main`'s released addon against this branch on a GNOME 50 Wayland desktop. Each app logs what it received.
+`main`'s released addon against this branch on a GNOME 50 Wayland desktop.
 
-- **GTK 4 and Qt 6:** 101 of 140 arrived as named, now 119. These include `ctrl+*`, `ctrl+<`, `ctrl+(` and `ctrl+)` on plain US, and Russian beside French and US.
-- **The other 21 are as on `main`:** 14 refused (`ctrl+q` on Greek and Hebrew, `ctrl+<` on Russian, and `ctrl+a`, `ctrl+q`, `ctrl+[` and `ctrl+<` with the three layouts). 7 are the keypad and AltGr cases above.
-- **Arabic beside US, GTK 4:** `ctrl+c` arrives, refused on `main`. `ctrl+shift+c` is refused; without the check on Shift it fired Ctrl+}.
-- **Russian `ctrl+shift+c`** presses the right key; GTK 4 ignores it, as from a real keyboard.
+- **GTK 4 and Qt 6:** 101 of 140 arrived as named, now 119. US includes `ctrl+*`, `ctrl+<`, `ctrl+(` and `ctrl+)`.
+- **The other 21 are as on `main`:** 14 refused, 8 of them with the three layouts, and the 7 keypad and AltGr cases above.
+- **With Shift:** `ctrl+shift+c` is refused on Arabic and Hebrew. An earlier build fired Ctrl+} on Arabic, and Hebrew Ctrl+Shift+Q on the machine's own keyboard fires Ctrl+Q in Qt 6.
+- **Russian `ctrl+shift+c`** arrives in Qt 6. GTK 4 ignores it, as from a real keyboard.
 - **Firefox:** an earlier build of this branch delivered `ctrl+c` and `ctrl+a` on Russian and Hebrew. Those keys are the same now.
 - **Not run:** KDE, other compositors, Chrome on Wayland (its note is from X11).
-- `a_shortcut_takes_the_latin_layouts_key_only_when_every_layout_agrees` covers the choice, and `us_shortcuts_hold_shift_for_shifted_characters` holds US to `main`'s keys. Clippy, rustfmt and 70 Wayland tests pass.
+- `a_shortcut_takes_the_latin_layouts_key_only_when_every_layout_agrees` covers the choice through `plan_keys`, and `us_shortcuts_hold_shift_for_shifted_characters` holds US to `main`'s keys. Clippy, rustfmt and 70 Wayland tests pass.
 
 ---
 
