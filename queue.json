@@ -132997,7 +132997,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-takeover-new-window",
    "host": "MacBook-Pro",
    "added": "2026-12-26T04:32:22Z",
-   "updated": "2026-12-26T05:04:54Z",
+   "updated": "2026-12-26T05:05:23Z",
    "note": "",
    "built": [
     {
@@ -133091,7 +133091,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-26T05:04:54Z"
+   "opened": "2026-12-26T05:04:54Z",
+   "readied": "2026-12-26T05:05:22Z"
   }
  ],
  "watch": {
