@@ -130991,6 +130991,24 @@
    "added": "2026-12-26T02:39:44Z",
    "updated": "2026-12-26T02:39:44Z",
    "note": ""
+  },
+  {
+   "id": "side-turn-cache-lifetime",
+   "branch": "will/side-turn-cache-lifetime",
+   "title": "fix(coding-agent): keep Spotlight off a prompt cache a side turn just used",
+   "area": "broker",
+   "priority": "P1",
+   "needs": [],
+   "base": "af39403e89fc21250eee47f11e692aab788a7b06",
+   "body": "bodies/side-turn-cache-lifetime.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/side-turn-cache-lifetime",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T02:44:52Z",
+   "updated": "2026-12-26T02:44:52Z",
+   "note": ""
   }
  ],
  "watch": {
