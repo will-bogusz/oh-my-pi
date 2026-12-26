@@ -141738,5 +141738,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "browser-profile-leak",
+  "token": "6f04bb615ecb486daeacd98114034f01",
+  "host": "MacBook-Pro",
+  "at": "2026-12-26T07:58:21Z"
  }
 }
