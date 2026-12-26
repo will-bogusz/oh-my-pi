@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 07:45Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 07:46Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 3 of 8 ready events used in the hour before the last plan, 5 left (plan of 2026-12-26 07:22Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 1, conflict-held 18, stacked 8, held 22, parked 1, open PRs 60, queued since the last plan 2; merged 494, closed 79
+**Counts:** openable now 1, conflict-held 18, stacked 8, held 22, parked 1, open PRs 60, queued since the last plan 3; merged 494, closed 79
 
 ## Openable now (1)
 
@@ -146,9 +146,10 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24497](https://github.com/can1357/oh-my-pi/pull/24497) | text-selector-shown | fix(browser): match text/ by the label the page shows on Chromium | browser | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-shown) |
 | [#24502](https://github.com/can1357/oh-my-pi/pull/24502) | side-turn-cache-read | fix(coding-agent): count side turns toward the prompt cache lifetime | broker | P1 | 1h | open; accepted pair with #24480: Main, 2026-12-26: this PR supersedes #24480, which closes as soon as this one opens; never both merged | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/side-turn-cache-read) |
 
-## Queued since the last plan (2)
+## Queued since the last plan (3)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
 | macos27-click-resizes-window | fix(natives): stop background clicks on macOS 27 from resizing the window | computer | P0 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos27-click-resizes-window) |
 | revoked-login-fallback | fix(ai): keep a request on its account when an earlier login is revoked | broker | P0 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/revoked-login-fallback) |
+| macos-takeover-click-hover | fix(natives): move the pointer to a macOS takeover click before pressing | computer | P0 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-takeover-click-hover) |
