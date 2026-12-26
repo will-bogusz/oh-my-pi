@@ -131362,6 +131362,24 @@
    "added": "2026-12-26T02:45:34Z",
    "updated": "2026-12-26T02:45:34Z",
    "note": ""
+  },
+  {
+   "id": "linux-shortcut-layout",
+   "branch": "will/linux-shortcut-layout",
+   "title": "fix(natives): press X11 shortcuts in a layout with Latin letters",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [],
+   "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
+   "body": "bodies/linux-shortcut-layout.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/linux-shortcut-layout",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T02:53:00Z",
+   "updated": "2026-12-26T02:53:00Z",
+   "note": ""
   }
  ],
  "watch": {
