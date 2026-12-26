@@ -132685,33 +132685,13 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-26T02:46:52Z",
+  "checked": "2026-12-26T03:48:09Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
    "browser-fill-formatted": {
     "since": "2026-12-25T16:08:36Z",
     "title": "fix(browser): accepted fill and type values a page only formatted"
-   },
-   "browser-stream-settle": {
-    "since": "2026-12-26T02:46:52Z",
-    "title": "fix(browser): stopped a look waiting for a reply that has arrived"
-   },
-   "gpt-cache-lifetime": {
-    "since": "2026-12-26T02:46:52Z",
-    "title": "fix(catalog): stop treating GPT prompt caches as expired after five minutes"
-   },
-   "side-turn-cache-lifetime": {
-    "since": "2026-12-26T02:46:52Z",
-    "title": "fix(coding-agent): keep Spotlight off a prompt cache a side turn just used"
-   },
-   "win-shortcut-layout": {
-    "since": "2026-12-26T02:46:52Z",
-    "title": "fix(natives): press Windows shortcuts on the key each layout uses for them"
-   },
-   "stencil-claude-cache-warming": {
-    "since": "2026-12-26T02:46:52Z",
-    "title": "fix(catalog): keep Claude's prompt cache warm on Stencil"
    },
    "stencil-shared-prompt-head": {
     "since": "2026-12-26T02:46:52Z",
@@ -132780,7 +132760,13 @@
    24453,
    24458,
    24463,
-   24472
+   24472,
+   24474,
+   24475,
+   24477,
+   24478,
+   24479,
+   24480
   ],
   "post_merge": {
    "18632": {
@@ -132814,15 +132800,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-19T03:26:29Z",
-    "kind": "conflict",
-    "label": "#23211",
-    "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
-    "files": [
-     "packages/coding-agent/src/session/agent-session.ts"
-    ]
-   },
    {
     "at": "2026-12-19T04:27:53Z",
     "kind": "openable",
@@ -133565,6 +133542,41 @@
     "kind": "openable",
     "id": "stencil-shared-prompt-head",
     "title": "fix(catalog): share the cached system prompt between GPT sessions on Stencil"
+   },
+   {
+    "at": "2026-12-26T03:48:09Z",
+    "kind": "unopenable",
+    "id": "browser-stream-settle",
+    "title": "fix(browser): stopped a look waiting for a reply that has arrived",
+    "why": "opened as #24474"
+   },
+   {
+    "at": "2026-12-26T03:48:09Z",
+    "kind": "unopenable",
+    "id": "gpt-cache-lifetime",
+    "title": "fix(catalog): stop treating GPT prompt caches as expired after five minutes",
+    "why": "opened as #24478"
+   },
+   {
+    "at": "2026-12-26T03:48:09Z",
+    "kind": "unopenable",
+    "id": "side-turn-cache-lifetime",
+    "title": "fix(coding-agent): keep Spotlight off a prompt cache a side turn just used",
+    "why": "opened as #24480"
+   },
+   {
+    "at": "2026-12-26T03:48:09Z",
+    "kind": "unopenable",
+    "id": "win-shortcut-layout",
+    "title": "fix(natives): press Windows shortcuts on the key each layout uses for them",
+    "why": "opened as #24475"
+   },
+   {
+    "at": "2026-12-26T03:48:09Z",
+    "kind": "unopenable",
+    "id": "stencil-claude-cache-warming",
+    "title": "fix(catalog): keep Claude's prompt cache warm on Stencil",
+    "why": "opened as #24479"
    }
   ]
  },
@@ -135957,12 +135969,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T03:00:25.788327Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-26T03:48:10.053579Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 2,
-   "left": 6
+   "used": 6,
+   "left": 2
   },
   "rows": [
    {
@@ -136529,6 +136541,57 @@
     "created": "2026-12-25T22:09:42Z"
    },
    {
+    "id": "win-shortcut-layout",
+    "label": "#24475",
+    "number": 24475,
+    "state": "open",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): press Windows shortcuts on the key each layout uses for them",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T03:10:16Z"
+   },
+   {
+    "id": "linux-shortcut-layout",
+    "label": "#24477",
+    "number": 24477,
+    "state": "open",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): press X11 shortcuts in a layout with Latin letters",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T03:12:59Z"
+   },
+   {
+    "id": "gpt-cache-lifetime",
+    "label": "#24478",
+    "number": 24478,
+    "state": "open",
+    "area": "catalog",
+    "priority": "P1",
+    "title": "fix(catalog): stop treating GPT prompt caches as expired after five minutes",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T03:17:31Z"
+   },
+   {
     "id": "sdk-test-repair",
     "label": "#24365",
     "number": 24365,
@@ -136682,6 +136745,23 @@
     "created": "2026-12-26T02:53:45Z"
    },
    {
+    "id": "stencil-claude-cache-warming",
+    "label": "#24479",
+    "number": 24479,
+    "state": "open",
+    "area": "catalog",
+    "priority": "P2",
+    "title": "fix(catalog): keep Claude's prompt cache warm on Stencil",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T03:21:51Z"
+   },
+   {
     "id": "account-switch-reason",
     "label": "#19623",
     "number": 19623,
@@ -136830,6 +136910,23 @@
     "created": "2026-12-19T03:53:45Z"
    },
    {
+    "id": "side-turn-cache-lifetime",
+    "label": "#24480",
+    "number": 24480,
+    "state": "open",
+    "area": "broker",
+    "priority": "P3",
+    "title": "fix(coding-agent): keep Spotlight off a prompt cache a side turn just used",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T03:25:37Z"
+   },
+   {
     "id": "browser-fill-formatted",
     "label": "browser-fill-formatted",
     "number": null,
@@ -136882,6 +136979,8 @@
      "conflicts with #24381 in docs/tools/computer.md",
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in docs/tools/computer.md",
+     "conflicts with #24475 in docs/tools/computer.md",
+     "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -136890,7 +136989,9 @@
     "blocked_by": [
      "#24381",
      "#24395",
-     "#24426"
+     "#24426",
+     "#24475",
+     "#24477"
     ],
     "needs": [],
     "created": "2026-12-15T21:36:17Z"
@@ -136908,6 +137009,8 @@
      "conflicts with #24381 in docs/tools/computer.md",
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in docs/tools/computer.md",
+     "conflicts with #24475 in docs/tools/computer.md",
+     "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/x11.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -136916,44 +137019,12 @@
     "blocked_by": [
      "#24381",
      "#24395",
-     "#24426"
+     "#24426",
+     "#24475",
+     "#24477"
     ],
     "needs": [],
     "created": "2026-12-15T21:38:54Z"
-   },
-   {
-    "id": "gpt-cache-lifetime",
-    "label": "gpt-cache-lifetime",
-    "number": null,
-    "state": "queued",
-    "area": "catalog",
-    "priority": "P1",
-    "title": "fix(catalog): stop treating GPT prompt caches as expired after five minutes",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-26T02:45:06Z"
-   },
-   {
-    "id": "linux-shortcut-layout",
-    "label": "linux-shortcut-layout",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): press X11 shortcuts in a layout with Latin letters",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-26T02:53:00Z"
    },
    {
     "id": "read-url-error-flag",
@@ -136975,40 +137046,6 @@
     ],
     "needs": [],
     "created": "2026-12-25T12:11:23Z"
-   },
-   {
-    "id": "side-turn-cache-lifetime",
-    "label": "side-turn-cache-lifetime",
-    "number": null,
-    "state": "queued",
-    "area": "broker",
-    "priority": "P1",
-    "title": "fix(coding-agent): keep Spotlight off a prompt cache a side turn just used",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-26T02:44:52Z"
-   },
-   {
-    "id": "win-shortcut-layout",
-    "label": "win-shortcut-layout",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): press Windows shortcuts on the key each layout uses for them",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-26T02:39:44Z"
    },
    {
     "id": "browser-doc-return-shapes",
@@ -137255,23 +137292,6 @@
     "created": "2026-11-11T07:04:56Z"
    },
    {
-    "id": "stencil-claude-cache-warming",
-    "label": "stencil-claude-cache-warming",
-    "number": null,
-    "state": "queued",
-    "area": "catalog",
-    "priority": "P2",
-    "title": "fix(catalog): keep Claude's prompt cache warm on Stencil",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-26T02:45:34Z"
-   },
-   {
     "id": "stencil-shared-prompt-head",
     "label": "stencil-shared-prompt-head",
     "number": null,
@@ -137279,7 +137299,7 @@
     "area": "catalog",
     "priority": "P2",
     "title": "fix(catalog): share the cached system prompt between GPT sessions on Stencil",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
@@ -137324,9 +137344,9 @@
      "conflicts with #24381 in docs/tools/computer.md",
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in docs/tools/computer.md",
+     "conflicts with #24475 in docs/tools/computer.md",
+     "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with linux-shortcut-layout in docs/tools/computer.md",
-     "conflicts with win-shortcut-layout in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -137336,9 +137356,9 @@
      "#24381",
      "#24395",
      "#24426",
-     "#19531",
-     "linux-shortcut-layout",
-     "win-shortcut-layout"
+     "#24475",
+     "#24477",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-11T10:16:04Z"
@@ -137531,9 +137551,9 @@
      "conflicts with #24381 in docs/tools/computer.md",
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in docs/tools/computer.md",
+     "conflicts with #24475 in docs/tools/computer.md",
+     "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
-     "conflicts with linux-shortcut-layout in docs/tools/computer.md",
-     "conflicts with win-shortcut-layout in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -137546,9 +137566,9 @@
      "#24381",
      "#24395",
      "#24426",
-     "#19531",
-     "linux-shortcut-layout",
-     "win-shortcut-layout"
+     "#24475",
+     "#24477",
+     "#19531"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -137569,9 +137589,9 @@
      "conflicts with #24381 in docs/tools/computer.md",
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in docs/tools/computer.md",
+     "conflicts with #24475 in docs/tools/computer.md",
+     "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with linux-shortcut-layout in docs/tools/computer.md",
-     "conflicts with win-shortcut-layout in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/pi-natives/src/desktop/backend.rs, docs/tools/computer.md, packages/natives/native/desktop-adapter.js"
     ],
@@ -137582,9 +137602,9 @@
      "#24381",
      "#24395",
      "#24426",
-     "#19531",
-     "linux-shortcut-layout",
-     "win-shortcut-layout"
+     "#24475",
+     "#24477",
+     "#19531"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -137632,11 +137652,11 @@
      "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #24432 in docs/settings.md",
+     "conflicts with #24479 in docs/settings.md",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in packages/ai/src/auth/health.ts, packages/ai/test/auth-storage-model-usage-health.test.ts",
      "conflicts with #23424 in docs/settings.md",
-     "conflicts with side-turn-cache-lifetime in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/turn-recovery.ts",
-     "conflicts with stencil-claude-cache-warming in docs/settings.md",
+     "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/turn-recovery.ts",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/agent-session-types.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
     ],
     "note": "",
@@ -137647,11 +137667,11 @@
      "#23394",
      "#24363",
      "#24432",
+     "#24479",
      "#19623",
      "#19700",
      "#23424",
-     "side-turn-cache-lifetime",
-     "stencil-claude-cache-warming"
+     "#24480"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -137786,7 +137806,7 @@
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #19700 in docs/auth-broker-gateway.md, packages/ai/src/auth-broker/discover.ts, packages/ai/test/auth-broker-config-discovery.test.ts, packages/coding-agent/src/cli/usage-cli.ts",
      "conflicts with #23397 in packages/coding-agent/src/cli/usage-cli.ts",
-     "conflicts with side-turn-cache-lifetime in packages/coding-agent/src/session/agent-session.ts",
+     "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with main in packages/ai/src/auth/resets.ts, packages/coding-agent/src/cli/usage-cli.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/claude-auto-reset.ts"
     ],
     "note": "",
@@ -137798,7 +137818,7 @@
      "#19623",
      "#19700",
      "#23397",
-     "side-turn-cache-lifetime"
+     "#24480"
     ],
     "needs": [],
     "created": "2026-11-17T21:24:43Z"
@@ -137817,9 +137837,9 @@
      "conflicts with #24381 in docs/tools/computer.md",
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in docs/tools/computer.md",
+     "conflicts with #24475 in docs/tools/computer.md",
+     "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with linux-shortcut-layout in docs/tools/computer.md",
-     "conflicts with win-shortcut-layout in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -137829,9 +137849,9 @@
      "#24381",
      "#24395",
      "#24426",
-     "#19531",
-     "linux-shortcut-layout",
-     "win-shortcut-layout"
+     "#24475",
+     "#24477",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-12T04:40:13Z"
@@ -137883,7 +137903,7 @@
      "conflicts with #23211 in packages/ai/src/providers/openai-codex-responses.ts, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-stats.ts",
      "conflicts with #19623 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with side-turn-cache-lifetime in packages/coding-agent/src/session/agent-session.ts",
+     "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
      "its need wire-delta-count conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/settings-stream-fn.ts, packages/coding-agent/test/modes/context-view.test.ts",
      "conflicts with main in packages/agent/test/normalize-tools-prune.test.ts, packages/ai/src/providers/amazon-bedrock.ts, packages/ai/src/providers/anthropic.ts, packages/ai/src/providers/azure-openai-responses.ts, packages/ai/src/providers/google-gemini-cli.ts, packages/ai/src/providers/google-shared.ts, packages/ai/src/providers/openai-codex-responses.ts, packages/ai/src/providers/openai-responses.ts, packages/coding-agent/scripts/measure-prompt-tokens.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/context-usage.ts, packages/coding-agent/src/session/context-view.ts, packages/coding-agent/test/modes/context-usage.test.ts, packages/coding-agent/test/status-line-context-cache.test.ts, packages/tui/src/status-line/component.ts, packages/tui/test/context-usage.test.ts"
@@ -137895,7 +137915,7 @@
      "#23211",
      "#24363",
      "#19623",
-     "side-turn-cache-lifetime"
+     "#24480"
     ],
     "needs": [
      "token-count-policy",
@@ -138056,14 +138076,14 @@
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C via win-takeover-settle: needs the \"person input since the takeover started\" veto in its caret loops and a restack on the new restore code (cut C removed activity::check). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "needs win-takeover-settle (queued)",
-     "conflicts with win-shortcut-layout in crates/natives/src/desktop/win32/input.rs",
+     "conflicts with #24475 in crates/natives/src/desktop/win32/input.rs",
      "its need win-takeover-settle conflicts with main in crates/natives/src/desktop/win32/activity.rs, crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/natives/native/index.d.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "win-shortcut-layout"
+     "#24475"
     ],
     "needs": [
      "win-takeover-settle"
@@ -138084,9 +138104,9 @@
      "conflicts with #24381 in docs/tools/computer.md",
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in docs/tools/computer.md",
+     "conflicts with #24475 in crates/natives/src/desktop/win32/input.rs, docs/tools/computer.md",
+     "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with linux-shortcut-layout in docs/tools/computer.md",
-     "conflicts with win-shortcut-layout in crates/natives/src/desktop/win32/input.rs, docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
@@ -138096,9 +138116,9 @@
      "#24381",
      "#24395",
      "#24426",
-     "#19531",
-     "linux-shortcut-layout",
-     "win-shortcut-layout"
+     "#24475",
+     "#24477",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-20T13:55:57Z"
@@ -138117,9 +138137,9 @@
      "conflicts with #24381 in docs/tools/computer.md",
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in crates/natives/src/desktop/mod.rs, docs/tools/computer.md",
+     "conflicts with #24475 in docs/tools/computer.md",
+     "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with linux-shortcut-layout in docs/tools/computer.md",
-     "conflicts with win-shortcut-layout in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -138130,9 +138150,9 @@
      "#24381",
      "#24395",
      "#24426",
-     "#19531",
-     "linux-shortcut-layout",
-     "win-shortcut-layout"
+     "#24475",
+     "#24477",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"
@@ -138224,7 +138244,7 @@
      "conflicts with #23394 in docs/compaction.md, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts",
      "conflicts with #19623 in packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with side-turn-cache-lifetime in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-entries.ts",
+     "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-entries.ts",
      "conflicts with main in docs/compaction.md, packages/agent/src/compaction/messages.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-context.ts, packages/coding-agent/src/session/session-entries.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts, packages/tui/src/chat/compaction-summary-message.ts, packages/tui/test/compaction-divider.test.ts"
     ],
     "note": "",
@@ -138235,7 +138255,7 @@
      "#23394",
      "#24363",
      "#19623",
-     "side-turn-cache-lifetime"
+     "#24480"
     ],
     "needs": [],
     "created": "2026-10-20T23:41:41Z"
@@ -138293,7 +138313,7 @@
      "conflicts with #23211 in packages/catalog/src/compat/rules/README.md, packages/catalog/src/types.ts",
      "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #24363 in packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/context-fits-model.test.ts",
-     "conflicts with stencil-claude-cache-warming in packages/catalog/src/compat/rules/classes/anthropic.kdl",
+     "conflicts with #24479 in packages/catalog/src/compat/rules/classes/anthropic.kdl",
      "conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts"
     ],
     "note": "",
@@ -138303,7 +138323,7 @@
      "#23211",
      "#23394",
      "#24363",
-     "stencil-claude-cache-warming"
+     "#24479"
     ],
     "needs": [],
     "created": "2026-11-03T01:24:37Z"
