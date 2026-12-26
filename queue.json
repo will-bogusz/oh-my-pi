@@ -136886,7 +136886,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T05:51:46.697325Z",
+  "at": "2026-12-26T05:52:51.609842Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -137740,10 +137740,9 @@
     "title": "feat(ai,coding-agent): record why a session's OAuth account switched",
     "action": "keep",
     "reasons": [],
-    "note": "accepted pair with #21223: Main, 2026-11-30: #19623 only records why a session's account switched, beside the restriction this PR extends; combined form keeps both; whichever merges second rebases; accepted pair with #23211: Main, 2026-12-16: only generated RPC clients collide. Keep the Usage.cacheReadMissing field in content.ts and the account_switched event in events.ts; rerun bun run gen:rpc. Tested both definitions together and the generated-artifact check passed.",
+    "note": "accepted pair with #23211: Main, 2026-12-16: only generated RPC clients collide. Keep the Usage.cacheReadMissing field in content.ts and the account_switched event in events.ts; rerun bun run gen:rpc. Tested both definitions together and the generated-artifact check passed.",
     "over": [],
     "paired": [
-     "#21223",
      "#23211"
     ],
     "blocked_by": [],
@@ -137766,25 +137765,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-11-18T04:43:51Z"
-   },
-   {
-    "id": "gateway-client-reserve",
-    "label": "#21223",
-    "number": 21223,
-    "state": "open",
-    "area": "auth-gateway",
-    "priority": "P2",
-    "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
-    "action": "keep",
-    "reasons": [],
-    "note": "accepted pair with #19623: Main, 2026-11-30: #19623 only records why a session's account switched, beside the restriction this PR extends; combined form keeps both; whichever merges second rebases",
-    "over": [],
-    "paired": [
-     "#19623"
-    ],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-01T03:30:30Z"
    },
    {
     "id": "codex-credit-visibility",
@@ -138634,15 +138614,13 @@
     "action": "wait",
     "reasons": [
      "conflicts with #19623 in packages/ai/src/auth/select.ts, packages/ai/test/auth-storage-account-reclaim.test.ts",
-     "conflicts with #21223 in packages/ai/src/auth/select.ts",
      "conflicts with main in packages/ai/src/auth/rank.ts, packages/ai/src/auth/select.ts, packages/ai/test/auth-broker-config-discovery.test.ts, packages/ai/test/auth-storage-account-reclaim.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19623",
-     "#21223"
+     "#19623"
     ],
     "needs": [],
     "created": "2026-11-17T21:17:58Z"
@@ -138696,18 +138674,38 @@
     "reasons": [
      "held: Main for Will, 2026-11-30: superseded by the client reserve PR; dollars cannot meter unpriced routes",
      "conflicts with #24366 in packages/ai/src/auth-gateway/server.ts",
-     "conflicts with #21223 in docs/auth-broker-gateway.md, packages/ai/src/auth-gateway/clients.ts, packages/ai/src/auth-gateway/server.ts, packages/ai/test/auth-gateway-clients.test.ts",
      "conflicts with main in packages/ai/src/auth-gateway/server.ts, packages/ai/test/auth-gateway-clients.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#24366",
-     "#21223"
+     "#24366"
     ],
     "needs": [],
     "created": "2026-12-01T00:41:52Z"
+   },
+   {
+    "id": "gateway-client-reserve",
+    "label": "gateway-client-reserve",
+    "number": null,
+    "state": "queued",
+    "area": "auth-gateway",
+    "priority": "P2",
+    "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
+    "action": "held",
+    "reasons": [
+     "held: Main for Will, 2026-12-26: same pattern; reopen as a new PR on a yes from Brit to a hard cutoff for gateway clients",
+     "conflicts with #19623 in packages/ai/src/auth/affinity.ts"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [
+     "#19623"
+    ],
+    "needs": [],
+    "created": "2026-12-01T03:07:48Z"
    },
    {
     "id": "observe-stable-ids",
@@ -138811,16 +138809,14 @@
     "area": "broker",
     "priority": "P2",
     "title": "feat(ai): reserve per usage limit in account policies",
-    "action": "wait",
+    "action": "held",
     "reasons": [
-     "conflicts with #21223 in packages/ai/src/auth/select.ts, packages/ai/src/auth/usage-report.ts"
+     "held: Main for Will, 2026-12-26: P2 settings pass over (0 of 7 new settings/commands merged since mid-November); reopen as a new PR on a yes from Brit to per-limit account reserves"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#21223"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-11-17T21:13:06Z"
    },
@@ -139267,15 +139263,12 @@
     "action": "wait",
     "reasons": [
      "needs #23397 (open)",
-     "conflicts with #21223 in packages/ai/src/auth/select.ts, packages/ai/src/error/auth.ts, packages/coding-agent/src/thread/services/auth.ts",
      "conflicts with main in packages/ai/src/auth/cascade.ts, packages/ai/src/error/auth.ts, packages/coding-agent/src/config/model-registry.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#21223"
-    ],
+    "blocked_by": [],
     "needs": [
      "codex-credit-visibility"
     ],
