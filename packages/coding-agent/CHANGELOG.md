@@ -22,6 +22,7 @@
 - On Chromium, `tab.screenshot()` of a page whose stylesheet never arrives now stops the load, says so and captures the page, instead of failing and breaking later screenshots in that tab
 - On Chromium, `tab.screenshot()` of a page whose stylesheet never arrives now stops the load, says so and captures the page, instead of failing and breaking later screenshots in that tab ([#24492](https://github.com/can1357/oh-my-pi/pull/24492) by [@will-bogusz](https://github.com/will-bogusz))
 - On Chromium, `tab.screenshot()` of a page whose stylesheet never arrives no longer breaks every later screenshot in that tab, and its error says how to capture the page ([#24492](https://github.com/can1357/oh-my-pi/pull/24492) by [@will-bogusz](https://github.com/will-bogusz))
+- On Chromium, `tab.screenshot()` of a page that can't draw yet, such as one whose stylesheet never arrives, no longer breaks every later screenshot in that tab, and its error names the cause ([#24492](https://github.com/can1357/oh-my-pi/pull/24492) by [@will-bogusz](https://github.com/will-bogusz))
 ### Added
 
 - omp warns once a day during the last 3 days before a Claude login expires, and names the `/login` command that renews it
