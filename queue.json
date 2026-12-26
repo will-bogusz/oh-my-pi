@@ -134847,6 +134847,24 @@
    ],
    "opened": "2026-12-26T07:29:34Z",
    "readied": "2026-12-26T07:30:44Z"
+  },
+  {
+   "id": "macos27-click-resizes-window",
+   "branch": "will/macos27-click-resizes-window",
+   "title": "fix(natives): stop background clicks on macOS 27 from resizing the window",
+   "area": "computer",
+   "priority": "P0",
+   "needs": [],
+   "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
+   "body": "bodies/macos27-click-resizes-window.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos27-click-resizes-window",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T07:36:05Z",
+   "updated": "2026-12-26T07:36:05Z",
+   "note": ""
   }
  ],
  "watch": {
