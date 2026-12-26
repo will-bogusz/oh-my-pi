@@ -137730,10 +137730,14 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-26T21:08:20Z",
+  "checked": "2026-12-26T22:08:51Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
+   "browser-cache-cap": {
+    "since": "2026-12-26T22:08:51Z",
+    "title": "fix(browser): cap the page caches of the browser profiles omp keeps"
+   },
    "task-session-item": {
     "since": "2026-12-12T22:42:12Z",
     "title": "feat(coding-agent): record the parent task index in child sessions"
@@ -138649,6 +138653,12 @@
     "id": "mac-find-action-reads",
     "title": "perf(natives): read macOS action names only for the elements find() returns",
     "why": "opened as #24512"
+   },
+   {
+    "at": "2026-12-26T22:08:51Z",
+    "kind": "openable",
+    "id": "browser-cache-cap",
+    "title": "fix(browser): cap the page caches of the browser profiles omp keeps"
    }
   ]
  },
@@ -141261,8 +141271,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T22:07:23.680962Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-26T22:08:51.758517Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 0,
