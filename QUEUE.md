@@ -4,14 +4,14 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 
 **Opening:** not paused
 **Ready budget:** 1 of 8 ready events used in the hour before the last plan, 7 left (plan of 2026-12-26 02:40Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 4, conflict-held 18, stacked 8, held 19, parked 1, open PRs 50, queued since the last plan 2; merged 494, closed 75
+**Counts:** openable now 4, conflict-held 18, stacked 8, held 19, parked 1, open PRs 50, queued since the last plan 3; merged 494, closed 75
 
 ## Openable now (4)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 13d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
-| browser-fill-formatted | fix(browser): accepted fill and type values a page only formatted | browser | P1 | 13h | open (over #19633) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-fill-formatted) |
+| browser-fill-formatted | fix(browser): accepted fill and type values a page only formatted | browser | P1 | 14h | open (over #19633) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-fill-formatted) |
 | browser-stream-settle | fix(browser): stopped a look waiting for a reply that has arrived | browser | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-stream-settle) |
 | win-shortcut-layout | fix(natives): press Windows shortcuts on the key each layout uses for them | computer | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-shortcut-layout) |
 
@@ -136,9 +136,10 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24458](https://github.com/can1357/oh-my-pi/pull/24458) | atspi-read-ahead | fix(natives): ask about the next AT-SPI element of a walk sooner | natives | P2 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-read-ahead) |
 | [#24472](https://github.com/can1357/oh-my-pi/pull/24472) | darwin-sdk-pin | fix(bazel): macOS builds no longer fail when Apple deletes the pinned SDK | other | P0 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/darwin-sdk-pin) |
 
-## Queued since the last plan (2)
+## Queued since the last plan (3)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
 | side-turn-cache-lifetime | fix(coding-agent): keep Spotlight off a prompt cache a side turn just used | broker | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/side-turn-cache-lifetime) |
 | gpt-cache-lifetime | fix(catalog): stop treating GPT prompt caches as expired after five minutes | catalog | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gpt-cache-lifetime) |
+| stencil-shared-prompt-head | fix(catalog): share the cached system prompt between GPT sessions on Stencil | catalog | P2 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/stencil-shared-prompt-head) |

@@ -131027,6 +131027,24 @@
    "added": "2026-12-26T02:45:06Z",
    "updated": "2026-12-26T02:45:06Z",
    "note": ""
+  },
+  {
+   "id": "stencil-shared-prompt-head",
+   "branch": "will/stencil-shared-prompt-head",
+   "title": "fix(catalog): share the cached system prompt between GPT sessions on Stencil",
+   "area": "catalog",
+   "priority": "P2",
+   "needs": [],
+   "base": "af39403e89fc21250eee47f11e692aab788a7b06",
+   "body": "bodies/stencil-shared-prompt-head.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stencil-shared-prompt-head",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T02:45:20Z",
+   "updated": "2026-12-26T02:45:20Z",
+   "note": ""
   }
  ],
  "watch": {
