@@ -1,17 +1,16 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 09:14Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 09:16Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 8 of 8 ready events used in the hour before the last plan, 0 left (plan of 2026-12-26 08:44Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 18, stacked 8, held 21, parked 0, open PRs 68; merged 494, closed 81
+**Counts:** openable now 1, conflict-held 18, stacked 8, held 21, parked 0, open PRs 69; merged 494, closed 81
 
-## Openable now (2)
+## Openable now (1)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 13d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
-| win-type-hung-app | fix(natives): say when the target of Windows background typing is not responding | computer | P1 | 4h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-type-hung-app) |
 
 ## Conflict-held (18)
 
@@ -79,7 +78,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 
 none
 
-## Open PRs (68)
+## Open PRs (69)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -112,7 +111,7 @@ none
 | [#24404](https://github.com/can1357/oh-my-pi/pull/24404) | search-url-names | fix(coding-agent): named web pages by URL in search results | other | P1 | 16h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/search-url-names) |
 | [#24423](https://github.com/can1357/oh-my-pi/pull/24423) | retry-hint-multipart | fix(utils): add up every unit of a stated rate-limit wait | other | P1 | 15h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/retry-hint-multipart) |
 | [#24425](https://github.com/can1357/oh-my-pi/pull/24425) | spotlight-test-outcomes | fix(spotlight): keep tsc errors and Bun counts in shortened test logs | other | P0 | 15h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-test-outcomes) |
-| [#24401](https://github.com/can1357/oh-my-pi/pull/24401) | seen-rows | fix(edit): refused edits to lines a shortened result never showed | other | P0 | 16h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/seen-rows) |
+| [#24401](https://github.com/can1357/oh-my-pi/pull/24401) | seen-rows | fix(edit): refused edits to lines a shortened result never showed | other | P0 | 17h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/seen-rows) |
 | [#24430](https://github.com/can1357/oh-my-pi/pull/24430) | wait-task-silence | fix(wait): stop calling a working subagent silent | other | P0 | 14h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wait-task-silence) |
 | [#24393](https://github.com/can1357/oh-my-pi/pull/24393) | lsp-result-error | fix(lsp): report failed lookups as tool errors | other | P2 | 18h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/lsp-result-error) |
 | [#24495](https://github.com/can1357/oh-my-pi/pull/24495) | browser-fill-formatted | fix(browser): accepted fill and type values a page only formatted | browser | P1 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-fill-formatted) |
@@ -136,6 +135,7 @@ none
 | [#24477](https://github.com/can1357/oh-my-pi/pull/24477) | linux-shortcut-layout | fix(natives): press X11 shortcuts in a layout with Latin letters | computer | P1 | 6h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/linux-shortcut-layout) |
 | [#24486](https://github.com/can1357/oh-my-pi/pull/24486) | wayland-shortcut-layout | fix(natives): press Wayland shortcuts the active layout has no letters for | computer | P1 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wayland-shortcut-layout) |
 | [#24489](https://github.com/can1357/oh-my-pi/pull/24489) | win-takeover-new-window | fix(natives): report a Windows takeover that opened a window as done | computer | P1 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-takeover-new-window) |
+| [#24518](https://github.com/can1357/oh-my-pi/pull/24518) | win-type-hung-app | fix(natives): say when the target of Windows background typing is not responding | computer | P1 | 4h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-type-hung-app) |
 | [#24492](https://github.com/can1357/oh-my-pi/pull/24492) | screenshot-hung-stylesheet | fix(browser): keep a tab's screenshots working after a stylesheet never arrives | browser | P2 | 3h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/screenshot-hung-stylesheet) |
 | [#24493](https://github.com/can1357/oh-my-pi/pull/24493) | webkit-late-load | fix(browser): stop goto on WebKit from returning the page it left | browser | P1 | 3h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/webkit-late-load) |
 | [#24496](https://github.com/can1357/oh-my-pi/pull/24496) | win-return-closes-window | fix(natives): let a background Return close its window on Windows | computer | P1 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-return-closes-window) |
@@ -144,7 +144,7 @@ none
 | [#24502](https://github.com/can1357/oh-my-pi/pull/24502) | side-turn-cache-read | fix(coding-agent): count side turns toward the prompt cache lifetime | broker | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/side-turn-cache-read) |
 | [#24508](https://github.com/can1357/oh-my-pi/pull/24508) | macos27-click-resizes-window | fix(natives): stop background clicks on macOS 27 from resizing the window | computer | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos27-click-resizes-window) |
 | [#24507](https://github.com/can1357/oh-my-pi/pull/24507) | revoked-login-fallback | fix(ai): keep a request on its account when an earlier login is revoked | broker | P0 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/revoked-login-fallback) |
-| [#24509](https://github.com/can1357/oh-my-pi/pull/24509) | macos-takeover-click-hover | fix(natives): move the pointer to a macOS takeover click before pressing | computer | P0 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-takeover-click-hover) |
+| [#24509](https://github.com/can1357/oh-my-pi/pull/24509) | macos-takeover-click-hover | fix(natives): move the pointer to a macOS takeover click before pressing | computer | P0 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-takeover-click-hover) |
 | [#24510](https://github.com/can1357/oh-my-pi/pull/24510) | macos-press-outcome | fix(natives): report a macOS press the app answered with an error as unconfirmed, not failed | computer | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-press-outcome) |
 | [#24512](https://github.com/can1357/oh-my-pi/pull/24512) | mac-find-action-reads | perf(natives): read macOS action names only for the elements find() returns | computer | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/mac-find-action-reads) |
 | [#24511](https://github.com/can1357/oh-my-pi/pull/24511) | mac-screen-grant | fix(natives): stop repeating a slow permission check in macOS screenshots and window lists | computer | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/mac-screen-grant) |
