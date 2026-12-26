@@ -132611,7 +132611,30 @@
     }
    ],
    "opened": "2026-12-26T03:21:52Z",
-   "readied": "2026-12-26T03:22:22Z"
+   "readied": "2026-12-26T03:22:22Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-26T04:07:50Z",
+     "reason": "Main, 2026-12-25: rule moved to providers/stencil.kdl as roboomp asked; docs reworded to name the Messages endpoint",
+     "old": "2051c7e5e92f7c90680118a86f16c2cade1ff396",
+     "new": "2cd4c924e37b5ad514851d6ac4c8643c98dbba57",
+     "dropped": {
+      "docs/models.md": [
+       "Claude on `stencil` pre-warm with `max_tokens: 0`; Amazon Bedrock Converse replays under a one-token output cap,"
+      ],
+      "docs/settings.md": [
+       "| `providers.cacheWarming`                   | enum    | `idle`    | `off`, `streaming`, `idle`. Prompt-cache warming refreshes the last request shortly before its cache entry expires, with the refresh the catalog declares for the provider's endpoint: first-party Anthropic, and Claude on `stencil`, sends a `max_tokens: 0` pre-warm (no output billed; an endpoint that rejects it is not refreshed for the rest of the session), Amazon Bedrock Converse replays it under a one-token output cap and reads it to its terminal cache usage, priced with the output this session's replays were actually billed (512 tokens before the first). Every other provider, including gateways, proxies and OpenRouter (which bills a cancelled replay in full), is never refreshed: its entries expire. Warming runs only when the avoided-miss cost exceeds the refresh cost by at least $0.05. While the agent runs, refreshes continue as long as the refresh spend since the last real request plus the next refresh stays within the cheapest buy-out: letting the entry expire (re-writing the prompt), or, per `providers.cacheWarmingStrategy`, compacting the history before the entry expires. A refresh that misses the cache or fails ends warming until the next real request. `off` disables warming; `streaming` protects prefixes during long tool executions and stops when the agent settles (task subagents never warm past `streaming`); `idle` also refreshes between runs (15% continuation probability) until 30 minutes after the last real request, so it covers only cache lifetimes shorter than that window (Anthropic and AWS Claude 5m entries, not 1h entries such as OAuth subscriber sessions). Warming follows the lifetime of the retention tier actually used, five minutes when the model declares none (see [Models](./models.md)); `providers.cacheRetention: none` suppresses warming. While Anthropic's cache keepalive (`providers.anthropic.cacheKeepalive`) renews an entry, warming sends no refreshes of its own. |"
+      ],
+      "packages/catalog/src/compat/rules/classes/anthropic.kdl": [
+       "\t// Cloud's Messages route serves Claude's 5-minute cache and takes the",
+       "\t// `max_tokens: 0` pre-warm, which reads the entry and bills no output. The",
+       "\t// OpenAI wires have no such request: a refresh there is a full generation.",
+       "\ton \"stencil\" {",
+       "\t\t\tprompt-cache-refresh \"prewarm\""
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "linux-shortcut-layout",
