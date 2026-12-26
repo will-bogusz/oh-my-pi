@@ -133968,6 +133968,24 @@
    "added": "2026-12-26T06:15:10Z",
    "updated": "2026-12-26T06:15:28Z",
    "note": ""
+  },
+  {
+   "id": "text-selector-shown",
+   "branch": "will/text-selector-shown",
+   "title": "fix(browser): match text/ by the label the page shows on Chromium",
+   "area": "browser",
+   "priority": "P1",
+   "needs": [],
+   "base": "af39403e89fc21250eee47f11e692aab788a7b06",
+   "body": "bodies/text-selector-shown.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/text-selector-shown",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T06:15:57Z",
+   "updated": "2026-12-26T06:15:57Z",
+   "note": ""
   }
  ],
  "watch": {
