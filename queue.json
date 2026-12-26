@@ -131176,7 +131176,7 @@
    "branch": "will/browser-stream-settle",
    "title": "fix(browser): stopped a look waiting for a reply that has arrived",
    "area": "browser",
-   "priority": "P1",
+   "priority": "P2",
    "needs": [],
    "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/browser-stream-settle.md",
@@ -131186,7 +131186,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-stream-settle",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:35:14Z",
-   "updated": "2026-12-26T02:54:25Z",
+   "updated": "2026-12-26T03:48:05Z",
    "note": "",
    "built": [
     {
@@ -131589,7 +131589,7 @@
    "branch": "will/side-turn-cache-lifetime",
    "title": "fix(coding-agent): keep Spotlight off a prompt cache a side turn just used",
    "area": "broker",
-   "priority": "P1",
+   "priority": "P3",
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/side-turn-cache-lifetime.md",
@@ -131599,7 +131599,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/side-turn-cache-lifetime",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:44:52Z",
-   "updated": "2026-12-26T03:26:19Z",
+   "updated": "2026-12-26T03:48:05Z",
    "note": "",
    "built": [
     {
