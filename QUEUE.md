@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 
 **Opening:** not paused
 **Ready budget:** 1 of 8 ready events used in the hour before the last plan, 7 left (plan of 2026-12-26 02:40Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 4, conflict-held 18, stacked 8, held 19, parked 1, open PRs 50, queued since the last plan 3; merged 494, closed 75
+**Counts:** openable now 4, conflict-held 18, stacked 8, held 19, parked 1, open PRs 50, queued since the last plan 4; merged 494, closed 75
 
 ## Openable now (4)
 
@@ -136,10 +136,11 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24458](https://github.com/can1357/oh-my-pi/pull/24458) | atspi-read-ahead | fix(natives): ask about the next AT-SPI element of a walk sooner | natives | P2 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-read-ahead) |
 | [#24472](https://github.com/can1357/oh-my-pi/pull/24472) | darwin-sdk-pin | fix(bazel): macOS builds no longer fail when Apple deletes the pinned SDK | other | P0 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/darwin-sdk-pin) |
 
-## Queued since the last plan (3)
+## Queued since the last plan (4)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
 | side-turn-cache-lifetime | fix(coding-agent): keep Spotlight off a prompt cache a side turn just used | broker | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/side-turn-cache-lifetime) |
 | gpt-cache-lifetime | fix(catalog): stop treating GPT prompt caches as expired after five minutes | catalog | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gpt-cache-lifetime) |
 | stencil-shared-prompt-head | fix(catalog): share the cached system prompt between GPT sessions on Stencil | catalog | P2 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/stencil-shared-prompt-head) |
+| stencil-claude-cache-warming | fix(catalog): keep Claude's prompt cache warm on Stencil | catalog | P2 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/stencil-claude-cache-warming) |

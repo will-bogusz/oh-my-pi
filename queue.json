@@ -131045,6 +131045,24 @@
    "added": "2026-12-26T02:45:20Z",
    "updated": "2026-12-26T02:45:20Z",
    "note": ""
+  },
+  {
+   "id": "stencil-claude-cache-warming",
+   "branch": "will/stencil-claude-cache-warming",
+   "title": "fix(catalog): keep Claude's prompt cache warm on Stencil",
+   "area": "catalog",
+   "priority": "P2",
+   "needs": [],
+   "base": "af39403e89fc21250eee47f11e692aab788a7b06",
+   "body": "bodies/stencil-claude-cache-warming.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stencil-claude-cache-warming",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T02:45:34Z",
+   "updated": "2026-12-26T02:45:34Z",
+   "note": ""
   }
  ],
  "watch": {
