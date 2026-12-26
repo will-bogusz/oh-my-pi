@@ -135468,13 +135468,13 @@
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/browser-profile-leak.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24506,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-profile-leak",
    "host": "MacBook-Pro",
    "added": "2026-12-26T07:48:28Z",
-   "updated": "2026-12-26T07:54:13Z",
+   "updated": "2026-12-26T08:00:08Z",
    "note": "",
    "built": [
     {
@@ -135783,7 +135783,8 @@
      "at": "2026-12-26T07:54:12Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-26T08:00:08Z"
   }
  ],
  "watch": {
