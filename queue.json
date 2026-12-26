@@ -131599,7 +131599,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/side-turn-cache-lifetime",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:44:52Z",
-   "updated": "2026-12-26T03:25:38Z",
+   "updated": "2026-12-26T03:26:19Z",
    "note": "",
    "built": [
     {
@@ -131972,7 +131972,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-26T03:25:38Z"
+   "opened": "2026-12-26T03:25:38Z",
+   "readied": "2026-12-26T03:26:18Z"
   },
   {
    "id": "gpt-cache-lifetime",
