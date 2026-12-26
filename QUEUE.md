@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 02:33Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 02:35Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-26 02:17Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 18, stacked 8, held 19, parked 1, open PRs 50; merged 494, closed 75
+**Counts:** openable now 2, conflict-held 18, stacked 8, held 19, parked 1, open PRs 50, queued since the last plan 1; merged 494, closed 75
 
 ## Openable now (2)
 
@@ -106,7 +106,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#23424](https://github.com/can1357/oh-my-pi/pull/23424) | spotlight-search-passages | feat(web-search): show Spotlight-ranked passages of long search snippets | other | P2 | 6d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-search-passages) |
 | [#23426](https://github.com/can1357/oh-my-pi/pull/23426) | web-search-excerpts | feat(coding-agent): saved full web_search excerpts behind a local:// range per shortened source | other | P2 | 6d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/web-search-excerpts) |
 | [#24366](https://github.com/can1357/oh-my-pi/pull/24366) | gateway-chat-retry-after | fix(ai): forward the provider's retry wait on auth-gateway chat 429s | auth-gateway | P1 | 15h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-chat-retry-after) |
-| [#24367](https://github.com/can1357/oh-my-pi/pull/24367) | client-usage-buckets | fix(ai): keep a busy client's old requests out of recent usage windows | broker | P0 | 14h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-buckets) |
+| [#24367](https://github.com/can1357/oh-my-pi/pull/24367) | client-usage-buckets | fix(ai): keep a busy client's old requests out of recent usage windows | broker | P0 | 15h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-buckets) |
 | [#24365](https://github.com/can1357/oh-my-pi/pull/24365) | sdk-test-repair | test(sdk): repaired the Rust, Python and Go omp-rpc tests | sdk | P1 | 15h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/sdk-test-repair) |
 | [#24383](https://github.com/can1357/oh-my-pi/pull/24383) | task-registration-error | fix(task): report an error when no background agent could start | other | P0 | 12h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-registration-error) |
 | [#24384](https://github.com/can1357/oh-my-pi/pull/24384) | bash-service-failed-result | fix(bash): report a service that fails before it is ready as an error | other | P1 | 12h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/bash-service-failed-result) |
@@ -133,3 +133,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24447](https://github.com/can1357/oh-my-pi/pull/24447) | win-ax-cached-reads | fix(natives): read each Windows accessibility element in one request | computer | P0 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-ax-cached-reads) |
 | [#24458](https://github.com/can1357/oh-my-pi/pull/24458) | atspi-read-ahead | fix(natives): ask about the next AT-SPI element of a walk sooner | natives | P2 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-read-ahead) |
 | [#24472](https://github.com/can1357/oh-my-pi/pull/24472) | darwin-sdk-pin | fix(bazel): macOS builds no longer fail when Apple deletes the pinned SDK | other | P0 | 0h |  | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/darwin-sdk-pin) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| browser-stream-settle | fix(browser): stopped a look waiting for a reply that has arrived | browser | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-stream-settle) |

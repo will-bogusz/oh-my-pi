@@ -130955,6 +130955,24 @@
    "note": "",
    "opened": "2026-12-26T02:28:54Z",
    "readied": "2026-12-26T02:29:18Z"
+  },
+  {
+   "id": "browser-stream-settle",
+   "branch": "will/browser-stream-settle",
+   "title": "fix(browser): stopped a look waiting for a reply that has arrived",
+   "area": "browser",
+   "priority": "P1",
+   "needs": [],
+   "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
+   "body": "bodies/browser-stream-settle.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-stream-settle",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T02:35:14Z",
+   "updated": "2026-12-26T02:35:14Z",
+   "note": ""
   }
  ],
  "watch": {
