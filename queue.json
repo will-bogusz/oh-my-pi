@@ -138632,8 +138632,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T07:22:35.729253Z",
-  "host": "goliath",
+  "at": "2026-12-26T07:47:01.727153Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 3,
@@ -138905,11 +138905,9 @@
     "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
     "action": "keep",
     "reasons": [],
-    "note": "accepted pair with #24480: Main, 2026-12-25: independent fixes in one scan function; combined form keeps #24480's per-entry fold and one requestedModelId, and sets #23211's lastReply inside the fold (cleared at reset_boundary). Merged tree type-checked and tested today",
+    "note": "",
     "over": [],
-    "paired": [
-     "#24480"
-    ],
+    "paired": [],
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-16T22:07:44Z"
@@ -139357,6 +139355,23 @@
     "created": "2026-12-26T06:46:35Z"
    },
    {
+    "id": "side-turn-cache-read",
+    "label": "#24502",
+    "number": 24502,
+    "state": "open",
+    "area": "broker",
+    "priority": "P1",
+    "title": "fix(coding-agent): count side turns toward the prompt cache lifetime",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T07:29:32Z"
+   },
+   {
     "id": "sdk-test-repair",
     "label": "#24365",
     "number": 24365,
@@ -139629,23 +139644,55 @@
     "created": "2026-12-26T06:49:58Z"
    },
    {
-    "id": "side-turn-cache-lifetime",
-    "label": "#24480",
-    "number": 24480,
-    "state": "open",
-    "area": "broker",
-    "priority": "P3",
-    "title": "fix(coding-agent): keep Spotlight off a prompt cache a side turn just used",
-    "action": "keep",
+    "id": "macos-takeover-click-hover",
+    "label": "macos-takeover-click-hover",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P0",
+    "title": "fix(natives): move the pointer to a macOS takeover click before pressing",
+    "action": "open",
     "reasons": [],
-    "note": "accepted pair with #23211: Main, 2026-12-25: independent fixes in one scan function; combined form keeps #24480's per-entry fold and one requestedModelId, and sets #23211's lastReply inside the fold (cleared at reset_boundary). Merged tree type-checked and tested today",
+    "note": "",
     "over": [],
-    "paired": [
-     "#23211"
-    ],
+    "paired": [],
     "blocked_by": [],
     "needs": [],
-    "created": "2026-12-26T03:25:37Z"
+    "created": "2026-12-26T07:46:06Z"
+   },
+   {
+    "id": "macos27-click-resizes-window",
+    "label": "macos27-click-resizes-window",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P0",
+    "title": "fix(natives): stop background clicks on macOS 27 from resizing the window",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T07:36:05Z"
+   },
+   {
+    "id": "revoked-login-fallback",
+    "label": "revoked-login-fallback",
+    "number": null,
+    "state": "queued",
+    "area": "broker",
+    "priority": "P0",
+    "title": "fix(ai): keep a request on its account when an earlier login is revoked",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T07:37:03Z"
    },
    {
     "id": "browser-wait-text-shadow",
@@ -139737,6 +139784,40 @@
     "created": "2026-12-15T21:38:54Z"
    },
    {
+    "id": "mac-screen-grant",
+    "label": "mac-screen-grant",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): stop repeating a slow permission check in macOS screenshots and window lists",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T07:46:50Z"
+   },
+   {
+    "id": "macos-press-outcome",
+    "label": "macos-press-outcome",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): report a macOS press the app answered with an error as unconfirmed, not failed",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T07:46:19Z"
+   },
+   {
     "id": "read-url-error-flag",
     "label": "read-url-error-flag",
     "number": null,
@@ -139756,25 +139837,6 @@
     ],
     "needs": [],
     "created": "2026-12-25T12:11:23Z"
-   },
-   {
-    "id": "side-turn-cache-read",
-    "label": "side-turn-cache-read",
-    "number": null,
-    "state": "queued",
-    "area": "broker",
-    "priority": "P1",
-    "title": "fix(coding-agent): count side turns toward the prompt cache lifetime",
-    "action": "open",
-    "reasons": [],
-    "note": "accepted pair with #24480: Main, 2026-12-26: this PR supersedes #24480, which closes as soon as this one opens; never both merged",
-    "over": [],
-    "paired": [
-     "#24480"
-    ],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-26T06:36:48Z"
    },
    {
     "id": "win-type-hung-app",
@@ -139818,6 +139880,23 @@
     "created": "2026-12-04T01:39:57Z"
    },
    {
+    "id": "mac-find-action-reads",
+    "label": "mac-find-action-reads",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P1",
+    "title": "perf(natives): read macOS action names only for the elements find() returns",
+    "action": "next-hour",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T07:46:32Z"
+   },
+   {
     "id": "computer-filter-types",
     "label": "computer-filter-types",
     "number": null,
@@ -139847,13 +139926,15 @@
     "action": "wait",
     "reasons": [
      "conflicts with #19531 in docs/computer-use.md",
+     "conflicts with macos-press-outcome in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531"
+     "#19531",
+     "macos-press-outcome"
     ],
     "needs": [],
     "created": "2026-10-19T07:26:45Z"
@@ -139869,13 +139950,15 @@
     "action": "wait",
     "reasons": [
      "conflicts with #19531 in docs/computer-use.md",
+     "conflicts with macos-press-outcome in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531"
+     "#19531",
+     "macos-press-outcome"
     ],
     "needs": [],
     "created": "2026-11-14T20:50:44Z"
@@ -140083,6 +140166,7 @@
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #24489 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with macos-press-outcome in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -140096,7 +140180,8 @@
      "#24477",
      "#24486",
      "#24489",
-     "#19531"
+     "#19531",
+     "macos-press-outcome"
     ],
     "needs": [],
     "created": "2026-11-11T10:16:04Z"
@@ -140173,13 +140258,15 @@
     "reasons": [
      "held: Main, 2026-11-18: needs an independent review and a VM row before it can open; no work on it now",
      "conflicts with #19531 in docs/computer-use.md",
+     "conflicts with macos-press-outcome in docs/computer-use.md",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/input.rs, docs/computer-use.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#19531"
+     "#19531",
+     "macos-press-outcome"
     ],
     "needs": [],
     "created": "2026-11-18T18:02:46Z"
@@ -140292,6 +140379,7 @@
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #24489 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
+     "conflicts with macos-press-outcome in docs/computer-use.md, docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -140308,7 +140396,8 @@
      "#24477",
      "#24486",
      "#24489",
-     "#19531"
+     "#19531",
+     "macos-press-outcome"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -140334,6 +140423,7 @@
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #24489 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with macos-press-outcome in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/pi-natives/src/desktop/backend.rs, docs/tools/computer.md, packages/natives/native/desktop-adapter.js"
     ],
@@ -140348,7 +140438,8 @@
      "#24477",
      "#24486",
      "#24489",
-     "#19531"
+     "#19531",
+     "macos-press-outcome"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -140366,13 +140457,15 @@
     "action": "wait",
     "reasons": [
      "conflicts with #24498 in docs/auth-broker-gateway.md, packages/ai/src/auth/select.ts, packages/ai/test/auth-storage-account-reclaim.test.ts",
+     "conflicts with revoked-login-fallback in packages/ai/src/auth/select.ts",
      "conflicts with main in packages/ai/src/auth/rank.ts, packages/ai/src/auth/select.ts, packages/ai/test/auth-broker-config-discovery.test.ts, packages/ai/test/auth-storage-account-reclaim.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#24498"
+     "#24498",
+     "revoked-login-fallback"
     ],
     "needs": [],
     "created": "2026-11-17T21:17:58Z"
@@ -140392,11 +140485,10 @@
      "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #24432 in docs/settings.md",
+     "conflicts with #24502 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/turn-recovery.ts",
      "conflicts with #24479 in docs/settings.md",
      "conflicts with #23419 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23424 in docs/settings.md",
-     "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/turn-recovery.ts",
-     "conflicts with side-turn-cache-read in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/turn-recovery.ts",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/agent-session-types.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
     ],
     "note": "",
@@ -140407,11 +140499,10 @@
      "#23394",
      "#24363",
      "#24432",
+     "#24502",
      "#24479",
      "#23419",
-     "#23424",
-     "#24480",
-     "side-turn-cache-read"
+     "#23424"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
@@ -140584,10 +140675,9 @@
     "reasons": [
      "conflicts with #23211 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts",
+     "conflicts with #24502 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23397 in packages/coding-agent/src/cli/usage-cli.ts",
      "conflicts with #23419 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with side-turn-cache-read in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with main in packages/ai/src/auth/resets.ts, packages/coding-agent/src/cli/usage-cli.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/claude-auto-reset.ts"
     ],
     "note": "",
@@ -140596,10 +140686,9 @@
     "blocked_by": [
      "#23211",
      "#24363",
+     "#24502",
      "#23397",
-     "#23419",
-     "#24480",
-     "side-turn-cache-read"
+     "#23419"
     ],
     "needs": [],
     "created": "2026-11-17T21:24:43Z"
@@ -140623,6 +140712,7 @@
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #24489 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with macos-press-outcome in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -140636,7 +140726,8 @@
      "#24477",
      "#24486",
      "#24489",
-     "#19531"
+     "#19531",
+     "macos-press-outcome"
     ],
     "needs": [],
     "created": "2026-11-12T04:40:13Z"
@@ -140687,9 +140778,8 @@
      "needs token-count-policy (queued), wire-delta-count (queued)",
      "conflicts with #23211 in packages/ai/src/providers/openai-codex-responses.ts, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-stats.ts",
+     "conflicts with #24502 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23419 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with side-turn-cache-read in packages/coding-agent/src/session/agent-session.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
      "its need wire-delta-count conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/settings-stream-fn.ts, packages/coding-agent/test/modes/context-view.test.ts",
      "conflicts with main in packages/agent/test/normalize-tools-prune.test.ts, packages/ai/src/providers/amazon-bedrock.ts, packages/ai/src/providers/anthropic.ts, packages/ai/src/providers/azure-openai-responses.ts, packages/ai/src/providers/google-gemini-cli.ts, packages/ai/src/providers/google-shared.ts, packages/ai/src/providers/openai-codex-responses.ts, packages/ai/src/providers/openai-responses.ts, packages/coding-agent/scripts/measure-prompt-tokens.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/context-usage.ts, packages/coding-agent/src/session/context-view.ts, packages/coding-agent/test/modes/context-usage.test.ts, packages/coding-agent/test/status-line-context-cache.test.ts, packages/tui/src/status-line/component.ts, packages/tui/test/context-usage.test.ts"
@@ -140700,9 +140790,8 @@
     "blocked_by": [
      "#23211",
      "#24363",
-     "#23419",
-     "#24480",
-     "side-turn-cache-read"
+     "#24502",
+     "#23419"
     ],
     "needs": [
      "token-count-policy",
@@ -140723,6 +140812,9 @@
      "held: LinuxUpstream2, 2026-11-20: delta review ReviewHyprList (gpt-6.2-sol) on 50e036edcd6 needs-changes, 3 must-fixes in new code (positional j/clients rows accepted; Hyprland::detect connects at backend startup and caches a failed probe; accept-queue test hits the FD limit); parked for Main/Will",
      "conflicts with #24426 in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/mod.rs",
      "conflicts with #24458 in crates/natives/src/desktop/backend.rs",
+     "conflicts with mac-screen-grant in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/mod.rs",
+     "conflicts with macos-press-outcome in crates/natives/src/desktop/mod.rs",
+     "conflicts with mac-find-action-reads in crates/natives/src/desktop/backend.rs",
      "conflicts with main in crates/natives/src/desktop/backend.rs, crates/natives/src/desktop/mod.rs"
     ],
     "note": "",
@@ -140730,7 +140822,10 @@
     "paired": [],
     "blocked_by": [
      "#24426",
-     "#24458"
+     "#24458",
+     "mac-screen-grant",
+     "macos-press-outcome",
+     "mac-find-action-reads"
     ],
     "needs": [],
     "created": "2026-11-20T18:38:26Z"
@@ -140903,6 +140998,7 @@
      "conflicts with #24489 in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
      "conflicts with #24496 in crates/natives/src/desktop/win32/input.rs",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with macos-press-outcome in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
@@ -140917,7 +141013,8 @@
      "#24486",
      "#24489",
      "#24496",
-     "#19531"
+     "#19531",
+     "macos-press-outcome"
     ],
     "needs": [],
     "created": "2026-11-20T13:55:57Z"
@@ -140941,6 +141038,8 @@
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #24489 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with mac-screen-grant in crates/natives/src/desktop/mod.rs",
+     "conflicts with macos-press-outcome in crates/natives/src/desktop/mod.rs, docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -140955,7 +141054,9 @@
      "#24477",
      "#24486",
      "#24489",
-     "#19531"
+     "#19531",
+     "mac-screen-grant",
+     "macos-press-outcome"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"
@@ -141044,9 +141145,8 @@
      "conflicts with #23211 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23394 in docs/compaction.md, packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #24363 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts",
+     "conflicts with #24502 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-entries.ts",
      "conflicts with #23419 in docs/compaction.md, packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with #24480 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-entries.ts",
-     "conflicts with side-turn-cache-read in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-entries.ts",
      "conflicts with main in docs/compaction.md, packages/agent/src/compaction/messages.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-context.ts, packages/coding-agent/src/session/session-entries.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts, packages/tui/src/chat/compaction-summary-message.ts, packages/tui/test/compaction-divider.test.ts"
     ],
     "note": "",
@@ -141056,9 +141156,8 @@
      "#23211",
      "#23394",
      "#24363",
-     "#23419",
-     "#24480",
-     "side-turn-cache-read"
+     "#24502",
+     "#23419"
     ],
     "needs": [],
     "created": "2026-10-20T23:41:41Z"
@@ -141094,7 +141193,7 @@
     "area": "other",
     "priority": null,
     "title": "feat(coding-agent): record the parent task index in child sessions",
-    "action": "open",
+    "action": "next-hour",
     "reasons": [],
     "note": "",
     "over": [],
