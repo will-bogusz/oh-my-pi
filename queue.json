@@ -135510,13 +135510,13 @@
    "needs": [],
    "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/macos-takeover-click-hover.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24509,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-takeover-click-hover",
    "host": "MacBook-Pro",
    "added": "2026-12-26T07:46:06Z",
-   "updated": "2026-12-26T08:11:40Z",
+   "updated": "2026-12-26T08:15:04Z",
    "note": "",
    "built": [
     {
@@ -135636,7 +135636,8 @@
      "at": "2026-12-26T08:11:35Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-26T08:15:04Z"
   },
   {
    "id": "macos-press-outcome",
