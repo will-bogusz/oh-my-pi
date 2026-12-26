@@ -131593,13 +131593,13 @@
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/side-turn-cache-lifetime.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24480,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/side-turn-cache-lifetime",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:44:52Z",
-   "updated": "2026-12-26T03:23:32Z",
+   "updated": "2026-12-26T03:25:38Z",
    "note": "",
    "built": [
     {
@@ -131971,7 +131971,8 @@
      "at": "2026-12-26T03:23:24Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-26T03:25:38Z"
   },
   {
    "id": "gpt-cache-lifetime",
