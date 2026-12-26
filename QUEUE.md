@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 
 **Opening:** not paused
 **Ready budget:** 2 of 8 ready events used in the hour before the last plan, 6 left (plan of 2026-12-26 07:49Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 18, stacked 8, held 22, parked 1, open PRs 64; merged 494, closed 81
+**Counts:** openable now 2, conflict-held 18, stacked 8, held 21, parked 1, open PRs 64, queued since the last plan 1; merged 494, closed 81
 
 ## Openable now (2)
 
@@ -49,7 +49,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | observe-stable-ids | feat(browser): keep observe() ids stable across observations | browser | P2 | 45d | act-look-prompt | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-observe-stable-ids) |
 | codex-overage-policy | feat(ai,coding-agent): let account policies withhold purchased Codex credits | broker |  | 7d | codex-credit-visibility ([#23397](https://github.com/can1357/oh-my-pi/pull/23397)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-overage-policy) |
 
-## Held (22)
+## Held (21)
 
 | id | title | area | priority | age | hold | branch |
 |---|---|---|---|---|---|---|
@@ -74,7 +74,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | browser-dialog-notes | feat(coding-agent): print the browser dialogs omp answers on its own | browser | P2 | 14d | Main, 2026-12-12: separate review of the new output and extra WebKit event read before opening; act and expect still drop notices. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-dialog-notes) |
 | usage-plan-weights | fix(coding-agent,catalog): count pooled usage by each account's plan size | catalog | P2 | 7d | Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/usage-plan-weights) |
 | client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker |  | 2d | Main for Will, 2026-12-25: depends on client-usage-buckets; opens only after that PR merges (Open-PR rule). Opening sentence and body are ready | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |
-| win-type-hung-app | fix(natives): say when the target of Windows background typing is not responding | computer | P1 | 3h | Main, 2026-12-25: its macOS rust-check waits for Will | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-type-hung-app) |
 
 ## Parked (1)
 
@@ -150,3 +149,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24510](https://github.com/can1357/oh-my-pi/pull/24510) | macos-press-outcome | fix(natives): report a macOS press the app answered with an error as unconfirmed, not failed | computer | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-press-outcome) |
 | [#24511](https://github.com/can1357/oh-my-pi/pull/24511) | mac-screen-grant | fix(natives): stop repeating a slow permission check in macOS screenshots and window lists | computer | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/mac-screen-grant) |
 | [#24506](https://github.com/can1357/oh-my-pi/pull/24506) | browser-profile-leak | fix(browser): remove a temporary browser profile when omp exits before closing it | browser | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-profile-leak) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| win-type-hung-app | fix(natives): say when the target of Windows background typing is not responding | computer | P1 | 3h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-type-hung-app) |
