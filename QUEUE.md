@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 09:06Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 09:07Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 8 of 8 ready events used in the hour before the last plan, 0 left (plan of 2026-12-26 08:44Z on MacBook-Pro; groups below are from it, states from the manifest)
@@ -11,7 +11,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 13d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
-| win-type-hung-app | fix(natives): say when the target of Windows background typing is not responding | computer | P1 | 3h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-type-hung-app) |
+| win-type-hung-app | fix(natives): say when the target of Windows background typing is not responding | computer | P1 | 4h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-type-hung-app) |
 | browser-expect-settle | fix(browser): made tab.expect() judge the page a step brought, not the one before it | browser | P1 | 0h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-expect-settle) |
 
 ## Conflict-held (18)

@@ -143712,5 +143712,11 @@
   ],
   "drafts": [],
   "parked": []
+ },
+ "opening": {
+  "id": "browser-expect-settle",
+  "token": "f8b96999cd9942bfb417917fd1a92b65",
+  "host": "MacBook-Pro",
+  "at": "2026-12-26T09:07:24Z"
  }
 }
