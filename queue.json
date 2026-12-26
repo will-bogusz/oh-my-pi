@@ -134155,7 +134155,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T02:35:32.049558Z",
+  "at": "2026-12-26T02:40:01.117452Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -135141,6 +135141,23 @@
     "created": "2026-12-25T12:11:23Z"
    },
    {
+    "id": "win-shortcut-layout",
+    "label": "win-shortcut-layout",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): press Windows shortcuts on the key each layout uses for them",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T02:39:44Z"
+   },
+   {
     "id": "browser-doc-return-shapes",
     "label": "browser-doc-return-shapes",
     "number": null,
@@ -135421,6 +135438,7 @@
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with win-shortcut-layout in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -135430,7 +135448,8 @@
      "#24381",
      "#24395",
      "#24426",
-     "#19531"
+     "#19531",
+     "win-shortcut-layout"
     ],
     "needs": [],
     "created": "2026-11-11T10:16:04Z"
@@ -135624,6 +135643,7 @@
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
+     "conflicts with win-shortcut-layout in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -135636,7 +135656,8 @@
      "#24381",
      "#24395",
      "#24426",
-     "#19531"
+     "#19531",
+     "win-shortcut-layout"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -135658,6 +135679,7 @@
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with win-shortcut-layout in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/pi-natives/src/desktop/backend.rs, docs/tools/computer.md, packages/natives/native/desktop-adapter.js"
     ],
@@ -135668,7 +135690,8 @@
      "#24381",
      "#24395",
      "#24426",
-     "#19531"
+     "#19531",
+     "win-shortcut-layout"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -135896,6 +135919,7 @@
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with win-shortcut-layout in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -135905,7 +135929,8 @@
      "#24381",
      "#24395",
      "#24426",
-     "#19531"
+     "#19531",
+     "win-shortcut-layout"
     ],
     "needs": [],
     "created": "2026-11-12T04:40:13Z"
@@ -136128,12 +136153,15 @@
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C via win-takeover-settle: needs the \"person input since the takeover started\" veto in its caret loops and a restack on the new restore code (cut C removed activity::check). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "needs win-takeover-settle (queued)",
+     "conflicts with win-shortcut-layout in crates/natives/src/desktop/win32/input.rs",
      "its need win-takeover-settle conflicts with main in crates/natives/src/desktop/win32/activity.rs, crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/natives/native/index.d.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "win-shortcut-layout"
+    ],
     "needs": [
      "win-takeover-settle"
     ],
@@ -136154,6 +136182,7 @@
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with win-shortcut-layout in crates/natives/src/desktop/win32/input.rs, docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
@@ -136163,7 +136192,8 @@
      "#24381",
      "#24395",
      "#24426",
-     "#19531"
+     "#19531",
+     "win-shortcut-layout"
     ],
     "needs": [],
     "created": "2026-11-20T13:55:57Z"
@@ -136183,6 +136213,7 @@
      "conflicts with #24395 in docs/tools/computer.md",
      "conflicts with #24426 in crates/natives/src/desktop/mod.rs, docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with win-shortcut-layout in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -136193,7 +136224,8 @@
      "#24381",
      "#24395",
      "#24426",
-     "#19531"
+     "#19531",
+     "win-shortcut-layout"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"
