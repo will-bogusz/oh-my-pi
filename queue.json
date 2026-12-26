@@ -135326,7 +135326,7 @@
    "branch": "will/macos27-click-resizes-window",
    "title": "fix(natives): stop background clicks on macOS 27 from resizing the window",
    "area": "computer",
-   "priority": "P0",
+   "priority": "P1",
    "needs": [],
    "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/macos27-click-resizes-window.md",
@@ -135336,7 +135336,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos27-click-resizes-window",
    "host": "MacBook-Pro",
    "added": "2026-12-26T07:36:05Z",
-   "updated": "2026-12-26T08:11:18Z",
+   "updated": "2026-12-26T08:23:29Z",
    "note": "",
    "built": [
     {
@@ -136149,7 +136149,7 @@
    "branch": "will/browser-profile-leak",
    "title": "fix(browser): remove a temporary browser profile when omp exits before closing it",
    "area": "browser",
-   "priority": "P1",
+   "priority": "P0",
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/browser-profile-leak.md",
@@ -136159,7 +136159,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-profile-leak",
    "host": "MacBook-Pro",
    "added": "2026-12-26T07:48:28Z",
-   "updated": "2026-12-26T08:00:38Z",
+   "updated": "2026-12-26T08:23:29Z",
    "note": "",
    "built": [
     {
