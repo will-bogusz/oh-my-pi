@@ -132133,29 +132133,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stencil-shared-prompt-head",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:45:20Z",
-   "updated": "2026-12-26T04:25:27Z",
+   "updated": "2026-12-26T04:27:06Z",
    "note": "",
    "built": [
-    {
-     "with": "#19633",
-     "code": "dee4ff4a537589fc72682c4005326328c03a69dd",
-     "with_code": "5ee2f781610beefb3e401193acb251ed7b2e1173",
-     "tip": "8f7fff914a68f8362b0716cdc7005ad0c9c8d017",
-     "with_tip": "4073ec50b404adb1d1c55aeb73c2b02088268587",
-     "at": "2026-12-26T02:58:17Z",
-     "host": "MacBook-Pro",
-     "tree": "d5daca7260fbc7ed0297fdf8924608e4ce9f62f7"
-    },
-    {
-     "with": "#21223",
-     "code": "dee4ff4a537589fc72682c4005326328c03a69dd",
-     "with_code": "ff2a1fb892543e07a40a8c7068cfc17ecdcb3a33",
-     "tip": "8f7fff914a68f8362b0716cdc7005ad0c9c8d017",
-     "with_tip": "dc8041e619bd45d55563b6ac62ac6222dab789f6",
-     "at": "2026-12-26T03:10:17Z",
-     "host": "MacBook-Pro",
-     "tree": "8d96d17b1a14a2a14d581ffa1f1328cc2c271108"
-    },
     {
      "with": "gpt-cache-lifetime",
      "code": "dee4ff4a537589fc72682c4005326328c03a69dd",
@@ -132593,6 +132573,26 @@
      "at": "2026-12-26T04:25:27Z",
      "host": "MacBook-Pro",
      "tree": "7cd61f2ec53e3ca4e5d928c9a0b66bda09548c34"
+    },
+    {
+     "with": "#19633",
+     "code": "e2dbe3e3580968c99c8fc67ebf6846f157c8df8c",
+     "with_code": "5ee2f781610beefb3e401193acb251ed7b2e1173",
+     "tip": "22329776dcec890b69f05fd42f5aeddcefb5e18c",
+     "with_tip": "4073ec50b404adb1d1c55aeb73c2b02088268587",
+     "at": "2026-12-26T04:27:06Z",
+     "host": "MacBook-Pro",
+     "tree": "33d99a57668203ec7bc63cd8d2ff13a34bc7fd7b"
+    },
+    {
+     "with": "#21223",
+     "code": "e2dbe3e3580968c99c8fc67ebf6846f157c8df8c",
+     "with_code": "ff2a1fb892543e07a40a8c7068cfc17ecdcb3a33",
+     "tip": "22329776dcec890b69f05fd42f5aeddcefb5e18c",
+     "with_tip": "dc8041e619bd45d55563b6ac62ac6222dab789f6",
+     "at": "2026-12-26T04:27:06Z",
+     "host": "MacBook-Pro",
+     "tree": "33d99a57668203ec7bc63cd8d2ff13a34bc7fd7b"
     }
    ]
   },
