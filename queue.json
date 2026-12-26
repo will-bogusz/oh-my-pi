@@ -142332,5 +142332,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "mac-screen-grant",
+  "token": "94627e125df545d49b01221a2791804b",
+  "host": "MacBook-Pro",
+  "at": "2026-12-26T08:18:36Z"
  }
 }
