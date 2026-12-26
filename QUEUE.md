@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 
 **Opening:** not paused
 **Ready budget:** 3 of 8 ready events used in the hour before the last plan, 5 left (plan of 2026-12-26 07:22Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 1, conflict-held 18, stacked 8, held 22, parked 1, open PRs 60, queued since the last plan 5; merged 494, closed 79
+**Counts:** openable now 1, conflict-held 18, stacked 8, held 22, parked 1, open PRs 60, queued since the last plan 6; merged 494, closed 79
 
 ## Openable now (1)
 
@@ -106,7 +106,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24367](https://github.com/can1357/oh-my-pi/pull/24367) | client-usage-buckets | fix(ai): keep a busy client's old requests out of recent usage windows | broker | P0 | 20h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-buckets) |
 | [#24365](https://github.com/can1357/oh-my-pi/pull/24365) | sdk-test-repair | test(sdk): repaired the Rust, Python and Go omp-rpc tests | sdk | P1 | 20h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/sdk-test-repair) |
 | [#24383](https://github.com/can1357/oh-my-pi/pull/24383) | task-registration-error | fix(task): report an error when no background agent could start | other | P0 | 18h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-registration-error) |
-| [#24384](https://github.com/can1357/oh-my-pi/pull/24384) | bash-service-failed-result | fix(bash): report a service that fails before it is ready as an error | other | P1 | 17h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/bash-service-failed-result) |
+| [#24384](https://github.com/can1357/oh-my-pi/pull/24384) | bash-service-failed-result | fix(bash): report a service that fails before it is ready as an error | other | P1 | 18h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/bash-service-failed-result) |
 | [#24385](https://github.com/can1357/oh-my-pi/pull/24385) | eval-url-whole | fix(eval): return whole web pages to read() in eval cells | other | P1 | 17h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-url-whole) |
 | [#24421](https://github.com/can1357/oh-my-pi/pull/24421) | transcript-budget-fits | fix(session): keep messages that fit when one exceeds a transcript budget | other | P1 | 14h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/transcript-budget-fits) |
 | [#24397](https://github.com/can1357/oh-my-pi/pull/24397) | eval-incomplete-output | fix(eval): say when sh() lost the end of a command's output | other | P0 | 16h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-incomplete-output) |
@@ -146,7 +146,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24497](https://github.com/can1357/oh-my-pi/pull/24497) | text-selector-shown | fix(browser): match text/ by the label the page shows on Chromium | browser | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-shown) |
 | [#24502](https://github.com/can1357/oh-my-pi/pull/24502) | side-turn-cache-read | fix(coding-agent): count side turns toward the prompt cache lifetime | broker | P1 | 1h | open; accepted pair with #24480: Main, 2026-12-26: this PR supersedes #24480, which closes as soon as this one opens; never both merged | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/side-turn-cache-read) |
 
-## Queued since the last plan (5)
+## Queued since the last plan (6)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
@@ -155,3 +155,4 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | macos-takeover-click-hover | fix(natives): move the pointer to a macOS takeover click before pressing | computer | P0 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-takeover-click-hover) |
 | macos-press-outcome | fix(natives): report a macOS press the app answered with an error as unconfirmed, not failed | computer | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-press-outcome) |
 | mac-find-action-reads | perf(natives): read macOS action names only for the elements find() returns | computer | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/mac-find-action-reads) |
+| mac-screen-grant | fix(natives): stop repeating a slow permission check in macOS screenshots and window lists | computer | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/mac-screen-grant) |
