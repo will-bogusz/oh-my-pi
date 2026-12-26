@@ -140394,5 +140394,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "read-audio-transcripts",
+  "token": "c7672ce5bd8b4da7a62ed3fed04f440d",
+  "host": "MacBook-Pro",
+  "at": "2026-12-26T07:23:58Z"
  }
 }
