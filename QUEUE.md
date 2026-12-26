@@ -3,7 +3,7 @@
 Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 02:48Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 1 of 8 ready events used in the hour before the last plan, 7 left (plan of 2026-12-26 02:45Z on MacBook-Pro; groups below are from it, states from the manifest)
+**Ready budget:** 1 of 8 ready events used in the hour before the last plan, 7 left (plan of 2026-12-26 02:46Z on goliath; groups below are from it, states from the manifest)
 **Counts:** openable now 8, conflict-held 18, stacked 8, held 19, parked 1, open PRs 50; merged 494, closed 75
 
 ## Openable now (8)

@@ -131356,13 +131356,37 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-26T02:17:00Z",
+  "checked": "2026-12-26T02:46:52Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
    "browser-fill-formatted": {
     "since": "2026-12-25T16:08:36Z",
     "title": "fix(browser): accepted fill and type values a page only formatted"
+   },
+   "browser-stream-settle": {
+    "since": "2026-12-26T02:46:52Z",
+    "title": "fix(browser): stopped a look waiting for a reply that has arrived"
+   },
+   "gpt-cache-lifetime": {
+    "since": "2026-12-26T02:46:52Z",
+    "title": "fix(catalog): stop treating GPT prompt caches as expired after five minutes"
+   },
+   "side-turn-cache-lifetime": {
+    "since": "2026-12-26T02:46:52Z",
+    "title": "fix(coding-agent): keep Spotlight off a prompt cache a side turn just used"
+   },
+   "win-shortcut-layout": {
+    "since": "2026-12-26T02:46:52Z",
+    "title": "fix(natives): press Windows shortcuts on the key each layout uses for them"
+   },
+   "stencil-claude-cache-warming": {
+    "since": "2026-12-26T02:46:52Z",
+    "title": "fix(catalog): keep Claude's prompt cache warm on Stencil"
+   },
+   "stencil-shared-prompt-head": {
+    "since": "2026-12-26T02:46:52Z",
+    "title": "fix(catalog): share the cached system prompt between GPT sessions on Stencil"
    },
    "task-session-item": {
     "since": "2026-12-12T22:42:12Z",
@@ -131426,7 +131450,8 @@
    24451,
    24453,
    24458,
-   24463
+   24463,
+   24472
   ],
   "post_merge": {
    "18632": {
@@ -132175,6 +132200,42 @@
     "id": "commit-draft-kernel-cwd",
     "title": "fix(eval): refuse a commit draft when chdir left its repository unclear",
     "why": "opened as #24463"
+   },
+   {
+    "at": "2026-12-26T02:46:52Z",
+    "kind": "openable",
+    "id": "browser-stream-settle",
+    "title": "fix(browser): stopped a look waiting for a reply that has arrived"
+   },
+   {
+    "at": "2026-12-26T02:46:52Z",
+    "kind": "openable",
+    "id": "gpt-cache-lifetime",
+    "title": "fix(catalog): stop treating GPT prompt caches as expired after five minutes"
+   },
+   {
+    "at": "2026-12-26T02:46:52Z",
+    "kind": "openable",
+    "id": "side-turn-cache-lifetime",
+    "title": "fix(coding-agent): keep Spotlight off a prompt cache a side turn just used"
+   },
+   {
+    "at": "2026-12-26T02:46:52Z",
+    "kind": "openable",
+    "id": "win-shortcut-layout",
+    "title": "fix(natives): press Windows shortcuts on the key each layout uses for them"
+   },
+   {
+    "at": "2026-12-26T02:46:52Z",
+    "kind": "openable",
+    "id": "stencil-claude-cache-warming",
+    "title": "fix(catalog): keep Claude's prompt cache warm on Stencil"
+   },
+   {
+    "at": "2026-12-26T02:46:52Z",
+    "kind": "openable",
+    "id": "stencil-shared-prompt-head",
+    "title": "fix(catalog): share the cached system prompt between GPT sessions on Stencil"
    }
   ]
  },
@@ -134529,8 +134590,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T02:45:46.545270Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-26T02:46:52.731825Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 1,
