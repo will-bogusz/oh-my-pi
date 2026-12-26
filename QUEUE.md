@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 
 **Opening:** not paused
 **Ready budget:** 3 of 8 ready events used in the hour before the last plan, 5 left (plan of 2026-12-26 05:19Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 18, stacked 8, held 20, parked 1, open PRs 58, queued since the last plan 1; merged 494, closed 76
+**Counts:** openable now 2, conflict-held 18, stacked 8, held 20, parked 1, open PRs 58, queued since the last plan 2; merged 494, closed 76
 
 ## Openable now (2)
 
@@ -143,8 +143,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24486](https://github.com/can1357/oh-my-pi/pull/24486) | wayland-shortcut-layout | fix(natives): press Wayland shortcuts the active layout has no letters for | computer | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wayland-shortcut-layout) |
 | [#24489](https://github.com/can1357/oh-my-pi/pull/24489) | win-takeover-new-window | fix(natives): report a Windows takeover that opened a window as done | computer | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-takeover-new-window) |
 
-## Queued since the last plan (1)
+## Queued since the last plan (2)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
 | screenshot-hung-stylesheet | fix(browser): screenshot a page whose stylesheet never arrives | browser | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/screenshot-hung-stylesheet) |
+| webkit-late-load | fix(browser): stop goto on WebKit from returning the page it left | browser | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/webkit-late-load) |
