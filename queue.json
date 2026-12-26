@@ -133094,7 +133094,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-26T04:18:40Z",
+  "checked": "2026-12-26T04:48:52Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -133102,13 +133102,9 @@
     "since": "2026-12-25T16:08:36Z",
     "title": "fix(browser): accepted fill and type values a page only formatted"
    },
-   "wayland-shortcut-layout": {
-    "since": "2026-12-26T04:18:40Z",
-    "title": "fix(natives): press Wayland shortcuts the active layout has no letters for"
-   },
-   "stencil-shared-prompt-head": {
-    "since": "2026-12-26T02:46:52Z",
-    "title": "fix(catalog): share the cached system prompt between GPT sessions on Stencil"
+   "win-takeover-new-window": {
+    "since": "2026-12-26T04:48:52Z",
+    "title": "fix(natives): report a Windows takeover that opened a window as done"
    },
    "task-session-item": {
     "since": "2026-12-12T22:42:12Z",
@@ -133179,7 +133175,8 @@
    24477,
    24478,
    24479,
-   24480
+   24480,
+   24486
   ],
   "post_merge": {
    "18632": {
@@ -133213,18 +133210,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-19T04:27:53Z",
-    "kind": "openable",
-    "id": "cursor-pass-native",
-    "title": "feat(natives): show a held press with a pixel arrow that fills toward the tip"
-   },
-   {
-    "at": "2026-12-19T04:27:53Z",
-    "kind": "openable",
-    "id": "cursor-pass-relay",
-    "title": "feat(browser-relay): show button presses and held drags with a pixel arrow"
-   },
    {
     "at": "2026-12-19T05:28:31Z",
     "kind": "unopenable",
@@ -133996,6 +133981,26 @@
     "kind": "openable",
     "id": "wayland-shortcut-layout",
     "title": "fix(natives): press Wayland shortcuts the active layout has no letters for"
+   },
+   {
+    "at": "2026-12-26T04:48:52Z",
+    "kind": "openable",
+    "id": "win-takeover-new-window",
+    "title": "fix(natives): report a Windows takeover that opened a window as done"
+   },
+   {
+    "at": "2026-12-26T04:48:52Z",
+    "kind": "unopenable",
+    "id": "wayland-shortcut-layout",
+    "title": "fix(natives): press Wayland shortcuts the active layout has no letters for",
+    "why": "opened as #24486"
+   },
+   {
+    "at": "2026-12-26T04:48:52Z",
+    "kind": "unopenable",
+    "id": "stencil-shared-prompt-head",
+    "title": "fix(catalog): share the cached system prompt between GPT sessions on Stencil",
+    "why": "closed"
    }
   ]
  },
@@ -136438,12 +136443,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T04:29:38.765124Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-26T04:48:53.867706Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 1,
-   "left": 7
+   "used": 2,
+   "left": 6
   },
   "rows": [
    {
@@ -137542,6 +137547,23 @@
     "created": "2026-12-25T12:11:23Z"
    },
    {
+    "id": "win-takeover-new-window",
+    "label": "win-takeover-new-window",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): report a Windows takeover that opened a window as done",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T04:32:22Z"
+   },
+   {
     "id": "browser-doc-return-shapes",
     "label": "browser-doc-return-shapes",
     "number": null,
@@ -137786,23 +137808,6 @@
     "created": "2026-11-11T07:04:56Z"
    },
    {
-    "id": "stencil-shared-prompt-head",
-    "label": "stencil-shared-prompt-head",
-    "number": null,
-    "state": "queued",
-    "area": "catalog",
-    "priority": "P2",
-    "title": "fix(catalog): share the cached system prompt between GPT sessions on Stencil",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-26T02:45:20Z"
-   },
-   {
     "id": "usage-plan-weights",
     "label": "usage-plan-weights",
     "number": null,
@@ -137842,6 +137847,7 @@
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with win-takeover-new-window in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -137854,7 +137860,8 @@
      "#24475",
      "#24477",
      "#24486",
-     "#19531"
+     "#19531",
+     "win-takeover-new-window"
     ],
     "needs": [],
     "created": "2026-11-11T10:16:04Z"
@@ -138051,6 +138058,7 @@
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
+     "conflicts with win-takeover-new-window in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -138066,7 +138074,8 @@
      "#24475",
      "#24477",
      "#24486",
-     "#19531"
+     "#19531",
+     "win-takeover-new-window"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -138091,6 +138100,7 @@
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with win-takeover-new-window in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/pi-natives/src/desktop/backend.rs, docs/tools/computer.md, packages/natives/native/desktop-adapter.js"
     ],
@@ -138104,7 +138114,8 @@
      "#24475",
      "#24477",
      "#24486",
-     "#19531"
+     "#19531",
+     "win-takeover-new-window"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -138337,6 +138348,7 @@
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with win-takeover-new-window in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -138349,7 +138361,8 @@
      "#24475",
      "#24477",
      "#24486",
-     "#19531"
+     "#19531",
+     "win-takeover-new-window"
     ],
     "needs": [],
     "created": "2026-11-12T04:40:13Z"
@@ -138573,13 +138586,15 @@
      "held: Main, 2026-11-21: waits on a restack lane onto cut C via win-takeover-settle: needs the \"person input since the takeover started\" veto in its caret loops and a restack on the new restore code (cut C removed activity::check). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "needs win-takeover-settle (queued)",
      "conflicts with #24475 in crates/natives/src/desktop/win32/input.rs",
+     "conflicts with win-takeover-new-window in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs",
      "its need win-takeover-settle conflicts with main in crates/natives/src/desktop/win32/activity.rs, crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/natives/native/index.d.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#24475"
+     "#24475",
+     "win-takeover-new-window"
     ],
     "needs": [
      "win-takeover-settle"
@@ -138604,6 +138619,7 @@
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with win-takeover-new-window in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
@@ -138616,7 +138632,8 @@
      "#24475",
      "#24477",
      "#24486",
-     "#19531"
+     "#19531",
+     "win-takeover-new-window"
     ],
     "needs": [],
     "created": "2026-11-20T13:55:57Z"
@@ -138639,6 +138656,7 @@
      "conflicts with #24477 in docs/tools/computer.md",
      "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
+     "conflicts with win-takeover-new-window in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -138652,7 +138670,8 @@
      "#24475",
      "#24477",
      "#24486",
-     "#19531"
+     "#19531",
+     "win-takeover-new-window"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"
