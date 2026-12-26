@@ -19,7 +19,7 @@ GPT-6.1 and earlier keep their key: on `stencil` omp sends their system prompt a
 
 **One decision for you:** with no key, isolation between Cloud customers rests on Cloud rather than on omp's session ids. If Cloud shares one OpenAI organization across customers and you want them kept apart, Cloud can set a key per account and this still works.
 
-**If it breaks:** an upstream that rejects the marker would answer 400. Removing the `on "stencil"` block in `classes/openai.kdl` restores the old request.
+**If it breaks:** an upstream that rejects the marker would answer 400. Removing the `class "openai"` block in `providers/stencil.kdl` restores the old request.
 
 ## Testing
 
