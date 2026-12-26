@@ -130971,7 +130971,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-stream-settle",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:35:14Z",
-   "updated": "2026-12-26T02:53:46Z",
+   "updated": "2026-12-26T02:54:25Z",
    "note": "",
    "built": [
     {
@@ -131272,7 +131272,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-26T02:53:46Z"
+   "opened": "2026-12-26T02:53:46Z",
+   "readied": "2026-12-26T02:54:24Z"
   },
   {
    "id": "win-shortcut-layout",
