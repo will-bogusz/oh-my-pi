@@ -130447,13 +130447,13 @@
    "needs": [],
    "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/commit-draft-kernel-cwd.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24463,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/commit-draft-kernel-cwd",
    "host": "MacBook-Pro",
    "added": "2026-12-25T20:36:06Z",
-   "updated": "2026-12-26T00:58:11Z",
+   "updated": "2026-12-26T00:59:57Z",
    "note": "",
    "built": [
     {
@@ -130762,7 +130762,8 @@
      }
     }
    ],
-   "advanced": "2026-12-26T00:05:26Z"
+   "advanced": "2026-12-26T00:05:26Z",
+   "opened": "2026-12-26T00:59:57Z"
   },
   {
    "id": "browser-wait-text-shadow",
