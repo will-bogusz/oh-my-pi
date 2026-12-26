@@ -135474,7 +135474,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-profile-leak",
    "host": "MacBook-Pro",
    "added": "2026-12-26T07:48:28Z",
-   "updated": "2026-12-26T08:00:08Z",
+   "updated": "2026-12-26T08:00:38Z",
    "note": "",
    "built": [
     {
@@ -135784,7 +135784,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-26T08:00:08Z"
+   "opened": "2026-12-26T08:00:08Z",
+   "readied": "2026-12-26T08:00:38Z"
   }
  ],
  "watch": {
