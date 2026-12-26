@@ -130744,6 +130744,23 @@
      "at": "2026-12-25T22:12:49Z",
      "host": "MacBook-Pro"
     }
+   ],
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-26T00:05:18Z",
+     "reason": "review finding: the refusal loop's list gained a third case, so its line was rewritten",
+     "old": "55b30d58cc22ba85ef37b695a4a016ab0c3eba29",
+     "new": "4a25dbd0b703abb8e50f72d70572cb56a41568ae",
+     "dropped": {
+      "packages/coding-agent/src/commit/selective/prelude-definition.ts": [
+       "\t\t\t\t\t// Git discovery walks up from a missing path to a repository `repo` never named.",
+       "\t\t\t\t\tfs.exists(processTarget).then(exists => (exists ? repositoryRoot(processTarget) : undefined)),"
+      ],
+      "packages/coding-agent/test/commit-selective-prelude.test.ts": [
+       "\t\t\tfor (const args of [\"\", from(\".\")]) {"
+      ]
+     }
+    }
    ]
   },
   {
