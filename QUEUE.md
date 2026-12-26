@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 
 **Opening:** not paused
 **Ready budget:** 2 of 8 ready events used in the hour before the last plan, 6 left (plan of 2026-12-26 05:52Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 1, conflict-held 18, stacked 8, held 22, parked 1, open PRs 60, queued since the last plan 2; merged 494, closed 76
+**Counts:** openable now 1, conflict-held 18, stacked 8, held 22, parked 1, open PRs 60, queued since the last plan 3; merged 494, closed 76
 
 ## Openable now (1)
 
@@ -125,7 +125,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24432](https://github.com/can1357/oh-my-pi/pull/24432) | spotlight-section-labels | fix(spotlight): keep section labels above the lines they name in shortened bash output | other | P1 | 11h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-section-labels) |
 | [#24424](https://github.com/can1357/oh-my-pi/pull/24424) | gateway-missing-limits | fix(catalog): fill in limits and image input for new Kilo and NanoGPT models | catalog | P0 | 12h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-missing-limits) |
 | [#24405](https://github.com/can1357/oh-my-pi/pull/24405) | browser-wait-text-match | fix(browser): take a RegExp and ignore case in waitForText on Chromium and cmux | browser | P0 | 14h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-wait-text-match) |
-| [#24422](https://github.com/can1357/oh-my-pi/pull/24422) | proc-kill-once | fix(coding-agent): report a killed & job or subagent once, by how it ended | other | P1 | 12h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/proc-kill-once) |
+| [#24422](https://github.com/can1357/oh-my-pi/pull/24422) | proc-kill-once | fix(coding-agent): report a killed & job or subagent once, by how it ended | other | P1 | 13h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/proc-kill-once) |
 | [#24449](https://github.com/can1357/oh-my-pi/pull/24449) | webkit-open-keeps-tab | fix(browser): keep a WebKit tab whose page never finishes loading | browser | P1 | 8h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/webkit-open-keeps-tab) |
 | [#24450](https://github.com/can1357/oh-my-pi/pull/24450) | browser-tab-snapshot | fix(browser): answer tab.snapshot() with the accessibility snapshot | browser | P2 | 8h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-tab-snapshot) |
 | [#24451](https://github.com/can1357/oh-my-pi/pull/24451) | browser-null-body | fix(browser): stop whole-page reads answering null while a page is arriving | browser | P1 | 8h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-null-body) |
@@ -146,9 +146,10 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24493](https://github.com/can1357/oh-my-pi/pull/24493) | webkit-late-load | fix(browser): stop goto on WebKit from returning the page it left | browser | P1 | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/webkit-late-load) |
 | [#24496](https://github.com/can1357/oh-my-pi/pull/24496) | win-return-closes-window | fix(natives): let a background Return close its window on Windows | computer | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-return-closes-window) |
 
-## Queued since the last plan (2)
+## Queued since the last plan (3)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
 | account-switch-note | feat(ai): log which rule moved a session to another OAuth account | broker | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/account-switch-note) |
 | text-selector-shown | fix(browser): match text/ by the label the page shows on Chromium | browser | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-shown) |
+| side-turn-cache-read | fix(coding-agent): count side turns toward the prompt cache lifetime | broker | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/side-turn-cache-read) |
