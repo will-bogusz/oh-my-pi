@@ -135319,7 +135319,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/revoked-login-fallback",
    "host": "MacBook-Pro",
    "added": "2026-12-26T07:37:03Z",
-   "updated": "2026-12-26T08:03:00Z",
+   "updated": "2026-12-26T08:03:34Z",
    "note": "",
    "built": [
     {
@@ -135386,7 +135386,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-26T08:03:00Z"
+   "opened": "2026-12-26T08:03:00Z",
+   "readied": "2026-12-26T08:03:33Z"
   },
   {
    "id": "macos-takeover-click-hover",
