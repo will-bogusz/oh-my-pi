@@ -137687,7 +137687,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-26T17:33:10Z",
+  "checked": "2026-12-26T18:04:01Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -137799,12 +137799,6 @@
       "addressed_by": 18658
      }
     ]
-   },
-   "23395": {
-    "title": "feat(coding-agent): return to the preferred model when its quota recovers",
-    "merge_commit": "1c855893a1c49919cfe734ddc4f70d4413c9f41e",
-    "merged_at": "2026-12-24T18:02:40Z",
-    "findings": []
    }
   },
   "events": [
@@ -141224,7 +141218,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T17:02:22.335782Z",
+  "at": "2026-12-26T18:04:02.685675Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
