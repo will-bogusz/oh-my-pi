@@ -131973,13 +131973,13 @@
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/gpt-cache-lifetime.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24478,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stencil-image-caps",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:45:06Z",
-   "updated": "2026-12-26T03:10:17Z",
+   "updated": "2026-12-26T03:17:33Z",
    "note": "",
    "built": [
     {
@@ -132042,7 +132042,8 @@
      "host": "MacBook-Pro",
      "tree": "8d96d17b1a14a2a14d581ffa1f1328cc2c271108"
     }
-   ]
+   ],
+   "opened": "2026-12-26T03:17:33Z"
   },
   {
    "id": "stencil-shared-prompt-head",
