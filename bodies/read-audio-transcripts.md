@@ -1,63 +1,42 @@
 ## What
 
-I wanted agents to be able to pull what's said in a recording with timestamps, so `read` now transcribes audio files and video soundtracks with a model you're already logged in to that hears audio, with no download and no setting.
+I wanted agents to be able to pull what's said in a recording with timestamps, so `read x.mp3:transcript` and `clip.mp4:transcript` transcribe with a model you're already logged in to that hears audio, with no download or setting.
 
-Haiku 5.5 answering questions about three recordings got 34/39 right on `main` at 113k–250k tokens a task, pip-installing a speech recognizer in every run, and 38/39 with this PR at 30k–62k tokens.
+If the model can listen, keep using `read x.mp3`. A transcript loses information: in a 23-second test, Astra heard a beep and the transcript didn't include it.
 
-| Read | `main` | This PR |
-|---|---|---|
-| `read talk.mp3` (mp3/wav/m4a/flac/ogg/opus/…) | `Cannot read binary file … not valid UTF-8 text` | timestamped transcript, one `[m:ss.s-m:ss.s] text` line per sentence |
-| `read clip.mp4:transcript` | `Path 'clip.mp4:transcript' not found` | transcript of the soundtrack; its times are frame selectors (`clip.mp4:1:14.6`) |
-| bare `read clip.mp4` with a soundtrack | frames only | also names `:transcript` |
-| no model hears audio, or `images.blockImages` is on | as above | duration, codec and size plus why there is no transcript; the prompt and video hint don't mention transcripts |
-
-"Hears audio" is catalog data: `Model.input` can include `audio`. KDL gives it to Gemini on Google's transports (Antigravity, Gemini CLI, Vertex, API key); OpenRouter discovery keeps it for every model listed with audio input. The model is picked as `read img.png?q=` picks its vision model: `@vision`, `@default`, the active model, the active provider's, then any.
-
-Supersedes #13826.
+| Read | On a model without audio input, such as Claude |
+|---|---|
+| `talk.mp3` | Metadata, plus the selector and the model it would send the audio to, if available. No model call. |
+| `talk.mp3:transcript` | Speech as `[mm:ss.s] text` lines. Times are approximate. |
+| `clip.mp4:transcript` | Speech from the soundtrack. Read `clip.mp4:01:14.1` for the frame at that time. |
+| `talk.mp3:10:00-12:00:transcript` | Just that clip, with times measured from the start of the file. |
 
 ## Why
 
-Agents can't hear: on `main` Haiku installs faster-whisper or Vosk and still answered 1/6 on a 17-minute speech.
+On `main`, a model that gets metadata or a silent preview needs a workaround such as starting a separate agent to ask what was said (#22867). The suggestion appears on those results, not in the `read` tool description. It keeps the requested range.
 
-- **A model the user already has, not a local one.** #13826 ran the dictation models on-device behind a setting and a 680 MB download, and scored 31/39.
-- **ffmpeg alone isn't enough.** Speech-region metadata without words scored 19/26.
-- **Audio rides the existing inline block.** `ImageContent` carries an `audio/*` MIME type: Google sends it as inline data, Chat Completions and Responses as an `input_audio` part. `audioInputMimeType()` names the encoding only where the model's `input` has `audio` and its transport carries it; the converters send audio only to such a model (a placeholder otherwise). A dedicated content type would touch every provider; Related: #10669.
+- Only `:transcript` asks a model to transcribe. One read covers at most 20 minutes, including when the header omits the duration. Longer recordings need separate clip reads. Direct links ending in an audio or video extension work too.
+- Uses `main`'s `AudioContent` and MP3 conversion. No provider, catalog or generated model changes.
+- Shares routing, timeout, offline mode, cost cap and usage journal with image questions. `auto` can send audio to another provider. `images.questionRouting: active` restricts it to the current model and fails if it can't listen.
+- A track peaking below -60 dB is treated as silent without a request. Very quiet speech can be missed and background noise can still lead to invented words.
 
-Non-goals: speaker labels, transcript paging, local models.
-
-Maintenance: if a host stops taking inline audio, the read fails naming the model; drop `audio` from its rule.
-
-Reading order: `INPUT_MODALITIES` and `classes/gemini.kdl` (`models.json`: only `input` changes, on 71 Gemini rows) → `audioInputMimeType` and the two `input_audio` converters → `utils/media-transcript.ts` → `#readTranscript` in `tools/read.ts`.
+Related: #22867 (speech only, not general audio or video questions). Supersedes #13826.
 
 ## Testing
 
-Live `omp -p` reads of a 1:50 two-voice standup (five facts, "lighthouse" spoken at 1:16.6); timestamps are only as good as the model:
+`omp -p`, same synthetic MP3 and question, at most two `read` calls. The recording corrects a gate and time, gives a ticket color and includes a beep. No selector specified.
 
-| Transcribing model | Transport | Facts | "lighthouse" |
-|---|---|---|---|
-| `google-antigravity/gemini-2.5-flash` | GenerateContent, Opus | 5/5 | 1:14.1 |
-| `openrouter/qwen/qwen3.8-omni-flash` | Responses, mp3 | 5/5 | 1:14.6 |
-| `openrouter/thinkingmachines/inkling-small` | Responses, mp3 | 5/5 | 1:18.1 |
-| `openrouter/openai/gpt-audio-mini` | Responses, mp3 | 5/5 | 0:42.0 (wrong) |
-| `openrouter/xiaomi/mimo-v2.6-flash` | Responses, mp3 | fails with `returned no transcript text`: at minimal effort it answers only in its reasoning | |
+| Model | `main` | This PR |
+|---|---|---|
+| GPT-6.3 Astra on Codex | West, 9:50, violet, beep | Same, direct audio |
+| Claude Opus 5.6 | Could not answer | Read the file, then `:transcript` via Astra. West, 9:50, violet. Said it couldn't tell what sound played. |
 
-Agent eval: Haiku 5.5 answering every question about each recording in one sandboxed `omp -p` run, n=3 per cell, regex answer keys:
+With `:transcript` in the tool description, Astra chose it and missed the beep. That's why the PR leaves the description alone. These are individual runs, not an accuracy benchmark.
 
-| Recording | `main` | #13826 local Parakeet | ffmpeg speech regions | This PR |
-|---|---|---|---|---|
-| standup, 1:50 (6 questions) | 18/18, 113k tok, 72 s | 12/18, 30k, 38 s | 11/12 (n=2), 145k, 128 s | 17/18, 30k, 12 s |
-| speech, 17:40 (2 timed questions) | 1/6, 185k, 366 s | 4/6, 35k, 360 s | 4/4 (n=2), 209k, 160 s | 6/6, 38k, 42 s |
-| briefing video, 1:20 (5, two need audio) | 15/15, 250k, 83 s | 15/15, 47k, 33 s | 4/10 (n=2), 164k, 24 s | 15/15, 62k, 19 s |
-
-Tokens and time are run medians; transcription adds 3k, 32k and 2k Gemini tokens. GPT-6-luna with this design's prototype: 17/18, 6/6, 15/15, against `main`'s 6/24, 2/8, 8/20 (n=4).
-
-New tests: catalog `audio-input.test.ts` (KDL rule, bundled rows, OpenRouter discovery through merge and cache reload), ai `audio-input.test.ts` (gate, three wire shapes), coding-agent `read-audio-transcript.test.ts` (Gemini and OpenRouter transcripts, no model, `blockImages`, empty, untimed and cut answers, Gemini on Copilot, parser shapes). With `src/` reset to `main` all three fail. `check:ts` clean; catalog 1281/1282 (as on `main`), ai 6407, read/video/models 538/538.
+`bun test packages/coding-agent/test/audio-video-understanding.test.ts` covers clip bounds, timestamps, silence, overlong input and no eligible model. Across that suite and the related media, image, paste and CLI suites: 87 passed, 1 skipped. Coding-agent type check, targeted lint and format passed. Full `bun check` not run; no Rust changes.
 
 ---
 
-- [x] `bun check` passes
+- [ ] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
-
-
-
