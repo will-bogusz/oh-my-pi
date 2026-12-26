@@ -131979,7 +131979,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stencil-image-caps",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:45:06Z",
-   "updated": "2026-12-26T03:17:33Z",
+   "updated": "2026-12-26T03:18:03Z",
    "note": "",
    "built": [
     {
@@ -132043,7 +132043,8 @@
      "tree": "8d96d17b1a14a2a14d581ffa1f1328cc2c271108"
     }
    ],
-   "opened": "2026-12-26T03:17:33Z"
+   "opened": "2026-12-26T03:17:33Z",
+   "readied": "2026-12-26T03:18:03Z"
   },
   {
    "id": "stencil-shared-prompt-head",
