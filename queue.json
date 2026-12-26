@@ -133791,7 +133791,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-type-hung-app",
    "host": "MacBook-Pro",
    "added": "2026-12-26T05:07:24Z",
-   "updated": "2026-12-26T09:16:22Z",
+   "updated": "2026-12-26T09:16:51Z",
    "note": "",
    "built": [
     {
@@ -134018,7 +134018,8 @@
     }
    ],
    "advanced": "2026-12-26T08:30:11Z",
-   "opened": "2026-12-26T09:16:22Z"
+   "opened": "2026-12-26T09:16:22Z",
+   "readied": "2026-12-26T09:16:51Z"
   },
   {
    "id": "screenshot-hung-stylesheet",
