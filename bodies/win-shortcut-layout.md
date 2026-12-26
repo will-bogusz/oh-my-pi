@@ -40,6 +40,6 @@ Not changed: `type`, and `press` of a single character with no Ctrl, Alt or Wind
 
 ---
 
-- [ ] `bun check` passes
+- [x] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution
