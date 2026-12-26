@@ -135789,7 +135789,30 @@
     }
    ],
    "opened": "2026-12-26T08:10:49Z",
-   "readied": "2026-12-26T08:11:17Z"
+   "readied": "2026-12-26T08:11:17Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-26T08:31:13Z",
+     "reason": "e60fbab4a6f deliberately replaces the test and helper lines the PR added earlier; the rebase kept every Rust patch identical",
+     "old": "5a5feb0ca4d20605fdc8326d357d39f19c56d5e0",
+     "new": "1b972491ffbc8344a46d22bb94c9acbf5c2ad6b9",
+     "dropped": {
+      "crates/natives/src/desktop/macos/input.rs": [
+       "\t(CGPoint::new(f64::from(window.x) - 1.0, f64::from(window.y) - 1.0), OUTSIDE_WINDOW)",
+       "\tfn a_background_left_click_keeps_its_first_press_off_the_window_edge() {",
+       "\t\t// On the resize edge, macOS 27 replays the press to the clicked view.",
+       "\t\t\t\tif CGEvent::r#type(Some(event)) == CGEventType::LeftMouseDown {",
+       "\t\t\t\t\t\tunsafe { window_location(std::ptr::from_ref::<CGEvent>(event).cast_mut()) };",
+       "\t\t\t\t\tpresses.borrow_mut().push(stamp);",
+       "\t\tlet presses = presses.into_inner();",
+       "\t\tassert_eq!(presses.len(), 2);",
+       "\t\tassert!(presses[0].x < -100.0 && presses[0].y < -100.0, \"{:?}\", presses[0]);",
+       "\t\tassert_eq!(activating_press(&window).1, presses[0]);",
+       "\t\tassert_eq!(presses[1], window_local(&window, 10.0, 10.0));"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "revoked-login-fallback",
