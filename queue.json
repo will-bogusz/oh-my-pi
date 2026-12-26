@@ -130920,17 +130920,13 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-26T00:46:11Z",
+  "checked": "2026-12-26T01:16:24Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
    "browser-fill-formatted": {
     "since": "2026-12-25T16:08:36Z",
     "title": "fix(browser): accepted fill and type values a page only formatted"
-   },
-   "commit-draft-kernel-cwd": {
-    "since": "2026-12-25T20:43:30Z",
-    "title": "fix(eval): refuse a commit draft when chdir left its repository unclear"
    },
    "task-session-item": {
     "since": "2026-12-12T22:42:12Z",
@@ -130993,7 +130989,8 @@
    24450,
    24451,
    24453,
-   24458
+   24458,
+   24463
   ],
   "post_merge": {
    "18632": {
@@ -131027,13 +131024,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-19T00:54:53Z",
-    "kind": "unopenable",
-    "id": "factory-droid-1100-pin",
-    "title": "feat(catalog): identify Factory Droid requests as droid 1.10.0",
-    "why": "plan: wait (conflicts with main in packages/ai/test/fixtures/factory-droid-native-requests.json, packages/catalog/src/wire/factory-droid.ts)"
-   },
    {
     "at": "2026-12-19T03:26:29Z",
     "kind": "conflict",
@@ -131742,6 +131732,13 @@
     "id": "atspi-read-ahead",
     "title": "fix(natives): ask about the next AT-SPI element of a walk sooner",
     "why": "opened as #24458"
+   },
+   {
+    "at": "2026-12-26T01:16:24Z",
+    "kind": "unopenable",
+    "id": "commit-draft-kernel-cwd",
+    "title": "fix(eval): refuse a commit draft when chdir left its repository unclear",
+    "why": "opened as #24463"
    }
   ]
  },
@@ -133958,8 +133955,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T00:02:46.369439Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-26T01:16:25.149693Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 1,
@@ -134632,6 +134629,23 @@
     "created": "2026-12-25T23:59:09Z"
    },
    {
+    "id": "commit-draft-kernel-cwd",
+    "label": "#24463",
+    "number": 24463,
+    "state": "open",
+    "area": "other",
+    "priority": "P2",
+    "title": "fix(eval): refuse a commit draft when chdir left its repository unclear",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T00:59:56Z"
+   },
+   {
     "id": "account-switch-reason",
     "label": "#19623",
     "number": 19623,
@@ -134910,23 +134924,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-04T01:39:57Z"
-   },
-   {
-    "id": "commit-draft-kernel-cwd",
-    "label": "commit-draft-kernel-cwd",
-    "number": null,
-    "state": "queued",
-    "area": "other",
-    "priority": "P2",
-    "title": "fix(eval): refuse a commit draft when chdir left its repository unclear",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-25T20:36:06Z"
    },
    {
     "id": "computer-filter-types",
