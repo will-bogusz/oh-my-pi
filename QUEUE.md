@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 02:25Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 02:27Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-26 02:17Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 18, stacked 8, held 19, parked 1, open PRs 49; merged 494, closed 75
+**Counts:** openable now 2, conflict-held 18, stacked 8, held 19, parked 1, open PRs 49, queued since the last plan 1; merged 494, closed 75
 
 ## Openable now (2)
 
@@ -111,7 +111,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24383](https://github.com/can1357/oh-my-pi/pull/24383) | task-registration-error | fix(task): report an error when no background agent could start | other | P0 | 12h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-registration-error) |
 | [#24384](https://github.com/can1357/oh-my-pi/pull/24384) | bash-service-failed-result | fix(bash): report a service that fails before it is ready as an error | other | P1 | 12h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/bash-service-failed-result) |
 | [#24385](https://github.com/can1357/oh-my-pi/pull/24385) | eval-url-whole | fix(eval): return whole web pages to read() in eval cells | other | P1 | 12h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-url-whole) |
-| [#24421](https://github.com/can1357/oh-my-pi/pull/24421) | transcript-budget-fits | fix(session): keep messages that fit when one exceeds a transcript budget | other | P1 | 8h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/transcript-budget-fits) |
+| [#24421](https://github.com/can1357/oh-my-pi/pull/24421) | transcript-budget-fits | fix(session): keep messages that fit when one exceeds a transcript budget | other | P1 | 9h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/transcript-budget-fits) |
 | [#24397](https://github.com/can1357/oh-my-pi/pull/24397) | eval-incomplete-output | fix(eval): say when sh() lost the end of a command's output | other | P0 | 11h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-incomplete-output) |
 | [#24404](https://github.com/can1357/oh-my-pi/pull/24404) | search-url-names | fix(coding-agent): named web pages by URL in search results | other | P1 | 10h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/search-url-names) |
 | [#24423](https://github.com/can1357/oh-my-pi/pull/24423) | retry-hint-multipart | fix(utils): add up every unit of a stated rate-limit wait | other | P1 | 8h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/retry-hint-multipart) |
@@ -132,3 +132,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24463](https://github.com/can1357/oh-my-pi/pull/24463) | commit-draft-kernel-cwd | fix(eval): refuse a commit draft when chdir left its repository unclear | other | P2 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/commit-draft-kernel-cwd) |
 | [#24447](https://github.com/can1357/oh-my-pi/pull/24447) | win-ax-cached-reads | fix(natives): read each Windows accessibility element in one request | computer | P0 | 4h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-ax-cached-reads) |
 | [#24458](https://github.com/can1357/oh-my-pi/pull/24458) | atspi-read-ahead | fix(natives): ask about the next AT-SPI element of a walk sooner | natives | P2 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-read-ahead) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| darwin-sdk-pin | fix(bazel): macOS builds no longer fail when Apple deletes the pinned SDK | other | P0 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/darwin-sdk-pin) |

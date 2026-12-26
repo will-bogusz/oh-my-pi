@@ -130935,6 +130935,24 @@
    "opened": "2026-12-25T23:59:11Z",
    "readied": "2026-12-25T23:59:40Z",
    "advanced": "2026-12-26T01:57:27Z"
+  },
+  {
+   "id": "darwin-sdk-pin",
+   "branch": "will/darwin-sdk-pin",
+   "title": "fix(bazel): macOS builds no longer fail when Apple deletes the pinned SDK",
+   "area": "other",
+   "priority": "P0",
+   "needs": [],
+   "base": "af39403e89fc21250eee47f11e692aab788a7b06",
+   "body": "bodies/darwin-sdk-pin.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/darwin-sdk-pin",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T02:27:01Z",
+   "updated": "2026-12-26T02:27:01Z",
+   "note": ""
   }
  ],
  "watch": {
