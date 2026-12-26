@@ -136196,7 +136196,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/mac-find-action-reads",
    "host": "MacBook-Pro",
    "added": "2026-12-26T07:46:32Z",
-   "updated": "2026-12-26T08:25:22Z",
+   "updated": "2026-12-26T08:57:12Z",
    "note": "",
    "built": [
     {
@@ -136345,7 +136345,8 @@
     }
    ],
    "opened": "2026-12-26T08:24:53Z",
-   "readied": "2026-12-26T08:25:21Z"
+   "readied": "2026-12-26T08:25:21Z",
+   "advanced": "2026-12-26T08:57:12Z"
   },
   {
    "id": "mac-screen-grant",
