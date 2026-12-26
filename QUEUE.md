@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 
 **Opening:** not paused
 **Ready budget:** 6 of 8 ready events used in the hour before the last plan, 2 left (plan of 2026-12-26 06:52Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 18, stacked 8, held 22, parked 1, open PRs 60; merged 494, closed 78
+**Counts:** openable now 2, conflict-held 18, stacked 8, held 22, parked 1, open PRs 59; merged 494, closed 79
 
 ## Openable now (2)
 
@@ -82,13 +82,12 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 38d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (60)
+## Open PRs (59)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
 | [#24363](https://github.com/can1357/oh-my-pi/pull/24363) | text-reader-usage-shift | fix(coding-agent): price a text-only fallback's archive text, not billed frames, in the fit check | coding-agent | P1 | 20h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-reader-usage-shift) |
 | [#19513](https://github.com/can1357/oh-my-pi/pull/19513) | upload-stall-error-all-providers | fix(ai,agent): say how far a request body uploaded when any provider's connection drops | other | P1 | 39d | keep; tests-over: Main, 2026-11-17: each test pins a distinct user-visible behaviour: upload progress named for bodies of 1 MiB or more (mid-body, after body, below threshold, Anthropic fetch fallback), resend semantics per redirect status (only the five real redirect codes resend; 300 returned), credentials dropped cross-origin, and redirected on the response and its clones; plus remote compaction retrying the new error | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/upload-stall-error-all-providers) |
-| [#19633](https://github.com/can1357/oh-my-pi/pull/19633) | settle-reads | feat(browser): settle the preceding action before reads too | browser | P2 | 38d | keep; accepted pair with #24495; tests-over: Main, 2026-11-18: one test per settle branch: settled read, unanswered request bound, no preceding action, batched reads settle once, element id survives an action, click opening a confirm | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-settle-reads) |
 | [#19531](https://github.com/can1357/oh-my-pi/pull/19531) | x11-xtest-release | fix(natives): release X11 XTest keys and buttons a killed omp held | computer | P2 | 39d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/x11-xtest-release) |
 | [#24382](https://github.com/can1357/oh-my-pi/pull/24382) | macos-ax-cancel-before-send | fix(natives): send no macOS AX action or write once its run is cancelled | natives | P1 | 17h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-ax-cancel-before-send) |
 | [#24433](https://github.com/can1357/oh-my-pi/pull/24433) | stats-live-appends | fix(stats): poll recent transcripts for appends macOS does not report | other | P1 | 12h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/stats-live-appends) |

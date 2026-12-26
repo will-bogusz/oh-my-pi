@@ -75998,13 +75998,13 @@
    ],
    "base": "0fb4c960d3b8e36f1d8a6a2efaecdb68d7149546",
    "body": "bodies/settle-reads.md",
-   "state": "open",
+   "state": "closed",
    "pr": 19633,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-settle-reads",
    "host": "MacBook-Pro",
    "added": "2026-11-10T18:56:55Z",
-   "updated": "2026-12-26T06:18:50Z",
+   "updated": "2026-12-26T07:22:30Z",
    "note": "",
    "kind": "proposal",
    "built": [
@@ -133982,7 +133982,7 @@
    "branch": "will/account-switch-note",
    "title": "feat(ai): log which rule moved a session to another OAuth account",
    "area": "broker",
-   "priority": "P1",
+   "priority": "P2",
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/account-switch-note.md",
@@ -133992,7 +133992,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/account-switch-note",
    "host": "MacBook-Pro",
    "added": "2026-12-26T06:15:10Z",
-   "updated": "2026-12-26T07:08:17Z",
+   "updated": "2026-12-26T07:22:30Z",
    "note": "",
    "built": [
     {
