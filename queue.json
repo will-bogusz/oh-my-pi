@@ -127114,7 +127114,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-fill-formatted",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:45:25Z",
-   "updated": "2026-12-26T06:18:50Z",
+   "updated": "2026-12-26T06:19:29Z",
    "note": "",
    "built": [
     {
@@ -127627,7 +127627,8 @@
     }
    ],
    "advanced": "2026-12-26T05:48:01Z",
-   "opened": "2026-12-26T06:18:50Z"
+   "opened": "2026-12-26T06:18:50Z",
+   "readied": "2026-12-26T06:19:29Z"
   },
   {
    "id": "macos-app-running-copy",
