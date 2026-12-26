@@ -1,16 +1,16 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 04:17Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 04:18Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 6 of 8 ready events used in the hour before the last plan, 2 left (plan of 2026-12-26 03:48Z on goliath; groups below are from it, states from the manifest)
+**Ready budget:** 3 of 8 ready events used in the hour before the last plan, 5 left (plan of 2026-12-26 04:16Z on MacBook-Pro; groups below are from it, states from the manifest)
 **Counts:** openable now 3, conflict-held 18, stacked 8, held 19, parked 1, open PRs 56, queued since the last plan 1; merged 494, closed 75
 
 ## Openable now (3)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
-| task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 13d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
+| task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 13d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
 | browser-fill-formatted | fix(browser): accepted fill and type values a page only formatted | browser | P1 | 15h | open (over #19633) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-fill-formatted) |
 | stencil-shared-prompt-head | fix(catalog): share the cached system prompt between GPT sessions on Stencil | catalog | P2 | 1h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/stencil-shared-prompt-head) |
 
@@ -21,7 +21,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | r2/relay-own-only | fix(browser): attach only the relay tabs omp opened or borrowed | browser | P2 | 73d | [#24405](https://github.com/can1357/oh-my-pi/pull/24405), [#24449](https://github.com/can1357/oh-my-pi/pull/24449), [#24451](https://github.com/can1357/oh-my-pi/pull/24451), [#21661](https://github.com/can1357/oh-my-pi/pull/21661), [#21675](https://github.com/can1357/oh-my-pi/pull/21675), [#24450](https://github.com/can1357/oh-my-pi/pull/24450), [#24453](https://github.com/can1357/oh-my-pi/pull/24453), [#24474](https://github.com/can1357/oh-my-pi/pull/24474), [#19633](https://github.com/can1357/oh-my-pi/pull/19633), browser-fill-formatted, main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/r2/relay-own-only) |
 | computer-ui-quiet | fix(computer): wait for the app to finish reacting before the next read or input | computer | P2 | 67d | [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-ui-quiet) |
 | compaction-trigger | feat(coding-agent): record what triggered each compaction | other |  | 66d | [#23211](https://github.com/can1357/oh-my-pi/pull/23211), [#23394](https://github.com/can1357/oh-my-pi/pull/23394), [#24363](https://github.com/can1357/oh-my-pi/pull/24363), [#19623](https://github.com/can1357/oh-my-pi/pull/19623), [#24480](https://github.com/can1357/oh-my-pi/pull/24480), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/compaction-trigger) |
-| token-count-policy | feat(catalog,coding-agent): token-count framing policy in KDL | catalog |  | 53d | [#23211](https://github.com/can1357/oh-my-pi/pull/23211), [#23394](https://github.com/can1357/oh-my-pi/pull/23394), [#24363](https://github.com/can1357/oh-my-pi/pull/24363), [#24479](https://github.com/can1357/oh-my-pi/pull/24479), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/token-count-policy) |
+| token-count-policy | feat(catalog,coding-agent): token-count framing policy in KDL | catalog |  | 53d | [#23211](https://github.com/can1357/oh-my-pi/pull/23211), [#23394](https://github.com/can1357/oh-my-pi/pull/23394), [#24363](https://github.com/can1357/oh-my-pi/pull/24363), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/token-count-policy) |
 | wire-delta-count | refactor(agent,ai): count the anchored delta from the reader's transformed wire messages | other |  | 53d | [#23394](https://github.com/can1357/oh-my-pi/pull/23394), [#24363](https://github.com/can1357/oh-my-pi/pull/24363), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wire-delta-count) |
 | browser-action-outcome | feat(browser): print what each browser action did to the page | browser | P2 | 45d | [#24405](https://github.com/can1357/oh-my-pi/pull/24405), [#24451](https://github.com/can1357/oh-my-pi/pull/24451), [#21661](https://github.com/can1357/oh-my-pi/pull/21661), [#24453](https://github.com/can1357/oh-my-pi/pull/24453), [#19633](https://github.com/can1357/oh-my-pi/pull/19633), browser-fill-formatted, main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-action-outcome) |
 | computer-filter-types | fix(computer): say window and element filters take text when given a RegExp | computer | P2 | 45d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-filter-types) |

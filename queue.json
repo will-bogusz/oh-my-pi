@@ -136193,12 +136193,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T03:48:10.053579Z",
-  "host": "goliath",
+  "at": "2026-12-26T04:16:49.368388Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 6,
-   "left": 2
+   "used": 3,
+   "left": 5
   },
   "rows": [
    {
@@ -138515,7 +138515,7 @@
     "area": "other",
     "priority": null,
     "title": "feat(coding-agent): record the parent task index in child sessions",
-    "action": "next-hour",
+    "action": "open",
     "reasons": [],
     "note": "",
     "over": [],
@@ -138537,7 +138537,6 @@
      "conflicts with #23211 in packages/catalog/src/compat/rules/README.md, packages/catalog/src/types.ts",
      "conflicts with #23394 in packages/coding-agent/src/session/session-maintenance.ts",
      "conflicts with #24363 in packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/context-fits-model.test.ts",
-     "conflicts with #24479 in packages/catalog/src/compat/rules/classes/anthropic.kdl",
      "conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts"
     ],
     "note": "",
@@ -138546,8 +138545,7 @@
     "blocked_by": [
      "#23211",
      "#23394",
-     "#24363",
-     "#24479"
+     "#24363"
     ],
     "needs": [],
     "created": "2026-11-03T01:24:37Z"
