@@ -139893,5 +139893,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "browser-fill-formatted",
+  "token": "5bdabed5e9ca42cfa0ec4b4c0ea23074",
+  "host": "MacBook-Pro",
+  "at": "2026-12-26T06:16:34Z"
  }
 }
