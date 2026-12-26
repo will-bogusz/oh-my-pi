@@ -136039,7 +136039,7 @@
    "area": "computer",
    "priority": "P1",
    "needs": [],
-   "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
+   "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/macos-press-outcome.md",
    "state": "open",
    "pr": 24510,
@@ -136047,7 +136047,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-press-outcome",
    "host": "MacBook-Pro",
    "added": "2026-12-26T07:46:19Z",
-   "updated": "2026-12-26T08:18:13Z",
+   "updated": "2026-12-26T08:35:59Z",
    "note": "",
    "built": [
     {
@@ -136178,7 +136178,8 @@
     }
    ],
    "opened": "2026-12-26T08:17:41Z",
-   "readied": "2026-12-26T08:18:12Z"
+   "readied": "2026-12-26T08:18:12Z",
+   "advanced": "2026-12-26T08:35:59Z"
   },
   {
    "id": "mac-find-action-reads",
