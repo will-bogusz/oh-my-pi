@@ -46264,7 +46264,34 @@
    "opened": "2026-10-21T06:07:04Z",
    "readied": "2026-10-21T06:08:01Z",
    "advanced": "2026-12-26T22:12:23Z",
-   "unparked": "2026-12-26T08:32:42Z"
+   "unparked": "2026-12-26T08:32:42Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-26T22:22:57Z",
+     "reason": "Main, 2026-12-26: restored main\u2019s two read descriptions after Astra lost a beep by choosing a transcript. Replaced both bare-only hints and their docs with speech-only hints preserving clip bounds and naming the provider.",
+     "old": "0214169218fb81f4ae828b905928912faa8bb6cc",
+     "new": "c2a426eff92b4b9f74ba6dce2f1e8b82cc1027f0",
+     "dropped": {
+      "docs/tools/read.md": [
+       "- When the active model is not sent the sound, a bare read of an audio file (metadata) or video (metadata or preview) names the model `:transcript` would use, if there is one."
+      ],
+      "packages/coding-agent/src/prompts/tools/read-sources.md": [
+       "- Audio/video requires ffmpeg/ffprobe: bare sends it to models that take it, else metadata, plus a preview grid for video; :90-150/:1:30-2:30 clip, use for long files. Video also :412 frame, :1h5m42s/:90s/:01:23 time. :transcript or :<start>-<end>:transcript (up to 20 min a read) = timestamped speech of either as text, by a model that takes audio."
+      ],
+      "packages/coding-agent/src/prompts/tools/read.md": [
+       "  - SQLite, archives (ZIP, TAR, 7z, RAR and more), JSON/JSONL by jq filter, executable metadata, audio, video (whole, a :start-end clip or a :transcript), SVG as image, merge conflicts."
+      ],
+      "packages/coding-agent/src/tools/read.ts": [
+       "\t\t\t\t\tapplySuffix(",
+       "\t\t\t\t\t\t`${detailsLine}\\n(active model does not support native audio input)${transcriptHint(this.session, resolvedDisplayPath)}`,",
+       "\t\tconst speech = selector === null && meta.audioCodec !== undefined ? transcriptHint(this.session, filePath) : \"\";"
+      ],
+      "packages/coding-agent/src/utils/media-transcript.ts": [
+       "\t\treturn `\\nRead ${displayPath}:transcript for a timestamped transcript by ${model.provider}/${model.id}.`;"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "read-heif-images",
