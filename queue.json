@@ -137717,7 +137717,7 @@
    "area": "browser",
    "priority": "P2",
    "needs": [],
-   "base": "af39403e89fc21250eee47f11e692aab788a7b06",
+   "base": "6517637eb932cb4cf6b2a12ceea16ed946766c42",
    "body": "bodies/browser-cache-cap.md",
    "state": "open",
    "pr": 24581,
@@ -137725,7 +137725,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-cache-cap",
    "host": "MacBook-Pro",
    "added": "2026-12-26T22:06:38Z",
-   "updated": "2026-12-26T22:18:08Z",
+   "updated": "2026-12-26T22:22:48Z",
    "note": "",
    "built": [
     {
@@ -138093,7 +138093,8 @@
       ]
      }
     }
-   ]
+   ],
+   "advanced": "2026-12-26T22:22:48Z"
   }
  ],
  "watch": {
