@@ -131463,8 +131463,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-stream-settle",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:35:14Z",
-   "updated": "2026-12-26T03:48:05Z",
-   "note": "",
+   "updated": "2026-12-26T07:49:12Z",
+   "note": "Main, 2026-12-26 (agreed with 01a28c13's P2 pass): closed. The pushed head reads a reply too early when the page reads it over 1 s after it arrives (20/20 stale at 1,200 ms). The only rework at 0 stale forces GC and searches the page heap; the network record alone cannot tell an r.ok-only save from a late reader. Evidence: mac ~/tmp/adhoc/2026-12-25-spotlight-cu-perf/StreamHeldLook/ (mac5-shapes.txt, census1.jsonl); rework on a local backup branch.",
    "built": [
     {
      "with": "#19623",
