@@ -132991,13 +132991,13 @@
    "needs": [],
    "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/win-takeover-new-window.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24489,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-takeover-new-window",
    "host": "MacBook-Pro",
    "added": "2026-12-26T04:32:22Z",
-   "updated": "2026-12-26T05:00:54Z",
+   "updated": "2026-12-26T05:04:54Z",
    "note": "",
    "built": [
     {
@@ -133090,7 +133090,8 @@
      "at": "2026-12-26T04:42:55Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-26T05:04:54Z"
   }
  ],
  "watch": {
