@@ -134415,14 +134415,26 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/side-turn-cache-read",
    "host": "MacBook-Pro",
    "added": "2026-12-26T06:36:48Z",
-   "updated": "2026-12-26T06:41:44Z",
+   "updated": "2026-12-26T07:09:33Z",
    "note": "",
    "rebases_after": [
     24480
    ],
    "pair_reasons": {
     "24480": "Main, 2026-12-26: this PR supersedes #24480, which closes as soon as this one opens; never both merged"
-   }
+   },
+   "built": [
+    {
+     "with": "#19633",
+     "code": "eb69ab08e458d360415b0aca71643bc1300cd217",
+     "with_code": "5ee2f781610beefb3e401193acb251ed7b2e1173",
+     "tip": "bedfe20c59fa0165bfdef89e42ffc5287c53e4ed",
+     "with_tip": "4073ec50b404adb1d1c55aeb73c2b02088268587",
+     "at": "2026-12-26T07:09:31Z",
+     "host": "MacBook-Pro",
+     "tree": "b5dca049e0437b4b7474031041531eceb9abd50e"
+    }
+   ]
   }
  ],
  "watch": {
