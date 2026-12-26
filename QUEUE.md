@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 
 **Opening:** not paused
 **Ready budget:** 2 of 8 ready events used in the hour before the last plan, 6 left (plan of 2026-12-26 04:48Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 18, stacked 8, held 19, parked 1, open PRs 58, queued since the last plan 1; merged 494, closed 76
+**Counts:** openable now 2, conflict-held 18, stacked 8, held 20, parked 1, open PRs 58; merged 494, closed 76
 
 ## Openable now (2)
 
@@ -49,7 +49,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | observe-stable-ids | feat(browser): keep observe() ids stable across observations | browser | P2 | 45d | act-look-prompt | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-observe-stable-ids) |
 | codex-overage-policy | feat(ai,coding-agent): let account policies withhold purchased Codex credits | broker |  | 7d | codex-credit-visibility ([#23397](https://github.com/can1357/oh-my-pi/pull/23397)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-overage-policy) |
 
-## Held (19)
+## Held (20)
 
 | id | title | area | priority | age | hold | branch |
 |---|---|---|---|---|---|---|
@@ -72,6 +72,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | browser-dialog-notes | feat(coding-agent): print the browser dialogs omp answers on its own | browser | P2 | 13d | Main, 2026-12-12: separate review of the new output and extra WebKit event read before opening; act and expect still drop notices. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-dialog-notes) |
 | usage-plan-weights | fix(coding-agent,catalog): count pooled usage by each account's plan size | catalog | P2 | 7d | Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/usage-plan-weights) |
 | client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker |  | 2d | Main for Will, 2026-12-25: depends on client-usage-buckets; opens only after that PR merges (Open-PR rule). Opening sentence and body are ready | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |
+| win-type-hung-app | fix(natives): say when the target of Windows background typing is not responding | computer | P1 | 0h | Main, 2026-12-25: its macOS rust-check waits for Will | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-type-hung-app) |
 
 ## Parked (1)
 
@@ -141,9 +142,3 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24477](https://github.com/can1357/oh-my-pi/pull/24477) | linux-shortcut-layout | fix(natives): press X11 shortcuts in a layout with Latin letters | computer | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/linux-shortcut-layout) |
 | [#24486](https://github.com/can1357/oh-my-pi/pull/24486) | wayland-shortcut-layout | fix(natives): press Wayland shortcuts the active layout has no letters for | computer | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wayland-shortcut-layout) |
 | [#24489](https://github.com/can1357/oh-my-pi/pull/24489) | win-takeover-new-window | fix(natives): report a Windows takeover that opened a window as done | computer | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-takeover-new-window) |
-
-## Queued since the last plan (1)
-
-| id | title | area | priority | age | branch |
-|---|---|---|---|---|---|
-| win-type-hung-app | fix(natives): say when the target of Windows background typing is not responding | computer | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-type-hung-app) |

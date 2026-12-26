@@ -133109,8 +133109,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-type-hung-app",
    "host": "MacBook-Pro",
    "added": "2026-12-26T05:07:24Z",
-   "updated": "2026-12-26T05:07:24Z",
-   "note": ""
+   "updated": "2026-12-26T05:07:34Z",
+   "note": "",
+   "hold": "Main, 2026-12-25: its macOS rust-check waits for Will"
   }
  ],
  "watch": {
