@@ -137270,7 +137270,62 @@
     }
    ],
    "opened": "2026-12-26T09:12:19Z",
-   "readied": "2026-12-26T09:12:58Z"
+   "readied": "2026-12-26T09:12:58Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-26T09:54:16Z",
+     "reason": "Main, 2026-12-26: test helper and docs lines reworded in the bot round; replaced on purpose",
+     "old": "e4020623cd7c10923fee3c5ef555e30629f6ada0",
+     "new": "c42bada27774bffdb4da0b96f1e6bb13945dedae",
+     "dropped": {
+      "docs/tools/browser.md": [
+       "On Chromium tabs, the first `observe()`, `ariaSnapshot()` or `expect()` after an input helper or navigation waits for what the actions since the last look started: the main-frame document, fetch and XHR requests begun since the first of them, then 150 ms without DOM changes in the main document and child frames, including cross-origin frames. The wait is bounded at 3 seconds, or half the call's own budget when that is shorter, and the page is read as it is after that. A look with no action before it does not wait, a request already open before the action is not waited for, and looks issued together share one wait, including actions made while that wait runs. Clearing or overflowing the readable request log does not discard pending settle work. The first look after `browser.open` or `goto` counts the requests the page load started."
+      ],
+      "packages/coding-agent/src/tools/browser/act.ts": [
+       "\t\tconst { returnValue } = await runInTab(name, {",
+       "\t\t\tcallChain,",
+       "\t\t\ttimeoutMs: remaining,",
+       "\t\t\tsettle,",
+       "\t\t\tonNotice,",
+       "\tconst url = String(await call([{ method: \"url\", args: [] }], true));"
+      ],
+      "packages/coding-agent/src/tools/browser/actions.ts": [
+       "\t\t\t\t\tnoticePrinter(context.print),",
+       "/** Prints what a tab raises during a call to the calling cell, a line each. */",
+       "function noticePrinter(print: EvalPreludeContext[\"print\"]): ((text: string) => void) | undefined {",
+       "\treturn print && (text => print(`${text}\\n`));",
+       "\tconst onNotice = noticePrinter(print);"
+      ],
+      "packages/coding-agent/src/tools/browser/tab-supervisor.ts": [
+       "\t/** On a Chromium tab, let the actions before the call land first, as `tab.observe()` does. */"
+      ],
+      "packages/coding-agent/test/tools/browser-menus.test.ts": [
+       "import type { ImageContent } from \"@oh-my-pi/pi-ai\";",
+       "\tit(\"tab.expect judges what the click before it brought and reports the dialog it opened\", async () => {",
+       "\t\tlet judged: unknown;",
+       "\t\t\tjudge: async ({ state, images }: { state: { page: unknown }; images: ImageContent[] }) => {",
+       "\t\t\t\tconst { pixels } = await decodePng(Buffer.from(images[0]!.data, \"base64\"));",
+       "\t\t\t\tjudged = { page: state.page, corner: [...pixels.subarray(0, 3)] };",
+       "\t\t\t\treturn { answers: { holds: { type: \"noul\", noul: 1 } } };",
+       "\t\t\tfetch: request =>",
+       "\t\t\t\tnew URL(request.url).pathname === \"/save\"",
+       "\t\t\t\t\t? new Response(\"Saved\")",
+       "\t\t\t\t\t: new Response(",
+       "\t\t\t\t\t\t\t`<title>Editing</title><button onclick=\"fetch('/save').then(r => r.text()).then(t => { history.pushState(null, '', '/done'); document.title = t; document.body.style.background = '#000'; done.showModal(); })\">Save</button><dialog id=\"done\">Saved to archive <button>OK</button></dialog>`,",
+       "\t\t\t\t\t\t\t{ headers: { \"content-type\": \"text/html\" } },",
+       "\t\t\t\t\t\t),",
+       "\t\t\t\tconst acting = { ...session, settings: Settings.isolated({ \"act.enabled\": \"on\" }) };",
+       "\t\t\t\tawait createBrowserPrelude(acting).invoke(",
+       "\t\t\t\t\t{",
+       "\t\t\t\t\t\tsession: acting,",
+       "\t\t\t\t\t\ttoolCallId: \"expect\",",
+       "\t\t\t\t\t\tprint: text => {",
+       "\t\t\t\t\t\t\tprinted += text;",
+       "\t\t\texpect(judged).toEqual({ page: { url: `${server.url.origin}/done`, title: \"Saved\" }, corner: [0, 0, 0] });"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "browser-busy-result",
