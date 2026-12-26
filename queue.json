@@ -136559,7 +136559,34 @@
     }
    ],
    "opened": "2026-12-26T08:20:23Z",
-   "readied": "2026-12-26T08:20:51Z"
+   "readied": "2026-12-26T08:20:51Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-26T09:17:50Z",
+     "reason": "roboomp 5059616762 and 5059616767: captured_layout and the broad PermissionDenied mapping are removed on purpose, restoring main",
+     "old": "7e6bebf18d2e88b06a6084290e2bad1eb67cf203",
+     "new": "9db6fae08a8c51bf3221042e1507e8c6361fae94",
+     "dropped": {
+      "crates/natives/src/desktop/backend.rs": [
+       "\t/// The same displays for a capture that already passed the permission",
+       "\t/// check `displays` makes on macOS, where each check is slow.",
+       "\tfn captured_layout(&mut self) -> CoreResult<Vec<DesktopDisplay>> {",
+       "\t\tself.displays()"
+      ],
+      "crates/natives/src/desktop/macos/capture/screen_capture_kit.rs": [
+       "\t\t\t\t\t\"PermissionDenied\" => permission::denied(permission::screen_recording_pane()),"
+      ],
+      "crates/natives/src/desktop/macos/mod.rs": [
+       "\tfn captured_layout(&mut self) -> CoreResult<Vec<DesktopDisplay>> {",
+       "\t\tself.capture.layout()"
+      ],
+      "crates/natives/src/desktop/mod.rs": [
+       "\t\t\tlet layout = self.backend()?.captured_layout()?;",
+       "\t\t\t\tlet layout = self.backend()?.captured_layout().map_err(|error| {"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "browser-profile-leak",
