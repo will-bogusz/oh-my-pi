@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 08:43Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 08:44Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 7 of 8 ready events used in the hour before the last plan, 1 left (plan of 2026-12-26 08:23Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 1, conflict-held 19, stacked 8, held 21, parked 0, open PRs 66, queued since the last plan 1; merged 494, closed 81
+**Counts:** openable now 1, conflict-held 19, stacked 8, held 21, parked 0, open PRs 66, queued since the last plan 2; merged 494, closed 81
 
 ## Openable now (1)
 
@@ -150,8 +150,9 @@ none
 | [#24511](https://github.com/can1357/oh-my-pi/pull/24511) | mac-screen-grant | fix(natives): stop repeating a slow permission check in macOS screenshots and window lists | computer | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/mac-screen-grant) |
 | [#24506](https://github.com/can1357/oh-my-pi/pull/24506) | browser-profile-leak | fix(browser): remove a temporary browser profile when omp exits before closing it | browser | P0 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-profile-leak) |
 
-## Queued since the last plan (1)
+## Queued since the last plan (2)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
 | browser-expect-settle | fix(browser): made tab.expect() judge the page a step brought, not the one before it | browser | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-expect-settle) |
+| browser-busy-result | fix(browser): answer a finished call while the page is busy | browser | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-busy-result) |

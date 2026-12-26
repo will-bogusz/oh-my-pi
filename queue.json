@@ -136849,6 +136849,24 @@
    "added": "2026-12-26T08:43:07Z",
    "updated": "2026-12-26T08:43:17Z",
    "note": ""
+  },
+  {
+   "id": "browser-busy-result",
+   "branch": "will/browser-busy-result",
+   "title": "fix(browser): answer a finished call while the page is busy",
+   "area": "browser",
+   "priority": "P1",
+   "needs": [],
+   "base": "af39403e89fc21250eee47f11e692aab788a7b06",
+   "body": "bodies/browser-busy-result.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-busy-result",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T08:44:47Z",
+   "updated": "2026-12-26T08:44:47Z",
+   "note": ""
   }
  ],
  "watch": {
