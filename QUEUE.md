@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 06:13Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 06:15Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 2 of 8 ready events used in the hour before the last plan, 6 left (plan of 2026-12-26 05:52Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 3, conflict-held 18, stacked 8, held 22, parked 1, open PRs 58; merged 494, closed 76
+**Counts:** openable now 3, conflict-held 18, stacked 8, held 22, parked 1, open PRs 58, queued since the last plan 1; merged 494, closed 76
 
 ## Openable now (3)
 
@@ -145,3 +145,9 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24489](https://github.com/can1357/oh-my-pi/pull/24489) | win-takeover-new-window | fix(natives): report a Windows takeover that opened a window as done | computer | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-takeover-new-window) |
 | [#24492](https://github.com/can1357/oh-my-pi/pull/24492) | screenshot-hung-stylesheet | fix(browser): screenshot a page whose stylesheet never arrives | browser | P1 | 0h | draft | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/screenshot-hung-stylesheet) |
 | [#24493](https://github.com/can1357/oh-my-pi/pull/24493) | webkit-late-load | fix(browser): stop goto on WebKit from returning the page it left | browser | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/webkit-late-load) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| account-switch-note | feat(ai): log which rule moved a session to another OAuth account | broker | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/account-switch-note) |

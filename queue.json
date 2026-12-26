@@ -133950,6 +133950,24 @@
      "host": "MacBook-Pro"
     }
    ]
+  },
+  {
+   "id": "account-switch-note",
+   "branch": "will/account-switch-note",
+   "title": "feat(ai): log which rule moved a session to another OAuth account",
+   "area": "broker",
+   "priority": "P1",
+   "needs": [],
+   "base": "af39403e89fc21250eee47f11e692aab788a7b06",
+   "body": "bodies/account-switch-note.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/account-switch-note",
+   "host": "MacBook-Pro",
+   "added": "2026-12-26T06:15:10Z",
+   "updated": "2026-12-26T06:15:10Z",
+   "note": ""
   }
  ],
  "watch": {
