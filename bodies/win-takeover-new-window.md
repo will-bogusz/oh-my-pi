@@ -46,6 +46,6 @@ Review `moved_by_input` in `win32/input.rs` and `AppWindows` in `win32/window.rs
 
 ---
 
-- [ ] `bun check` passes
+- [x] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
