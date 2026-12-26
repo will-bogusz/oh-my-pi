@@ -136231,12 +136231,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T04:18:40.955112Z",
-  "host": "goliath",
+  "at": "2026-12-26T04:29:38.765124Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 2,
-   "left": 6
+   "used": 1,
+   "left": 7
   },
   "rows": [
    {
@@ -136854,6 +136854,23 @@
     "created": "2026-12-26T03:17:31Z"
    },
    {
+    "id": "wayland-shortcut-layout",
+    "label": "#24486",
+    "number": 24486,
+    "state": "open",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): press Wayland shortcuts the active layout has no letters for",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T04:20:45Z"
+   },
+   {
     "id": "sdk-test-repair",
     "label": "#24365",
     "number": 24365,
@@ -137247,6 +137264,7 @@
      "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #24475 in docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
+     "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/windows.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -137257,7 +137275,8 @@
      "#24395",
      "#24426",
      "#24475",
-     "#24477"
+     "#24477",
+     "#24486"
     ],
     "needs": [],
     "created": "2026-12-15T21:36:17Z"
@@ -137277,6 +137296,7 @@
      "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #24475 in docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
+     "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/cursor/mod.rs, crates/natives/src/desktop/cursor/x11.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -137287,7 +137307,8 @@
      "#24395",
      "#24426",
      "#24475",
-     "#24477"
+     "#24477",
+     "#24486"
     ],
     "needs": [],
     "created": "2026-12-15T21:38:54Z"
@@ -137312,23 +137333,6 @@
     ],
     "needs": [],
     "created": "2026-12-25T12:11:23Z"
-   },
-   {
-    "id": "wayland-shortcut-layout",
-    "label": "wayland-shortcut-layout",
-    "number": null,
-    "state": "queued",
-    "area": "computer",
-    "priority": "P1",
-    "title": "fix(natives): press Wayland shortcuts the active layout has no letters for",
-    "action": "open",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-26T04:17:01Z"
    },
    {
     "id": "browser-doc-return-shapes",
@@ -137629,8 +137633,8 @@
      "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #24475 in docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
+     "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with wayland-shortcut-layout in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -137642,8 +137646,8 @@
      "#24426",
      "#24475",
      "#24477",
-     "#19531",
-     "wayland-shortcut-layout"
+     "#24486",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-11T10:16:04Z"
@@ -137838,8 +137842,8 @@
      "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #24475 in docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
+     "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #19531 in docs/computer-use.md, docs/tools/computer.md",
-     "conflicts with wayland-shortcut-layout in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -137854,8 +137858,8 @@
      "#24426",
      "#24475",
      "#24477",
-     "#19531",
-     "wayland-shortcut-layout"
+     "#24486",
+     "#19531"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -137878,8 +137882,8 @@
      "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #24475 in docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
+     "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with wayland-shortcut-layout in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/macos/ax/rich_text.rs, crates/pi-natives/src/desktop/backend.rs, docs/tools/computer.md, packages/natives/native/desktop-adapter.js"
     ],
@@ -137892,8 +137896,8 @@
      "#24426",
      "#24475",
      "#24477",
-     "#19531",
-     "wayland-shortcut-layout"
+     "#24486",
+     "#19531"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -138124,8 +138128,8 @@
      "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #24475 in docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
+     "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with wayland-shortcut-layout in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -138137,8 +138141,8 @@
      "#24426",
      "#24475",
      "#24477",
-     "#19531",
-     "wayland-shortcut-layout"
+     "#24486",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-12T04:40:13Z"
@@ -138391,8 +138395,8 @@
      "conflicts with #24426 in docs/tools/computer.md",
      "conflicts with #24475 in crates/natives/src/desktop/win32/input.rs, docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
+     "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with wayland-shortcut-layout in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
@@ -138404,8 +138408,8 @@
      "#24426",
      "#24475",
      "#24477",
-     "#19531",
-     "wayland-shortcut-layout"
+     "#24486",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-20T13:55:57Z"
@@ -138426,8 +138430,8 @@
      "conflicts with #24426 in crates/natives/src/desktop/mod.rs, docs/tools/computer.md",
      "conflicts with #24475 in docs/tools/computer.md",
      "conflicts with #24477 in docs/tools/computer.md",
+     "conflicts with #24486 in docs/tools/computer.md",
      "conflicts with #19531 in docs/tools/computer.md",
-     "conflicts with wayland-shortcut-layout in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
@@ -138440,8 +138444,8 @@
      "#24426",
      "#24475",
      "#24477",
-     "#19531",
-     "wayland-shortcut-layout"
+     "#24486",
+     "#19531"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"
