@@ -132139,8 +132139,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stencil-shared-prompt-head",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:45:20Z",
-   "updated": "2026-12-26T04:37:23Z",
-   "note": "Will, 2026-12-25: closed on review:p2; reopen only if Stencil confirms account-scoped caching without prompt_cache_key",
+   "updated": "2026-12-26T05:47:41Z",
+   "note": "Will, 2026-12-25: close if ranked p2; ranked p2, closed. Main's view, not Will's: reopen only if Stencil confirms account-scoped caching without prompt_cache_key",
    "built": [
     {
      "with": "gpt-cache-lifetime",
