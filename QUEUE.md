@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 06:47Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 06:49Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 5 of 8 ready events used in the hour before the last plan, 3 left (plan of 2026-12-26 06:37Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 1, conflict-held 20, stacked 8, held 22, parked 1, open PRs 61; merged 494, closed 76
+**Counts:** openable now 1, conflict-held 19, stacked 8, held 22, parked 1, open PRs 62; merged 494, closed 76
 
 ## Openable now (1)
 
@@ -12,7 +12,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 |---|---|---|---|---|---|---|
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 13d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
 
-## Conflict-held (20)
+## Conflict-held (19)
 
 | id | title | area | priority | age | blocked by | branch |
 |---|---|---|---|---|---|---|
@@ -34,7 +34,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | cursor-x11-placement | fix(natives): keep the X11 agent cursor behind windows covering its target | computer | P1 | 10d | [#24381](https://github.com/can1357/oh-my-pi/pull/24381), [#24395](https://github.com/can1357/oh-my-pi/pull/24395), [#24426](https://github.com/can1357/oh-my-pi/pull/24426), [#24475](https://github.com/can1357/oh-my-pi/pull/24475), [#24477](https://github.com/can1357/oh-my-pi/pull/24477), [#24486](https://github.com/can1357/oh-my-pi/pull/24486), [#24489](https://github.com/can1357/oh-my-pi/pull/24489), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-x11-placement) |
 | read-url-error-flag | fix(coding-agent): mark failed web reads as errors | other | P1 | 18h | [#24385](https://github.com/can1357/oh-my-pi/pull/24385) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-url-error-flag) |
 | browser-wait-text-shadow | fix(browser): find text inside web components in waitForText | browser | P1 | 10h | [#24405](https://github.com/can1357/oh-my-pi/pull/24405) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-wait-text-shadow) |
-| account-switch-note | feat(ai): log which rule moved a session to another OAuth account | broker | P1 | 0h | [#19623](https://github.com/can1357/oh-my-pi/pull/19623) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/account-switch-note) |
 | side-turn-cache-read | fix(coding-agent): count side turns toward the prompt cache lifetime | broker | P1 | 0h | [#24480](https://github.com/can1357/oh-my-pi/pull/24480) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/side-turn-cache-read) |
 
 ## Stacked (8)
@@ -83,7 +82,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 38d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (61)
+## Open PRs (62)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -117,14 +116,14 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24397](https://github.com/can1357/oh-my-pi/pull/24397) | eval-incomplete-output | fix(eval): say when sh() lost the end of a command's output | other | P0 | 15h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/eval-incomplete-output) |
 | [#24404](https://github.com/can1357/oh-my-pi/pull/24404) | search-url-names | fix(coding-agent): named web pages by URL in search results | other | P1 | 14h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/search-url-names) |
 | [#24423](https://github.com/can1357/oh-my-pi/pull/24423) | retry-hint-multipart | fix(utils): add up every unit of a stated rate-limit wait | other | P1 | 13h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/retry-hint-multipart) |
-| [#24425](https://github.com/can1357/oh-my-pi/pull/24425) | spotlight-test-outcomes | fix(spotlight): keep tsc errors and Bun counts in shortened test logs | other | P0 | 12h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-test-outcomes) |
+| [#24425](https://github.com/can1357/oh-my-pi/pull/24425) | spotlight-test-outcomes | fix(spotlight): keep tsc errors and Bun counts in shortened test logs | other | P0 | 13h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-test-outcomes) |
 | [#24401](https://github.com/can1357/oh-my-pi/pull/24401) | seen-rows | fix(edit): refused edits to lines a shortened result never showed | other | P0 | 14h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/seen-rows) |
-| [#24430](https://github.com/can1357/oh-my-pi/pull/24430) | wait-task-silence | fix(wait): stop calling a working subagent silent | other | P0 | 11h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wait-task-silence) |
+| [#24430](https://github.com/can1357/oh-my-pi/pull/24430) | wait-task-silence | fix(wait): stop calling a working subagent silent | other | P0 | 12h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wait-task-silence) |
 | [#24393](https://github.com/can1357/oh-my-pi/pull/24393) | lsp-result-error | fix(lsp): report failed lookups as tool errors | other | P2 | 15h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/lsp-result-error) |
 | [#24495](https://github.com/can1357/oh-my-pi/pull/24495) | browser-fill-formatted | fix(browser): accepted fill and type values a page only formatted | browser | P1 | 0h | keep; accepted pair with #19633 | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-fill-formatted) |
 | [#24395](https://github.com/can1357/oh-my-pi/pull/24395) | macos-app-running-copy | fix(natives): open the running copy when two installed copies of an app share a name | computer | P1 | 15h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-app-running-copy) |
 | [#24426](https://github.com/can1357/oh-my-pi/pull/24426) | macos-web-press-outcome | fix(natives): deliver macOS presses and clicks that Chromium pages silently dropped | computer | P1 | 12h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-web-press-outcome) |
-| [#24432](https://github.com/can1357/oh-my-pi/pull/24432) | spotlight-section-labels | fix(spotlight): keep section labels above the lines they name in shortened bash output | other | P1 | 11h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-section-labels) |
+| [#24432](https://github.com/can1357/oh-my-pi/pull/24432) | spotlight-section-labels | fix(spotlight): keep section labels above the lines they name in shortened bash output | other | P1 | 12h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-section-labels) |
 | [#24424](https://github.com/can1357/oh-my-pi/pull/24424) | gateway-missing-limits | fix(catalog): fill in limits and image input for new Kilo and NanoGPT models | catalog | P0 | 13h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gateway-missing-limits) |
 | [#24405](https://github.com/can1357/oh-my-pi/pull/24405) | browser-wait-text-match | fix(browser): take a RegExp and ignore case in waitForText on Chromium and cmux | browser | P0 | 14h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-wait-text-match) |
 | [#24422](https://github.com/can1357/oh-my-pi/pull/24422) | proc-kill-once | fix(coding-agent): report a killed & job or subagent once, by how it ended | other | P1 | 13h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/proc-kill-once) |
@@ -147,4 +146,5 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24492](https://github.com/can1357/oh-my-pi/pull/24492) | screenshot-hung-stylesheet | fix(browser): screenshot a page whose stylesheet never arrives | browser | P2 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/screenshot-hung-stylesheet) |
 | [#24493](https://github.com/can1357/oh-my-pi/pull/24493) | webkit-late-load | fix(browser): stop goto on WebKit from returning the page it left | browser | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/webkit-late-load) |
 | [#24496](https://github.com/can1357/oh-my-pi/pull/24496) | win-return-closes-window | fix(natives): let a background Return close its window on Windows | computer | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-return-closes-window) |
+| [#24498](https://github.com/can1357/oh-my-pi/pull/24498) | account-switch-note | feat(ai): log which rule moved a session to another OAuth account | broker | P1 | 0h | wait | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/account-switch-note) |
 | [#24497](https://github.com/can1357/oh-my-pi/pull/24497) | text-selector-shown | fix(browser): match text/ by the label the page shows on Chromium | browser | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-shown) |

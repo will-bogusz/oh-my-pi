@@ -133986,13 +133986,13 @@
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/account-switch-note.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24498,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/account-switch-note",
    "host": "MacBook-Pro",
    "added": "2026-12-26T06:15:10Z",
-   "updated": "2026-12-26T06:25:16Z",
+   "updated": "2026-12-26T06:49:59Z",
    "note": "",
    "built": [
     {
@@ -134049,7 +134049,8 @@
      "at": "2026-12-26T06:25:16Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-26T06:49:59Z"
   },
   {
    "id": "text-selector-shown",
