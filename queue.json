@@ -141261,8 +141261,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-26T21:08:21.376887Z",
-  "host": "goliath",
+  "at": "2026-12-26T22:07:23.680962Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
    "used": 0,
@@ -142584,6 +142584,57 @@
     "created": "2026-12-04T01:39:57Z"
    },
    {
+    "id": "browser-cache-cap",
+    "label": "browser-cache-cap",
+    "number": null,
+    "state": "queued",
+    "area": "browser",
+    "priority": "P2",
+    "title": "fix(browser): cap the page caches of the browser profiles omp keeps",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-26T22:06:38Z"
+   },
+   {
+    "id": "browser-load-cap",
+    "label": "browser-load-cap",
+    "number": null,
+    "state": "queued",
+    "area": "browser",
+    "priority": "P2",
+    "title": "fix(browser): return a readable page that never finishes loading",
+    "action": "held",
+    "reasons": [
+     "held: Will, 2026-12-26: open only after #24449 and #24451 merge; it also builds on #24492, #24493 and #24516. Then rebase, rerun both engines, and get a fresh review: the ready stamp is for 1539373ef0f, older than the head",
+     "needs #24449 (open), #24451 (open), #24492 (open), #24493 (open), #24516 (open)",
+     "conflicts with #24449 in packages/coding-agent/src/tools/browser/tab-supervisor.ts",
+     "conflicts with #24451 in packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+     "conflicts with #24492 in packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts",
+     "conflicts with main in packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts"
+    ],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [
+     "#24449",
+     "#24451",
+     "#24492"
+    ],
+    "needs": [
+     "#24449",
+     "#24451",
+     "#24492",
+     "#24493",
+     "#24516"
+    ],
+    "created": "2026-12-26T22:06:12Z"
+   },
+   {
     "id": "computer-filter-types",
     "label": "computer-filter-types",
     "number": null,
@@ -142674,6 +142725,7 @@
      "conflicts with #21661 in docs/tools/browser.md",
      "conflicts with #24450 in docs/tools/browser.md",
      "conflicts with #24453 in docs/tools/browser.md, packages/coding-agent/src/tools/browser/tab-worker.ts",
+     "conflicts with browser-cache-cap in packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/test/tools/browser-attach.test.ts",
      "conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts"
     ],
     "note": "",
@@ -142689,7 +142741,8 @@
      "#24516",
      "#21661",
      "#24450",
-     "#24453"
+     "#24453",
+     "browser-cache-cap"
     ],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
