@@ -138260,6 +138260,11 @@
     "sha": "a115e1a0411526ba5c67743964ac0e3f95dfeea0",
     "at": "2026-12-26T07:32:26Z",
     "host": "goliath"
+   },
+   "windows": {
+    "sha": "a115e1a0411526ba5c67743964ac0e3f95dfeea0",
+    "at": "2026-12-26T07:35:10Z",
+    "host": "goliath"
    }
   }
  },
