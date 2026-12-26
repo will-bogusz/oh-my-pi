@@ -136934,5 +136934,11 @@
     "wake": ""
    }
   ]
+ },
+ "opening": {
+  "id": "browser-stream-settle",
+  "token": "6bd7cafb0f5b42918b9eb7838068b21c",
+  "host": "MacBook-Pro",
+  "at": "2026-12-26T02:51:46Z"
  }
 }
