@@ -130945,14 +130945,15 @@
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/darwin-sdk-pin.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24472,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/darwin-sdk-pin",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:27:01Z",
-   "updated": "2026-12-26T02:27:01Z",
-   "note": ""
+   "updated": "2026-12-26T02:28:54Z",
+   "note": "",
+   "opened": "2026-12-26T02:28:54Z"
   }
  ],
  "watch": {
