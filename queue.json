@@ -130918,7 +130918,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-26T00:15:57Z",
+  "checked": "2026-12-26T00:46:11Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -131025,20 +131025,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-19T00:24:55Z",
-    "kind": "unopenable",
-    "id": "snapcompact-async-results",
-    "title": "fix(coding-agent): preserve background job results in SnapCompact archives",
-    "why": "opened as #23394"
-   },
-   {
-    "at": "2026-12-19T00:24:55Z",
-    "kind": "unopenable",
-    "id": "stencil-image-budget",
-    "title": "fix(catalog): use measured image budgets for omp pass models",
-    "why": "opened as #23393"
-   },
    {
     "at": "2026-12-19T00:54:53Z",
     "kind": "unopenable",
