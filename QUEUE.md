@@ -1,18 +1,17 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 08:02Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26 08:03Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 2 of 8 ready events used in the hour before the last plan, 6 left (plan of 2026-12-26 07:49Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 7, conflict-held 18, stacked 8, held 22, parked 1, open PRs 59; merged 494, closed 81
+**Counts:** openable now 6, conflict-held 18, stacked 8, held 22, parked 1, open PRs 60; merged 494, closed 81
 
-## Openable now (7)
+## Openable now (6)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 13d | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
 | macos27-click-resizes-window | fix(natives): stop background clicks on macOS 27 from resizing the window | computer | P0 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos27-click-resizes-window) |
-| revoked-login-fallback | fix(ai): keep a request on its account when an earlier login is revoked | broker | P0 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/revoked-login-fallback) |
 | macos-takeover-click-hover | fix(natives): move the pointer to a macOS takeover click before pressing | computer | P0 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-takeover-click-hover) |
 | macos-press-outcome | fix(natives): report a macOS press the app answered with an error as unconfirmed, not failed | computer | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-press-outcome) |
 | mac-find-action-reads | perf(natives): read macOS action names only for the elements find() returns | computer | P1 | 0h | next-hour | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/mac-find-action-reads) |
@@ -87,7 +86,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 |---|---|---|---|---|---|---|---|---|
 | [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 38d | Will, 2026-11-17: parked as draft, not maintained for now; revisit later | not checked or kept fresh | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 
-## Open PRs (59)
+## Open PRs (60)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -149,4 +148,5 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-26
 | [#24498](https://github.com/can1357/oh-my-pi/pull/24498) | account-switch-note | feat(ai): log which rule moved a session to another OAuth account | broker | P2 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/account-switch-note) |
 | [#24497](https://github.com/can1357/oh-my-pi/pull/24497) | text-selector-shown | fix(browser): match text/ by the label the page shows on Chromium | browser | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-shown) |
 | [#24502](https://github.com/can1357/oh-my-pi/pull/24502) | side-turn-cache-read | fix(coding-agent): count side turns toward the prompt cache lifetime | broker | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/side-turn-cache-read) |
+| [#24507](https://github.com/can1357/oh-my-pi/pull/24507) | revoked-login-fallback | fix(ai): keep a request on its account when an earlier login is revoked | broker | P0 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/revoked-login-fallback) |
 | [#24506](https://github.com/can1357/oh-my-pi/pull/24506) | browser-profile-leak | fix(browser): remove a temporary browser profile when omp exits before closing it | browser | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-profile-leak) |

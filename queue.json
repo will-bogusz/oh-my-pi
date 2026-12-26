@@ -135313,13 +135313,13 @@
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/revoked-login-fallback.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24507,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/revoked-login-fallback",
    "host": "MacBook-Pro",
    "added": "2026-12-26T07:37:03Z",
-   "updated": "2026-12-26T07:59:34Z",
+   "updated": "2026-12-26T08:03:00Z",
    "note": "",
    "built": [
     {
@@ -135385,7 +135385,8 @@
      "at": "2026-12-26T07:59:33Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-26T08:03:00Z"
   },
   {
    "id": "macos-takeover-click-hover",
