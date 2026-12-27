@@ -138058,9 +138058,9 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-load-cap",
    "host": "MacBook-Pro",
    "added": "2026-12-26T22:06:12Z",
-   "updated": "2026-12-26T22:06:19Z",
+   "updated": "2026-12-27T09:52:34Z",
    "note": "",
-   "hold": "Will, 2026-12-26: open only after #24449 and #24451 merge; it also builds on #24492, #24493 and #24516. Then rebase, rerun both engines, and get a fresh review: the ready stamp is for 1539373ef0f, older than the head"
+   "hold": "Main, 2026-12-27: do not open. On a healthy page whose slow script replaces a stale value, GPT-6.2 Sol answered from the early page 6 of 6 times (main 6 of 6 right) although shown the still-loading line; Opus 5.6 stayed right but took 6 s longer. Evidence: ~/tmp/oh-my-pi/pages-ab/answers.txt. Reopen the idea only with a design that never returns a page main would have finished"
   },
   {
    "id": "browser-cache-cap",
