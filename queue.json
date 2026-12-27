@@ -110423,13 +110423,13 @@
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/devin-gemini-image-count-80.md",
-   "state": "open",
+   "state": "merged",
    "pr": 21881,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/devin-gemini-image-count-80",
    "host": "MacBook-Pro",
    "added": "2026-11-20T22:18:48Z",
-   "updated": "2026-12-25T09:51:51Z",
+   "updated": "2026-12-27T13:55:57Z",
    "note": "StackRework, 2026-12-08: rebased onto 9fb37e220c7 (v19.4.9) after a real rules.json + CHANGELOG conflict; head b0d2ae67d14, MERGEABLE. Neither old head was in main or any origin branch. rules.json from main + gen:compat; CHANGELOG entry under Unreleased ### Changed. Tests 2,104 pass; rule reverted fails 2, class-wide 80 fails the Gemini Flash row. Pair with #21880 rebuilt and recorded. Earlier decisions stand: roboomp P1 narrowed (12-05); auth-reroute declined by design per Main (12-05, same as 11-21).",
    "kind": "fix",
    "built": [
@@ -110501,7 +110501,8 @@
       ]
      }
     }
-   ]
+   ],
+   "merged_by": "pr"
   },
   {
    "id": "cursor-long-context-output",
@@ -112696,13 +112697,13 @@
    "needs": [],
    "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/frame-url-substring.md",
-   "state": "open",
+   "state": "merged",
    "pr": 21661,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/frame-url-substring",
    "host": "MacBook-Pro",
    "added": "2026-12-03T23:52:22Z",
-   "updated": "2026-12-25T21:21:47Z",
+   "updated": "2026-12-27T13:55:57Z",
    "note": "",
    "built": [
     {
@@ -112928,7 +112929,8 @@
       ]
      }
     }
-   ]
+   ],
+   "merged_by": "pr"
   },
   {
    "id": "relay-not-found-says-why",
@@ -127286,13 +127288,13 @@
    "needs": [],
    "base": "3766207235cff9469925705895436938820722e6",
    "body": "bodies/lsp-result-error.md",
-   "state": "open",
+   "state": "merged",
    "pr": 24393,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/lsp-result-error",
    "host": "MacBook-Pro",
    "added": "2026-12-25T12:45:12Z",
-   "updated": "2026-12-25T16:08:32Z",
+   "updated": "2026-12-27T13:55:57Z",
    "note": "",
    "built": [
     {
@@ -127675,7 +127677,8 @@
      }
     }
    ],
-   "advanced": "2026-12-25T15:17:40Z"
+   "advanced": "2026-12-25T15:17:40Z",
+   "merged_by": "pr"
   },
   {
    "id": "browser-fill-formatted",
@@ -130407,13 +130410,13 @@
    "needs": [],
    "base": "197d70f47b60a47df7190c43e7ed01b5d1c1247e",
    "body": "bodies/browser-tab-snapshot.md",
-   "state": "open",
+   "state": "merged",
    "pr": 24450,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-tab-snapshot",
    "host": "MacBook-Pro",
    "added": "2026-12-25T20:35:30Z",
-   "updated": "2026-12-25T22:47:03Z",
+   "updated": "2026-12-27T13:55:57Z",
    "note": "",
    "built": [
     {
@@ -130693,7 +130696,8 @@
      }
     }
    ],
-   "advanced": "2026-12-25T22:47:03Z"
+   "advanced": "2026-12-25T22:47:03Z",
+   "merged_by": "pr"
   },
   {
    "id": "browser-null-body",
@@ -131301,13 +131305,13 @@
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/commit-draft-kernel-cwd.md",
-   "state": "open",
+   "state": "merged",
    "pr": 24463,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/commit-draft-kernel-cwd",
    "host": "MacBook-Pro",
    "added": "2026-12-25T20:36:06Z",
-   "updated": "2026-12-26T01:57:19Z",
+   "updated": "2026-12-27T13:55:57Z",
    "note": "",
    "built": [
     {
@@ -131635,7 +131639,8 @@
    ],
    "advanced": "2026-12-26T01:57:19Z",
    "opened": "2026-12-26T00:59:57Z",
-   "readied": "2026-12-26T01:00:26Z"
+   "readied": "2026-12-26T01:00:26Z",
+   "merged_by": "pr"
   },
   {
    "id": "browser-wait-text-shadow",
@@ -133079,13 +133084,13 @@
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/gpt-cache-lifetime.md",
-   "state": "open",
+   "state": "merged",
    "pr": 24478,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stencil-image-caps",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:45:06Z",
-   "updated": "2026-12-26T04:06:05Z",
+   "updated": "2026-12-27T13:55:57Z",
    "note": "",
    "built": [
     {
@@ -133151,7 +133156,8 @@
    ],
    "opened": "2026-12-26T03:17:33Z",
    "readied": "2026-12-26T03:18:03Z",
-   "advanced": "2026-12-26T04:06:05Z"
+   "advanced": "2026-12-26T04:06:05Z",
+   "merged_by": "pr"
   },
   {
    "id": "stencil-shared-prompt-head",
@@ -133651,13 +133657,13 @@
    "needs": [],
    "base": "af39403e89fc21250eee47f11e692aab788a7b06",
    "body": "bodies/stencil-claude-cache-warming.md",
-   "state": "open",
+   "state": "merged",
    "pr": 24479,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/stencil-claude-cache-warming",
    "host": "MacBook-Pro",
    "added": "2026-12-26T02:45:34Z",
-   "updated": "2026-12-26T04:08:00Z",
+   "updated": "2026-12-27T13:55:57Z",
    "note": "",
    "built": [
     {
@@ -133746,7 +133752,8 @@
      }
     }
    ],
-   "advanced": "2026-12-26T04:08:00Z"
+   "advanced": "2026-12-26T04:08:00Z",
+   "merged_by": "pr"
   },
   {
    "id": "linux-shortcut-layout",
@@ -138473,13 +138480,13 @@
    "needs": [],
    "base": "a5437f9f4403f4ea4347352bea1a2b22e7a82cd5",
    "body": "bodies/audio-clip-zero.md",
-   "state": "open",
+   "state": "merged",
    "pr": 24613,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/audio-clip-zero",
    "host": "MacBook-Pro",
    "added": "2026-12-27T06:13:33Z",
-   "updated": "2026-12-27T06:19:01Z",
+   "updated": "2026-12-27T13:55:57Z",
    "note": "",
    "built": [
     {
@@ -138691,7 +138698,8 @@
     }
    ],
    "opened": "2026-12-27T06:18:31Z",
-   "readied": "2026-12-27T06:19:00Z"
+   "readied": "2026-12-27T06:19:00Z",
+   "merged_by": "pr"
   }
  ],
  "watch": {
