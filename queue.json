@@ -138695,7 +138695,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-27T11:24:40Z",
+  "checked": "2026-12-27T12:25:46Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -138704,8 +138704,17 @@
     "title": "feat(coding-agent): record the parent task index in child sessions"
    }
   },
-  "conflicts": {},
-  "merged_through": "2026-12-27T11:13:48Z",
+  "conflicts": {
+   "#24393": {
+    "since": "2026-12-27T12:25:46Z",
+    "title": "fix(lsp): report failed lookups as tool errors",
+    "files": [
+     "packages/coding-agent/src/lsp/tool.ts",
+     "packages/coding-agent/test/bash-tool-commands.test.ts"
+    ]
+   }
+  },
+  "merged_through": "2026-12-27T12:19:42Z",
   "unreleased": {
    "23395": {
     "title": "feat(coding-agent): return to the preferred model when its quota recovers",
@@ -138931,10 +138940,14 @@
     "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes",
     "merge_commit": "ff885e415a0a00d87d73b2e7d9760b627b8bdb83",
     "merged_at": "2026-12-27T11:13:48Z"
+   },
+   "16611": {
+    "title": "feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio",
+    "merge_commit": "9ae90c8fc8cc413751e478be01c6d63e67410c45",
+    "merged_at": "2026-12-27T12:19:42Z"
    }
   },
   "ready": [
-   16611,
    19513,
    19531,
    21661,
@@ -138964,6 +138977,12 @@
    24625
   ],
   "post_merge": {
+   "16611": {
+    "title": "feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio",
+    "merge_commit": "9ae90c8fc8cc413751e478be01c6d63e67410c45",
+    "merged_at": "2026-12-27T12:19:42Z",
+    "findings": []
+   },
    "18632": {
     "title": "fix(coding-agent): resolve Chromium role selectors through Chrome's accessibility tree",
     "merge_commit": "0c740e39652b83516103538b63225385a945bf6c",
@@ -140435,6 +140454,24 @@
     "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes",
     "merged_by": "H4vC",
     "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-27T12:25:46Z",
+    "kind": "merged",
+    "number": 16611,
+    "title": "feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio",
+    "merged_by": "H4vC",
+    "maintainer_commits": 2
+   },
+   {
+    "at": "2026-12-27T12:25:46Z",
+    "kind": "conflict",
+    "label": "#24393",
+    "title": "fix(lsp): report failed lookups as tool errors",
+    "files": [
+     "packages/coding-agent/src/lsp/tool.ts",
+     "packages/coding-agent/test/bash-tool-commands.test.ts"
+    ]
    }
   ]
  },
@@ -143047,7 +143084,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-27T11:24:41.416108Z",
+  "at": "2026-12-27T12:25:46.781685Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -143335,8 +143372,10 @@
     "area": "other",
     "priority": "P2",
     "title": "fix(lsp): report failed lookups as tool errors",
-    "action": "keep",
-    "reasons": [],
+    "action": "rebase",
+    "reasons": [
+     "conflicts with main in packages/coding-agent/src/lsp/tool.ts, packages/coding-agent/test/bash-tool-commands.test.ts"
+    ],
     "note": "",
     "over": [],
     "paired": [],
@@ -143428,23 +143467,6 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-26T22:17:34Z"
-   },
-   {
-    "id": "read-audio-transcripts",
-    "label": "#16611",
-    "number": 16611,
-    "state": "open",
-    "area": "catalog",
-    "priority": "P2",
-    "title": "feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-10-21T06:07:03Z"
    },
    {
     "id": "codex-credit-visibility",
@@ -144109,7 +144131,6 @@
      "conflicts with #24432 in docs/settings.md",
      "conflicts with #24502 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/turn-recovery.ts",
      "conflicts with #24479 in docs/settings.md",
-     "conflicts with #16611 in docs/settings.md",
      "conflicts with #23419 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #23424 in docs/settings.md",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/agent-session-types.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
@@ -144123,7 +144144,6 @@
      "#24432",
      "#24502",
      "#24479",
-     "#16611",
      "#23419",
      "#23424"
     ],
