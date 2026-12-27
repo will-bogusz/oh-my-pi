@@ -135780,7 +135780,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/side-turn-cache-read",
    "host": "MacBook-Pro",
    "added": "2026-12-26T06:36:48Z",
-   "updated": "2026-12-27T20:14:07Z",
+   "updated": "2026-12-27T20:31:24Z",
    "note": "",
    "rebases_after": [
     24480
@@ -136177,7 +136177,7 @@
      }
     }
    ],
-   "advanced": "2026-12-27T20:14:07Z",
+   "advanced": "2026-12-27T20:31:24Z",
    "tests_over_override": {
     "reason": "roboomp, 2026-12-26: asked for a row per switch kind and the anonymizer case; each row fails under its own mutation",
     "at": "2026-12-27T20:31:11Z"
