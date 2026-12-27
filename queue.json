@@ -121843,7 +121843,62 @@
     }
    ],
    "opened": "2026-12-27T20:03:09Z",
-   "readied": "2026-12-27T20:04:22Z"
+   "readied": "2026-12-27T20:04:22Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-27T20:11:37Z",
+     "reason": "Review 5068231510 removed the rollback-only trigger, its counter and its test. 5068231515 replaced both raw cells with oneLine.",
+     "old": "6cf685d122ddf8967832b6d0cf625418a7ce927e",
+     "new": "0e5427f0a9da43e06f9f4de2710c0bb867240ae6",
+     "dropped": {
+      "packages/ai/src/auth/sqlite-credential-store.ts": [
+       "\t\t\t\tcost_usd REAL NOT NULL DEFAULT 0,",
+       "\t\t\t\tmerges INTEGER NOT NULL DEFAULT 0",
+       "\t\tthis.#ensureColumn(\"client_usage\", \"merges\", \"INTEGER NOT NULL DEFAULT 0\");",
+       "\t\t// An older omp on this database merges into the newest row whatever its client and account.",
+       "\t\t// Its UPDATE leaves `merges` alone, which marks it: store what it adds as unattributed.",
+       "\t\t\tCREATE TRIGGER IF NOT EXISTS client_usage_unattributed_merge",
+       "\t\t\tBEFORE UPDATE OF requests ON client_usage",
+       "\t\t\tWHEN (OLD.client <> '' OR OLD.account <> '') AND NEW.merges = OLD.merges",
+       "\t\t\t\tINSERT INTO client_usage (recorded_at, install_id, app, provider, model, requests, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, cost_usd)",
+       "\t\t\t\tVALUES (NEW.recorded_at, OLD.install_id, OLD.app, OLD.provider, OLD.model,",
+       "\t\t\t\t\tNEW.requests - OLD.requests, NEW.input_tokens - OLD.input_tokens, NEW.output_tokens - OLD.output_tokens,",
+       "\t\t\t\t\tNEW.cache_read_tokens - OLD.cache_read_tokens, NEW.cache_write_tokens - OLD.cache_write_tokens,",
+       "\t\t\t\t\tNEW.cost_usd - OLD.cost_usd);",
+       "\t\t\t\tSELECT RAISE(IGNORE);",
+       "\t\t\t`UPDATE client_usage SET merges = merges + 1, recorded_at = MAX(recorded_at, ?), requests = requests + ?, input_tokens = input_tokens + ?,"
+      ],
+      "packages/ai/test/auth-storage-usage-history.test.ts": [
+       "\tit(\"credits no client or account with what an older omp merges after a rollback\", () => {",
+       "\t\tconst sam = { client: \"sam\", account: \"account:a\" };",
+       "\t\trecordRequestAt(0, sam);",
+       "\t\t// v19.8.14's merge: it picks the newest row without looking at the client or account.",
+       "\t\tconst mergeAsOlderOmp = (minute: number): void => {",
+       "\t\t\tconst { id } = db.query(\"SELECT id FROM client_usage ORDER BY recorded_at DESC LIMIT 1\").get() as {",
+       "\t\t\t\tid: number;",
+       "\t\t\tdb.query(",
+       "\t\t\t\t`UPDATE client_usage SET recorded_at = ?, requests = requests + ?, input_tokens = input_tokens + ?,",
+       "\t\t\t\toutput_tokens = output_tokens + ?, cache_read_tokens = cache_read_tokens + ?,",
+       "\t\t\t\tcache_write_tokens = cache_write_tokens + ?, cost_usd = cost_usd + ? WHERE id = ?`,",
+       "\t\t\t).run(T0 + minute * 60_000, 1, 99, 0, 0, 0, 0, id);",
+       "\t\tmergeAsOlderOmp(1);",
+       "\t\tmergeAsOlderOmp(2);",
+       "\t\trecordRequestAt(3, sam);",
+       "\t\texpect(usage).toMatchObject({ requests: 4, inputTokens: 218 });",
+       "\t\texpect(usage?.sources).toHaveLength(2);",
+       "\t\texpect(usage?.sources).toEqual(",
+       "\t\t\texpect.arrayContaining([",
+       "\t\t\t\texpect.objectContaining({ ...sam, requests: 2, inputTokens: 20 }),",
+       "\t\t\t\texpect.objectContaining({ client: undefined, account: undefined, requests: 2, inputTokens: 198 }),",
+       "\t\t\t]),"
+      ],
+      "packages/coding-agent/src/cli/usage-cli.ts": [
+       "\t\t\t...(hasClient ? [usage.client ?? \"\u2014\"] : []),",
+       "\t\t\t...(hasAccount ? [usage.account ?? \"\u2014\"] : []),"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "sdk-test-repair",
