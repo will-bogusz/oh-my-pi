@@ -138151,6 +138151,24 @@
     }
    ],
    "advanced": "2026-12-26T22:22:48Z"
+  },
+  {
+   "id": "audio-clip-zero",
+   "branch": "will/audio-clip-zero",
+   "title": "fix(coding-agent): read audio clips from zero and frames on the minute",
+   "area": "read",
+   "priority": "P1",
+   "needs": [],
+   "base": "a5437f9f4403f4ea4347352bea1a2b22e7a82cd5",
+   "body": "bodies/audio-clip-zero.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/audio-clip-zero",
+   "host": "MacBook-Pro",
+   "added": "2026-12-27T06:13:33Z",
+   "updated": "2026-12-27T06:13:33Z",
+   "note": ""
   }
  ],
  "watch": {
