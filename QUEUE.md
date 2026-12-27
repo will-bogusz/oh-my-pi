@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-27 18:29Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-27 18:30Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-27 17:59Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 1, conflict-held 17, stacked 8, held 22, parked 0, open PRs 6; merged 561, closed 81
+**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-27 18:29Z on goliath; groups below are from it, states from the manifest)
+**Counts:** openable now 1, conflict-held 18, stacked 7, held 22, parked 0, open PRs 6; merged 561, closed 81
 
 ## Openable now (1)
 
@@ -12,29 +12,30 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-27
 |---|---|---|---|---|---|---|
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 14d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
 
-## Conflict-held (17)
+## Conflict-held (18)
 
 | id | title | area | priority | age | blocked by | branch |
 |---|---|---|---|---|---|---|
 | r2/relay-own-only | fix(browser): attach only the relay tabs omp opened or borrowed | browser | P2 | 74d | [#24581](https://github.com/can1357/oh-my-pi/pull/24581), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/r2/relay-own-only) |
 | computer-ui-quiet | fix(computer): wait for the app to finish reacting before the next read or input | computer | P2 | 69d | [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-ui-quiet) |
-| compaction-trigger | feat(coding-agent): record what triggered each compaction | other |  | 67d | [#23211](https://github.com/can1357/oh-my-pi/pull/23211), [#24363](https://github.com/can1357/oh-my-pi/pull/24363), [#24502](https://github.com/can1357/oh-my-pi/pull/24502), [#23419](https://github.com/can1357/oh-my-pi/pull/23419), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/compaction-trigger) |
-| token-count-policy | feat(catalog,coding-agent): token-count framing policy in KDL | catalog |  | 54d | [#23211](https://github.com/can1357/oh-my-pi/pull/23211), [#24363](https://github.com/can1357/oh-my-pi/pull/24363), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/token-count-policy) |
-| wire-delta-count | refactor(agent,ai): count the anchored delta from the reader's transformed wire messages | other |  | 54d | [#24363](https://github.com/can1357/oh-my-pi/pull/24363), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wire-delta-count) |
+| compaction-trigger | feat(coding-agent): record what triggered each compaction | other |  | 67d | [#24502](https://github.com/can1357/oh-my-pi/pull/24502), [#23419](https://github.com/can1357/oh-my-pi/pull/23419), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/compaction-trigger) |
+| token-count-policy | feat(catalog,coding-agent): token-count framing policy in KDL | catalog |  | 54d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/token-count-policy) |
+| wire-delta-count | refactor(agent,ai): count the anchored delta from the reader's transformed wire messages | other |  | 54d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wire-delta-count) |
 | browser-action-outcome | feat(browser): print what each browser action did to the page | browser | P2 | 46d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-action-outcome) |
 | computer-filter-types | fix(computer): say window and element filters take text when given a RegExp | computer | P2 | 46d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-filter-types) |
 | relay-print-preview-error | fix(coding-agent,browser-relay): fail a browser call a print preview holds in an attached browser within seconds | browser | P2 | 46d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-print-preview-error) |
 | win-minimised-windows | fix(natives,coding-agent): show a minimized Windows app's window from apps.open instead of launching it again | computer | P2 | 46d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-minimised-windows) |
-| win-ax-states | fix(natives): expose Windows control state and stale-reference matches | computer | P2 | 46d | [#24486](https://github.com/can1357/oh-my-pi/pull/24486), [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-ax-states) |
+| win-ax-states | fix(natives): expose Windows control state and stale-reference matches | computer | P2 | 46d | [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-ax-states) |
 | macos-web-type-background | fix(natives): type into a background macOS web page field without a takeover | computer | P2 | 42d | [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-web-type-background) |
-| deadline-ranking | feat(ai): rank an account priority by quota deadline | ai/auth | P2 | 39d | [#24498](https://github.com/can1357/oh-my-pi/pull/24498), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/deadline-ranking) |
-| reset-consent-per-account | feat(ai,coding-agent): let an account policy decide its own saved-reset spending | broker | P2 | 39d | [#23211](https://github.com/can1357/oh-my-pi/pull/23211), [#24363](https://github.com/can1357/oh-my-pi/pull/24363), [#24502](https://github.com/can1357/oh-my-pi/pull/24502), [#23397](https://github.com/can1357/oh-my-pi/pull/23397), [#23419](https://github.com/can1357/oh-my-pi/pull/23419), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/reset-consent-per-account) |
-| win-wpf-set-background | fix(natives): set WPF text boxes, sliders and combo boxes behind other windows | computer |  | 36d | [#24486](https://github.com/can1357/oh-my-pi/pull/24486), [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-set-background) |
-| cursor-win-placement | fix(natives): keep the Windows agent cursor behind windows covering its target | computer | P1 | 11d | [#24486](https://github.com/can1357/oh-my-pi/pull/24486), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-win-placement) |
-| cursor-x11-placement | fix(natives): keep the X11 agent cursor behind windows covering its target | computer | P1 | 11d | [#24486](https://github.com/can1357/oh-my-pi/pull/24486), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-x11-placement) |
+| deadline-ranking | feat(ai): rank an account priority by quota deadline | ai/auth | P2 | 39d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/deadline-ranking) |
+| reset-consent-per-account | feat(ai,coding-agent): let an account policy decide its own saved-reset spending | broker | P2 | 39d | [#24502](https://github.com/can1357/oh-my-pi/pull/24502), [#23419](https://github.com/can1357/oh-my-pi/pull/23419), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/reset-consent-per-account) |
+| win-wpf-set-background | fix(natives): set WPF text boxes, sliders and combo boxes behind other windows | computer |  | 36d | [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-set-background) |
+| cursor-win-placement | fix(natives): keep the Windows agent cursor behind windows covering its target | computer | P1 | 11d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-win-placement) |
+| cursor-x11-placement | fix(natives): keep the X11 agent cursor behind windows covering its target | computer | P1 | 11d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-x11-placement) |
+| codex-overage-policy | feat(ai,coding-agent): let account policies withhold purchased Codex credits | broker |  | 8d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-overage-policy) |
 | read-url-error-flag | fix(coding-agent): mark failed web reads as errors | other | P1 | 2d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-url-error-flag) |
 
-## Stacked (8)
+## Stacked (7)
 
 | id | title | area | priority | age | needs | branch |
 |---|---|---|---|---|---|---|
@@ -45,7 +46,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-27
 | encoded-prefix-count | fix(ai,agent,tui,coding-agent): count the system prompt and tools as the provider request encodes them | other |  | 54d | token-count-policy, wire-delta-count | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/encoded-prefix-count) |
 | act-look-prompt | docs(browser): teach acting and looking in one Eval cell without sleeps | browser | P2 | 46d | settle-reads ([#19633](https://github.com/can1357/oh-my-pi/pull/19633)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-act-look-prompt) |
 | observe-stable-ids | feat(browser): keep observe() ids stable across observations | browser | P2 | 46d | act-look-prompt | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-observe-stable-ids) |
-| codex-overage-policy | feat(ai,coding-agent): let account policies withhold purchased Codex credits | broker |  | 8d | codex-credit-visibility ([#23397](https://github.com/can1357/oh-my-pi/pull/23397)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-overage-policy) |
 
 ## Held (22)
 
