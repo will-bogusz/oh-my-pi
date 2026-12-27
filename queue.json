@@ -121784,7 +121784,7 @@
    "needs": [
     "client-usage-buckets"
    ],
-   "base": "ecb2a5018bfefac5e76791c4d6eb681e02d279f7",
+   "base": "552c8ddb315ee78a7106f293456d7c45ec788c90",
    "body": "bodies/client-usage-attribution.md",
    "state": "queued",
    "pr": null,
@@ -121792,9 +121792,10 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/client-usage-attribution",
    "host": "MacBook-Pro",
    "added": "2026-12-23T09:24:51Z",
-   "updated": "2026-12-25T11:36:20Z",
+   "updated": "2026-12-27T20:00:56Z",
    "note": "",
-   "hold": "Main for Will, 2026-12-25: depends on client-usage-buckets; opens only after that PR merges (Open-PR rule). Opening sentence and body are ready"
+   "hold": "Main for Will, 2026-12-25: depends on client-usage-buckets; opens only after that PR merges (Open-PR rule). Opening sentence and body are ready",
+   "advanced": "2026-12-27T20:00:56Z"
   },
   {
    "id": "sdk-test-repair",
