@@ -121898,7 +121898,11 @@
       ]
      }
     }
-   ]
+   ],
+   "tests_over_override": {
+    "reason": "Main, 2026-12-27: six lines over for a distinct nested gateway case. All prior tests passed while both streaming and non-streaming requests credited the wrong local account. The new test alone fails before this fix; it checks the real broker total and client without a local account.",
+    "at": "2026-12-27T20:18:25Z"
+   }
   },
   {
    "id": "sdk-test-repair",
