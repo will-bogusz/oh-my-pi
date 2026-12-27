@@ -121792,10 +121792,57 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/client-usage-attribution",
    "host": "MacBook-Pro",
    "added": "2026-12-23T09:24:51Z",
-   "updated": "2026-12-27T20:00:56Z",
+   "updated": "2026-12-27T20:01:31Z",
    "note": "",
    "hold": "Main for Will, 2026-12-25: depends on client-usage-buckets; opens only after that PR merges (Open-PR rule). Opening sentence and body are ready",
-   "advanced": "2026-12-27T20:00:56Z"
+   "advanced": "2026-12-27T20:00:56Z",
+   "built": [
+    {
+     "with": "#24581",
+     "code": "26e04bd9f6ffc792a62db7a9b8f18a42f0d82c80",
+     "with_code": "162a748ab3f33d1c2124db90a8ecb43da4c75d58",
+     "tip": "7367961ae9cc63c5ca34bf4f0656e0c08fcd2b0b",
+     "with_tip": "13b3d688ccc52f8aa0dbab07d3efb1bb35dde600",
+     "at": "2026-12-27T20:01:26Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24502",
+     "code": "26e04bd9f6ffc792a62db7a9b8f18a42f0d82c80",
+     "with_code": "c8a181656a904a256e4cd85b18f49c6c43d8941e",
+     "tip": "7367961ae9cc63c5ca34bf4f0656e0c08fcd2b0b",
+     "with_tip": "5f7aaf6fe4fca5cd623c01d2e142b5e71b8e94cb",
+     "at": "2026-12-27T20:01:30Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24432",
+     "code": "26e04bd9f6ffc792a62db7a9b8f18a42f0d82c80",
+     "with_code": "69d71e3d72195b5a1c304961eedb894183312337",
+     "tip": "7367961ae9cc63c5ca34bf4f0656e0c08fcd2b0b",
+     "with_tip": "fa6c37090410fd39642e5bb7dd2a2b4bffc5e03a",
+     "at": "2026-12-27T20:01:30Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#23419",
+     "code": "26e04bd9f6ffc792a62db7a9b8f18a42f0d82c80",
+     "with_code": "cf64b350b3fdc58820e61e61746eed14df9dd1ba",
+     "tip": "7367961ae9cc63c5ca34bf4f0656e0c08fcd2b0b",
+     "with_tip": "640ceb26c69b70e42538625165d0154529bc6027",
+     "at": "2026-12-27T20:01:30Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#19513",
+     "code": "26e04bd9f6ffc792a62db7a9b8f18a42f0d82c80",
+     "with_code": "d68f829236e9a807fc350956dd03a8c065830a69",
+     "tip": "7367961ae9cc63c5ca34bf4f0656e0c08fcd2b0b",
+     "with_tip": "457cf2221ba4f02c22064231ef1671344d286136",
+     "at": "2026-12-27T20:01:30Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   },
   {
    "id": "sdk-test-repair",
