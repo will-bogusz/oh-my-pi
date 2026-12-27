@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-27 11:26Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-27 12:25Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-27 11:24Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 1, conflict-held 17, stacked 8, held 22, parked 0, open PRs 28; merged 538, closed 81
+**Counts:** openable now 1, conflict-held 17, stacked 8, held 22, parked 0, open PRs 27; merged 539, closed 81
 
 ## Openable now (1)
 
@@ -32,7 +32,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-27
 | win-wpf-set-background | fix(natives): set WPF text boxes, sliders and combo boxes behind other windows | computer |  | 36d | [#24486](https://github.com/can1357/oh-my-pi/pull/24486), [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-wpf-set-background) |
 | cursor-win-placement | fix(natives): keep the Windows agent cursor behind windows covering its target | computer | P1 | 11d | [#24486](https://github.com/can1357/oh-my-pi/pull/24486), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-win-placement) |
 | cursor-x11-placement | fix(natives): keep the X11 agent cursor behind windows covering its target | computer | P1 | 11d | [#24486](https://github.com/can1357/oh-my-pi/pull/24486), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-x11-placement) |
-| read-url-error-flag | fix(coding-agent): mark failed web reads as errors | other | P1 | 1d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-url-error-flag) |
+| read-url-error-flag | fix(coding-agent): mark failed web reads as errors | other | P1 | 2d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-url-error-flag) |
 
 ## Stacked (8)
 
@@ -72,17 +72,16 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-27
 | browser-dialog-notes | feat(coding-agent): print the browser dialogs omp answers on its own | browser | P2 | 15d | Main, 2026-12-12: separate review of the new output and extra WebKit event read before opening; act and expect still drop notices. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-dialog-notes) |
 | usage-plan-weights | fix(coding-agent,catalog): count pooled usage by each account's plan size | catalog | P2 | 8d | Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/usage-plan-weights) |
 | client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker |  | 4d | Main for Will, 2026-12-25: depends on client-usage-buckets; opens only after that PR merges (Open-PR rule). Opening sentence and body are ready | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |
-| browser-load-cap | fix(browser): return a readable page that never finishes loading | browser | P2 | 13h | Main, 2026-12-27: do not open. On a healthy page whose slow script replaces a stale value, GPT-6.2 Sol answered from the early page 6 of 6 times (main 6 of 6 right) although shown the still-loading line; Opus 5.6 stayed right but took 6 s longer. Evidence: ~/tmp/oh-my-pi/pages-ab/answers.txt. Reopen the idea only with a design that never returns a page main would have finished | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-load-cap) |
+| browser-load-cap | fix(browser): return a readable page that never finishes loading | browser | P2 | 14h | Main, 2026-12-27: do not open. On a healthy page whose slow script replaces a stale value, GPT-6.2 Sol answered from the early page 6 of 6 times (main 6 of 6 right) although shown the still-loading line; Opus 5.6 stayed right but took 6 s longer. Evidence: ~/tmp/oh-my-pi/pages-ab/answers.txt. Reopen the idea only with a design that never returns a page main would have finished | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-load-cap) |
 
 ## Parked (0)
 
 none
 
-## Open PRs (28)
+## Open PRs (27)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
-| [#16611](https://github.com/can1357/oh-my-pi/pull/16611) | read-audio-transcripts | feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio | catalog | P2 | 67d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-audio-transcripts) |
 | [#24363](https://github.com/can1357/oh-my-pi/pull/24363) | text-reader-usage-shift | fix(coding-agent): price a text-only fallback's archive text, not billed frames, in the fit check | coding-agent | P1 | 2d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-reader-usage-shift) |
 | [#19513](https://github.com/can1357/oh-my-pi/pull/19513) | upload-stall-error-all-providers | fix(ai,agent): say how far a request body uploaded when any provider's connection drops | other | P1 | 40d | keep; tests-over: Main, 2026-11-17: each test pins a distinct user-visible behaviour: upload progress named for bodies of 1 MiB or more (mid-body, after body, below threshold, Anthropic fetch fallback), resend semantics per redirect status (only the five real redirect codes resend; 300 returned), credentials dropped cross-origin, and redirected on the response and its clones; plus remote compaction retrying the new error | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/upload-stall-error-all-providers) |
 | [#19531](https://github.com/can1357/oh-my-pi/pull/19531) | x11-xtest-release | fix(natives): release X11 XTest keys and buttons a killed omp held | computer | P2 | 40d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/x11-xtest-release) |
@@ -100,7 +99,7 @@ none
 | [#24432](https://github.com/can1357/oh-my-pi/pull/24432) | spotlight-section-labels | fix(spotlight): keep section labels above the lines they name in shortened bash output | other | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-section-labels) |
 | [#24450](https://github.com/can1357/oh-my-pi/pull/24450) | browser-tab-snapshot | fix(browser): answer tab.snapshot() with the accessibility snapshot | browser | P2 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-tab-snapshot) |
 | [#24463](https://github.com/can1357/oh-my-pi/pull/24463) | commit-draft-kernel-cwd | fix(eval): refuse a commit draft when chdir left its repository unclear | other | P2 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/commit-draft-kernel-cwd) |
-| [#24625](https://github.com/can1357/oh-my-pi/pull/24625) | browser-wait-text-shadow | fix(browser): find text inside web components in waitForText | browser | P1 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-wait-text-shadow) |
+| [#24625](https://github.com/can1357/oh-my-pi/pull/24625) | browser-wait-text-shadow | fix(browser): find text inside web components in waitForText | browser | P1 | 3h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-wait-text-shadow) |
 | [#24458](https://github.com/can1357/oh-my-pi/pull/24458) | atspi-read-ahead | fix(natives): ask about the next AT-SPI element of a walk sooner | natives | P2 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-read-ahead) |
 | [#24478](https://github.com/can1357/oh-my-pi/pull/24478) | gpt-cache-lifetime | fix(catalog): stop treating GPT prompt caches as expired after five minutes | catalog | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/gpt-cache-lifetime) |
 | [#24479](https://github.com/can1357/oh-my-pi/pull/24479) | stencil-claude-cache-warming | fix(catalog): keep Claude's prompt cache warm on Stencil | catalog | P2 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/stencil-claude-cache-warming) |
@@ -108,5 +107,5 @@ none
 | [#24498](https://github.com/can1357/oh-my-pi/pull/24498) | account-switch-note | feat(ai): log which rule moved a session to another OAuth account | broker | P2 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/account-switch-note) |
 | [#24497](https://github.com/can1357/oh-my-pi/pull/24497) | text-selector-shown | fix(browser): match text/ by the label the page shows on Chromium | browser | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-shown) |
 | [#24502](https://github.com/can1357/oh-my-pi/pull/24502) | side-turn-cache-read | fix(coding-agent): count side turns toward the prompt cache lifetime | broker | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/side-turn-cache-read) |
-| [#24581](https://github.com/can1357/oh-my-pi/pull/24581) | browser-cache-cap | fix(browser): cap the page caches of the browser profiles omp keeps | browser | P2 | 13h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-cache-cap) |
-| [#24613](https://github.com/can1357/oh-my-pi/pull/24613) | audio-clip-zero | fix(coding-agent): read audio clips from zero and frames on the minute | read | P1 | 5h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/audio-clip-zero) |
+| [#24581](https://github.com/can1357/oh-my-pi/pull/24581) | browser-cache-cap | fix(browser): cap the page caches of the browser profiles omp keeps | browser | P2 | 14h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-cache-cap) |
+| [#24613](https://github.com/can1357/oh-my-pi/pull/24613) | audio-clip-zero | fix(coding-agent): read audio clips from zero and frames on the minute | read | P1 | 6h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/audio-clip-zero) |

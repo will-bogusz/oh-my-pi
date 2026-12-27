@@ -45467,13 +45467,13 @@
    "needs": [],
    "base": "6517637eb932cb4cf6b2a12ceea16ed946766c42",
    "body": "bodies/read-audio-transcripts.md",
-   "state": "open",
+   "state": "merged",
    "pr": 16611,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/read-audio-transcripts",
    "host": "MacBook-Pro",
    "added": "2026-10-21T03:04:56Z",
-   "updated": "2026-12-26T22:23:10Z",
+   "updated": "2026-12-27T12:25:42Z",
    "note": "",
    "built": [
     {
@@ -46291,7 +46291,8 @@
       ]
      }
     }
-   ]
+   ],
+   "merged_by": "pr"
   },
   {
    "id": "read-heif-images",
