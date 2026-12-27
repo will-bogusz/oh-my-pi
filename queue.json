@@ -138679,7 +138679,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-27T08:51:58Z",
+  "checked": "2026-12-27T09:53:20Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -142761,12 +142761,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-27T08:51:59.586230Z",
+  "at": "2026-12-27T09:53:21.394706Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
-   "used": 1,
-   "left": 7
+   "used": 0,
+   "left": 8
   },
   "rows": [
    {
@@ -143620,7 +143620,7 @@
     "title": "fix(browser): return a readable page that never finishes loading",
     "action": "held",
     "reasons": [
-     "held: Will, 2026-12-26: open only after #24449 and #24451 merge; it also builds on #24492, #24493 and #24516. Then rebase, rerun both engines, and get a fresh review: the ready stamp is for 1539373ef0f, older than the head",
+     "held: Main, 2026-12-27: do not open. On a healthy page whose slow script replaces a stale value, GPT-6.2 Sol answered from the early page 6 of 6 times (main 6 of 6 right) although shown the still-loading line; Opus 5.6 stayed right but took 6 s longer. Evidence: ~/tmp/oh-my-pi/pages-ab/answers.txt. Reopen the idea only with a design that never returns a page main would have finished",
      "conflicts with main in packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/src/tools/browser/tern/tern-tab.ts, packages/coding-agent/test/tools/browser-nav-frames-dialogs.test.ts"
     ],
     "note": "",
