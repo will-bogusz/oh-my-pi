@@ -131633,7 +131633,7 @@
    "area": "browser",
    "priority": "P1",
    "needs": [],
-   "base": "3766207235cff9469925705895436938820722e6",
+   "base": "a5437f9f4403f4ea4347352bea1a2b22e7a82cd5",
    "body": "bodies/browser-wait-text-shadow.md",
    "state": "queued",
    "pr": null,
@@ -131641,7 +131641,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-text-shadow",
    "host": "MacBook-Pro",
    "added": "2026-12-25T20:36:18Z",
-   "updated": "2026-12-27T08:11:48Z",
+   "updated": "2026-12-27T08:12:04Z",
    "note": "",
    "line_loss_overrides": [
     {
@@ -131717,7 +131717,8 @@
       ]
      }
     }
-   ]
+   ],
+   "advanced": "2026-12-27T08:12:04Z"
   },
   {
    "id": "win-ax-cached-reads",
