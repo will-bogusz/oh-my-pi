@@ -138700,6 +138700,24 @@
    "opened": "2026-12-27T06:18:31Z",
    "readied": "2026-12-27T06:19:00Z",
    "merged_by": "pr"
+  },
+  {
+   "id": "browser-nav-flag-stall",
+   "branch": "will/browser-nav-flag-stall",
+   "title": "fix(browser): answer at once after a link that opens no page",
+   "area": "browser",
+   "priority": "P1",
+   "needs": [],
+   "base": "0a575a686a9b69e702fbf62602145761ca8fb4b2",
+   "body": "bodies/browser-nav-flag-stall.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-nav-flag-stall",
+   "host": "MacBook-Pro",
+   "added": "2026-12-27T15:03:56Z",
+   "updated": "2026-12-27T15:03:56Z",
+   "note": ""
   }
  ],
  "watch": {
