@@ -139044,7 +139044,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-27T19:31:07Z",
+  "checked": "2026-12-27T20:32:05Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139108,7 +139108,8 @@
    23419,
    24432,
    24502,
-   24581
+   24581,
+   24672
   ],
   "post_merge": {
    "16611": {
@@ -139538,16 +139539,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-20T20:07:45Z",
-    "kind": "conflict",
-    "label": "#23395",
-    "title": "feat(coding-agent): return to the preferred model when its quota recovers",
-    "files": [
-     "packages/coding-agent/src/modes/controllers/selector-controller.ts",
-     "packages/coding-agent/src/ui/overlays/pickers/model-picker.tsx"
-    ]
-   },
    {
     "at": "2026-12-21T10:23:19Z",
     "kind": "merged",
@@ -143939,8 +143930,8 @@
   }
  },
  "plan": {
-  "at": "2026-12-27T20:28:38.131560Z",
-  "host": "MacBook-Pro",
+  "at": "2026-12-27T20:32:06.293688Z",
+  "host": "goliath",
   "budget": {
    "limit": 8,
    "used": 1,
@@ -143991,7 +143982,7 @@
     "title": "fix(coding-agent): count side turns toward the prompt cache lifetime",
     "action": "keep",
     "reasons": [],
-    "note": "",
+    "note": "tests-over: roboomp, 2026-12-26: asked for a row per switch kind and the anonymizer case; each row fails under its own mutation",
     "over": [],
     "paired": [],
     "blocked_by": [],
