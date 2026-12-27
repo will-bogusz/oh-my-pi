@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-27
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-27 19:31Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 1, conflict-held 18, stacked 7, held 22, parked 0, open PRs 6; merged 561, closed 81
+**Counts:** openable now 1, conflict-held 18, stacked 7, held 21, parked 0, open PRs 6, queued since the last plan 1; merged 561, closed 81
 
 ## Openable now (1)
 
@@ -47,7 +47,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-27
 | act-look-prompt | docs(browser): teach acting and looking in one Eval cell without sleeps | browser | P2 | 47d | settle-reads ([#19633](https://github.com/can1357/oh-my-pi/pull/19633)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-act-look-prompt) |
 | observe-stable-ids | feat(browser): keep observe() ids stable across observations | browser | P2 | 47d | act-look-prompt | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-observe-stable-ids) |
 
-## Held (22)
+## Held (21)
 
 | id | title | area | priority | age | hold | branch |
 |---|---|---|---|---|---|---|
@@ -71,7 +71,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-27
 | browser-doc-return-shapes | docs(coding-agent): say that browser screenshots take a path and return the saved one | browser | P1 | 23d | Main, 2026-12-25: P2 by design (browser prompt text is the maintainers to change); slotted for later | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-doc-return-shapes) |
 | browser-dialog-notes | feat(coding-agent): print the browser dialogs omp answers on its own | browser | P2 | 15d | Main, 2026-12-12: separate review of the new output and extra WebKit event read before opening; act and expect still drop notices. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-dialog-notes) |
 | usage-plan-weights | fix(coding-agent,catalog): count pooled usage by each account's plan size | catalog | P2 | 8d | Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/usage-plan-weights) |
-| client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker |  | 4d | Main for Will, 2026-12-25: depends on client-usage-buckets; opens only after that PR merges (Open-PR rule). Opening sentence and body are ready | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |
 | browser-load-cap | fix(browser): return a readable page that never finishes loading | browser | P2 | 21h | Main, 2026-12-27: do not open. On a healthy page whose slow script replaces a stale value, GPT-6.2 Sol answered from the early page 6 of 6 times (main 6 of 6 right) although shown the still-loading line; Opus 5.6 stayed right but took 6 s longer. Evidence: ~/tmp/oh-my-pi/pages-ab/answers.txt. Reopen the idea only with a design that never returns a page main would have finished | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-load-cap) |
 
 ## Parked (0)
@@ -88,3 +87,9 @@ none
 | [#24432](https://github.com/can1357/oh-my-pi/pull/24432) | spotlight-section-labels | fix(spotlight): keep section labels above the lines they name in shortened bash output | other | P1 | 2d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/spotlight-section-labels) |
 | [#24502](https://github.com/can1357/oh-my-pi/pull/24502) | side-turn-cache-read | fix(coding-agent): count side turns toward the prompt cache lifetime | broker | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/side-turn-cache-read) |
 | [#24581](https://github.com/can1357/oh-my-pi/pull/24581) | browser-cache-cap | fix(browser): cap the page caches of the browser profiles omp keeps | browser | P2 | 21h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-cache-cap) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker | P2 | 4d | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |

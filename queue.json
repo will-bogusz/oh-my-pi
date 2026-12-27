@@ -121780,7 +121780,7 @@
    "branch": "will/client-usage-attribution",
    "title": "feat(ai,coding-agent): record the account and gateway client behind observed usage",
    "area": "broker",
-   "priority": null,
+   "priority": "P2",
    "needs": [
     "client-usage-buckets"
    ],
@@ -121792,9 +121792,8 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/client-usage-attribution",
    "host": "MacBook-Pro",
    "added": "2026-12-23T09:24:51Z",
-   "updated": "2026-12-27T20:01:31Z",
-   "note": "",
-   "hold": "Main for Will, 2026-12-25: depends on client-usage-buckets; opens only after that PR merges (Open-PR rule). Opening sentence and body are ready",
+   "updated": "2026-12-27T20:01:35Z",
+   "note": "Dec 27: #24367 merged. Will reviewed and cleared publication; verified on released broker base and with other PRs.",
    "advanced": "2026-12-27T20:00:56Z",
    "built": [
     {
