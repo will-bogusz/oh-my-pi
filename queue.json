@@ -121792,7 +121792,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/client-usage-attribution",
    "host": "MacBook-Pro",
    "added": "2026-12-23T09:24:51Z",
-   "updated": "2026-12-27T20:03:09Z",
+   "updated": "2026-12-27T20:04:23Z",
    "note": "Dec 27: #24367 merged. Will reviewed and cleared publication; verified on released broker base and with other PRs.",
    "advanced": "2026-12-27T20:00:56Z",
    "built": [
@@ -121842,7 +121842,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-27T20:03:09Z"
+   "opened": "2026-12-27T20:03:09Z",
+   "readied": "2026-12-27T20:04:22Z"
   },
   {
    "id": "sdk-test-repair",
