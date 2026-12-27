@@ -129211,7 +129211,11 @@
      }
     }
    ],
-   "advanced": "2026-12-27T20:15:08Z"
+   "advanced": "2026-12-27T20:15:08Z",
+   "tests_over_override": {
+    "reason": "FixLabels for Main, 2026-12-27: 151 test lines against 135; the final review asked for the merge-header case and the shallower-heading row, each fails without its own guard, and FinalLabels would cut neither",
+    "at": "2026-12-27T20:21:43Z"
+   }
   },
   {
    "id": "gateway-missing-limits",
