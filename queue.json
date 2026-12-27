@@ -143924,7 +143924,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-27T20:13:57.474270Z",
+  "at": "2026-12-27T20:28:38.131560Z",
   "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
@@ -143959,7 +143959,7 @@
     "title": "fix(spotlight): keep section labels above the lines they name in shortened bash output",
     "action": "keep",
     "reasons": [],
-    "note": "",
+    "note": "tests-over: FixLabels for Main, 2026-12-27: 151 test lines against 135; the final review asked for the merge-header case and the shallower-heading row, each fails without its own guard, and FinalLabels would cut neither",
     "over": [],
     "paired": [],
     "blocked_by": [],
@@ -144044,7 +144044,7 @@
     "title": "feat(ai,coding-agent): record the account and gateway client behind observed usage",
     "action": "keep",
     "reasons": [],
-    "note": "",
+    "note": "tests-over: Main, 2026-12-27: six lines over for a distinct nested gateway case. All prior tests passed while both streaming and non-streaming requests credited the wrong local account. The new test alone fails before this fix; it checks the real broker total and client without a local account.",
     "over": [],
     "paired": [],
     "blocked_by": [],
