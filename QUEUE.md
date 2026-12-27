@@ -1,22 +1,23 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-27 08:12Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-27 08:23Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-27 07:21Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 1, conflict-held 18, stacked 8, held 22, parked 0, open PRs 42; merged 523, closed 81
+**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-27 08:21Z on goliath; groups below are from it, states from the manifest)
+**Counts:** openable now 2, conflict-held 17, stacked 8, held 22, parked 0, open PRs 42; merged 523, closed 81
 
-## Openable now (1)
+## Openable now (2)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 14d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
+| browser-wait-text-shadow | fix(browser): find text inside web components in waitForText | browser | P1 | 1d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-wait-text-shadow) |
 
-## Conflict-held (18)
+## Conflict-held (17)
 
 | id | title | area | priority | age | blocked by | branch |
 |---|---|---|---|---|---|---|
-| r2/relay-own-only | fix(browser): attach only the relay tabs omp opened or borrowed | browser | P2 | 74d | [#24495](https://github.com/can1357/oh-my-pi/pull/24495), [#24497](https://github.com/can1357/oh-my-pi/pull/24497), [#21661](https://github.com/can1357/oh-my-pi/pull/21661), [#24450](https://github.com/can1357/oh-my-pi/pull/24450), [#24581](https://github.com/can1357/oh-my-pi/pull/24581), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/r2/relay-own-only) |
+| r2/relay-own-only | fix(browser): attach only the relay tabs omp opened or borrowed | browser | P2 | 74d | [#24495](https://github.com/can1357/oh-my-pi/pull/24495), [#24497](https://github.com/can1357/oh-my-pi/pull/24497), [#21661](https://github.com/can1357/oh-my-pi/pull/21661), [#24450](https://github.com/can1357/oh-my-pi/pull/24450), [#24581](https://github.com/can1357/oh-my-pi/pull/24581), browser-wait-text-shadow, main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/r2/relay-own-only) |
 | computer-ui-quiet | fix(computer): wait for the app to finish reacting before the next read or input | computer | P2 | 69d | [#24518](https://github.com/can1357/oh-my-pi/pull/24518), [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-ui-quiet) |
 | compaction-trigger | feat(coding-agent): record what triggered each compaction | other |  | 67d | [#23211](https://github.com/can1357/oh-my-pi/pull/23211), [#23394](https://github.com/can1357/oh-my-pi/pull/23394), [#24363](https://github.com/can1357/oh-my-pi/pull/24363), [#24502](https://github.com/can1357/oh-my-pi/pull/24502), [#23419](https://github.com/can1357/oh-my-pi/pull/23419), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/compaction-trigger) |
 | token-count-policy | feat(catalog,coding-agent): token-count framing policy in KDL | catalog |  | 54d | [#23211](https://github.com/can1357/oh-my-pi/pull/23211), [#23394](https://github.com/can1357/oh-my-pi/pull/23394), [#24363](https://github.com/can1357/oh-my-pi/pull/24363), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/token-count-policy) |
@@ -33,7 +34,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-27
 | cursor-win-placement | fix(natives): keep the Windows agent cursor behind windows covering its target | computer | P1 | 11d | [#24381](https://github.com/can1357/oh-my-pi/pull/24381), [#24395](https://github.com/can1357/oh-my-pi/pull/24395), [#24426](https://github.com/can1357/oh-my-pi/pull/24426), [#24475](https://github.com/can1357/oh-my-pi/pull/24475), [#24477](https://github.com/can1357/oh-my-pi/pull/24477), [#24486](https://github.com/can1357/oh-my-pi/pull/24486), [#24489](https://github.com/can1357/oh-my-pi/pull/24489), [#24518](https://github.com/can1357/oh-my-pi/pull/24518), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-win-placement) |
 | cursor-x11-placement | fix(natives): keep the X11 agent cursor behind windows covering its target | computer | P1 | 11d | [#24381](https://github.com/can1357/oh-my-pi/pull/24381), [#24395](https://github.com/can1357/oh-my-pi/pull/24395), [#24426](https://github.com/can1357/oh-my-pi/pull/24426), [#24475](https://github.com/can1357/oh-my-pi/pull/24475), [#24477](https://github.com/can1357/oh-my-pi/pull/24477), [#24486](https://github.com/can1357/oh-my-pi/pull/24486), [#24489](https://github.com/can1357/oh-my-pi/pull/24489), [#24518](https://github.com/can1357/oh-my-pi/pull/24518), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-x11-placement) |
 | read-url-error-flag | fix(coding-agent): mark failed web reads as errors | other | P1 | 1d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-url-error-flag) |
-| browser-wait-text-shadow | fix(browser): find text inside web components in waitForText | browser | P1 | 1d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-wait-text-shadow) |
 
 ## Stacked (8)
 
@@ -118,10 +118,10 @@ none
 | [#24477](https://github.com/can1357/oh-my-pi/pull/24477) | linux-shortcut-layout | fix(natives): press X11 shortcuts in a layout with Latin letters | computer | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/linux-shortcut-layout) |
 | [#24486](https://github.com/can1357/oh-my-pi/pull/24486) | wayland-shortcut-layout | fix(natives): press Wayland shortcuts the active layout has no letters for | computer | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wayland-shortcut-layout) |
 | [#24489](https://github.com/can1357/oh-my-pi/pull/24489) | win-takeover-new-window | fix(natives): report a Windows takeover that opened a window as done | computer | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-takeover-new-window) |
-| [#24518](https://github.com/can1357/oh-my-pi/pull/24518) | win-type-hung-app | fix(natives): say when the target of Windows background typing is not responding | computer | P1 | 22h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-type-hung-app) |
+| [#24518](https://github.com/can1357/oh-my-pi/pull/24518) | win-type-hung-app | fix(natives): say when the target of Windows background typing is not responding | computer | P1 | 23h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-type-hung-app) |
 | [#24498](https://github.com/can1357/oh-my-pi/pull/24498) | account-switch-note | feat(ai): log which rule moved a session to another OAuth account | broker | P2 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/account-switch-note) |
 | [#24497](https://github.com/can1357/oh-my-pi/pull/24497) | text-selector-shown | fix(browser): match text/ by the label the page shows on Chromium | browser | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-shown) |
 | [#24502](https://github.com/can1357/oh-my-pi/pull/24502) | side-turn-cache-read | fix(coding-agent): count side turns toward the prompt cache lifetime | broker | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/side-turn-cache-read) |
 | [#24512](https://github.com/can1357/oh-my-pi/pull/24512) | mac-find-action-reads | perf(natives): read macOS action names only for the elements find() returns | computer | P1 | 23h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/mac-find-action-reads) |
-| [#24581](https://github.com/can1357/oh-my-pi/pull/24581) | browser-cache-cap | fix(browser): cap the page caches of the browser profiles omp keeps | browser | P2 | 9h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-cache-cap) |
-| [#24613](https://github.com/can1357/oh-my-pi/pull/24613) | audio-clip-zero | fix(coding-agent): read audio clips from zero and frames on the minute | read | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/audio-clip-zero) |
+| [#24581](https://github.com/can1357/oh-my-pi/pull/24581) | browser-cache-cap | fix(browser): cap the page caches of the browser profiles omp keeps | browser | P2 | 10h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-cache-cap) |
+| [#24613](https://github.com/can1357/oh-my-pi/pull/24613) | audio-clip-zero | fix(coding-agent): read audio clips from zero and frames on the minute | read | P1 | 2h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/audio-clip-zero) |
