@@ -138848,7 +138848,37 @@
    ],
    "opened": "2026-12-27T15:09:03Z",
    "readied": "2026-12-27T15:09:29Z",
-   "advanced": "2026-12-27T15:26:34Z"
+   "advanced": "2026-12-27T15:26:34Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-27T15:26:46Z",
+     "reason": "Only our own test fixture lines, rewritten on purpose for review comments 5066962033 and 5066962038",
+     "old": "e4ac6290fb369d3769500c4ed211b842a759300f",
+     "new": "767c6eecc8dc8dbac2f4c55a9360310f1a2f15d5",
+     "dropped": {
+      "packages/coding-agent/test/tools/browser-read-after-navigation.test.ts": [
+       "\t\"/asked\": \"\",",
+       "\t\"/answer\": \"\",",
+       "\t\"/taker\": `<script>fetch(\"/asked\").then(() => { top.location = document.referrer + \"late\"; });</script>`,",
+       "/** `/unanswered` was asked for; `/answer` lets `/late` be sent. */",
+       "const asked = Promise.withResolvers<void>();",
+       "const answered = Promise.withResolvers<void>();",
+       "\t\tif (pathname === \"/unanswered\") {",
+       "\t\t\tasked.resolve();",
+       "\t\t\tawait answered.promise;",
+       "\t\t\treturn new Response(null, { status: 204 });",
+       "\t\tif (pathname === \"/asked\") await asked.promise;",
+       "\t\tif (pathname === \"/answer\") answered.resolve();",
+       "\t\tif (pathname === \"/late\") await answered.promise;",
+       "\t\t\tconst urls = await runOnPage(`",
+       "\t\t\t\tawait replaced;",
+       "\t\t\t\t\tconst frames = tab.frames();",
+       "\t\t\t\t\treturn (await frames).map(frame => frame.url);",
+       "\t\t\texpect(urls).toEqual([`${origin}/late`]);"
+      ]
+     }
+    }
+   ]
   }
  ],
  "watch": {
