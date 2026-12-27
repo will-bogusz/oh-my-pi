@@ -121786,13 +121786,13 @@
    ],
    "base": "552c8ddb315ee78a7106f293456d7c45ec788c90",
    "body": "bodies/client-usage-attribution.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24672,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/client-usage-attribution",
    "host": "MacBook-Pro",
    "added": "2026-12-23T09:24:51Z",
-   "updated": "2026-12-27T20:01:35Z",
+   "updated": "2026-12-27T20:03:09Z",
    "note": "Dec 27: #24367 merged. Will reviewed and cleared publication; verified on released broker base and with other PRs.",
    "advanced": "2026-12-27T20:00:56Z",
    "built": [
@@ -121841,7 +121841,8 @@
      "at": "2026-12-27T20:01:30Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-27T20:03:09Z"
   },
   {
    "id": "sdk-test-repair",
