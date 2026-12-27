@@ -131642,7 +131642,82 @@
    "host": "MacBook-Pro",
    "added": "2026-12-25T20:36:18Z",
    "updated": "2026-12-27T08:11:48Z",
-   "note": ""
+   "note": "",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-27T08:11:57Z",
+     "reason": "rebuilt on main after #24405 merged: the shadow read moved into main's textMatches and the reviewed rect and class checks replaced earlier lines",
+     "old": "6abbe5f0e6467f0b595633a5baefbcc2fc77bc1f",
+     "new": "c8b5f659fd5e1c6859ce1ef8a913f25d16536ce1",
+     "dropped": {
+      "docs/tools/browser.md": [
+       "On Chromium-backed and cmux tabs, `waitForText` also finds a string inside an open shadow root when one element there shows all of it. It still times out on text with a slot or another component in the middle or beside it in the same element, on text that is not inside an element of its own (directly in the root, a slot's default text, a `display: contents` element), and with `exact`. `text()` and `extract()` leave shadow roots out."
+      ],
+      "packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts": [
+       "import { DEFAULT_STYLE_PROPERTIES, shadowTexts } from \"../queries\";",
+       "\t\t\tif (!opts.exact) {",
+       "\t\t\t\tconst inShadow = opts.selector",
+       "\t\t\t\t\t? await this.queryElement<string[]>(opts.selector, shadowTexts.toString())",
+       "\t\t\t\t\t: await this.#evalScript<string[]>(`(${shadowTexts.toString()})(null)`);",
+       "\t\t\t\tif (inShadow?.some(shown => shown.includes(text))) return;"
+      ],
+      "packages/coding-agent/src/tools/browser/queries.ts": [
+       " * Page-side: texts shown in the open shadow roots inside `element` (the body when null), which its `innerText` leaves",
+       " * out. Each is the `innerText` of the largest elements that hold no slot and no component: around one, `innerText`",
+       " * would run together text that something is shown between. Getters come from the prototypes because a form's own",
+       " * properties are its controls' names. Self-contained, so backends that run page script embed its source.",
+       "export function shadowTexts(element: Element | null): string[] {",
+       "\ttype PageNode = object;",
+       "\ttype PageClass<T = object> = { new (): object; prototype: T };",
+       "\t\tElement: PageClass<{ checkVisibility?(): boolean }>;",
+       "\tconst getter = (type: PageClass, name: string) => Object.getOwnPropertyDescriptor(type.prototype, name)?.get;",
+       "\tconst { checkVisibility } = page.Element.prototype;",
+       "\tconst { createTreeWalker } = page.Document.prototype;",
+       "\tconst target = element ?? page.document.body;",
+       "\tconst texts: string[] = [];",
+       "\tif (!(target instanceof page.Element)) return texts;",
+       "\tif (!shadowRoot || !localName || !parentNode || !innerText || !checkVisibility) return texts;",
+       "\tconst visit = (node: PageNode): void => {",
+       "\t\tif (!root) return;",
+       "\t\tvisitAll(root);",
+       "\t\tread(root);",
+       "\tconst visitAll = (parent: PageNode): void => {",
+       "\t\tfor (let node = elements.nextNode(); node; node = elements.nextNode()) visit(node);",
+       "\tconst read = (parent: PageNode): void => {",
+       "\t\t\t// The `innerText` of an element that is not rendered is its `textContent`, hidden text and all.",
+       "\t\t\tif (interrupted.has(child) || !checkVisibility.call(child)) read(child);",
+       "\t\t\telse if (child instanceof page.HTMLElement) texts.push(innerText.call(child).trim());",
+       "\tvisit(target);",
+       "\tvisitAll(target);",
+       "\treturn texts;",
+       " * Wait until text appears in the document body or a scoped element, or in an open shadow root inside it. `exact`",
+       " * compares the whole text, which only `innerText` gives, so it leaves shadow roots out.",
+       "\t\t\tconst content = selector ? await queryText(page, selector, signal) : await untilAborted(signal, readBody);",
+       "\t\t\tconst candidate = content?.trim();",
+       "\t\t\tif (opts.exact ? candidate === text : candidate?.includes(text)) return;",
+       "\t\t\tif (!opts.exact) {",
+       "\t\t\t\tconst inShadow = selector",
+       "\t\t\t\t\t? await withFirst(page, selector, signal, [], handle => handle.evaluate(shadowTexts))",
+       "\t\t\t\t\t: await untilAborted(signal, () => page.evaluate(shadowTexts, null));",
+       "\t\t\t\tif (inShadow.some(shown => shown.includes(text))) return;"
+      ],
+      "packages/coding-agent/test/tools/browser-queries.test.ts": [
+       "\tit(\"waits for text an open shadow root shows, never for text the page does not show\", async () => {",
+       "\t\t\t\t\\`<p style=\"text-transform: uppercase\">Arrives Friday</p>",
+       "\t\t\t\t<p hidden>Return label</p><details><summary>More</summary><b>Customs fee</b></details>\\`,",
+       "\t\t// Two shadow roots deep, with the case the page shows.",
+       "\t\texpect(await run(`await tab.waitForText(\"ARRIVES FRIDAY\", { selector: \"#order\" }); return true`)).toBe(true);",
+       "\t\tawait cmux.waitForText(\"ARRIVES FRIDAY\");",
+       "\t\t// A slot and a component each show a word in the middle of these two; the rest is hidden or cased otherwise.",
+       "\t\tconst absent = [\"Payment successful\", \"Refund sent\", \"Return label\", \"Customs fee\", \"Arrives Friday\"];",
+       "\t\t\tfor (const text of ${JSON.stringify(absent)}) {",
+       "\t\t\t\tawait tab.waitForText(text, { timeout: 200 }).then(() => found.push(text), () => {});",
+       "\t\tconst error = (await rejectionOf(cmux.waitForText(\"Payment successful\", { timeout: 200 }))) as Error;",
+       "\t\texpect(error.message).toContain(\"timed out\");"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "win-ax-cached-reads",
