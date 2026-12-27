@@ -138167,7 +138167,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/audio-clip-zero",
    "host": "MacBook-Pro",
    "added": "2026-12-27T06:13:33Z",
-   "updated": "2026-12-27T06:18:31Z",
+   "updated": "2026-12-27T06:19:01Z",
    "note": "",
    "built": [
     {
@@ -138378,7 +138378,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-27T06:18:31Z"
+   "opened": "2026-12-27T06:18:31Z",
+   "readied": "2026-12-27T06:19:00Z"
   }
  ],
  "watch": {
