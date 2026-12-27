@@ -1,9 +1,9 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-27 15:27Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-27 15:28Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-27 14:56Z on goliath; groups below are from it, states from the manifest)
+**Ready budget:** 1 of 8 ready events used in the hour before the last plan, 7 left (plan of 2026-12-27 15:27Z on goliath; groups below are from it, states from the manifest)
 **Counts:** openable now 1, conflict-held 17, stacked 8, held 22, parked 0, open PRs 15; merged 552, closed 81
 
 ## Openable now (1)
@@ -16,14 +16,14 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-27
 
 | id | title | area | priority | age | blocked by | branch |
 |---|---|---|---|---|---|---|
-| r2/relay-own-only | fix(browser): attach only the relay tabs omp opened or borrowed | browser | P2 | 74d | [#24495](https://github.com/can1357/oh-my-pi/pull/24495), [#24497](https://github.com/can1357/oh-my-pi/pull/24497), [#24625](https://github.com/can1357/oh-my-pi/pull/24625), [#24581](https://github.com/can1357/oh-my-pi/pull/24581), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/r2/relay-own-only) |
+| r2/relay-own-only | fix(browser): attach only the relay tabs omp opened or borrowed | browser | P2 | 74d | [#24662](https://github.com/can1357/oh-my-pi/pull/24662), [#24581](https://github.com/can1357/oh-my-pi/pull/24581), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/r2/relay-own-only) |
 | computer-ui-quiet | fix(computer): wait for the app to finish reacting before the next read or input | computer | P2 | 69d | [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-ui-quiet) |
 | compaction-trigger | feat(coding-agent): record what triggered each compaction | other |  | 67d | [#23211](https://github.com/can1357/oh-my-pi/pull/23211), [#24363](https://github.com/can1357/oh-my-pi/pull/24363), [#24502](https://github.com/can1357/oh-my-pi/pull/24502), [#23419](https://github.com/can1357/oh-my-pi/pull/23419), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/compaction-trigger) |
 | token-count-policy | feat(catalog,coding-agent): token-count framing policy in KDL | catalog |  | 54d | [#23211](https://github.com/can1357/oh-my-pi/pull/23211), [#24363](https://github.com/can1357/oh-my-pi/pull/24363), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/token-count-policy) |
 | wire-delta-count | refactor(agent,ai): count the anchored delta from the reader's transformed wire messages | other |  | 54d | [#24363](https://github.com/can1357/oh-my-pi/pull/24363), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wire-delta-count) |
-| browser-action-outcome | feat(browser): print what each browser action did to the page | browser | P2 | 46d | [#24495](https://github.com/can1357/oh-my-pi/pull/24495), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-action-outcome) |
+| browser-action-outcome | feat(browser): print what each browser action did to the page | browser | P2 | 46d | [#24662](https://github.com/can1357/oh-my-pi/pull/24662), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-action-outcome) |
 | computer-filter-types | fix(computer): say window and element filters take text when given a RegExp | computer | P2 | 46d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-filter-types) |
-| relay-print-preview-error | fix(coding-agent,browser-relay): fail a browser call a print preview holds in an attached browser within seconds | browser | P2 | 46d | [#24495](https://github.com/can1357/oh-my-pi/pull/24495), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-print-preview-error) |
+| relay-print-preview-error | fix(coding-agent,browser-relay): fail a browser call a print preview holds in an attached browser within seconds | browser | P2 | 46d | [#24662](https://github.com/can1357/oh-my-pi/pull/24662), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-print-preview-error) |
 | win-minimised-windows | fix(natives,coding-agent): show a minimized Windows app's window from apps.open instead of launching it again | computer | P2 | 46d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-minimised-windows) |
 | win-ax-states | fix(natives): expose Windows control state and stale-reference matches | computer | P2 | 46d | [#24486](https://github.com/can1357/oh-my-pi/pull/24486), [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-ax-states) |
 | macos-web-type-background | fix(natives): type into a background macOS web page field without a takeover | computer | P2 | 42d | [#19531](https://github.com/can1357/oh-my-pi/pull/19531), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-web-type-background) |
@@ -96,4 +96,4 @@ none
 | [#24498](https://github.com/can1357/oh-my-pi/pull/24498) | account-switch-note | feat(ai): log which rule moved a session to another OAuth account | broker | P2 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/account-switch-note) |
 | [#24502](https://github.com/can1357/oh-my-pi/pull/24502) | side-turn-cache-read | fix(coding-agent): count side turns toward the prompt cache lifetime | broker | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/side-turn-cache-read) |
 | [#24581](https://github.com/can1357/oh-my-pi/pull/24581) | browser-cache-cap | fix(browser): cap the page caches of the browser profiles omp keeps | browser | P2 | 17h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-cache-cap) |
-| [#24662](https://github.com/can1357/oh-my-pi/pull/24662) | browser-nav-flag-stall | fix(browser): answer at once after a link that opens no page | browser | P1 | 0h |  | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-nav-flag-stall) |
+| [#24662](https://github.com/can1357/oh-my-pi/pull/24662) | browser-nav-flag-stall | fix(browser): answer at once after a link that opens no page | browser | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-nav-flag-stall) |
