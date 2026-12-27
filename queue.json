@@ -131641,7 +131641,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-wait-text-shadow",
    "host": "MacBook-Pro",
    "added": "2026-12-25T20:36:18Z",
-   "updated": "2026-12-27T08:49:11Z",
+   "updated": "2026-12-27T08:49:40Z",
    "note": "",
    "line_loss_overrides": [
     {
@@ -131937,7 +131937,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-27T08:49:11Z"
+   "opened": "2026-12-27T08:49:11Z",
+   "readied": "2026-12-27T08:49:40Z"
   },
   {
    "id": "win-ax-cached-reads",
