@@ -138887,7 +138887,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-27T15:27:20Z",
+  "checked": "2026-12-27T15:57:20Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -138898,303 +138898,7 @@
   },
   "conflicts": {},
   "merged_through": "2026-12-27T15:16:53Z",
-  "unreleased": {
-   "23395": {
-    "title": "feat(coding-agent): return to the preferred model when its quota recovers",
-    "merge_commit": "1c855893a1c49919cfe734ddc4f70d4413c9f41e",
-    "merged_at": "2026-12-24T18:02:40Z"
-   },
-   "24511": {
-    "title": "fix(natives): stop repeating a slow permission check in macOS screenshots and window lists",
-    "merge_commit": "a41f60353ba1776db102389814e46201b2748bf8",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24510": {
-    "title": "fix(natives): report a macOS press the app answered with an error as unconfirmed, not failed",
-    "merge_commit": "d09c9cf786ae773cac3b535d801c06e26787d5d9",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24509": {
-    "title": "fix(natives): move the pointer to a macOS takeover click before pressing",
-    "merge_commit": "f82c20152f1d32ff824de5a256ce2d5f26923245",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24508": {
-    "title": "fix(natives): stop background clicks on macOS 27 from resizing the window",
-    "merge_commit": "d6375720a08af1331f08c5ca43edfd3d2cb1874b",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24507": {
-    "title": "fix(ai): keep a request on its account when an earlier login is revoked",
-    "merge_commit": "fe9235ea29ba83b82047b6160d9904ae3579740e",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24506": {
-    "title": "fix(browser): remove a temporary browser profile when omp exits before closing it",
-    "merge_commit": "c68016bb3d2220c6118198fd679a001630deed26",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24496": {
-    "title": "fix(natives): let a background Return close its window on Windows",
-    "merge_commit": "0d02f51e2fff5e51cee578e6a25e6bf0c8082cf8",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24472": {
-    "title": "fix(bazel): macOS builds no longer fail when Apple deletes the pinned SDK",
-    "merge_commit": "d9d6040496cb5cee12610d1764b1c52c6e781a4d",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24447": {
-    "title": "fix(natives): read each Windows accessibility element in one request",
-    "merge_commit": "38be0dc35cd75ebdb53a0fbffaaafedf8f15b3c0",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24434": {
-    "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card",
-    "merge_commit": "93f3290cbfe2b63c1d2cdcbcf2689c0d6ccdb9e5",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24430": {
-    "title": "fix(wait): stop calling a working subagent silent",
-    "merge_commit": "0e0a2d916d7fde34db4cb3cab9b64615762b1944",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24425": {
-    "title": "fix(spotlight): keep tsc errors and Bun counts in shortened test logs",
-    "merge_commit": "e75c75e3d1607b3556741626d0c13dcefcf09f88",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24424": {
-    "title": "fix(catalog): fill in limits and image input for new Kilo and NanoGPT models",
-    "merge_commit": "8b900c4b4d1b6f872caa5420b760888fe2e4efac",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24423": {
-    "title": "fix(utils): add up every unit of a stated rate-limit wait",
-    "merge_commit": "27ff7f87da16f3918a6142e935903e272697d983",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24421": {
-    "title": "fix(session): keep messages that fit when one exceeds a transcript budget",
-    "merge_commit": "fe86f5f5e9355a896b6f35d8d486bbc91dc7026d",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24405": {
-    "title": "fix(browser): take a RegExp and ignore case in waitForText on Chromium and cmux",
-    "merge_commit": "41c4a6908a69b786a41a11cd755c387c5dd63379",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24397": {
-    "title": "fix(eval): say when sh() lost the end of a command's output",
-    "merge_commit": "e24ff75619c985ee36a6c4cf57fb5459ec84e50d",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24385": {
-    "title": "fix(eval): return whole web pages to read() in eval cells",
-    "merge_commit": "c2bb52ee795d9bbe789e5eed8cfff87375d08697",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24384": {
-    "title": "fix(bash): report a service that fails before it is ready as an error",
-    "merge_commit": "89ddef6766e4e047192eae619251d38a622d9160",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24383": {
-    "title": "fix(task): report an error when no background agent could start",
-    "merge_commit": "5107fb87660102faf398bed3a6d07695b18ce341",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24367": {
-    "title": "fix(ai): keep a busy client's old requests out of recent usage windows",
-    "merge_commit": "861c8e9b7f1e451aaa74a01b557b8946f251d4bf",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24365": {
-    "title": "test(sdk): repaired the Rust, Python and Go omp-rpc tests",
-    "merge_commit": "1fa9b7edabe3f2c9428062775bffd9a8ce2cec0a",
-    "merged_at": "2026-12-26T22:45:53Z"
-   },
-   "24493": {
-    "title": "fix(browser): stop goto on WebKit from returning the page it left",
-    "merge_commit": "1568951213a4d8416f5aab8f2ddd43b38e96d016",
-    "merged_at": "2026-12-27T02:17:56Z"
-   },
-   "24453": {
-    "title": "fix(browser): keep an ariaSnapshot ref on its element",
-    "merge_commit": "882827c09d945df082185764f1cb6b6963b636c1",
-    "merged_at": "2026-12-27T02:17:56Z"
-   },
-   "24517": {
-    "title": "fix(browser): made tab.expect() judge the page a step brought, not the one before it",
-    "merge_commit": "dc6596362500fed76dacf19d50078ec8c4702fed",
-    "merged_at": "2026-12-27T02:17:57Z"
-   },
-   "24516": {
-    "title": "fix(browser): answer a finished call while the page is busy",
-    "merge_commit": "e43a72f011ce4220d74863f52f8052a2acf8f6e1",
-    "merged_at": "2026-12-27T02:17:57Z"
-   },
-   "24492": {
-    "title": "fix(browser): keep a tab's screenshots working after a stylesheet never arrives",
-    "merge_commit": "63acb9894a8023bce12ef55da8c24a7e23983e72",
-    "merged_at": "2026-12-27T02:17:57Z"
-   },
-   "24451": {
-    "title": "fix(browser): stop whole-page reads answering null while a page is arriving",
-    "merge_commit": "9069d2cd7ddb65858af73f0c051847e39167ab12",
-    "merged_at": "2026-12-27T02:17:57Z"
-   },
-   "24449": {
-    "title": "fix(browser): keep a WebKit tab whose page never finishes loading",
-    "merge_commit": "86938dfcb4bdb73c7c923320dc42189ada61038d",
-    "merged_at": "2026-12-27T02:17:57Z"
-   },
-   "24518": {
-    "title": "fix(natives): say when the target of Windows background typing is not responding",
-    "merge_commit": "a7fc73675b26478a8bb48aa1ecaa78a1b5227aea",
-    "merged_at": "2026-12-27T11:13:48Z"
-   },
-   "24512": {
-    "title": "perf(natives): read macOS action names only for the elements find() returns",
-    "merge_commit": "873da1ec159e800bfbc7c68e92e7db6aa255f20d",
-    "merged_at": "2026-12-27T11:13:48Z"
-   },
-   "24489": {
-    "title": "fix(natives): report a Windows takeover that opened a window as done",
-    "merge_commit": "e1d9ef127acfd2d0430c2222b71e73577cf84a57",
-    "merged_at": "2026-12-27T11:13:48Z"
-   },
-   "24477": {
-    "title": "fix(natives): press X11 shortcuts in a layout with Latin letters",
-    "merge_commit": "30266d2b4ee7fa97f137be827727517a10ef53c8",
-    "merged_at": "2026-12-27T11:13:48Z"
-   },
-   "24475": {
-    "title": "fix(natives): press Windows shortcuts on the key each layout uses for them",
-    "merge_commit": "f9229ea721ca409b57ec15173864cd62cb99c30e",
-    "merged_at": "2026-12-27T11:13:48Z"
-   },
-   "24433": {
-    "title": "fix(stats): poll recent transcripts for appends macOS does not report",
-    "merge_commit": "bf3dde266e0f95b4d51dfd20f56a332fec18d980",
-    "merged_at": "2026-12-27T11:13:48Z"
-   },
-   "24426": {
-    "title": "fix(natives): deliver macOS presses and clicks that Chromium pages silently dropped",
-    "merge_commit": "3818541b78a7f9be4c10c16c4ae5d647c8d8e66d",
-    "merged_at": "2026-12-27T11:13:48Z"
-   },
-   "24422": {
-    "title": "fix(coding-agent): report a killed & job or subagent once, by how it ended",
-    "merge_commit": "b0c5b07bf0d037beb8f559c02fd111bc59351083",
-    "merged_at": "2026-12-27T11:13:48Z"
-   },
-   "24404": {
-    "title": "fix(coding-agent): named web pages by URL in search results",
-    "merge_commit": "f054965246546cb292309f057ab905af61b4863c",
-    "merged_at": "2026-12-27T11:13:48Z"
-   },
-   "24395": {
-    "title": "fix(natives): open the running copy when two installed copies of an app share a name",
-    "merge_commit": "18dee244f4e4f133f93fcaa17fb56dcab1d4cb71",
-    "merged_at": "2026-12-27T11:13:48Z"
-   },
-   "24382": {
-    "title": "fix(natives): send no macOS AX action or write once its run is cancelled",
-    "merge_commit": "c5966258e922793258c31e377dc844850d70636c",
-    "merged_at": "2026-12-27T11:13:48Z"
-   },
-   "24381": {
-    "title": "fix(natives): count a macOS secure text field's own mask character as a confirmed setValue",
-    "merge_commit": "409e79e0c8a4da8271e9f654688b784f7abeb493",
-    "merged_at": "2026-12-27T11:13:48Z"
-   },
-   "24366": {
-    "title": "fix(ai): forward the provider's retry wait on auth-gateway chat 429s",
-    "merge_commit": "dccc11494d5849d24611bf4192347c4af53a417a",
-    "merged_at": "2026-12-27T11:13:48Z"
-   },
-   "23394": {
-    "title": "fix(coding-agent): preserve background job results in SnapCompact archives",
-    "merge_commit": "2d070320c6fafb0c0330bf8550c7e163d035b03e",
-    "merged_at": "2026-12-27T11:13:48Z"
-   },
-   "21921": {
-    "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes",
-    "merge_commit": "ff885e415a0a00d87d73b2e7d9760b627b8bdb83",
-    "merged_at": "2026-12-27T11:13:48Z"
-   },
-   "16611": {
-    "title": "feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio",
-    "merge_commit": "9ae90c8fc8cc413751e478be01c6d63e67410c45",
-    "merged_at": "2026-12-27T12:19:42Z"
-   },
-   "24478": {
-    "title": "fix(catalog): stop treating GPT prompt caches as expired after five minutes",
-    "merge_commit": "0c363b596cf7124d267a2d323af8f6b9eff5f58f",
-    "merged_at": "2026-12-27T13:27:18Z"
-   },
-   "24613": {
-    "title": "fix(coding-agent): read audio clips from zero and frames on the minute",
-    "merge_commit": "fe8e62671bf761b23090c02068b9e49f7f1f4d2e",
-    "merged_at": "2026-12-27T13:27:19Z"
-   },
-   "24479": {
-    "title": "fix(catalog): keep Claude's prompt cache warm on Stencil",
-    "merge_commit": "a9ad3d21e69f628e1e4397ea0f9ebf062c39edad",
-    "merged_at": "2026-12-27T13:27:19Z"
-   },
-   "24463": {
-    "title": "fix(eval): refuse a commit draft when chdir left its repository unclear",
-    "merge_commit": "e8cae32f58c6417d0910dcd6fe9b565f7d2cbfbe",
-    "merged_at": "2026-12-27T13:27:19Z"
-   },
-   "24450": {
-    "title": "fix(browser): answer tab.snapshot() with the accessibility snapshot",
-    "merge_commit": "e343004fb9330928da4e83d552bb238559b47f6d",
-    "merged_at": "2026-12-27T13:27:19Z"
-   },
-   "24393": {
-    "title": "fix(lsp): report failed lookups as tool errors",
-    "merge_commit": "917d8e9d73f29924ce07a41009c9135a6bc385b8",
-    "merged_at": "2026-12-27T13:27:19Z"
-   },
-   "21881": {
-    "title": "fix(catalog): let Gemini 4 Carbon, Hydrogen and Neon on Devin's own host carry 80 images",
-    "merge_commit": "7f0f11da170c12d081b8a35fb2f98f1751a0a8dc",
-    "merged_at": "2026-12-27T13:27:19Z"
-   },
-   "21661": {
-    "title": "fix(coding-agent): find a browser frame by part of its URL",
-    "merge_commit": "4c91c256fbe22c5941d9926f4551864738e48298",
-    "merged_at": "2026-12-27T13:27:19Z"
-   },
-   "24625": {
-    "title": "fix(browser): find text inside web components in waitForText",
-    "merge_commit": "c4993f95b7c2ebd13d24e540c40d8ce5fc9e1e08",
-    "merged_at": "2026-12-27T15:16:52Z"
-   },
-   "24497": {
-    "title": "fix(browser): match text/ by the label the page shows on Chromium",
-    "merge_commit": "4a366f50f5f8dc202d0f4ed054a3f53d3a064524",
-    "merged_at": "2026-12-27T15:16:52Z"
-   },
-   "24401": {
-    "title": "fix(edit): refused edits to lines a shortened result never showed",
-    "merge_commit": "5757ca7b32202b62f74429ee458ee029508b9d0b",
-    "merged_at": "2026-12-27T15:16:52Z"
-   },
-   "23426": {
-    "title": "feat(coding-agent): saved full web_search excerpts behind a local:// range per shortened source",
-    "merge_commit": "810d7683e4b47305bd84f7cd0e45a9d5e97ddb74",
-    "merged_at": "2026-12-27T15:16:52Z"
-   },
-   "24495": {
-    "title": "fix(browser): accepted fill and type values a page only formatted",
-    "merge_commit": "22d7c594831ce7ce441b85ea2d740a01f3ea7b94",
-    "merged_at": "2026-12-27T15:16:53Z"
-   }
-  },
+  "unreleased": {},
   "ready": [
    19513,
    19531,
@@ -140890,6 +140594,419 @@
     "title": "fix(browser): accepted fill and type values a page only formatted",
     "merged_by": "H4vC",
     "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 23395,
+    "title": "feat(coding-agent): return to the preferred model when its quota recovers",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24511,
+    "title": "fix(natives): stop repeating a slow permission check in macOS screenshots and window lists",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24510,
+    "title": "fix(natives): report a macOS press the app answered with an error as unconfirmed, not failed",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24509,
+    "title": "fix(natives): move the pointer to a macOS takeover click before pressing",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24508,
+    "title": "fix(natives): stop background clicks on macOS 27 from resizing the window",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24507,
+    "title": "fix(ai): keep a request on its account when an earlier login is revoked",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24506,
+    "title": "fix(browser): remove a temporary browser profile when omp exits before closing it",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24496,
+    "title": "fix(natives): let a background Return close its window on Windows",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24472,
+    "title": "fix(bazel): macOS builds no longer fail when Apple deletes the pinned SDK",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24447,
+    "title": "fix(natives): read each Windows accessibility element in one request",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24434,
+    "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24430,
+    "title": "fix(wait): stop calling a working subagent silent",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24425,
+    "title": "fix(spotlight): keep tsc errors and Bun counts in shortened test logs",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24424,
+    "title": "fix(catalog): fill in limits and image input for new Kilo and NanoGPT models",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24423,
+    "title": "fix(utils): add up every unit of a stated rate-limit wait",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24421,
+    "title": "fix(session): keep messages that fit when one exceeds a transcript budget",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24405,
+    "title": "fix(browser): take a RegExp and ignore case in waitForText on Chromium and cmux",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24397,
+    "title": "fix(eval): say when sh() lost the end of a command's output",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24385,
+    "title": "fix(eval): return whole web pages to read() in eval cells",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24384,
+    "title": "fix(bash): report a service that fails before it is ready as an error",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24383,
+    "title": "fix(task): report an error when no background agent could start",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24367,
+    "title": "fix(ai): keep a busy client's old requests out of recent usage windows",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24365,
+    "title": "test(sdk): repaired the Rust, Python and Go omp-rpc tests",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24493,
+    "title": "fix(browser): stop goto on WebKit from returning the page it left",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24453,
+    "title": "fix(browser): keep an ariaSnapshot ref on its element",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24517,
+    "title": "fix(browser): made tab.expect() judge the page a step brought, not the one before it",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24516,
+    "title": "fix(browser): answer a finished call while the page is busy",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24492,
+    "title": "fix(browser): keep a tab's screenshots working after a stylesheet never arrives",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24451,
+    "title": "fix(browser): stop whole-page reads answering null while a page is arriving",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24449,
+    "title": "fix(browser): keep a WebKit tab whose page never finishes loading",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24518,
+    "title": "fix(natives): say when the target of Windows background typing is not responding",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24512,
+    "title": "perf(natives): read macOS action names only for the elements find() returns",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24489,
+    "title": "fix(natives): report a Windows takeover that opened a window as done",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24477,
+    "title": "fix(natives): press X11 shortcuts in a layout with Latin letters",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24475,
+    "title": "fix(natives): press Windows shortcuts on the key each layout uses for them",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24433,
+    "title": "fix(stats): poll recent transcripts for appends macOS does not report",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24426,
+    "title": "fix(natives): deliver macOS presses and clicks that Chromium pages silently dropped",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24422,
+    "title": "fix(coding-agent): report a killed & job or subagent once, by how it ended",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24404,
+    "title": "fix(coding-agent): named web pages by URL in search results",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24395,
+    "title": "fix(natives): open the running copy when two installed copies of an app share a name",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24382,
+    "title": "fix(natives): send no macOS AX action or write once its run is cancelled",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24381,
+    "title": "fix(natives): count a macOS secure text field's own mask character as a confirmed setValue",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24366,
+    "title": "fix(ai): forward the provider's retry wait on auth-gateway chat 429s",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 23394,
+    "title": "fix(coding-agent): preserve background job results in SnapCompact archives",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 21921,
+    "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 16611,
+    "title": "feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24478,
+    "title": "fix(catalog): stop treating GPT prompt caches as expired after five minutes",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24613,
+    "title": "fix(coding-agent): read audio clips from zero and frames on the minute",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24479,
+    "title": "fix(catalog): keep Claude's prompt cache warm on Stencil",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24463,
+    "title": "fix(eval): refuse a commit draft when chdir left its repository unclear",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24450,
+    "title": "fix(browser): answer tab.snapshot() with the accessibility snapshot",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24393,
+    "title": "fix(lsp): report failed lookups as tool errors",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 21881,
+    "title": "fix(catalog): let Gemini 4 Carbon, Hydrogen and Neon on Devin's own host carry 80 images",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 21661,
+    "title": "fix(coding-agent): find a browser frame by part of its URL",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24625,
+    "title": "fix(browser): find text inside web components in waitForText",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24497,
+    "title": "fix(browser): match text/ by the label the page shows on Chromium",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24401,
+    "title": "fix(edit): refused edits to lines a shortened result never showed",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 23426,
+    "title": "feat(coding-agent): saved full web_search excerpts behind a local:// range per shortened source",
+    "tag": "v19.8.15"
+   },
+   {
+    "at": "2026-12-27T15:57:20Z",
+    "kind": "released",
+    "number": 24495,
+    "title": "fix(browser): accepted fill and type values a page only formatted",
+    "tag": "v19.8.15"
    }
   ]
  },
