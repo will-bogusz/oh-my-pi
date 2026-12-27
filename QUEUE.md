@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-27 06:15Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-27 06:16Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-27 05:49Z on goliath; groups below are from it, states from the manifest)
@@ -118,7 +118,7 @@ none
 | [#24477](https://github.com/can1357/oh-my-pi/pull/24477) | linux-shortcut-layout | fix(natives): press X11 shortcuts in a layout with Latin letters | computer | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/linux-shortcut-layout) |
 | [#24486](https://github.com/can1357/oh-my-pi/pull/24486) | wayland-shortcut-layout | fix(natives): press Wayland shortcuts the active layout has no letters for | computer | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/wayland-shortcut-layout) |
 | [#24489](https://github.com/can1357/oh-my-pi/pull/24489) | win-takeover-new-window | fix(natives): report a Windows takeover that opened a window as done | computer | P1 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-takeover-new-window) |
-| [#24518](https://github.com/can1357/oh-my-pi/pull/24518) | win-type-hung-app | fix(natives): say when the target of Windows background typing is not responding | computer | P1 | 20h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-type-hung-app) |
+| [#24518](https://github.com/can1357/oh-my-pi/pull/24518) | win-type-hung-app | fix(natives): say when the target of Windows background typing is not responding | computer | P1 | 21h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-type-hung-app) |
 | [#24498](https://github.com/can1357/oh-my-pi/pull/24498) | account-switch-note | feat(ai): log which rule moved a session to another OAuth account | broker | P2 | 23h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/account-switch-note) |
 | [#24497](https://github.com/can1357/oh-my-pi/pull/24497) | text-selector-shown | fix(browser): match text/ by the label the page shows on Chromium | browser | P1 | 23h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/text-selector-shown) |
 | [#24502](https://github.com/can1357/oh-my-pi/pull/24502) | side-turn-cache-read | fix(coding-agent): count side turns toward the prompt cache lifetime | broker | P1 | 22h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/side-turn-cache-read) |
