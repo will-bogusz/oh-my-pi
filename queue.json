@@ -138161,13 +138161,13 @@
    "needs": [],
    "base": "a5437f9f4403f4ea4347352bea1a2b22e7a82cd5",
    "body": "bodies/audio-clip-zero.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24613,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/audio-clip-zero",
    "host": "MacBook-Pro",
    "added": "2026-12-27T06:13:33Z",
-   "updated": "2026-12-27T06:16:48Z",
+   "updated": "2026-12-27T06:18:31Z",
    "note": "",
    "built": [
     {
@@ -138377,7 +138377,8 @@
      "at": "2026-12-27T06:16:47Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-27T06:18:31Z"
   }
  ],
  "watch": {
