@@ -139514,7 +139514,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/relay-closed-panel-working",
    "host": "MacBook-Pro",
    "added": "2026-12-28T08:37:20Z",
-   "updated": "2026-12-28T08:53:04Z",
+   "updated": "2026-12-28T08:53:38Z",
    "note": "",
    "built": [
     {
@@ -139528,7 +139528,8 @@
     }
    ],
    "opened": "2026-12-28T08:40:16Z",
-   "readied": "2026-12-28T08:40:41Z"
+   "readied": "2026-12-28T08:40:41Z",
+   "hold": "Will, 2026-12-28: quality bar. Ranked P3 with three blocking ordering faults, for a cosmetic tag. Needs a simpler owner for tab activity, not patches to PanelActivity."
   },
   {
    "id": "screenshot-saved-size",
