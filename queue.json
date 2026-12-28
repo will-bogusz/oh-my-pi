@@ -71384,13 +71384,13 @@
    ],
    "base": "d8edcc4c42890dfdf11f680017a0f041fe141057",
    "body": "bodies/upload-stall-error-all-providers.md",
-   "state": "open",
+   "state": "merged",
    "pr": 19513,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/upload-stall-error-all-providers",
    "host": "MacBook-Pro",
    "added": "2026-11-09T18:20:14Z",
-   "updated": "2026-12-28T00:39:49Z",
+   "updated": "2026-12-28T02:03:03Z",
    "note": "",
    "advanced": "2026-12-28T00:39:34Z",
    "line_loss_overrides": [
@@ -71757,7 +71757,8 @@
    "tests_over_override": {
     "reason": "Main, 2026-11-17: each test pins a distinct user-visible behaviour: upload progress named for bodies of 1 MiB or more (mid-body, after body, below threshold, Anthropic fetch fallback), resend semantics per redirect status (only the five real redirect codes resend; 300 returned), credentials dropped cross-origin, and redirected on the response and its clones; plus remote compaction retrying the new error",
     "at": "2026-11-17T22:15:22Z"
-   }
+   },
+   "merged_by": "pr"
   },
   {
    "id": "wayland-libei-env-race",
@@ -119872,13 +119873,13 @@
    "needs": [],
    "base": "d8edcc4c42890dfdf11f680017a0f041fe141057",
    "body": "bodies/searchable-snap.md",
-   "state": "open",
+   "state": "merged",
    "pr": 23419,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/searchable-snap",
    "host": "MacBook-Pro",
    "added": "2026-12-19T02:29:50Z",
-   "updated": "2026-12-28T00:31:53Z",
+   "updated": "2026-12-28T02:03:03Z",
    "note": "",
    "built": [
     {
@@ -120055,7 +120056,8 @@
      }
     }
    ],
-   "advanced": "2026-12-28T00:31:53Z"
+   "advanced": "2026-12-28T00:31:53Z",
+   "merged_by": "pr"
   },
   {
    "id": "spotlight-search-passages",
@@ -129019,13 +129021,13 @@
    "needs": [],
    "base": "d8edcc4c42890dfdf11f680017a0f041fe141057",
    "body": "bodies/spotlight-section-labels.md",
-   "state": "open",
+   "state": "merged",
    "pr": 24432,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/spotlight-section-labels",
    "host": "MacBook-Pro",
    "added": "2026-12-25T14:14:44Z",
-   "updated": "2026-12-28T00:33:14Z",
+   "updated": "2026-12-28T02:03:03Z",
    "note": "",
    "built": [
     {
@@ -129638,7 +129640,8 @@
    "tests_over_override": {
     "reason": "FixLabels for Main, 2026-12-27: 151 test lines against 135; the final review asked for the merge-header case and the shallower-heading row, each fails without its own guard, and FinalLabels would cut neither",
     "at": "2026-12-27T20:22:02Z"
-   }
+   },
+   "merged_by": "pr"
   },
   {
    "id": "gateway-missing-limits",
@@ -136176,13 +136179,13 @@
    "needs": [],
    "base": "1a6061ff0ceedfb6602439fddea5730ffb6d8790",
    "body": "bodies/side-turn-cache-read.md",
-   "state": "open",
+   "state": "merged",
    "pr": 24502,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/side-turn-cache-read",
    "host": "MacBook-Pro",
    "added": "2026-12-26T06:36:48Z",
-   "updated": "2026-12-27T20:31:24Z",
+   "updated": "2026-12-28T02:03:03Z",
    "note": "",
    "rebases_after": [
     24480
@@ -136583,7 +136586,8 @@
    "tests_over_override": {
     "reason": "roboomp, 2026-12-26: asked for a row per switch kind and the anonymizer case; each row fails under its own mutation",
     "at": "2026-12-27T20:31:11Z"
-   }
+   },
+   "merged_by": "pr"
   },
   {
    "id": "macos27-click-resizes-window",
@@ -138657,13 +138661,13 @@
    "needs": [],
    "base": "d8edcc4c42890dfdf11f680017a0f041fe141057",
    "body": "bodies/browser-cache-cap.md",
-   "state": "open",
+   "state": "merged",
    "pr": 24581,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-cache-cap",
    "host": "MacBook-Pro",
    "added": "2026-12-26T22:06:38Z",
-   "updated": "2026-12-28T00:27:15Z",
+   "updated": "2026-12-28T02:03:03Z",
    "note": "",
    "built": [
     {
@@ -139056,7 +139060,8 @@
      }
     }
    ],
-   "advanced": "2026-12-28T00:27:15Z"
+   "advanced": "2026-12-28T00:27:15Z",
+   "merged_by": "pr"
   },
   {
    "id": "audio-clip-zero",
