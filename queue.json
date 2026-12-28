@@ -139628,7 +139628,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-28T18:25:54Z",
+  "checked": "2026-12-28T18:56:03Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -140174,22 +140174,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-21T18:32:17Z",
-    "kind": "merged",
-    "number": 23431,
-    "title": "fix(edit): score Unicode retry suggestions in characters",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-21T18:32:17Z",
-    "kind": "merged",
-    "number": 23430,
-    "title": "fix(shell): use the low byte of external exit codes on macOS",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
    {
     "at": "2026-12-21T20:03:35Z",
     "kind": "released",
@@ -144646,7 +144630,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-28T17:54:57.718131Z",
+  "at": "2026-12-28T18:56:03.610466Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
