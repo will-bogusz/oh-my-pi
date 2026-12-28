@@ -139579,7 +139579,7 @@
    "branch": "will/atspi-null-parent",
    "title": "fix(natives): keep Linux accessibility working after parent() of the desktop",
    "area": "computer",
-   "priority": "P1",
+   "priority": "P0",
    "needs": [],
    "base": "022f05f52cfd3a3806e356b32be47909061ff249",
    "body": "bodies/atspi-null-parent.md",
@@ -139589,7 +139589,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/atspi-null-parent",
    "host": "MacBook-Pro",
    "added": "2026-12-28T09:53:00Z",
-   "updated": "2026-12-28T09:54:06Z",
+   "updated": "2026-12-28T10:16:47Z",
    "note": "",
    "opened": "2026-12-28T09:53:43Z",
    "readied": "2026-12-28T09:54:06Z"
