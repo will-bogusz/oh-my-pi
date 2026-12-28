@@ -139475,7 +139475,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-28T01:37:06Z",
+  "checked": "2026-12-28T02:08:05Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139485,7 +139485,7 @@
    }
   },
   "conflicts": {},
-  "merged_through": "2026-12-27T18:01:17Z",
+  "merged_through": "2026-12-28T02:00:51Z",
   "unreleased": {
    "24662": {
     "title": "fix(browser): answer at once after a link that opens no page",
@@ -139531,14 +139531,34 @@
     "title": "fix(browser): name the label of a hidden checkbox or radio when its click times out",
     "merge_commit": "bf329136cde6aa232c523ebcd7d9c5c479fe248c",
     "merged_at": "2026-12-27T18:01:17Z"
+   },
+   "24581": {
+    "title": "fix(browser): cap the page caches of the browser profiles omp keeps",
+    "merge_commit": "214e4337500ece6d6df330b066e0d310304b4efd",
+    "merged_at": "2026-12-28T02:00:50Z"
+   },
+   "24502": {
+    "title": "fix(coding-agent): count side turns toward the prompt cache lifetime",
+    "merge_commit": "49488d061617742dd5c7704f20204c734e1a5f6d",
+    "merged_at": "2026-12-28T02:00:50Z"
+   },
+   "24432": {
+    "title": "fix(spotlight): keep section labels above the lines they name in shortened bash output",
+    "merge_commit": "5b127a0c3a6baad0fb15e008cff46eeceda1eea3",
+    "merged_at": "2026-12-28T02:00:50Z"
+   },
+   "23419": {
+    "title": "feat(coding-agent): recover shortened tool output after SnapCompact",
+    "merge_commit": "f4d36f1104b87b290eb87a890970c5ed804a37fa",
+    "merged_at": "2026-12-28T02:00:50Z"
+   },
+   "19513": {
+    "title": "fix(ai,utils): say how long a request ran and how large it was when its connection drops",
+    "merge_commit": "25ff7c16d485ea10286aada5ce0afb3e213a8a64",
+    "merged_at": "2026-12-28T02:00:51Z"
    }
   },
   "ready": [
-   19513,
-   23419,
-   24432,
-   24502,
-   24581,
    24672
   ],
   "post_merge": {
@@ -139570,6 +139590,12 @@
       "addressed_by": 18658
      }
     ]
+   },
+   "19513": {
+    "title": "fix(ai,utils): say how long a request ran and how large it was when its connection drops",
+    "merge_commit": "25ff7c16d485ea10286aada5ce0afb3e213a8a64",
+    "merged_at": "2026-12-28T02:00:51Z",
+    "findings": []
    },
    "21661": {
     "title": "fix(coding-agent): find a browser frame by part of its URL",
@@ -139611,6 +139637,12 @@
     "title": "feat(ai,coding-agent): show Codex purchased credits in usage",
     "merge_commit": "c9e263f5a4e7705407a150f90c4920d83bfee572",
     "merged_at": "2026-12-27T18:01:16Z",
+    "findings": []
+   },
+   "23419": {
+    "title": "feat(coding-agent): recover shortened tool output after SnapCompact",
+    "merge_commit": "f4d36f1104b87b290eb87a890970c5ed804a37fa",
+    "merged_at": "2026-12-28T02:00:50Z",
     "findings": []
    },
    "23424": {
@@ -139757,6 +139789,12 @@
     "merged_at": "2026-12-26T22:45:53Z",
     "findings": []
    },
+   "24432": {
+    "title": "fix(spotlight): keep section labels above the lines they name in shortened bash output",
+    "merge_commit": "5b127a0c3a6baad0fb15e008cff46eeceda1eea3",
+    "merged_at": "2026-12-28T02:00:50Z",
+    "findings": []
+   },
    "24433": {
     "title": "fix(stats): poll recent transcripts for appends macOS does not report",
     "merge_commit": "bf3dde266e0f95b4d51dfd20f56a332fec18d980",
@@ -139889,6 +139927,12 @@
     "merged_at": "2026-12-27T18:01:16Z",
     "findings": []
    },
+   "24502": {
+    "title": "fix(coding-agent): count side turns toward the prompt cache lifetime",
+    "merge_commit": "49488d061617742dd5c7704f20204c734e1a5f6d",
+    "merged_at": "2026-12-28T02:00:50Z",
+    "findings": []
+   },
    "24506": {
     "title": "fix(browser): remove a temporary browser profile when omp exits before closing it",
     "merge_commit": "c68016bb3d2220c6118198fd679a001630deed26",
@@ -139947,6 +139991,12 @@
     "title": "fix(natives): say when the target of Windows background typing is not responding",
     "merge_commit": "a7fc73675b26478a8bb48aa1ecaa78a1b5227aea",
     "merged_at": "2026-12-27T11:13:48Z",
+    "findings": []
+   },
+   "24581": {
+    "title": "fix(browser): cap the page caches of the browser profiles omp keeps",
+    "merge_commit": "214e4337500ece6d6df330b066e0d310304b4efd",
+    "merged_at": "2026-12-28T02:00:50Z",
     "findings": []
    },
    "24613": {
@@ -141746,6 +141796,46 @@
     "kind": "merged",
     "number": 21724,
     "title": "fix(browser): name the label of a hidden checkbox or radio when its click times out",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-28T02:08:05Z",
+    "kind": "merged",
+    "number": 24581,
+    "title": "fix(browser): cap the page caches of the browser profiles omp keeps",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-28T02:08:05Z",
+    "kind": "merged",
+    "number": 24502,
+    "title": "fix(coding-agent): count side turns toward the prompt cache lifetime",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-28T02:08:05Z",
+    "kind": "merged",
+    "number": 24432,
+    "title": "fix(spotlight): keep section labels above the lines they name in shortened bash output",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-28T02:08:05Z",
+    "kind": "merged",
+    "number": 23419,
+    "title": "feat(coding-agent): recover shortened tool output after SnapCompact",
+    "merged_by": "H4vC",
+    "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-28T02:08:05Z",
+    "kind": "merged",
+    "number": 19513,
+    "title": "fix(ai,utils): say how long a request ran and how large it was when its connection drops",
     "merged_by": "H4vC",
     "maintainer_commits": 0
    }
@@ -144360,7 +144450,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-28T01:06:11.626914Z",
+  "at": "2026-12-28T02:08:06.378709Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -144368,91 +144458,6 @@
    "left": 8
   },
   "rows": [
-   {
-    "id": "upload-stall-error-all-providers",
-    "label": "#19513",
-    "number": 19513,
-    "state": "open",
-    "area": "other",
-    "priority": "P1",
-    "title": "fix(ai,utils): say how long a request ran and how large it was when its connection drops",
-    "action": "keep",
-    "reasons": [],
-    "note": "tests-over: Main, 2026-11-17: each test pins a distinct user-visible behaviour: upload progress named for bodies of 1 MiB or more (mid-body, after body, below threshold, Anthropic fetch fallback), resend semantics per redirect status (only the five real redirect codes resend; 300 returned), credentials dropped cross-origin, and redirected on the response and its clones; plus remote compaction retrying the new error",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-11-17T02:58:47Z"
-   },
-   {
-    "id": "spotlight-section-labels",
-    "label": "#24432",
-    "number": 24432,
-    "state": "open",
-    "area": "other",
-    "priority": "P1",
-    "title": "fix(spotlight): keep section labels above the lines they name in shortened bash output",
-    "action": "keep",
-    "reasons": [],
-    "note": "tests-over: FixLabels for Main, 2026-12-27: 151 test lines against 135; the final review asked for the merge-header case and the shallower-heading row, each fails without its own guard, and FinalLabels would cut neither",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-25T18:49:42Z"
-   },
-   {
-    "id": "side-turn-cache-read",
-    "label": "#24502",
-    "number": 24502,
-    "state": "open",
-    "area": "broker",
-    "priority": "P1",
-    "title": "fix(coding-agent): count side turns toward the prompt cache lifetime",
-    "action": "keep",
-    "reasons": [],
-    "note": "tests-over: roboomp, 2026-12-26: asked for a row per switch kind and the anonymizer case; each row fails under its own mutation",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-26T07:29:32Z"
-   },
-   {
-    "id": "browser-cache-cap",
-    "label": "#24581",
-    "number": 24581,
-    "state": "open",
-    "area": "browser",
-    "priority": "P2",
-    "title": "fix(browser): cap the page caches of the browser profiles omp keeps",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-26T22:17:34Z"
-   },
-   {
-    "id": "searchable-snap",
-    "label": "#23419",
-    "number": 23419,
-    "state": "open",
-    "area": "coding-agent",
-    "priority": "P2",
-    "title": "feat(coding-agent): recover shortened tool output after SnapCompact",
-    "action": "keep",
-    "reasons": [],
-    "note": "",
-    "over": [],
-    "paired": [],
-    "blocked_by": [],
-    "needs": [],
-    "created": "2026-12-19T02:39:27Z"
-   },
    {
     "id": "client-usage-attribution",
     "label": "#24672",
@@ -144633,15 +144638,12 @@
     "title": "fix(browser): attach only the relay tabs omp opened or borrowed",
     "action": "wait",
     "reasons": [
-     "conflicts with #24581 in packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/test/tools/browser-attach.test.ts",
      "conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [
-     "#24581"
-    ],
+    "blocked_by": [],
     "needs": [],
     "created": "2026-10-13T21:47:19Z"
    },
@@ -144950,9 +144952,6 @@
     "action": "held",
     "reasons": [
      "held: Will, 2026-11-02: account-broker cluster on hold for redesign (Codex flagged codex-auto-reset.ts over 9 rounds on #15128); do not open or advance",
-     "conflicts with #24432 in docs/settings.md",
-     "conflicts with #24502 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/turn-recovery.ts",
-     "conflicts with #23419 in docs/settings.md, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #24672 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with main in docs/advisor-watchdog.md, docs/settings.md, packages/ai/test/auth-storage-model-usage-health.test.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/agent-session-types.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/turn-recovery.ts, packages/coding-agent/test/agent-session-retry-fallback.test.ts, packages/coding-agent/test/turn-recovery-replay-unsafe.test.ts"
     ],
@@ -144960,9 +144959,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#24432",
-     "#24502",
-     "#23419",
      "#24672"
     ],
     "needs": [],
@@ -145086,8 +145082,6 @@
     "title": "feat(ai,coding-agent): let an account policy decide its own saved-reset spending",
     "action": "wait",
     "reasons": [
-     "conflicts with #24502 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with #23419 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #24672 in packages/coding-agent/src/cli/usage-cli.ts, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with main in packages/ai/src/auth/resets.ts, packages/coding-agent/src/cli/usage-cli.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/claude-auto-reset.ts, packages/coding-agent/src/session/reset-expiry.ts"
     ],
@@ -145095,8 +145089,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#24502",
-     "#23419",
      "#24672"
     ],
     "needs": [],
@@ -145153,8 +145145,6 @@
     "action": "wait",
     "reasons": [
      "needs token-count-policy (queued), wire-delta-count (queued)",
-     "conflicts with #24502 in packages/coding-agent/src/session/agent-session.ts",
-     "conflicts with #23419 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #24672 in packages/coding-agent/src/session/agent-session.ts",
      "its need token-count-policy conflicts with main in packages/catalog/scripts/compat-compiler/compile-axes.ts, packages/catalog/scripts/compat-compiler/compile-taxonomy.ts, packages/catalog/src/compat/rules/README.md, packages/catalog/src/compat/rules/classes/anthropic.kdl, packages/catalog/src/compat/rules/classes/glm.kdl, packages/catalog/src/compat/rules/classes/kimi.kdl, packages/catalog/src/compat/rules/taxonomy/anthropic.kdl, packages/catalog/src/compat/taxonomy.ts, packages/catalog/src/compat/types.ts, packages/catalog/src/model-tokenizer.ts, packages/catalog/src/types.ts, packages/catalog/test/compat-compile.test.ts, packages/catalog/test/compat-taxonomy.test.ts, packages/catalog/test/model-tokenizer.test.ts, packages/coding-agent/src/session/session-advisors.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/session-stats.ts, packages/coding-agent/test/advisor-context-maintenance.test.ts, packages/coding-agent/test/agent-session-snapcompact-no-reduction.test.ts, packages/coding-agent/test/agent-session-stats.test.ts, packages/coding-agent/test/context-fits-model.test.ts",
      "its need wire-delta-count conflicts with main in packages/agent/src/agent.ts, packages/agent/src/tokenizer.ts, packages/agent/test/branch-summarization.test.ts, packages/agent/test/tokenizer.test.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/factory-droid/gemini.ts, packages/ai/src/providers/transform-messages.ts, packages/coding-agent/src/sdk.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/session/settings-stream-fn.ts, packages/coding-agent/test/modes/context-view.test.ts",
@@ -145164,8 +145154,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#24502",
-     "#23419",
      "#24672"
     ],
     "needs": [
@@ -145387,8 +145375,6 @@
     "title": "feat(coding-agent): record what triggered each compaction",
     "action": "wait",
     "reasons": [
-     "conflicts with #24502 in packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-entries.ts",
-     "conflicts with #23419 in docs/compaction.md, packages/coding-agent/src/session/agent-session.ts",
      "conflicts with #24672 in packages/coding-agent/src/session/agent-session.ts",
      "conflicts with main in docs/compaction.md, packages/agent/src/compaction/messages.ts, packages/coding-agent/src/modes/controllers/event-controller.ts, packages/coding-agent/src/session/agent-session.ts, packages/coding-agent/src/session/session-context.ts, packages/coding-agent/src/session/session-entries.ts, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/test/agent-session-auto-compaction-progress-guard.test.ts, packages/tui/src/chat/compaction-summary-message.ts, packages/tui/test/compaction-divider.test.ts"
     ],
@@ -145396,8 +145382,6 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#24502",
-     "#23419",
      "#24672"
     ],
     "needs": [],
