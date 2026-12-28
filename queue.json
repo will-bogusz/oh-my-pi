@@ -139540,8 +139540,28 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/screenshot-saved-size",
    "host": "MacBook-Pro",
    "added": "2026-12-28T08:38:03Z",
-   "updated": "2026-12-28T08:38:03Z",
-   "note": ""
+   "updated": "2026-12-28T08:43:17Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#24672",
+     "code": "9d6b0330572f45764860b92546ed83f22835bb1b",
+     "with_code": "f188cbb0d36d692c1508a6924db4a7ed47dc12e4",
+     "tip": "e1f5bb67e68c3c4183c1555cbd950b4748b5dbcb",
+     "with_tip": "436aad80b78452d82d280311335826b02518f2fd",
+     "at": "2026-12-28T08:43:13Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24712",
+     "code": "9d6b0330572f45764860b92546ed83f22835bb1b",
+     "with_code": "aff0eea6c026691c7320ed0cc51addec5354a533",
+     "tip": "e1f5bb67e68c3c4183c1555cbd950b4748b5dbcb",
+     "with_tip": "7754a5607f4bf7bec4c1c58b26ff6fe9347499ca",
+     "at": "2026-12-28T08:43:16Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   }
  ],
  "watch": {
