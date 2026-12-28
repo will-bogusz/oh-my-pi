@@ -144598,6 +144598,11 @@
     "sha": "d1a2bdf80084d5659bd4668bdf883db493f405d8",
     "at": "2026-12-28T09:57:55Z",
     "host": "goliath"
+   },
+   "windows": {
+    "sha": "d1a2bdf80084d5659bd4668bdf883db493f405d8",
+    "at": "2026-12-28T09:59:36Z",
+    "host": "goliath"
    }
   }
  },
