@@ -139609,7 +139609,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/atspi-blank-role",
    "host": "MacBook-Pro",
    "added": "2026-12-28T10:26:03Z",
-   "updated": "2026-12-28T10:27:26Z",
+   "updated": "2026-12-28T10:37:12Z",
    "note": "",
    "built": [
     {
@@ -139623,7 +139623,8 @@
     }
    ],
    "opened": "2026-12-28T10:26:58Z",
-   "readied": "2026-12-28T10:27:25Z"
+   "readied": "2026-12-28T10:27:25Z",
+   "advanced": "2026-12-28T10:37:12Z"
   }
  ],
  "watch": {
