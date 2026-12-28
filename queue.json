@@ -139544,7 +139544,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/screenshot-saved-size",
    "host": "MacBook-Pro",
    "added": "2026-12-28T08:38:03Z",
-   "updated": "2026-12-28T08:46:23Z",
+   "updated": "2026-12-28T08:53:19Z",
    "note": "",
    "built": [
     {
@@ -139567,7 +139567,8 @@
     }
    ],
    "opened": "2026-12-28T08:44:00Z",
-   "readied": "2026-12-28T08:44:24Z"
+   "readied": "2026-12-28T08:44:24Z",
+   "requeue": 24713
   }
  ],
  "watch": {
