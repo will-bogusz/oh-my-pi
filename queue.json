@@ -138253,7 +138253,7 @@
    "area": "browser",
    "priority": "P2",
    "needs": [],
-   "base": "6517637eb932cb4cf6b2a12ceea16ed946766c42",
+   "base": "d8edcc4c42890dfdf11f680017a0f041fe141057",
    "body": "bodies/browser-cache-cap.md",
    "state": "open",
    "pr": 24581,
@@ -138261,7 +138261,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/browser-cache-cap",
    "host": "MacBook-Pro",
    "added": "2026-12-26T22:06:38Z",
-   "updated": "2026-12-26T22:22:48Z",
+   "updated": "2026-12-28T00:27:15Z",
    "note": "",
    "built": [
     {
@@ -138654,7 +138654,7 @@
      }
     }
    ],
-   "advanced": "2026-12-26T22:22:48Z"
+   "advanced": "2026-12-28T00:27:15Z"
   },
   {
    "id": "audio-clip-zero",
