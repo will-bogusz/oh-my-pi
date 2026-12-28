@@ -139534,13 +139534,13 @@
    "needs": [],
    "base": "022f05f52cfd3a3806e356b32be47909061ff249",
    "body": "bodies/screenshot-saved-size.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24713,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/screenshot-saved-size",
    "host": "MacBook-Pro",
    "added": "2026-12-28T08:38:03Z",
-   "updated": "2026-12-28T08:43:17Z",
+   "updated": "2026-12-28T08:44:00Z",
    "note": "",
    "built": [
     {
@@ -139561,7 +139561,8 @@
      "at": "2026-12-28T08:43:16Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-28T08:44:00Z"
   }
  ],
  "watch": {
