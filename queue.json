@@ -119758,6 +119758,25 @@
        "import { splitPathAndSel } from \"../tools/details/read\";"
       ]
      }
+    },
+    {
+     "at": "2026-12-28T00:31:46Z",
+     "reason": "maintainer change request 2026-12-28: reminder moved behind compaction.snapcompactReminder, so its docs paragraph and the combined test were rewritten and split",
+     "old": "640ceb26c69b70e42538625165d0154529bc6027",
+     "new": "80aa2eda4f85d3f91dff38a513299258e71c0e9a",
+     "dropped": {
+      "docs/compaction.md": [
+       "With `grep` and `read` active, the next user prompt carries a reminder. It isn't saved in the journal, so rebuilding context (for example after pruning stale results, resuming or switching branches) can move it to the next request and change the cached prefix. A missing local path in either tool also points back to the archive if it matches a `path` argument in an archived call."
+      ],
+      "packages/coding-agent/test/agent-session-snapcompact-reader.test.ts": [
+       "\tit(\"offers archive recovery beside the next request and on missing paths, only while both tools are active\", async () => {",
+       "\t\tlet grepEnabled = false;",
+       "\t\t\tisToolActive: name => name === \"read\" || (name === \"grep\" && grepEnabled),",
+       "\t\texpect(JSON.stringify(mock.calls.at(-1)?.context.messages)).not.toContain(url);",
+       "\t\tgrepEnabled = true;",
+       "\t\texpect(JSON.stringify(sent.at(-2))).toContain(url);"
+      ]
+     }
     }
    ],
    "advanced": "2026-12-28T00:29:49Z"
