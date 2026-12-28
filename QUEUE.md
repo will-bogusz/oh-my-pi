@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-28 09:02Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-28 09:06Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 3 of 8 ready events used in the hour before the last plan, 5 left (plan of 2026-12-28 08:46Z on goliath; groups below are from it, states from the manifest)
@@ -24,7 +24,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-28
 | browser-action-outcome | feat(browser): print what each browser action did to the page | browser | P2 | 47d | [#24713](https://github.com/can1357/oh-my-pi/pull/24713), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-action-outcome) |
 | computer-filter-types | fix(computer): say window and element filters take text when given a RegExp | computer | P2 | 47d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/computer-filter-types) |
 | relay-print-preview-error | fix(coding-agent,browser-relay): fail a browser call a print preview holds in an attached browser within seconds | browser | P2 | 47d | [#24713](https://github.com/can1357/oh-my-pi/pull/24713), [#24712](https://github.com/can1357/oh-my-pi/pull/24712), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-print-preview-error) |
-| win-minimised-windows | fix(natives,coding-agent): show a minimized Windows app's window from apps.open instead of launching it again | computer | P2 | 46d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-minimised-windows) |
+| win-minimised-windows | fix(natives,coding-agent): show a minimized Windows app's window from apps.open instead of launching it again | computer | P2 | 47d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-minimised-windows) |
 | win-ax-states | fix(natives): expose Windows control state and stale-reference matches | computer | P2 | 46d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-ax-states) |
 | macos-web-type-background | fix(natives): type into a background macOS web page field without a takeover | computer | P2 | 43d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-web-type-background) |
 | deadline-ranking | feat(ai): rank an account priority by quota deadline | ai/auth | P2 | 40d | [#24672](https://github.com/can1357/oh-my-pi/pull/24672), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/deadline-ranking) |
@@ -84,4 +84,4 @@ none
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
-| [#24672](https://github.com/can1357/oh-my-pi/pull/24672) | client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker | P2 | 12h | keep; tests-over: Main, 2026-12-27: six lines over for a distinct nested gateway case. All prior tests passed while both streaming and non-streaming requests credited the wrong local account. The new test alone fails before this fix; it checks the real broker total and client without a local account. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |
+| [#24672](https://github.com/can1357/oh-my-pi/pull/24672) | client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker | P2 | 13h | keep; tests-over: Main, 2026-12-27: six lines over for a distinct nested gateway case. All prior tests passed while both streaming and non-streaming requests credited the wrong local account. The new test alone fails before this fix; it checks the real broker total and client without a local account. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |
