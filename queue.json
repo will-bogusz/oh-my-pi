@@ -139499,7 +139499,7 @@
    "branch": "will/relay-closed-panel-working",
    "title": "fix(browser-relay): clear a closed panel's working tag once its chat settles",
    "area": "browser",
-   "priority": "P1",
+   "priority": "P3",
    "needs": [],
    "base": "022f05f52cfd3a3806e356b32be47909061ff249",
    "body": "bodies/relay-closed-panel-working.md",
@@ -139509,7 +139509,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/relay-closed-panel-working",
    "host": "MacBook-Pro",
    "added": "2026-12-28T08:37:20Z",
-   "updated": "2026-12-28T08:40:41Z",
+   "updated": "2026-12-28T08:46:23Z",
    "note": "",
    "built": [
     {
@@ -139530,7 +139530,7 @@
    "branch": "will/screenshot-saved-size",
    "title": "fix(browser): say how large a saved screenshot file really is",
    "area": "browser",
-   "priority": "P1",
+   "priority": "P2",
    "needs": [],
    "base": "022f05f52cfd3a3806e356b32be47909061ff249",
    "body": "bodies/screenshot-saved-size.md",
@@ -139540,7 +139540,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/screenshot-saved-size",
    "host": "MacBook-Pro",
    "added": "2026-12-28T08:38:03Z",
-   "updated": "2026-12-28T08:44:24Z",
+   "updated": "2026-12-28T08:46:23Z",
    "note": "",
    "built": [
     {
