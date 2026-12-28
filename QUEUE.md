@@ -1,17 +1,16 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-28 08:39Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-28 08:40Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 1 of 8 ready events used in the hour before the last plan, 7 left (plan of 2026-12-28 08:37Z on MacBook-Pro; groups below are from it, states from the manifest)
-**Counts:** openable now 2, conflict-held 18, stacked 7, held 21, parked 0, open PRs 2, queued since the last plan 1; merged 566, closed 82
+**Counts:** openable now 1, conflict-held 18, stacked 7, held 21, parked 0, open PRs 3, queued since the last plan 1; merged 566, closed 82
 
-## Openable now (2)
+## Openable now (1)
 
 | id | title | area | priority | age | plan | branch |
 |---|---|---|---|---|---|---|
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 15d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
-| relay-closed-panel-working | fix(browser-relay): clear a closed panel's working tag once its chat settles | browser | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-closed-panel-working) |
 
 ## Conflict-held (18)
 
@@ -78,12 +77,13 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-28
 
 none
 
-## Open PRs (2)
+## Open PRs (3)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
 | [#24672](https://github.com/can1357/oh-my-pi/pull/24672) | client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker | P2 | 12h | keep; tests-over: Main, 2026-12-27: six lines over for a distinct nested gateway case. All prior tests passed while both streaming and non-streaming requests credited the wrong local account. The new test alone fails before this fix; it checks the real broker total and client without a local account. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |
 | [#24711](https://github.com/can1357/oh-my-pi/pull/24711) | macos-overhang-capture | fix(natives): checked macOS window capture size against the window | computer | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-overhang-capture) |
+| [#24712](https://github.com/can1357/oh-my-pi/pull/24712) | relay-closed-panel-working | fix(browser-relay): clear a closed panel's working tag once its chat settles | browser | P1 | 0h | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-closed-panel-working) |
 
 ## Queued since the last plan (1)
 

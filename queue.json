@@ -139503,13 +139503,13 @@
    "needs": [],
    "base": "022f05f52cfd3a3806e356b32be47909061ff249",
    "body": "bodies/relay-closed-panel-working.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24712,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/relay-closed-panel-working",
    "host": "MacBook-Pro",
    "added": "2026-12-28T08:37:20Z",
-   "updated": "2026-12-28T08:39:32Z",
+   "updated": "2026-12-28T08:40:16Z",
    "note": "",
    "built": [
     {
@@ -139521,7 +139521,8 @@
      "at": "2026-12-28T08:39:29Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-28T08:40:16Z"
   },
   {
    "id": "screenshot-saved-size",
