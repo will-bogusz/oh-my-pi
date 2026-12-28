@@ -139603,13 +139603,13 @@
    "needs": [],
    "base": "022f05f52cfd3a3806e356b32be47909061ff249",
    "body": "bodies/atspi-blank-role.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24724,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/atspi-blank-role",
    "host": "MacBook-Pro",
    "added": "2026-12-28T10:26:03Z",
-   "updated": "2026-12-28T10:26:17Z",
+   "updated": "2026-12-28T10:26:58Z",
    "note": "",
    "built": [
     {
@@ -139621,7 +139621,8 @@
      "at": "2026-12-28T10:26:14Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-28T10:26:58Z"
   }
  ],
  "watch": {
