@@ -139492,6 +139492,24 @@
    "note": "",
    "opened": "2026-12-28T08:29:12Z",
    "readied": "2026-12-28T08:29:37Z"
+  },
+  {
+   "id": "relay-closed-panel-working",
+   "branch": "will/relay-closed-panel-working",
+   "title": "fix(browser-relay): clear a closed panel's working tag once its chat settles",
+   "area": "browser",
+   "priority": "P1",
+   "needs": [],
+   "base": "022f05f52cfd3a3806e356b32be47909061ff249",
+   "body": "bodies/relay-closed-panel-working.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/relay-closed-panel-working",
+   "host": "MacBook-Pro",
+   "added": "2026-12-28T08:37:20Z",
+   "updated": "2026-12-28T08:37:20Z",
+   "note": ""
   }
  ],
  "watch": {
