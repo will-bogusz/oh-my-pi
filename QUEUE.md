@@ -1,9 +1,9 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-28 05:11Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-28 06:12Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-28 05:11Z on goliath; groups below are from it, states from the manifest)
+**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-28 06:12Z on goliath; groups below are from it, states from the manifest)
 **Counts:** openable now 1, conflict-held 18, stacked 7, held 21, parked 0, open PRs 1; merged 566, closed 82
 
 ## Openable now (1)
@@ -81,4 +81,4 @@ none
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
-| [#24672](https://github.com/can1357/oh-my-pi/pull/24672) | client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker | P2 | 9h | keep; tests-over: Main, 2026-12-27: six lines over for a distinct nested gateway case. All prior tests passed while both streaming and non-streaming requests credited the wrong local account. The new test alone fails before this fix; it checks the real broker total and client without a local account. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |
+| [#24672](https://github.com/can1357/oh-my-pi/pull/24672) | client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker | P2 | 10h | keep; tests-over: Main, 2026-12-27: six lines over for a distinct nested gateway case. All prior tests passed while both streaming and non-streaming requests credited the wrong local account. The new test alone fails before this fix; it checks the real broker total and client without a local account. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |
