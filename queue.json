@@ -71376,7 +71376,7 @@
   {
    "id": "upload-stall-error-all-providers",
    "branch": "will/upload-stall-error-all-providers",
-   "title": "fix(ai,agent): say how far a request body uploaded when any provider's connection drops",
+   "title": "fix(ai,utils): say how long a request ran and how large it was when its connection drops",
    "area": "other",
    "priority": "P1",
    "needs": [
@@ -71390,7 +71390,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/upload-stall-error-all-providers",
    "host": "MacBook-Pro",
    "added": "2026-11-09T18:20:14Z",
-   "updated": "2026-12-28T00:39:34Z",
+   "updated": "2026-12-28T00:39:49Z",
    "note": "",
    "advanced": "2026-12-28T00:39:34Z",
    "line_loss_overrides": [
