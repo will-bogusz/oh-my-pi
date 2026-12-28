@@ -139573,6 +139573,24 @@
    "opened": "2026-12-28T08:44:00Z",
    "readied": "2026-12-28T08:44:24Z",
    "hold": "Will, 2026-12-28: quality bar. Saves a retry; no gain in final crops, time or tokens (20 Haiku pairs)."
+  },
+  {
+   "id": "atspi-null-parent",
+   "branch": "will/atspi-null-parent",
+   "title": "fix(natives): keep Linux accessibility working after parent() of the desktop",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [],
+   "base": "022f05f52cfd3a3806e356b32be47909061ff249",
+   "body": "bodies/atspi-null-parent.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/atspi-null-parent",
+   "host": "MacBook-Pro",
+   "added": "2026-12-28T09:53:00Z",
+   "updated": "2026-12-28T09:53:00Z",
+   "note": ""
   }
  ],
  "watch": {
