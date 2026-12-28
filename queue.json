@@ -139599,7 +139599,7 @@
    "branch": "will/atspi-blank-role",
    "title": "fix(natives): name the role of elements in AccessKit apps on Linux",
    "area": "computer",
-   "priority": "P1",
+   "priority": "P0",
    "needs": [],
    "base": "022f05f52cfd3a3806e356b32be47909061ff249",
    "body": "bodies/atspi-blank-role.md",
@@ -139609,7 +139609,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/atspi-blank-role",
    "host": "MacBook-Pro",
    "added": "2026-12-28T10:26:03Z",
-   "updated": "2026-12-28T10:37:12Z",
+   "updated": "2026-12-28T10:37:45Z",
    "note": "",
    "built": [
     {
