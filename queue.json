@@ -139510,6 +139510,24 @@
    "added": "2026-12-28T08:37:20Z",
    "updated": "2026-12-28T08:37:20Z",
    "note": ""
+  },
+  {
+   "id": "screenshot-saved-size",
+   "branch": "will/screenshot-saved-size",
+   "title": "fix(browser): say how large a saved screenshot file really is",
+   "area": "browser",
+   "priority": "P1",
+   "needs": [],
+   "base": "022f05f52cfd3a3806e356b32be47909061ff249",
+   "body": "bodies/screenshot-saved-size.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/screenshot-saved-size",
+   "host": "MacBook-Pro",
+   "added": "2026-12-28T08:38:03Z",
+   "updated": "2026-12-28T08:38:03Z",
+   "note": ""
   }
  ],
  "watch": {
