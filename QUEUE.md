@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-28
 
 **Opening:** not paused
 **Ready budget:** 3 of 8 ready events used in the hour before the last plan, 5 left (plan of 2026-12-28 08:46Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 1, conflict-held 21, stacked 7, held 21, parked 0, open PRs 1; merged 566, closed 82
+**Counts:** openable now 1, conflict-held 20, stacked 7, held 22, parked 0, open PRs 1; merged 566, closed 82
 
 ## Openable now (1)
 
@@ -12,7 +12,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-28
 |---|---|---|---|---|---|---|
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 15d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
 
-## Conflict-held (21)
+## Conflict-held (20)
 
 | id | title | area | priority | age | blocked by | branch |
 |---|---|---|---|---|---|---|
@@ -34,7 +34,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-28
 | cursor-x11-placement | fix(natives): keep the X11 agent cursor behind windows covering its target | computer | P1 | 12d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-x11-placement) |
 | codex-overage-policy | feat(ai,coding-agent): let account policies withhold purchased Codex credits | broker |  | 9d | [#24672](https://github.com/can1357/oh-my-pi/pull/24672), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-overage-policy) |
 | read-url-error-flag | fix(coding-agent): mark failed web reads as errors | other | P1 | 2d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-url-error-flag) |
-| macos-overhang-capture | fix(natives): checked macOS window capture size against the window | computer | P1 | 0h |  | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-overhang-capture) |
 | relay-closed-panel-working | fix(browser-relay): clear a closed panel's working tag once its chat settles | browser | P3 | 0h |  | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-closed-panel-working) |
 | screenshot-saved-size | fix(browser): say how large a saved screenshot file really is | browser | P2 | 0h |  | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/screenshot-saved-size) |
 
@@ -50,7 +49,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-28
 | act-look-prompt | docs(browser): teach acting and looking in one Eval cell without sleeps | browser | P2 | 47d | settle-reads ([#19633](https://github.com/can1357/oh-my-pi/pull/19633)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-act-look-prompt) |
 | observe-stable-ids | feat(browser): keep observe() ids stable across observations | browser | P2 | 47d | act-look-prompt | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-observe-stable-ids) |
 
-## Held (21)
+## Held (22)
 
 | id | title | area | priority | age | hold | branch |
 |---|---|---|---|---|---|---|
@@ -75,6 +74,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-28
 | browser-dialog-notes | feat(coding-agent): print the browser dialogs omp answers on its own | browser | P2 | 16d | Main, 2026-12-12: separate review of the new output and extra WebKit event read before opening; act and expect still drop notices. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-dialog-notes) |
 | usage-plan-weights | fix(coding-agent,catalog): count pooled usage by each account's plan size | catalog | P2 | 9d | Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/usage-plan-weights) |
 | browser-load-cap | fix(browser): return a readable page that never finishes loading | browser | P2 | 1d | Main, 2026-12-27: do not open. On a healthy page whose slow script replaces a stale value, GPT-6.2 Sol answered from the early page 6 of 6 times (main 6 of 6 right) although shown the still-loading line; Opus 5.6 stayed right but took 6 s longer. Evidence: ~/tmp/oh-my-pi/pages-ab/answers.txt. Reopen the idea only with a design that never returns a page main would have finished | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-load-cap) |
+| macos-overhang-capture | fix(natives): checked macOS window capture size against the window | computer | P1 | 0h | Will, 2026-12-28: quality bar. Not reproduced in omp, only in trycua/cua on macOS 26.7.3. Open again only with omp's own helper shown wrong there (CuaMacNew/overhang/repro in 2026-12-28-cua-round2). | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-overhang-capture) |
 
 ## Parked (0)
 
