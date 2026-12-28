@@ -139583,14 +139583,15 @@
    "needs": [],
    "base": "022f05f52cfd3a3806e356b32be47909061ff249",
    "body": "bodies/atspi-null-parent.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24720,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/atspi-null-parent",
    "host": "MacBook-Pro",
    "added": "2026-12-28T09:53:00Z",
-   "updated": "2026-12-28T09:53:00Z",
-   "note": ""
+   "updated": "2026-12-28T09:53:43Z",
+   "note": "",
+   "opened": "2026-12-28T09:53:43Z"
   }
  ],
  "watch": {
