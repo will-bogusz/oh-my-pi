@@ -144488,14 +144488,31 @@
   }
  },
  "plan": {
-  "at": "2026-12-28T08:15:45.249634Z",
-  "host": "goliath",
+  "at": "2026-12-28T08:37:37.815415Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 0,
-   "left": 8
+   "used": 1,
+   "left": 7
   },
   "rows": [
+   {
+    "id": "macos-overhang-capture",
+    "label": "#24711",
+    "number": 24711,
+    "state": "open",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): checked macOS window capture size against the window",
+    "action": "keep",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-28T08:29:11Z"
+   },
    {
     "id": "client-usage-attribution",
     "label": "#24672",
@@ -144569,6 +144586,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-25T12:11:23Z"
+   },
+   {
+    "id": "relay-closed-panel-working",
+    "label": "relay-closed-panel-working",
+    "number": null,
+    "state": "queued",
+    "area": "browser",
+    "priority": "P1",
+    "title": "fix(browser-relay): clear a closed panel's working tag once its chat settles",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-28T08:37:20Z"
    },
    {
     "id": "browser-doc-return-shapes",
@@ -144696,13 +144730,16 @@
     "action": "wait",
     "reasons": [
      "needs r2/relay-own-only (queued)",
+     "conflicts with relay-closed-panel-working in packages/browser-relay/extension/background.ts",
      "its need r2/relay-own-only conflicts with main in docs/tools/browser.md, packages/browser-relay/README.md, packages/coding-agent/src/tools/browser/attach.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/probe.ts, packages/coding-agent/src/tools/browser/tab-supervisor.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-attach.test.ts, packages/coding-agent/test/tools/browser-background-input.test.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-daemon.test.ts, packages/coding-agent/test/tools/browser-relay-probe.test.ts, packages/coding-agent/test/tools/browser-relay-self-update.test.ts, packages/coding-agent/test/tools/browser-relay-tab-isolation.test.ts",
      "conflicts with main in packages/browser-relay/extension/background.ts, packages/browser-relay/extension/chrome.d.ts, packages/browser-relay/extension/manifest.json, packages/coding-agent/src/tools/browser/relay/extension-assets/manifest.json.txt, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/test/cli/browser-relay-cli.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "relay-closed-panel-working"
+    ],
     "needs": [
      "r2/relay-own-only"
     ],
@@ -144743,12 +144780,15 @@
     "title": "fix(coding-agent,browser-relay): fail a browser call a print preview holds in an attached browser within seconds",
     "action": "wait",
     "reasons": [
+     "conflicts with relay-closed-panel-working in packages/browser-relay/extension/background.ts",
      "conflicts with main in docs/tools/browser.md, packages/browser-relay/extension/background.ts, packages/coding-agent/src/tools/browser/relay/bridge.ts, packages/coding-agent/src/tools/browser/relay/extension-assets/background.js.txt, packages/coding-agent/src/tools/browser/relay/protocol.ts, packages/coding-agent/src/tools/browser/tab-protocol.ts, packages/coding-agent/src/tools/browser/tab-worker.ts, packages/coding-agent/test/tools/browser-relay-bridge.test.ts, packages/coding-agent/test/tools/browser-relay-detach.test.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "relay-closed-panel-working"
+    ],
     "needs": [],
     "created": "2026-11-11T07:04:56Z"
    },
