@@ -34,6 +34,7 @@ That window hung 155 pt below the display. cua fixed it in [`d5bb961585`](https:
 - **macOS 26.1:** the check only matters for a window that is not wholly inside one display. The one open here was a menu bar item reaching 2 pt past the right edge. `main` and this PR returned the same image for it in all 50 captures each, at about 100 ms each.
 - **Simulated fault:** a library loaded into both helpers shortened the size of windows from the on-screen list. For a 1480×945 pt window on a 2x display, `main` shrank the whole window into 2960×1580 px and this PR returned 2960×1890 px.
 - The helper compiles for arm64 and x86_64 with `-Wall -Wextra` and no warnings. No Rust changed.
+- `bun check` is not ticked: its TypeScript half passes, and its Rust half stops on `main`'s own clippy error at `crates/natives/src/pdf/markdown.rs:219` (022f05f52c).
 
 No unit test: the check needs Screen Recording permission and a real window, which the Rust tests don't have.
 
