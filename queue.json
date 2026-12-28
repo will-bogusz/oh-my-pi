@@ -139628,7 +139628,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-28T14:51:35Z",
+  "checked": "2026-12-28T15:22:32Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -140174,17 +140174,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-21T14:57:38Z",
-    "kind": "conflict",
-    "label": "#19623",
-    "title": "feat(ai,coding-agent): record why a session's OAuth account switched",
-    "files": [
-     "packages/coding-agent/src/modes/rpc/wire/rpc-wire.generated.ts",
-     "sdk/python/omp-rpc/src/omp_rpc/_wire.py",
-     "sdk/rust/omp-rpc/src/wire.rs"
-    ]
-   },
    {
     "at": "2026-12-21T18:32:17Z",
     "kind": "merged",
