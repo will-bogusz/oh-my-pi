@@ -8,7 +8,7 @@ I made macOS screenshots faster in #15291 by listing only the windows on screen,
 |---|---|---|
 | macOS 26.1, run | whole window | the same image |
 | On-screen list gives the wrong size, simulated | whole window shrunk into a smaller image, reported as full size | whole window, for one extra window list (about 54 ms with about 240 windows) |
-| Both lists give the wrong size, simulated | the same wrong image | `CaptureFailed` |
+| Both lists give the wrong size, or the full list fails, simulated | wrong image | the same wrong image |
 
 ## Why
 
@@ -25,23 +25,24 @@ That window hung 155 pt below the display. cua fixed it in [`d5bb961585`](https:
 
 **Why compare sizes rather than positions:** using the full list for every window past an edge would slow those captures on systems without the fault.
 
-**Risk:** if the two sizes legitimately differ on some macOS version, a capture that works today would return `CaptureFailed`. A window resizing past an edge on 26.7.3 might also hit it, and that error is not retried automatically.
+**Risk:** the check adds no error of its own. If the two sizes legitimately differ on some macOS version, each capture of such a window pays for one extra window list.
 
 ## Testing
 
 **Not run: macOS 26.7.3, 14, 15 or 27.**
 
-- **macOS 26.1:** the check only matters for a window that is not wholly inside one display. The one open here was a menu bar item reaching 2 pt past the right edge. `main` and this PR returned the same image for it in all 50 captures each, at about 100 ms each.
-- **Simulated fault:** a library loaded into both helpers shortened the size of windows from the on-screen list. For a 1480×945 pt window on a 2x display, `main` shrank the whole window into 2960×1580 px and this PR returned 2960×1890 px.
+- **macOS 26.1:** the check only matters for a window that is not wholly inside one display. The one open here was a menu bar item reaching 2 pt past the right edge. `main` and this PR returned matching images for it across 50 captures each, at about 100 ms each; the item redrew once during the run, and both helpers showed the new image.
+- **Simulated fault:** a library loaded into both helpers shortened the size of windows from the on-screen list. For a 1480×945 pt window on a 2x display, `main` shrank the whole window into 2960×1580 px and this PR returned 2960×1890 px. With the full list shortened too, or failing, this PR returned exactly `main`'s image.
 - The helper compiles for arm64 and x86_64 with `-Wall -Wextra` and no warnings. No Rust changed.
 - `bun check` is not ticked: its TypeScript half passes, and its Rust half stops on `main`'s own clippy error at `crates/natives/src/pdf/markdown.rs:219` (022f05f52c).
 
 No unit test: the check needs Screen Recording permission and a real window, which the Rust tests don't have.
 
-**Review first:** the size check in `CaptureNext` (`helper.m`). `index` lets a batch resume at the window that needed the full list; omp never puts a window in a batch today.
+**Review first:** the size check in `CaptureNext` (`helper.m`). It refetches at most once, then goes on as `main` does.
 
 ---
 
 - [ ] `bun check` passes
 - [x] Tested locally
 - [x] CHANGELOG updated with the required attribution (if user-facing; internal issue fixes use issue links, external contributions add the PR link and contributor credit after creation)
+
