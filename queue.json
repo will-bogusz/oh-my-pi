@@ -128749,7 +128749,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/spotlight-section-labels",
    "host": "MacBook-Pro",
    "added": "2026-12-25T14:14:44Z",
-   "updated": "2026-12-28T00:32:17Z",
+   "updated": "2026-12-28T00:33:14Z",
    "note": "",
    "built": [
     {
@@ -129358,7 +129358,7 @@
      }
     }
    ],
-   "advanced": "2026-12-28T00:32:17Z",
+   "advanced": "2026-12-28T00:33:14Z",
    "tests_over_override": {
     "reason": "FixLabels for Main, 2026-12-27: 151 test lines against 135; the final review asked for the merge-header case and the shallower-heading row, each fails without its own guard, and FinalLabels would cut neither",
     "at": "2026-12-27T20:22:02Z"
