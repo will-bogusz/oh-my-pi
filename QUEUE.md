@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-28
 
 **Opening:** not paused
 **Ready budget:** 3 of 8 ready events used in the hour before the last plan, 5 left (plan of 2026-12-28 08:46Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 1, conflict-held 20, stacked 7, held 21, parked 0, open PRs 2; merged 566, closed 82
+**Counts:** openable now 1, conflict-held 21, stacked 7, held 21, parked 0, open PRs 1; merged 566, closed 82
 
 ## Openable now (1)
 
@@ -12,7 +12,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-28
 |---|---|---|---|---|---|---|
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 15d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
 
-## Conflict-held (20)
+## Conflict-held (21)
 
 | id | title | area | priority | age | blocked by | branch |
 |---|---|---|---|---|---|---|
@@ -36,6 +36,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-28
 | read-url-error-flag | fix(coding-agent): mark failed web reads as errors | other | P1 | 2d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-url-error-flag) |
 | macos-overhang-capture | fix(natives): checked macOS window capture size against the window | computer | P1 | 0h |  | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-overhang-capture) |
 | relay-closed-panel-working | fix(browser-relay): clear a closed panel's working tag once its chat settles | browser | P3 | 0h |  | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-closed-panel-working) |
+| screenshot-saved-size | fix(browser): say how large a saved screenshot file really is | browser | P2 | 0h |  | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/screenshot-saved-size) |
 
 ## Stacked (7)
 
@@ -79,9 +80,8 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-28
 
 none
 
-## Open PRs (2)
+## Open PRs (1)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
 | [#24672](https://github.com/can1357/oh-my-pi/pull/24672) | client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker | P2 | 12h | keep; tests-over: Main, 2026-12-27: six lines over for a distinct nested gateway case. All prior tests passed while both streaming and non-streaming requests credited the wrong local account. The new test alone fails before this fix; it checks the real broker total and client without a local account. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |
-| [#24713](https://github.com/can1357/oh-my-pi/pull/24713) | screenshot-saved-size | fix(browser): say how large a saved screenshot file really is | browser | P2 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/screenshot-saved-size) |
