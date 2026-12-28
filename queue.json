@@ -139482,14 +139482,15 @@
    "needs": [],
    "base": "022f05f52cfd3a3806e356b32be47909061ff249",
    "body": "bodies/macos-overhang-capture.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24711,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-overhang-capture",
    "host": "MacBook-Pro",
    "added": "2026-12-28T08:22:57Z",
-   "updated": "2026-12-28T08:28:31Z",
-   "note": ""
+   "updated": "2026-12-28T08:29:12Z",
+   "note": "",
+   "opened": "2026-12-28T08:29:12Z"
   }
  ],
  "watch": {
