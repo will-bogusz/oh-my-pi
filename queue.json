@@ -139628,7 +139628,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-28T22:29:41Z",
+  "checked": "2026-12-28T23:00:14Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139818,22 +139818,10 @@
     "merged_at": "2026-12-27T18:01:16Z",
     "findings": []
    },
-   "24365": {
-    "title": "test(sdk): repaired the Rust, Python and Go omp-rpc tests",
-    "merge_commit": "1fa9b7edabe3f2c9428062775bffd9a8ce2cec0a",
-    "merged_at": "2026-12-26T22:45:53Z",
-    "findings": []
-   },
    "24366": {
     "title": "fix(ai): forward the provider's retry wait on auth-gateway chat 429s",
     "merge_commit": "dccc11494d5849d24611bf4192347c4af53a417a",
     "merged_at": "2026-12-27T11:13:48Z",
-    "findings": []
-   },
-   "24367": {
-    "title": "fix(ai): keep a busy client's old requests out of recent usage windows",
-    "merge_commit": "861c8e9b7f1e451aaa74a01b557b8946f251d4bf",
-    "merged_at": "2026-12-26T22:45:53Z",
     "findings": []
    },
    "24381": {
@@ -139848,24 +139836,6 @@
     "merged_at": "2026-12-27T11:13:48Z",
     "findings": []
    },
-   "24383": {
-    "title": "fix(task): report an error when no background agent could start",
-    "merge_commit": "5107fb87660102faf398bed3a6d07695b18ce341",
-    "merged_at": "2026-12-26T22:45:53Z",
-    "findings": []
-   },
-   "24384": {
-    "title": "fix(bash): report a service that fails before it is ready as an error",
-    "merge_commit": "89ddef6766e4e047192eae619251d38a622d9160",
-    "merged_at": "2026-12-26T22:45:53Z",
-    "findings": []
-   },
-   "24385": {
-    "title": "fix(eval): return whole web pages to read() in eval cells",
-    "merge_commit": "c2bb52ee795d9bbe789e5eed8cfff87375d08697",
-    "merged_at": "2026-12-26T22:45:53Z",
-    "findings": []
-   },
    "24393": {
     "title": "fix(lsp): report failed lookups as tool errors",
     "merge_commit": "917d8e9d73f29924ce07a41009c9135a6bc385b8",
@@ -139876,12 +139846,6 @@
     "title": "fix(natives): open the running copy when two installed copies of an app share a name",
     "merge_commit": "18dee244f4e4f133f93fcaa17fb56dcab1d4cb71",
     "merged_at": "2026-12-27T11:13:48Z",
-    "findings": []
-   },
-   "24397": {
-    "title": "fix(eval): say when sh() lost the end of a command's output",
-    "merge_commit": "e24ff75619c985ee36a6c4cf57fb5459ec84e50d",
-    "merged_at": "2026-12-26T22:45:53Z",
     "findings": []
    },
    "24401": {
@@ -139896,52 +139860,16 @@
     "merged_at": "2026-12-27T11:13:48Z",
     "findings": []
    },
-   "24405": {
-    "title": "fix(browser): take a RegExp and ignore case in waitForText on Chromium and cmux",
-    "merge_commit": "41c4a6908a69b786a41a11cd755c387c5dd63379",
-    "merged_at": "2026-12-26T22:45:53Z",
-    "findings": []
-   },
-   "24421": {
-    "title": "fix(session): keep messages that fit when one exceeds a transcript budget",
-    "merge_commit": "fe86f5f5e9355a896b6f35d8d486bbc91dc7026d",
-    "merged_at": "2026-12-26T22:45:53Z",
-    "findings": []
-   },
    "24422": {
     "title": "fix(coding-agent): report a killed & job or subagent once, by how it ended",
     "merge_commit": "b0c5b07bf0d037beb8f559c02fd111bc59351083",
     "merged_at": "2026-12-27T11:13:48Z",
     "findings": []
    },
-   "24423": {
-    "title": "fix(utils): add up every unit of a stated rate-limit wait",
-    "merge_commit": "27ff7f87da16f3918a6142e935903e272697d983",
-    "merged_at": "2026-12-26T22:45:53Z",
-    "findings": []
-   },
-   "24424": {
-    "title": "fix(catalog): fill in limits and image input for new Kilo and NanoGPT models",
-    "merge_commit": "8b900c4b4d1b6f872caa5420b760888fe2e4efac",
-    "merged_at": "2026-12-26T22:45:53Z",
-    "findings": []
-   },
-   "24425": {
-    "title": "fix(spotlight): keep tsc errors and Bun counts in shortened test logs",
-    "merge_commit": "e75c75e3d1607b3556741626d0c13dcefcf09f88",
-    "merged_at": "2026-12-26T22:45:53Z",
-    "findings": []
-   },
    "24426": {
     "title": "fix(natives): deliver macOS presses and clicks that Chromium pages silently dropped",
     "merge_commit": "3818541b78a7f9be4c10c16c4ae5d647c8d8e66d",
     "merged_at": "2026-12-27T11:13:48Z",
-    "findings": []
-   },
-   "24430": {
-    "title": "fix(wait): stop calling a working subagent silent",
-    "merge_commit": "0e0a2d916d7fde34db4cb3cab9b64615762b1944",
-    "merged_at": "2026-12-26T22:45:53Z",
     "findings": []
    },
    "24432": {
@@ -139954,18 +139882,6 @@
     "title": "fix(stats): poll recent transcripts for appends macOS does not report",
     "merge_commit": "bf3dde266e0f95b4d51dfd20f56a332fec18d980",
     "merged_at": "2026-12-27T11:13:48Z",
-    "findings": []
-   },
-   "24434": {
-    "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card",
-    "merge_commit": "93f3290cbfe2b63c1d2cdcbcf2689c0d6ccdb9e5",
-    "merged_at": "2026-12-26T22:45:53Z",
-    "findings": []
-   },
-   "24447": {
-    "title": "fix(natives): read each Windows accessibility element in one request",
-    "merge_commit": "38be0dc35cd75ebdb53a0fbffaaafedf8f15b3c0",
-    "merged_at": "2026-12-26T22:45:53Z",
     "findings": []
    },
    "24449": {
@@ -140002,12 +139918,6 @@
     "title": "fix(eval): refuse a commit draft when chdir left its repository unclear",
     "merge_commit": "e8cae32f58c6417d0910dcd6fe9b565f7d2cbfbe",
     "merged_at": "2026-12-27T13:27:19Z",
-    "findings": []
-   },
-   "24472": {
-    "title": "fix(bazel): macOS builds no longer fail when Apple deletes the pinned SDK",
-    "merge_commit": "d9d6040496cb5cee12610d1764b1c52c6e781a4d",
-    "merged_at": "2026-12-26T22:45:53Z",
     "findings": []
    },
    "24475": {
@@ -140064,12 +139974,6 @@
     "merged_at": "2026-12-27T15:16:53Z",
     "findings": []
    },
-   "24496": {
-    "title": "fix(natives): let a background Return close its window on Windows",
-    "merge_commit": "0d02f51e2fff5e51cee578e6a25e6bf0c8082cf8",
-    "merged_at": "2026-12-26T22:45:53Z",
-    "findings": []
-   },
    "24497": {
     "title": "fix(browser): match text/ by the label the page shows on Chromium",
     "merge_commit": "4a366f50f5f8dc202d0f4ed054a3f53d3a064524",
@@ -140086,42 +139990,6 @@
     "title": "fix(coding-agent): count side turns toward the prompt cache lifetime",
     "merge_commit": "49488d061617742dd5c7704f20204c734e1a5f6d",
     "merged_at": "2026-12-28T02:00:50Z",
-    "findings": []
-   },
-   "24506": {
-    "title": "fix(browser): remove a temporary browser profile when omp exits before closing it",
-    "merge_commit": "c68016bb3d2220c6118198fd679a001630deed26",
-    "merged_at": "2026-12-26T22:45:53Z",
-    "findings": []
-   },
-   "24507": {
-    "title": "fix(ai): keep a request on its account when an earlier login is revoked",
-    "merge_commit": "fe9235ea29ba83b82047b6160d9904ae3579740e",
-    "merged_at": "2026-12-26T22:45:53Z",
-    "findings": []
-   },
-   "24508": {
-    "title": "fix(natives): stop background clicks on macOS 27 from resizing the window",
-    "merge_commit": "d6375720a08af1331f08c5ca43edfd3d2cb1874b",
-    "merged_at": "2026-12-26T22:45:53Z",
-    "findings": []
-   },
-   "24509": {
-    "title": "fix(natives): move the pointer to a macOS takeover click before pressing",
-    "merge_commit": "f82c20152f1d32ff824de5a256ce2d5f26923245",
-    "merged_at": "2026-12-26T22:45:53Z",
-    "findings": []
-   },
-   "24510": {
-    "title": "fix(natives): report a macOS press the app answered with an error as unconfirmed, not failed",
-    "merge_commit": "d09c9cf786ae773cac3b535d801c06e26787d5d9",
-    "merged_at": "2026-12-26T22:45:53Z",
-    "findings": []
-   },
-   "24511": {
-    "title": "fix(natives): stop repeating a slow permission check in macOS screenshots and window lists",
-    "merge_commit": "a41f60353ba1776db102389814e46201b2748bf8",
-    "merged_at": "2026-12-26T22:45:53Z",
     "findings": []
    },
    "24512": {
@@ -144600,7 +144468,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-28T21:58:46.844233Z",
+  "at": "2026-12-28T23:00:14.843861Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
