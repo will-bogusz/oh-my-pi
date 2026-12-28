@@ -144355,7 +144355,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-28T00:35:48.229958Z",
+  "at": "2026-12-28T01:06:11.626914Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -144370,7 +144370,7 @@
     "state": "open",
     "area": "other",
     "priority": "P1",
-    "title": "fix(ai,agent): say how far a request body uploaded when any provider's connection drops",
+    "title": "fix(ai,utils): say how long a request ran and how large it was when its connection drops",
     "action": "keep",
     "reasons": [],
     "note": "tests-over: Main, 2026-11-17: each test pins a distinct user-visible behaviour: upload progress named for bodies of 1 MiB or more (mid-body, after body, below threshold, Anthropic fetch fallback), resend semantics per redirect status (only the five real redirect codes resend; 300 returned), credentials dropped cross-origin, and redirected on the response and its clones; plus remote compaction retrying the new error",
