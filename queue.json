@@ -139472,6 +139472,24 @@
     }
    ],
    "merged_by": "pr"
+  },
+  {
+   "id": "macos-overhang-capture",
+   "branch": "will/macos-overhang-capture",
+   "title": "fix(natives): checked macOS window capture size against the window",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [],
+   "base": "022f05f52cfd3a3806e356b32be47909061ff249",
+   "body": "bodies/macos-overhang-capture.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/macos-overhang-capture",
+   "host": "MacBook-Pro",
+   "added": "2026-12-28T08:22:57Z",
+   "updated": "2026-12-28T08:22:57Z",
+   "note": ""
   }
  ],
  "watch": {
