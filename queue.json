@@ -139628,7 +139628,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-29T13:44:47Z",
+  "checked": "2026-12-29T14:14:59Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139785,31 +139785,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-22T13:54:26Z",
-    "kind": "merged",
-    "number": 23844,
-    "title": "fix(catalog): give newly released Claude models their context window and image support",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-22T13:54:26Z",
-    "kind": "merged",
-    "number": 23428,
-    "title": "fix(coding-agent): report failed URL fetches in AST searches",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-22T13:54:26Z",
-    "kind": "conflict",
-    "label": "#23211",
-    "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
-    "files": [
-     "packages/coding-agent/src/session/agent-session.ts"
-    ]
-   },
    {
     "at": "2026-12-22T15:26:21Z",
     "kind": "conflict",
@@ -144291,7 +144266,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-29T13:14:15.245449Z",
+  "at": "2026-12-29T14:15:00.410087Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
