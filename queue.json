@@ -139725,7 +139725,61 @@
    ],
    "opened": "2026-12-29T19:24:05Z",
    "readied": "2026-12-29T19:24:29Z",
-   "advanced": "2026-12-29T20:58:58Z"
+   "advanced": "2026-12-29T20:58:58Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-29T20:59:55Z",
+     "reason": "review round 1 (5090138224, 5090138231, 5090138242): our own second navigation tracker, cancel claim and their tests replaced by the worker's existing navigation state; reviewed by ReviewSlowClick",
+     "old": "21ebadfb3b731e2411b0464c531df45aa8c258c5",
+     "new": "8e62b86931a5ebb63225da001fe0283deab6ffde",
+     "dropped": {
+      "packages/coding-agent/src/tools/browser/interactions.ts": [
+       " * A click aborted while the page waited for the next document it asked for once the button came up; `loadStopped`",
+       " * says that omp has cancelled that load since.",
+       "export class ClickNavigatingError extends ToolAbortError {",
+       "\t\treadonly loadStopped: boolean,",
+       "\treturn replaced && signal.aborted && !(error instanceof ClickRefusedError || error instanceof ClickNavigatingError)",
+       "\t// A page that leaves in answer to the pointer moving or pressing asks before the button comes up, and so before this.",
+       "\tlet navigating = false;",
+       "\tconst main = frame.page().mainFrame();",
+       "\tconst onNavigation = (event: Protocol.Page.FrameRequestedNavigationEvent): void => {",
+       "\t\tif (event.disposition === \"currentTab\" && event.frameId === devtoolsFrameId(main)) navigating = true;",
+       "\tusing _listening = { [Symbol.dispose]: () => main.client.off(\"Page.frameRequestedNavigation\", onNavigation) };",
+       "\t\tmain.client.on(\"Page.frameRequestedNavigation\", onNavigation);",
+       "\t\tif (signal?.aborted) throw navigating ? new ClickNavigatingError(false, { cause: error }) : error;"
+      ],
+      "packages/coding-agent/src/tools/browser/tab-worker.ts": [
+       "\tClickNavigatingError,",
+       "\t\tif (invalidate && actionError instanceof ClickNavigatingError)",
+       "\t\t\tthrow new ClickNavigatingError(true, { cause: actionError });",
+       "\t\t\t\telse if (err instanceof ClickNavigatingError)",
+       "\t\t\t\t\thint = `: the click was sent, and the page it opened had not answered after ${perOpTimeoutMs / 1000} s${err.loadStopped ? \", so omp cancelled that load\" : this.#leavesDocument() ? \" and is still loading\" : \"\"}. The click may already have taken effect (an order placed, a form sent): check before clicking again`;"
+      ],
+      "packages/coding-agent/test/tools/browser-read-after-navigation.test.ts": [
+       "\t/** The error of `click` on a page of `body`, its deadline fired once the click waits on the page. */",
+       "\t\t\t\tconst { mouse } = page;",
+       "\t\t\t\tconst { up } = mouse;",
+       "\t\t\t\tconst released = Promise.withResolvers();",
+       "\t\t\t\tmouse.up = async function (...args) {",
+       "\t\t\t\t\tawait up.apply(this, args);",
+       "\t\t\t\t\treleased.resolve();",
+       "\t\t\t\t\tawait released.promise;",
+       "\t\t\t\t\t// The browser answers these while it holds the page, so the click is waiting on the page by then.",
+       "\t\t\t\t\tmouse.up = up;",
+       "\tconst link = '<a href=\"/late\">Report</a>';",
+       "\t\t\"says that it was sent and what became of the page it opened\",",
+       "\t\t\texpect(await clickError(link, \"tab.click('a')\")).toMatch(/click was sent.*still loading/);",
+       "\t\t\texpect(await clickError(link, \"tab.id(target.id).click()\")).toMatch(/click was sent.*cancelled/);",
+       "\t\t\"does not claim the click for a page that left before the button came up\",",
+       "\t\t\tconst body = `<button disabled onpointermove=\"location.href='/late'\">Report</button>`;"
+      ],
+      "packages/coding-agent/test/tools/browser-run-output.test.ts": [
+       "import { EventEmitter } from \"node:events\";",
+       "\t\tconst frame = { page: () => page, client: new EventEmitter() };"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "win-notepad-type",
