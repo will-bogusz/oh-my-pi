@@ -139796,7 +139796,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-notepad-type",
    "host": "MacBook-Pro",
    "added": "2026-12-29T20:28:49Z",
-   "updated": "2026-12-29T20:36:02Z",
+   "updated": "2026-12-29T21:04:54Z",
    "note": "",
    "built": [
     {
@@ -139828,7 +139828,8 @@
     }
    ],
    "opened": "2026-12-29T20:35:40Z",
-   "readied": "2026-12-29T20:36:02Z"
+   "readied": "2026-12-29T20:36:02Z",
+   "advanced": "2026-12-29T21:04:54Z"
   }
  ],
  "watch": {
