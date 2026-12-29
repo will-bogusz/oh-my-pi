@@ -1,10 +1,10 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-29 20:23Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-29 20:28Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 2 of 8 ready events used in the hour before the last plan, 6 left (plan of 2026-12-29 19:49Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 1, conflict-held 18, stacked 7, held 24, parked 0, open PRs 5; merged 566, closed 82
+**Counts:** openable now 1, conflict-held 18, stacked 7, held 24, parked 0, open PRs 5, queued since the last plan 1; merged 566, closed 82
 
 ## Openable now (1)
 
@@ -87,5 +87,11 @@ none
 | [#24672](https://github.com/can1357/oh-my-pi/pull/24672) | client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker | P2 | 2d | keep; tests-over: Main, 2026-12-27: six lines over for a distinct nested gateway case. All prior tests passed while both streaming and non-streaming requests credited the wrong local account. The new test alone fails before this fix; it checks the real broker total and client without a local account. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |
 | [#24720](https://github.com/can1357/oh-my-pi/pull/24720) | atspi-null-parent | fix(natives): keep Linux accessibility working after parent() of the desktop | computer | P0 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-null-parent) |
 | [#24724](https://github.com/can1357/oh-my-pi/pull/24724) | atspi-blank-role | fix(natives): name the role of elements in AccessKit apps on Linux | computer | P0 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-blank-role) |
-| [#24962](https://github.com/can1357/oh-my-pi/pull/24962) | win-setvalue-settle | fix(natives): wait for a Windows setValue to show before judging it | computer | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-setvalue-settle) |
-| [#24961](https://github.com/can1357/oh-my-pi/pull/24961) | click-sent-error | fix(browser): say that a click was sent when the page it opened is slow to answer | browser | P1 | 0h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/click-sent-error) |
+| [#24962](https://github.com/can1357/oh-my-pi/pull/24962) | win-setvalue-settle | fix(natives): wait for a Windows setValue to show before judging it | computer | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-setvalue-settle) |
+| [#24961](https://github.com/can1357/oh-my-pi/pull/24961) | click-sent-error | fix(browser): say that a click was sent when the page it opened is slow to answer | browser | P1 | 1h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/click-sent-error) |
+
+## Queued since the last plan (1)
+
+| id | title | area | priority | age | branch |
+|---|---|---|---|---|---|
+| win-notepad-type | fix(natives): type into Windows 11 Notepad without losing text | computer | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-notepad-type) |

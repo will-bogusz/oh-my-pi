@@ -139725,6 +139725,24 @@
    ],
    "opened": "2026-12-29T19:24:05Z",
    "readied": "2026-12-29T19:24:29Z"
+  },
+  {
+   "id": "win-notepad-type",
+   "branch": "will/win-notepad-type",
+   "title": "fix(natives): type into Windows 11 Notepad without losing text",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [],
+   "base": "efb1e1729eda22ceb295032e3826de07b09545c2",
+   "body": "bodies/win-notepad-type.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-notepad-type",
+   "host": "MacBook-Pro",
+   "added": "2026-12-29T20:28:49Z",
+   "updated": "2026-12-29T20:28:49Z",
+   "note": ""
   }
  ],
  "watch": {
