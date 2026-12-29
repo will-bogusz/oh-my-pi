@@ -139653,13 +139653,13 @@
    "needs": [],
    "base": "83e51d651536d0b11f1aa3fe5f44b247c471c014",
    "body": "bodies/click-sent-error.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24961,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/click-sent-error",
    "host": "MacBook-Pro",
    "added": "2026-12-29T19:18:18Z",
-   "updated": "2026-12-29T19:23:24Z",
+   "updated": "2026-12-29T19:24:05Z",
    "note": "",
    "built": [
     {
@@ -139671,7 +139671,8 @@
      "at": "2026-12-29T19:23:21Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-29T19:24:05Z"
   }
  ],
  "watch": {
