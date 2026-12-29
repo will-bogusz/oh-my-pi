@@ -139625,6 +139625,24 @@
    "opened": "2026-12-28T10:26:58Z",
    "readied": "2026-12-28T10:27:25Z",
    "advanced": "2026-12-28T10:37:12Z"
+  },
+  {
+   "id": "win-setvalue-settle",
+   "branch": "will/win-setvalue-settle",
+   "title": "fix(natives): wait for a Windows setValue to show before judging it",
+   "area": "computer",
+   "priority": "P1",
+   "needs": [],
+   "base": "83e51d651536d0b11f1aa3fe5f44b247c471c014",
+   "body": "bodies/win-setvalue-settle.md",
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [],
+   "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-setvalue-settle",
+   "host": "MacBook-Pro",
+   "added": "2026-12-29T19:17:37Z",
+   "updated": "2026-12-29T19:17:37Z",
+   "note": ""
   }
  ],
  "watch": {
