@@ -139741,8 +139741,37 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-notepad-type",
    "host": "MacBook-Pro",
    "added": "2026-12-29T20:28:49Z",
-   "updated": "2026-12-29T20:28:49Z",
-   "note": ""
+   "updated": "2026-12-29T20:34:56Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#24720",
+     "code": "9900cfe5b062a78e501b73e132dfffe35aaf27e1",
+     "with_code": "e444fa93de58b9f5fee5dd9228afa95ee3e8198f",
+     "tip": "1d86adb2f2d7dfccb8f7b66e38f0197cd868e702",
+     "with_tip": "d16eac3cdad74f9529ad6385025fcdda7f99c226",
+     "at": "2026-12-29T20:34:53Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24724",
+     "code": "9900cfe5b062a78e501b73e132dfffe35aaf27e1",
+     "with_code": "d902cdb027b6c9997c912e84e05026a03287b00a",
+     "tip": "1d86adb2f2d7dfccb8f7b66e38f0197cd868e702",
+     "with_tip": "9db7602628b973e3cdd5edd725bc8337674ff0cf",
+     "at": "2026-12-29T20:34:56Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24962",
+     "code": "9900cfe5b062a78e501b73e132dfffe35aaf27e1",
+     "with_code": "5a423a0aa7bb206a09c2dbdd8682ea0418fb586e",
+     "tip": "1d86adb2f2d7dfccb8f7b66e38f0197cd868e702",
+     "with_tip": "50147de34894f57aca83e9b24ee35e3a997af88a",
+     "at": "2026-12-29T20:34:56Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   }
  ],
  "watch": {
