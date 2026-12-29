@@ -139628,7 +139628,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-29T02:03:16Z",
+  "checked": "2026-12-29T02:33:32Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139884,28 +139884,10 @@
     "merged_at": "2026-12-27T11:13:48Z",
     "findings": []
    },
-   "24449": {
-    "title": "fix(browser): keep a WebKit tab whose page never finishes loading",
-    "merge_commit": "86938dfcb4bdb73c7c923320dc42189ada61038d",
-    "merged_at": "2026-12-27T02:17:57Z",
-    "findings": []
-   },
    "24450": {
     "title": "fix(browser): answer tab.snapshot() with the accessibility snapshot",
     "merge_commit": "e343004fb9330928da4e83d552bb238559b47f6d",
     "merged_at": "2026-12-27T13:27:19Z",
-    "findings": []
-   },
-   "24451": {
-    "title": "fix(browser): stop whole-page reads answering null while a page is arriving",
-    "merge_commit": "9069d2cd7ddb65858af73f0c051847e39167ab12",
-    "merged_at": "2026-12-27T02:17:57Z",
-    "findings": []
-   },
-   "24453": {
-    "title": "fix(browser): keep an ariaSnapshot ref on its element",
-    "merge_commit": "882827c09d945df082185764f1cb6b6963b636c1",
-    "merged_at": "2026-12-27T02:17:56Z",
     "findings": []
    },
    "24458": {
@@ -139956,18 +139938,6 @@
     "merged_at": "2026-12-27T11:13:48Z",
     "findings": []
    },
-   "24492": {
-    "title": "fix(browser): keep a tab's screenshots working after a stylesheet never arrives",
-    "merge_commit": "63acb9894a8023bce12ef55da8c24a7e23983e72",
-    "merged_at": "2026-12-27T02:17:57Z",
-    "findings": []
-   },
-   "24493": {
-    "title": "fix(browser): stop goto on WebKit from returning the page it left",
-    "merge_commit": "1568951213a4d8416f5aab8f2ddd43b38e96d016",
-    "merged_at": "2026-12-27T02:17:56Z",
-    "findings": []
-   },
    "24495": {
     "title": "fix(browser): accepted fill and type values a page only formatted",
     "merge_commit": "22d7c594831ce7ce441b85ea2d740a01f3ea7b94",
@@ -139996,18 +139966,6 @@
     "title": "perf(natives): read macOS action names only for the elements find() returns",
     "merge_commit": "873da1ec159e800bfbc7c68e92e7db6aa255f20d",
     "merged_at": "2026-12-27T11:13:48Z",
-    "findings": []
-   },
-   "24516": {
-    "title": "fix(browser): answer a finished call while the page is busy",
-    "merge_commit": "e43a72f011ce4220d74863f52f8052a2acf8f6e1",
-    "merged_at": "2026-12-27T02:17:57Z",
-    "findings": []
-   },
-   "24517": {
-    "title": "fix(browser): made tab.expect() judge the page a step brought, not the one before it",
-    "merge_commit": "dc6596362500fed76dacf19d50078ec8c4702fed",
-    "merged_at": "2026-12-27T02:17:57Z",
     "findings": []
    },
    "24518": {
@@ -140042,15 +140000,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-22T02:09:53Z",
-    "kind": "conflict",
-    "label": "#21223",
-    "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
-    "files": [
-     "packages/ai/src/auth/select.ts"
-    ]
-   },
    {
     "at": "2026-12-22T12:22:40Z",
     "kind": "conflict",
