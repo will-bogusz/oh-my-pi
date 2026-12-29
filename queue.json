@@ -139628,7 +139628,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-29T15:15:21Z",
+  "checked": "2026-12-29T15:45:21Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139705,22 +139705,10 @@
     "merged_at": "2026-12-27T18:01:17Z",
     "findings": []
    },
-   "23426": {
-    "title": "feat(coding-agent): saved full web_search excerpts behind a local:// range per shortened source",
-    "merge_commit": "810d7683e4b47305bd84f7cd0e45a9d5e97ddb74",
-    "merged_at": "2026-12-27T15:16:52Z",
-    "findings": []
-   },
    "24363": {
     "title": "fix(coding-agent): price a text-only fallback's archive text, not billed frames, in the fit check",
     "merge_commit": "baad202e3fc2920b29c82309bf07ca0d4cdd14aa",
     "merged_at": "2026-12-27T18:01:16Z",
-    "findings": []
-   },
-   "24401": {
-    "title": "fix(edit): refused edits to lines a shortened result never showed",
-    "merge_commit": "5757ca7b32202b62f74429ee458ee029508b9d0b",
-    "merged_at": "2026-12-27T15:16:52Z",
     "findings": []
    },
    "24432": {
@@ -139741,18 +139729,6 @@
     "merged_at": "2026-12-27T18:01:16Z",
     "findings": []
    },
-   "24495": {
-    "title": "fix(browser): accepted fill and type values a page only formatted",
-    "merge_commit": "22d7c594831ce7ce441b85ea2d740a01f3ea7b94",
-    "merged_at": "2026-12-27T15:16:53Z",
-    "findings": []
-   },
-   "24497": {
-    "title": "fix(browser): match text/ by the label the page shows on Chromium",
-    "merge_commit": "4a366f50f5f8dc202d0f4ed054a3f53d3a064524",
-    "merged_at": "2026-12-27T15:16:52Z",
-    "findings": []
-   },
    "24498": {
     "title": "feat(ai): log which rule moved a session to another OAuth account",
     "merge_commit": "1ba164f2c037752ecdc7b82cd81906e7b8c0989e",
@@ -139771,12 +139747,6 @@
     "merged_at": "2026-12-28T02:00:50Z",
     "findings": []
    },
-   "24625": {
-    "title": "fix(browser): find text inside web components in waitForText",
-    "merge_commit": "c4993f95b7c2ebd13d24e540c40d8ce5fc9e1e08",
-    "merged_at": "2026-12-27T15:16:52Z",
-    "findings": []
-   },
    "24662": {
     "title": "fix(browser): answer at once after a link that opens no page",
     "merge_commit": "dabf664dc69e79eab2b6a099aba8b4dc7bf502cd",
@@ -139785,15 +139755,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-22T15:26:21Z",
-    "kind": "conflict",
-    "label": "#23397",
-    "title": "feat(ai,coding-agent): show Codex purchased credits in usage",
-    "files": [
-     "packages/coding-agent/test/ui/overlays/panels/usage-dashboard.test.tsx"
-    ]
-   },
    {
     "at": "2026-12-22T19:29:14Z",
     "kind": "released",
