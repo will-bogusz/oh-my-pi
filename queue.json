@@ -144312,12 +144312,12 @@
   }
  },
  "plan": {
-  "at": "2026-12-29T19:49:15.524493Z",
-  "host": "goliath",
+  "at": "2026-12-29T20:28:57.959853Z",
+  "host": "MacBook-Pro",
   "budget": {
    "limit": 8,
-   "used": 2,
-   "left": 6
+   "used": 0,
+   "left": 8
   },
   "rows": [
    {
@@ -144486,6 +144486,23 @@
     "blocked_by": [],
     "needs": [],
     "created": "2026-12-25T12:11:23Z"
+   },
+   {
+    "id": "win-notepad-type",
+    "label": "win-notepad-type",
+    "number": null,
+    "state": "queued",
+    "area": "computer",
+    "priority": "P1",
+    "title": "fix(natives): type into Windows 11 Notepad without losing text",
+    "action": "open",
+    "reasons": [],
+    "note": "",
+    "over": [],
+    "paired": [],
+    "blocked_by": [],
+    "needs": [],
+    "created": "2026-12-29T20:28:49Z"
    },
    {
     "id": "browser-doc-return-shapes",
@@ -144734,13 +144751,15 @@
     "action": "wait",
     "reasons": [
      "conflicts with #24962 in docs/tools/computer.md",
+     "conflicts with win-notepad-type in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/ax.rs, crates/natives/src/desktop/macos/ax.rs, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax_states.rs, crates/pi-natives/src/desktop/linux/ax.rs, crates/pi-natives/src/desktop/win32/ax.rs, crates/pi-natives/src/desktop/win32/mod.rs, docs/tools/computer.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#24962"
+     "#24962",
+     "win-notepad-type"
     ],
     "needs": [],
     "created": "2026-11-11T10:16:04Z"
@@ -144883,6 +144902,7 @@
      "held: Main for InputDiffFix, 2026-11-12: held; the fix round failed two Opus acceptance lines fixed beforehand (Finder steps 1.47x, Automator tokens 1.26x vs main); code branch stays local and unpushed; see note",
      "needs computer-ui-quiet (queued)",
      "conflicts with #24962 in docs/tools/computer.md",
+     "conflicts with win-notepad-type in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in docs/tools/computer.md, packages/agent/src/agent.ts, packages/agent/test/agent.test.ts, packages/coding-agent/src/eval/executor-base.ts, packages/coding-agent/src/eval/js/context-manager.ts, packages/coding-agent/src/eval/js/tool-bridge.ts, packages/coding-agent/src/eval/preludes.ts, packages/coding-agent/src/eval/py/tool-bridge.ts, packages/coding-agent/src/prompts/system/computer-use.md, packages/coding-agent/src/session/session-maintenance.ts, packages/coding-agent/src/tools/computer.ts, packages/coding-agent/src/tools/computer/protocol.ts, packages/coding-agent/src/tools/computer/supervisor.ts, packages/coding-agent/src/tools/eval.ts, packages/coding-agent/src/tools/index.ts"
     ],
@@ -144890,7 +144910,8 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#24962"
+     "#24962",
+     "win-notepad-type"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -144909,6 +144930,7 @@
     "reasons": [
      "needs computer-ui-quiet (queued)",
      "conflicts with #24962 in docs/tools/computer.md",
+     "conflicts with win-notepad-type in docs/tools/computer.md",
      "its need computer-ui-quiet conflicts with main in crates/natives/src/desktop/macos/settle.rs, crates/natives/src/desktop/mod.rs, docs/computer-use.md, packages/coding-agent/src/prompts/tools/computer.md, packages/coding-agent/src/tools/computer/worker.ts, packages/coding-agent/test/tools/computer.test.ts, packages/natives/native/index.d.ts",
      "conflicts with main in crates/natives/src/desktop/macos/ax/rich_text.rs, crates/pi-natives/src/desktop/backend.rs, crates/pi-natives/src/desktop/macos/ax.rs, docs/tools/computer.md, packages/natives/native/desktop-adapter.js"
     ],
@@ -144916,7 +144938,8 @@
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#24962"
+     "#24962",
+     "win-notepad-type"
     ],
     "needs": [
      "computer-ui-quiet"
@@ -145116,13 +145139,15 @@
     "reasons": [
      "held: Main, 2026-11-12: proposal; opens only after entry A merges and Will has seen the body",
      "conflicts with #24962 in docs/tools/computer.md",
+     "conflicts with win-notepad-type in docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/edit.rs, crates/natives/src/desktop/win32/input.rs, crates/pi-natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#24962"
+     "#24962",
+     "win-notepad-type"
     ],
     "needs": [],
     "created": "2026-11-12T04:40:13Z"
@@ -145312,12 +145337,15 @@
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C via win-takeover-settle: needs the \"person input since the takeover started\" veto in its caret loops and a restack on the new restore code (cut C removed activity::check). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "needs win-takeover-settle (queued)",
+     "conflicts with win-notepad-type in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs",
      "its need win-takeover-settle conflicts with main in crates/natives/src/desktop/win32/activity.rs, crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md, packages/coding-agent/src/prompts/tools/computer.md, packages/natives/native/index.d.ts"
     ],
     "note": "",
     "over": [],
     "paired": [],
-    "blocked_by": [],
+    "blocked_by": [
+     "win-notepad-type"
+    ],
     "needs": [
      "win-takeover-settle"
     ],
@@ -145335,13 +145363,15 @@
     "reasons": [
      "held: Main, 2026-11-21: waits on a restack lane onto cut C (f2d071a1915): needs new production code, since the cut removed what it used: it must carry the WM_NULL settle_activation fence and the interruptible bring_forward arrival loop itself, and a \"person input since the takeover started\" veto (on cut C alone only the polled last-input date, pointer moves veto too; activity::check() only with the listener + stop-on-press follow-up). Spec: WinTakeoverCut PLAN.md (d) and \"What a/b need\"",
      "conflicts with #24962 in docs/tools/computer.md",
+     "conflicts with win-notepad-type in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs, docs/tools/computer.md",
      "conflicts with main in crates/natives/src/desktop/win32/input.rs, crates/natives/src/desktop/win32/mod.rs"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#24962"
+     "#24962",
+     "win-notepad-type"
     ],
     "needs": [],
     "created": "2026-11-20T13:55:57Z"
@@ -145357,13 +145387,15 @@
     "action": "wait",
     "reasons": [
      "conflicts with #24962 in crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md",
+     "conflicts with win-notepad-type in docs/tools/computer.md",
      "conflicts with main in Cargo.lock, crates/natives/Cargo.toml, crates/natives/src/desktop/mod.rs, crates/natives/src/desktop/win32/ax.rs, docs/tools/computer.md"
     ],
     "note": "",
     "over": [],
     "paired": [],
     "blocked_by": [
-     "#24962"
+     "#24962",
+     "win-notepad-type"
     ],
     "needs": [],
     "created": "2026-11-20T21:08:35Z"
