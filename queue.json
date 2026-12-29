@@ -139628,7 +139628,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-29T11:42:35Z",
+  "checked": "2026-12-29T12:43:17Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139646,12 +139646,6 @@
    24724
   ],
   "post_merge": {
-   "16611": {
-    "title": "feat(coding-agent): transcribe audio files and video soundtracks in read with a model that hears audio",
-    "merge_commit": "9ae90c8fc8cc413751e478be01c6d63e67410c45",
-    "merged_at": "2026-12-27T12:19:42Z",
-    "findings": []
-   },
    "18632": {
     "title": "fix(coding-agent): resolve Chromium role selectors through Chrome's accessibility tree",
     "merge_commit": "0c740e39652b83516103538b63225385a945bf6c",
@@ -139839,15 +139833,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-22T12:22:40Z",
-    "kind": "conflict",
-    "label": "#19700",
-    "title": "feat(ai): reserve per usage limit in account policies",
-    "files": [
-     "packages/ai/src/usage.ts"
-    ]
-   },
    {
     "at": "2026-12-22T13:54:26Z",
     "kind": "merged",
