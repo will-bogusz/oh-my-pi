@@ -139641,8 +139641,28 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-setvalue-settle",
    "host": "MacBook-Pro",
    "added": "2026-12-29T19:17:37Z",
-   "updated": "2026-12-29T19:17:37Z",
-   "note": ""
+   "updated": "2026-12-29T19:25:56Z",
+   "note": "",
+   "built": [
+    {
+     "with": "#24720",
+     "code": "f4f2c48508b926e9d0645df6b831ff4ca7e987a9",
+     "with_code": "e444fa93de58b9f5fee5dd9228afa95ee3e8198f",
+     "tip": "a8e184419dd697d363acfd680e34be66d81687b4",
+     "with_tip": "d16eac3cdad74f9529ad6385025fcdda7f99c226",
+     "at": "2026-12-29T19:25:53Z",
+     "host": "MacBook-Pro"
+    },
+    {
+     "with": "#24724",
+     "code": "f4f2c48508b926e9d0645df6b831ff4ca7e987a9",
+     "with_code": "d902cdb027b6c9997c912e84e05026a03287b00a",
+     "tip": "a8e184419dd697d363acfd680e34be66d81687b4",
+     "with_tip": "9db7602628b973e3cdd5edd725bc8337674ff0cf",
+     "at": "2026-12-29T19:25:56Z",
+     "host": "MacBook-Pro"
+    }
+   ]
   },
   {
    "id": "click-sent-error",
