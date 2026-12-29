@@ -139664,7 +139664,35 @@
     }
    ],
    "opened": "2026-12-29T19:26:39Z",
-   "readied": "2026-12-29T19:27:01Z"
+   "readied": "2026-12-29T19:27:01Z",
+   "line_loss_overrides": [
+    {
+     "at": "2026-12-29T19:32:46Z",
+     "reason": "WindowsFaults for Main, 2026-12-29: the should-fix 5090163103 rewrites these lines (settling's bool becomes Settling, the flat deadline becomes time_left, one docs sentence gains a clause); earlier commits replay unchanged",
+     "old": "f27eb0a93661d676f3179dd1a2313e1218edc0a4",
+     "new": "50147de34894f57aca83e9b24ee35e3a997af88a",
+     "dropped": {
+      "crates/natives/src/desktop/win32/ax.rs": [
+       "/// unconfirmed.",
+       "\tmut settling: impl FnMut() -> bool,",
+       "\t\tif verdict.is_ok() || !settling() {",
+       "\t\tmismatched = true;",
+       "\t\tlet deadline = Instant::now() + WRITE_SETTLE;",
+       "\t\t\tlet pause = Instant::now() < deadline && control::check().is_ok();",
+       "\t\t\tif pause {",
+       "\t\t\tpause",
+       "\t\tlet judge = |reads: &[Option<&str>]| {",
+       "\t\t\t\t\tread.get() < reads.len()",
+       "\t\tassert!(judge(&[Some(\"old\"), Some(\"old\"), Some(\"new\")]).is_ok());",
+       "\t\tlet error = judge(&[Some(\"old\"), Some(\"NEW\")]).unwrap_err();",
+       "\t\tlet error = judge(&[Some(\"old\"), None]).unwrap_err();"
+      ],
+      "docs/tools/computer.md": [
+       "On Windows, `setValue(text)` reads the value back after writing it and throws `AxFailed` when a readable value differs. An unavailable read-back is not evidence of failure: after a successful write it returns success, as on main, without claiming confirmation. Text written through UI Automation is read back for up to 500 ms, because a Chromium page shows it a moment after answering the write; a field that showed another value and then could not be read reports `AxUnconfirmed`. Password-field errors never include the text. Native Win32 and WinForms combo boxes, including refs to their edit children, select a native search candidate and notify the app unless the exact text and selection already match; readable text or selection mismatches report an error. Native search is case-insensitive, so an inexact match can change the selection but reports an unverified value and what was read, not success. An editable combo can also accept text not in its list. Native combo search, writes, notifications and text/index reads use timeout-bounded messages, not accessibility-provider item-name calls. Disabled native combos, disabled or read-only combo edits, owner-drawn combos without string items, and `ComboBoxEx32` controls (including their embedded combo and edit children) are refused with a press/click alternative. An otherwise valid write to a native combo or EDIT control whose top-level window is disabled (an owner behind its modal dialog, for instance) throws `InputFailed` with nothing written, even if the control itself reports enabled. Classic Win32 and WinForms EDIT controls use `WM_SETTEXT` without focusing or raising their window; an unavailable read-back keeps that message's answer, and Ctrl+Z cannot restore the old value. Other controls, including EDIT octets inside `SysIPAddress32`, keep their UI Automation write route. No native combo write focuses or raises its window. Native combo errors distinguish preparation failures, where nothing was written, from write or notification dispatch failures, where the control may already have changed."
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "click-sent-error",
