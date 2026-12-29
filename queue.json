@@ -139628,7 +139628,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-29T11:12:08Z",
+  "checked": "2026-12-29T11:42:35Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139699,22 +139699,10 @@
     "merged_at": "2026-12-27T13:27:19Z",
     "findings": []
    },
-   "21921": {
-    "title": "fix(coding-agent): stop re-reading the whole session file after each subagent finishes",
-    "merge_commit": "ff885e415a0a00d87d73b2e7d9760b627b8bdb83",
-    "merged_at": "2026-12-27T11:13:48Z",
-    "findings": []
-   },
    "23211": {
     "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
     "merge_commit": "05db3fe95be70386dcde4e29dc30b83a21372765",
     "merged_at": "2026-12-27T18:01:16Z",
-    "findings": []
-   },
-   "23394": {
-    "title": "fix(coding-agent): preserve background job results in SnapCompact archives",
-    "merge_commit": "2d070320c6fafb0c0330bf8550c7e163d035b03e",
-    "merged_at": "2026-12-27T11:13:48Z",
     "findings": []
    },
    "23397": {
@@ -139747,34 +139735,10 @@
     "merged_at": "2026-12-27T18:01:16Z",
     "findings": []
    },
-   "24366": {
-    "title": "fix(ai): forward the provider's retry wait on auth-gateway chat 429s",
-    "merge_commit": "dccc11494d5849d24611bf4192347c4af53a417a",
-    "merged_at": "2026-12-27T11:13:48Z",
-    "findings": []
-   },
-   "24381": {
-    "title": "fix(natives): count a macOS secure text field's own mask character as a confirmed setValue",
-    "merge_commit": "409e79e0c8a4da8271e9f654688b784f7abeb493",
-    "merged_at": "2026-12-27T11:13:48Z",
-    "findings": []
-   },
-   "24382": {
-    "title": "fix(natives): send no macOS AX action or write once its run is cancelled",
-    "merge_commit": "c5966258e922793258c31e377dc844850d70636c",
-    "merged_at": "2026-12-27T11:13:48Z",
-    "findings": []
-   },
    "24393": {
     "title": "fix(lsp): report failed lookups as tool errors",
     "merge_commit": "917d8e9d73f29924ce07a41009c9135a6bc385b8",
     "merged_at": "2026-12-27T13:27:19Z",
-    "findings": []
-   },
-   "24395": {
-    "title": "fix(natives): open the running copy when two installed copies of an app share a name",
-    "merge_commit": "18dee244f4e4f133f93fcaa17fb56dcab1d4cb71",
-    "merged_at": "2026-12-27T11:13:48Z",
     "findings": []
    },
    "24401": {
@@ -139783,34 +139747,10 @@
     "merged_at": "2026-12-27T15:16:52Z",
     "findings": []
    },
-   "24404": {
-    "title": "fix(coding-agent): named web pages by URL in search results",
-    "merge_commit": "f054965246546cb292309f057ab905af61b4863c",
-    "merged_at": "2026-12-27T11:13:48Z",
-    "findings": []
-   },
-   "24422": {
-    "title": "fix(coding-agent): report a killed & job or subagent once, by how it ended",
-    "merge_commit": "b0c5b07bf0d037beb8f559c02fd111bc59351083",
-    "merged_at": "2026-12-27T11:13:48Z",
-    "findings": []
-   },
-   "24426": {
-    "title": "fix(natives): deliver macOS presses and clicks that Chromium pages silently dropped",
-    "merge_commit": "3818541b78a7f9be4c10c16c4ae5d647c8d8e66d",
-    "merged_at": "2026-12-27T11:13:48Z",
-    "findings": []
-   },
    "24432": {
     "title": "fix(spotlight): keep section labels above the lines they name in shortened bash output",
     "merge_commit": "5b127a0c3a6baad0fb15e008cff46eeceda1eea3",
     "merged_at": "2026-12-28T02:00:50Z",
-    "findings": []
-   },
-   "24433": {
-    "title": "fix(stats): poll recent transcripts for appends macOS does not report",
-    "merge_commit": "bf3dde266e0f95b4d51dfd20f56a332fec18d980",
-    "merged_at": "2026-12-27T11:13:48Z",
     "findings": []
    },
    "24450": {
@@ -139831,18 +139771,6 @@
     "merged_at": "2026-12-27T13:27:19Z",
     "findings": []
    },
-   "24475": {
-    "title": "fix(natives): press Windows shortcuts on the key each layout uses for them",
-    "merge_commit": "f9229ea721ca409b57ec15173864cd62cb99c30e",
-    "merged_at": "2026-12-27T11:13:48Z",
-    "findings": []
-   },
-   "24477": {
-    "title": "fix(natives): press X11 shortcuts in a layout with Latin letters",
-    "merge_commit": "30266d2b4ee7fa97f137be827727517a10ef53c8",
-    "merged_at": "2026-12-27T11:13:48Z",
-    "findings": []
-   },
    "24478": {
     "title": "fix(catalog): stop treating GPT prompt caches as expired after five minutes",
     "merge_commit": "0c363b596cf7124d267a2d323af8f6b9eff5f58f",
@@ -139859,12 +139787,6 @@
     "title": "fix(natives): press Wayland shortcuts the active layout has no letters for",
     "merge_commit": "77c893b8896ef19487d1307ec206066a173503bc",
     "merged_at": "2026-12-27T18:01:16Z",
-    "findings": []
-   },
-   "24489": {
-    "title": "fix(natives): report a Windows takeover that opened a window as done",
-    "merge_commit": "e1d9ef127acfd2d0430c2222b71e73577cf84a57",
-    "merged_at": "2026-12-27T11:13:48Z",
     "findings": []
    },
    "24495": {
@@ -139889,18 +139811,6 @@
     "title": "fix(coding-agent): count side turns toward the prompt cache lifetime",
     "merge_commit": "49488d061617742dd5c7704f20204c734e1a5f6d",
     "merged_at": "2026-12-28T02:00:50Z",
-    "findings": []
-   },
-   "24512": {
-    "title": "perf(natives): read macOS action names only for the elements find() returns",
-    "merge_commit": "873da1ec159e800bfbc7c68e92e7db6aa255f20d",
-    "merged_at": "2026-12-27T11:13:48Z",
-    "findings": []
-   },
-   "24518": {
-    "title": "fix(natives): say when the target of Windows background typing is not responding",
-    "merge_commit": "a7fc73675b26478a8bb48aa1ecaa78a1b5227aea",
-    "merged_at": "2026-12-27T11:13:48Z",
     "findings": []
    },
    "24581": {
