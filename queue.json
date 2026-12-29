@@ -139659,7 +139659,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/click-sent-error",
    "host": "MacBook-Pro",
    "added": "2026-12-29T19:18:18Z",
-   "updated": "2026-12-29T19:24:05Z",
+   "updated": "2026-12-29T19:24:29Z",
    "note": "",
    "built": [
     {
@@ -139672,7 +139672,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-29T19:24:05Z"
+   "opened": "2026-12-29T19:24:05Z",
+   "readied": "2026-12-29T19:24:29Z"
   }
  ],
  "watch": {
