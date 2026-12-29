@@ -139628,7 +139628,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-29T02:33:32Z",
+  "checked": "2026-12-29T03:03:50Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139639,78 +139639,7 @@
   },
   "conflicts": {},
   "merged_through": "2026-12-28T02:00:51Z",
-  "unreleased": {
-   "24662": {
-    "title": "fix(browser): answer at once after a link that opens no page",
-    "merge_commit": "dabf664dc69e79eab2b6a099aba8b4dc7bf502cd",
-    "merged_at": "2026-12-27T16:48:49Z"
-   },
-   "24498": {
-    "title": "feat(ai): log which rule moved a session to another OAuth account",
-    "merge_commit": "1ba164f2c037752ecdc7b82cd81906e7b8c0989e",
-    "merged_at": "2026-12-27T18:01:16Z"
-   },
-   "24486": {
-    "title": "fix(natives): press Wayland shortcuts the active layout has no letters for",
-    "merge_commit": "77c893b8896ef19487d1307ec206066a173503bc",
-    "merged_at": "2026-12-27T18:01:16Z"
-   },
-   "24458": {
-    "title": "fix(natives): ask about the next AT-SPI element of a walk sooner",
-    "merge_commit": "c0021c2b03fa92cc719dd62c3ac0f171ad3d1830",
-    "merged_at": "2026-12-27T18:01:16Z"
-   },
-   "24363": {
-    "title": "fix(coding-agent): price a text-only fallback's archive text, not billed frames, in the fit check",
-    "merge_commit": "baad202e3fc2920b29c82309bf07ca0d4cdd14aa",
-    "merged_at": "2026-12-27T18:01:16Z"
-   },
-   "23397": {
-    "title": "feat(ai,coding-agent): show Codex purchased credits in usage",
-    "merge_commit": "c9e263f5a4e7705407a150f90c4920d83bfee572",
-    "merged_at": "2026-12-27T18:01:16Z"
-   },
-   "23211": {
-    "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
-    "merge_commit": "05db3fe95be70386dcde4e29dc30b83a21372765",
-    "merged_at": "2026-12-27T18:01:16Z"
-   },
-   "23424": {
-    "title": "feat(web-search): show Spotlight-ranked passages of long search snippets",
-    "merge_commit": "0349886c740bc9eeacf3d91d7d85ca79603fe5b0",
-    "merged_at": "2026-12-27T18:01:17Z"
-   },
-   "21724": {
-    "title": "fix(browser): name the label of a hidden checkbox or radio when its click times out",
-    "merge_commit": "bf329136cde6aa232c523ebcd7d9c5c479fe248c",
-    "merged_at": "2026-12-27T18:01:17Z"
-   },
-   "24581": {
-    "title": "fix(browser): cap the page caches of the browser profiles omp keeps",
-    "merge_commit": "214e4337500ece6d6df330b066e0d310304b4efd",
-    "merged_at": "2026-12-28T02:00:50Z"
-   },
-   "24502": {
-    "title": "fix(coding-agent): count side turns toward the prompt cache lifetime",
-    "merge_commit": "49488d061617742dd5c7704f20204c734e1a5f6d",
-    "merged_at": "2026-12-28T02:00:50Z"
-   },
-   "24432": {
-    "title": "fix(spotlight): keep section labels above the lines they name in shortened bash output",
-    "merge_commit": "5b127a0c3a6baad0fb15e008cff46eeceda1eea3",
-    "merged_at": "2026-12-28T02:00:50Z"
-   },
-   "23419": {
-    "title": "feat(coding-agent): recover shortened tool output after SnapCompact",
-    "merge_commit": "f4d36f1104b87b290eb87a890970c5ed804a37fa",
-    "merged_at": "2026-12-28T02:00:50Z"
-   },
-   "19513": {
-    "title": "fix(ai,utils): say how long a request ran and how large it was when its connection drops",
-    "merge_commit": "25ff7c16d485ea10286aada5ce0afb3e213a8a64",
-    "merged_at": "2026-12-28T02:00:51Z"
-   }
-  },
+  "unreleased": {},
   "ready": [
    24672,
    24720,
@@ -141745,6 +141674,104 @@
     "title": "fix(ai,utils): say how long a request ran and how large it was when its connection drops",
     "merged_by": "H4vC",
     "maintainer_commits": 0
+   },
+   {
+    "at": "2026-12-29T03:03:50Z",
+    "kind": "released",
+    "number": 24662,
+    "title": "fix(browser): answer at once after a link that opens no page",
+    "tag": "v19.8.16"
+   },
+   {
+    "at": "2026-12-29T03:03:50Z",
+    "kind": "released",
+    "number": 24498,
+    "title": "feat(ai): log which rule moved a session to another OAuth account",
+    "tag": "v19.8.16"
+   },
+   {
+    "at": "2026-12-29T03:03:50Z",
+    "kind": "released",
+    "number": 24486,
+    "title": "fix(natives): press Wayland shortcuts the active layout has no letters for",
+    "tag": "v19.8.16"
+   },
+   {
+    "at": "2026-12-29T03:03:50Z",
+    "kind": "released",
+    "number": 24458,
+    "title": "fix(natives): ask about the next AT-SPI element of a walk sooner",
+    "tag": "v19.8.16"
+   },
+   {
+    "at": "2026-12-29T03:03:50Z",
+    "kind": "released",
+    "number": 24363,
+    "title": "fix(coding-agent): price a text-only fallback's archive text, not billed frames, in the fit check",
+    "tag": "v19.8.16"
+   },
+   {
+    "at": "2026-12-29T03:03:50Z",
+    "kind": "released",
+    "number": 23397,
+    "title": "feat(ai,coding-agent): show Codex purchased credits in usage",
+    "tag": "v19.8.16"
+   },
+   {
+    "at": "2026-12-29T03:03:50Z",
+    "kind": "released",
+    "number": 23211,
+    "title": "fix(ai,coding-agent): show the last Codex cache read instead of predicting a hit",
+    "tag": "v19.8.16"
+   },
+   {
+    "at": "2026-12-29T03:03:50Z",
+    "kind": "released",
+    "number": 23424,
+    "title": "feat(web-search): show Spotlight-ranked passages of long search snippets",
+    "tag": "v19.8.16"
+   },
+   {
+    "at": "2026-12-29T03:03:50Z",
+    "kind": "released",
+    "number": 21724,
+    "title": "fix(browser): name the label of a hidden checkbox or radio when its click times out",
+    "tag": "v19.8.16"
+   },
+   {
+    "at": "2026-12-29T03:03:50Z",
+    "kind": "released",
+    "number": 24581,
+    "title": "fix(browser): cap the page caches of the browser profiles omp keeps",
+    "tag": "v19.8.16"
+   },
+   {
+    "at": "2026-12-29T03:03:50Z",
+    "kind": "released",
+    "number": 24502,
+    "title": "fix(coding-agent): count side turns toward the prompt cache lifetime",
+    "tag": "v19.8.16"
+   },
+   {
+    "at": "2026-12-29T03:03:50Z",
+    "kind": "released",
+    "number": 24432,
+    "title": "fix(spotlight): keep section labels above the lines they name in shortened bash output",
+    "tag": "v19.8.16"
+   },
+   {
+    "at": "2026-12-29T03:03:50Z",
+    "kind": "released",
+    "number": 23419,
+    "title": "feat(coding-agent): recover shortened tool output after SnapCompact",
+    "tag": "v19.8.16"
+   },
+   {
+    "at": "2026-12-29T03:03:50Z",
+    "kind": "released",
+    "number": 19513,
+    "title": "fix(ai,utils): say how long a request ran and how large it was when its connection drops",
+    "tag": "v19.8.16"
    }
   ]
  },
@@ -144417,7 +144444,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-29T02:03:17.201430Z",
+  "at": "2026-12-29T03:03:50.894636Z",
   "host": "goliath",
   "budget": {
    "limit": 8,

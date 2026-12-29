@@ -1,9 +1,9 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-29 02:34Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-29 03:04Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-29 02:03Z on goliath; groups below are from it, states from the manifest)
+**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-29 03:03Z on goliath; groups below are from it, states from the manifest)
 **Counts:** openable now 1, conflict-held 18, stacked 7, held 24, parked 0, open PRs 3; merged 566, closed 82
 
 ## Openable now (1)
@@ -73,8 +73,8 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-29
 | usage-plan-weights | fix(coding-agent,catalog): count pooled usage by each account's plan size | catalog | P2 | 10d | Main, 2026-12-18: Will has not seen the finished change; it covers Anthropic only (Codex weights left out) and changes what the omp usage capacity line counts | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/usage-plan-weights) |
 | browser-load-cap | fix(browser): return a readable page that never finishes loading | browser | P2 | 2d | Main, 2026-12-27: do not open. On a healthy page whose slow script replaces a stale value, GPT-6.2 Sol answered from the early page 6 of 6 times (main 6 of 6 right) although shown the still-loading line; Opus 5.6 stayed right but took 6 s longer. Evidence: ~/tmp/oh-my-pi/pages-ab/answers.txt. Reopen the idea only with a design that never returns a page main would have finished | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-load-cap) |
 | macos-overhang-capture | fix(natives): checked macOS window capture size against the window | computer | P1 | 18h | Will, 2026-12-28: quality bar. Not reproduced in omp, only in trycua/cua on macOS 26.7.3. Open again only with omp's own helper shown wrong there (CuaMacNew/overhang/repro in 2026-12-28-cua-round2). | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-overhang-capture) |
-| relay-closed-panel-working | fix(browser-relay): clear a closed panel's working tag once its chat settles | browser | P3 | 17h | Will, 2026-12-28: quality bar. Ranked P3 with three blocking ordering faults, for a cosmetic tag. Needs a simpler owner for tab activity, not patches to PanelActivity. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-closed-panel-working) |
-| screenshot-saved-size | fix(browser): say how large a saved screenshot file really is | browser | P2 | 17h | Will, 2026-12-28: quality bar. Saves a retry; no gain in final crops, time or tokens (20 Haiku pairs). | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/screenshot-saved-size) |
+| relay-closed-panel-working | fix(browser-relay): clear a closed panel's working tag once its chat settles | browser | P3 | 18h | Will, 2026-12-28: quality bar. Ranked P3 with three blocking ordering faults, for a cosmetic tag. Needs a simpler owner for tab activity, not patches to PanelActivity. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-closed-panel-working) |
+| screenshot-saved-size | fix(browser): say how large a saved screenshot file really is | browser | P2 | 18h | Will, 2026-12-28: quality bar. Saves a retry; no gain in final crops, time or tokens (20 Haiku pairs). | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/screenshot-saved-size) |
 
 ## Parked (0)
 
@@ -85,5 +85,5 @@ none
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
 | [#24672](https://github.com/can1357/oh-my-pi/pull/24672) | client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker | P2 | 1d | keep; tests-over: Main, 2026-12-27: six lines over for a distinct nested gateway case. All prior tests passed while both streaming and non-streaming requests credited the wrong local account. The new test alone fails before this fix; it checks the real broker total and client without a local account. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |
-| [#24720](https://github.com/can1357/oh-my-pi/pull/24720) | atspi-null-parent | fix(natives): keep Linux accessibility working after parent() of the desktop | computer | P0 | 16h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-null-parent) |
+| [#24720](https://github.com/can1357/oh-my-pi/pull/24720) | atspi-null-parent | fix(natives): keep Linux accessibility working after parent() of the desktop | computer | P0 | 17h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-null-parent) |
 | [#24724](https://github.com/can1357/oh-my-pi/pull/24724) | atspi-blank-role | fix(natives): name the role of elements in AccessKit apps on Linux | computer | P0 | 16h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-blank-role) |
