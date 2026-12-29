@@ -139628,7 +139628,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-29T12:43:17Z",
+  "checked": "2026-12-29T13:44:47Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139675,22 +139675,10 @@
     "merged_at": "2026-12-28T02:00:51Z",
     "findings": []
    },
-   "21661": {
-    "title": "fix(coding-agent): find a browser frame by part of its URL",
-    "merge_commit": "4c91c256fbe22c5941d9926f4551864738e48298",
-    "merged_at": "2026-12-27T13:27:19Z",
-    "findings": []
-   },
    "21724": {
     "title": "fix(browser): name the label of a hidden checkbox or radio when its click times out",
     "merge_commit": "bf329136cde6aa232c523ebcd7d9c5c479fe248c",
     "merged_at": "2026-12-27T18:01:17Z",
-    "findings": []
-   },
-   "21881": {
-    "title": "fix(catalog): let Gemini 4 Carbon, Hydrogen and Neon on Devin's own host carry 80 images",
-    "merge_commit": "7f0f11da170c12d081b8a35fb2f98f1751a0a8dc",
-    "merged_at": "2026-12-27T13:27:19Z",
     "findings": []
    },
    "23211": {
@@ -139729,12 +139717,6 @@
     "merged_at": "2026-12-27T18:01:16Z",
     "findings": []
    },
-   "24393": {
-    "title": "fix(lsp): report failed lookups as tool errors",
-    "merge_commit": "917d8e9d73f29924ce07a41009c9135a6bc385b8",
-    "merged_at": "2026-12-27T13:27:19Z",
-    "findings": []
-   },
    "24401": {
     "title": "fix(edit): refused edits to lines a shortened result never showed",
     "merge_commit": "5757ca7b32202b62f74429ee458ee029508b9d0b",
@@ -139747,34 +139729,10 @@
     "merged_at": "2026-12-28T02:00:50Z",
     "findings": []
    },
-   "24450": {
-    "title": "fix(browser): answer tab.snapshot() with the accessibility snapshot",
-    "merge_commit": "e343004fb9330928da4e83d552bb238559b47f6d",
-    "merged_at": "2026-12-27T13:27:19Z",
-    "findings": []
-   },
    "24458": {
     "title": "fix(natives): ask about the next AT-SPI element of a walk sooner",
     "merge_commit": "c0021c2b03fa92cc719dd62c3ac0f171ad3d1830",
     "merged_at": "2026-12-27T18:01:16Z",
-    "findings": []
-   },
-   "24463": {
-    "title": "fix(eval): refuse a commit draft when chdir left its repository unclear",
-    "merge_commit": "e8cae32f58c6417d0910dcd6fe9b565f7d2cbfbe",
-    "merged_at": "2026-12-27T13:27:19Z",
-    "findings": []
-   },
-   "24478": {
-    "title": "fix(catalog): stop treating GPT prompt caches as expired after five minutes",
-    "merge_commit": "0c363b596cf7124d267a2d323af8f6b9eff5f58f",
-    "merged_at": "2026-12-27T13:27:18Z",
-    "findings": []
-   },
-   "24479": {
-    "title": "fix(catalog): keep Claude's prompt cache warm on Stencil",
-    "merge_commit": "a9ad3d21e69f628e1e4397ea0f9ebf062c39edad",
-    "merged_at": "2026-12-27T13:27:19Z",
     "findings": []
    },
    "24486": {
@@ -139811,12 +139769,6 @@
     "title": "fix(browser): cap the page caches of the browser profiles omp keeps",
     "merge_commit": "214e4337500ece6d6df330b066e0d310304b4efd",
     "merged_at": "2026-12-28T02:00:50Z",
-    "findings": []
-   },
-   "24613": {
-    "title": "fix(coding-agent): read audio clips from zero and frames on the minute",
-    "merge_commit": "fe8e62671bf761b23090c02068b9e49f7f1f4d2e",
-    "merged_at": "2026-12-27T13:27:19Z",
     "findings": []
    },
    "24625": {
