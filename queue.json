@@ -139702,7 +139702,7 @@
    "area": "browser",
    "priority": "P1",
    "needs": [],
-   "base": "83e51d651536d0b11f1aa3fe5f44b247c471c014",
+   "base": "efb1e1729eda22ceb295032e3826de07b09545c2",
    "body": "bodies/click-sent-error.md",
    "state": "open",
    "pr": 24961,
@@ -139710,7 +139710,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/click-sent-error",
    "host": "MacBook-Pro",
    "added": "2026-12-29T19:18:18Z",
-   "updated": "2026-12-29T19:24:29Z",
+   "updated": "2026-12-29T20:58:58Z",
    "note": "",
    "built": [
     {
@@ -139724,7 +139724,8 @@
     }
    ],
    "opened": "2026-12-29T19:24:05Z",
-   "readied": "2026-12-29T19:24:29Z"
+   "readied": "2026-12-29T19:24:29Z",
+   "advanced": "2026-12-29T20:58:58Z"
   },
   {
    "id": "win-notepad-type",
