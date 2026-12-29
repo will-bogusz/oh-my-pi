@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-29
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-29 18:17Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 1, conflict-held 18, stacked 7, held 24, parked 0, open PRs 3, queued since the last plan 1; merged 566, closed 82
+**Counts:** openable now 1, conflict-held 18, stacked 7, held 24, parked 0, open PRs 3, queued since the last plan 2; merged 566, closed 82
 
 ## Openable now (1)
 
@@ -88,8 +88,9 @@ none
 | [#24720](https://github.com/can1357/oh-my-pi/pull/24720) | atspi-null-parent | fix(natives): keep Linux accessibility working after parent() of the desktop | computer | P0 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-null-parent) |
 | [#24724](https://github.com/can1357/oh-my-pi/pull/24724) | atspi-blank-role | fix(natives): name the role of elements in AccessKit apps on Linux | computer | P0 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-blank-role) |
 
-## Queued since the last plan (1)
+## Queued since the last plan (2)
 
 | id | title | area | priority | age | branch |
 |---|---|---|---|---|---|
 | win-setvalue-settle | fix(natives): wait for a Windows setValue to show before judging it | computer | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-setvalue-settle) |
+| click-sent-error | fix(browser): say that a click was sent when the page it opened is slow to answer | browser | P1 | 0h | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/click-sent-error) |
