@@ -139641,7 +139641,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-setvalue-settle",
    "host": "MacBook-Pro",
    "added": "2026-12-29T19:17:37Z",
-   "updated": "2026-12-29T19:26:39Z",
+   "updated": "2026-12-29T19:27:01Z",
    "note": "",
    "built": [
     {
@@ -139663,7 +139663,8 @@
      "host": "MacBook-Pro"
     }
    ],
-   "opened": "2026-12-29T19:26:39Z"
+   "opened": "2026-12-29T19:26:39Z",
+   "readied": "2026-12-29T19:27:01Z"
   },
   {
    "id": "click-sent-error",
