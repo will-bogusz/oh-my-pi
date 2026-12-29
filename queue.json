@@ -139635,13 +139635,13 @@
    "needs": [],
    "base": "83e51d651536d0b11f1aa3fe5f44b247c471c014",
    "body": "bodies/win-setvalue-settle.md",
-   "state": "queued",
-   "pr": null,
+   "state": "open",
+   "pr": 24962,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-setvalue-settle",
    "host": "MacBook-Pro",
    "added": "2026-12-29T19:17:37Z",
-   "updated": "2026-12-29T19:25:56Z",
+   "updated": "2026-12-29T19:26:39Z",
    "note": "",
    "built": [
     {
@@ -139662,7 +139662,8 @@
      "at": "2026-12-29T19:25:56Z",
      "host": "MacBook-Pro"
     }
-   ]
+   ],
+   "opened": "2026-12-29T19:26:39Z"
   },
   {
    "id": "click-sent-error",
