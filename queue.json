@@ -139798,7 +139798,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-notepad-type",
    "host": "MacBook-Pro",
    "added": "2026-12-29T20:28:49Z",
-   "updated": "2026-12-30T04:57:29Z",
+   "updated": "2026-12-30T12:01:51Z",
    "note": "",
    "built": [
     {
@@ -139832,7 +139832,7 @@
    "opened": "2026-12-29T20:35:40Z",
    "readied": "2026-12-29T20:36:02Z",
    "advanced": "2026-12-29T21:04:54Z",
-   "hold": "Will, 2026-12-29: no app-specific fixes. This keys an input route to notepad.exe + RichEditD2DPT. Find a general fix for typed text that is lost while reported delivered; do not reopen this design."
+   "hold": "Will, 2026-12-29: no app-specific fixes; do not reopen this design. General search done 2026-12-30 (~/tmp/adhoc/2026-12-28-cua-round2/TypedTextLoss/raw/README): of the real apps tried only Notepad and Settings lose text silently. will/win-type-readback (dfc88bd6d07, local) reports the loss in any Win32 edit control but saves no text, and 16 of 16 Haiku runs on main already ended whole: Main recommends not opening, Will decides."
   }
  ],
  "watch": {
