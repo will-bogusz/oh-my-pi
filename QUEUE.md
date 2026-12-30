@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-30
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-30 03:57Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 1, conflict-held 19, stacked 7, held 24, parked 0, open PRs 5; merged 566, closed 82
+**Counts:** openable now 1, conflict-held 18, stacked 7, held 25, parked 0, open PRs 5; merged 566, closed 82
 
 ## Openable now (1)
 
@@ -12,7 +12,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-30
 |---|---|---|---|---|---|---|
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 17d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
 
-## Conflict-held (19)
+## Conflict-held (18)
 
 | id | title | area | priority | age | blocked by | branch |
 |---|---|---|---|---|---|---|
@@ -34,7 +34,6 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-30
 | cursor-x11-placement | fix(natives): keep the X11 agent cursor behind windows covering its target | computer | P1 | 14d | [#24962](https://github.com/can1357/oh-my-pi/pull/24962), [#24964](https://github.com/can1357/oh-my-pi/pull/24964), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-x11-placement) |
 | codex-overage-policy | feat(ai,coding-agent): let account policies withhold purchased Codex credits | broker |  | 11d | [#24672](https://github.com/can1357/oh-my-pi/pull/24672), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-overage-policy) |
 | read-url-error-flag | fix(coding-agent): mark failed web reads as errors | other | P1 | 4d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-url-error-flag) |
-| win-notepad-type | fix(natives): type into Windows 11 Notepad without losing text | computer | P1 | 8h |  | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-notepad-type) |
 
 ## Stacked (7)
 
@@ -48,7 +47,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-30
 | act-look-prompt | docs(browser): teach acting and looking in one Eval cell without sleeps | browser | P2 | 49d | settle-reads ([#19633](https://github.com/can1357/oh-my-pi/pull/19633)) | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-act-look-prompt) |
 | observe-stable-ids | feat(browser): keep observe() ids stable across observations | browser | P2 | 49d | act-look-prompt | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/browser-observe-stable-ids) |
 
-## Held (24)
+## Held (25)
 
 | id | title | area | priority | age | hold | branch |
 |---|---|---|---|---|---|---|
@@ -76,6 +75,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-30
 | macos-overhang-capture | fix(natives): checked macOS window capture size against the window | computer | P1 | 1d | Will, 2026-12-28: quality bar. Not reproduced in omp, only in trycua/cua on macOS 26.7.3. Open again only with omp's own helper shown wrong there (CuaMacNew/overhang/repro in 2026-12-28-cua-round2). | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-overhang-capture) |
 | relay-closed-panel-working | fix(browser-relay): clear a closed panel's working tag once its chat settles | browser | P3 | 1d | Will, 2026-12-28: quality bar. Ranked P3 with three blocking ordering faults, for a cosmetic tag. Needs a simpler owner for tab activity, not patches to PanelActivity. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-closed-panel-working) |
 | screenshot-saved-size | fix(browser): say how large a saved screenshot file really is | browser | P2 | 1d | Will, 2026-12-28: quality bar. Saves a retry; no gain in final crops, time or tokens (20 Haiku pairs). | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/screenshot-saved-size) |
+| win-notepad-type | fix(natives): type into Windows 11 Notepad without losing text | computer | P1 | 8h | Will, 2026-12-29: no app-specific fixes. This keys an input route to notepad.exe + RichEditD2DPT. Find a general fix for typed text that is lost while reported delivered; do not reopen this design. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-notepad-type) |
 
 ## Parked (0)
 

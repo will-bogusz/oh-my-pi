@@ -139798,7 +139798,7 @@
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-notepad-type",
    "host": "MacBook-Pro",
    "added": "2026-12-29T20:28:49Z",
-   "updated": "2026-12-30T04:57:21Z",
+   "updated": "2026-12-30T04:57:29Z",
    "note": "",
    "built": [
     {
@@ -139831,7 +139831,8 @@
    ],
    "opened": "2026-12-29T20:35:40Z",
    "readied": "2026-12-29T20:36:02Z",
-   "advanced": "2026-12-29T21:04:54Z"
+   "advanced": "2026-12-29T21:04:54Z",
+   "hold": "Will, 2026-12-29: no app-specific fixes. This keys an input route to notepad.exe + RichEditD2DPT. Find a general fix for typed text that is lost while reported delivered; do not reopen this design."
   }
  ],
  "watch": {
