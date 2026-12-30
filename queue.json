@@ -139836,7 +139836,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-30T17:10:37Z",
+  "checked": "2026-12-30T17:41:35Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139845,7 +139845,15 @@
     "title": "feat(coding-agent): record the parent task index in child sessions"
    }
   },
-  "conflicts": {},
+  "conflicts": {
+   "#24672": {
+    "since": "2026-12-30T17:41:35Z",
+    "title": "feat(ai,coding-agent): record the account and gateway client behind observed usage",
+    "files": [
+     "docs/provider-quirks.md"
+    ]
+   }
+  },
   "merged_through": "2026-12-28T02:00:51Z",
   "unreleased": {},
   "ready": [
@@ -141634,6 +141642,15 @@
     "id": "win-setvalue-settle",
     "title": "fix(natives): wait for a Windows setValue to show before judging it",
     "why": "opened as #24962"
+   },
+   {
+    "at": "2026-12-30T17:41:35Z",
+    "kind": "conflict",
+    "label": "#24672",
+    "title": "feat(ai,coding-agent): record the account and gateway client behind observed usage",
+    "files": [
+     "docs/provider-quirks.md"
+    ]
    }
   ]
  },
@@ -144337,7 +144354,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-30T17:10:38.309847Z",
+  "at": "2026-12-30T17:41:36.140319Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -144421,8 +144438,10 @@
     "area": "broker",
     "priority": "P2",
     "title": "feat(ai,coding-agent): record the account and gateway client behind observed usage",
-    "action": "keep",
-    "reasons": [],
+    "action": "rebase",
+    "reasons": [
+     "conflicts with main in docs/provider-quirks.md"
+    ],
     "note": "tests-over: Main, 2026-12-27: six lines over for a distinct nested gateway case. All prior tests passed while both streaming and non-streaming requests credited the wrong local account. The new test alone fails before this fix; it checks the real broker total and client without a local account.",
     "over": [],
     "paired": [],
