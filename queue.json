@@ -139836,7 +139836,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-30T09:32:08Z",
+  "checked": "2026-12-30T10:03:02Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139881,20 +139881,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-23T09:47:31Z",
-    "kind": "unopenable",
-    "id": "client-usage-buckets",
-    "title": "fix(ai): keep a busy client's old requests out of recent usage windows",
-    "why": "plan: held (held: Main, 2026-12-23: code, tests (78 pass on Bun 1.5.0), and Astra technical review (approve at d78b7f1fc1, body.md:22 tightened) complete; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215))"
-   },
-   {
-    "at": "2026-12-23T09:47:31Z",
-    "kind": "unopenable",
-    "id": "gateway-chat-retry-after",
-    "title": "fix(ai): forward the provider's retry wait on auth-gateway chat 429s",
-    "why": "plan: held (held: Main, 2026-12-23: code, tests (56 pass on Bun 1.5.0), and Astra review-stamp (ready at acab5998d1) complete; held unpublished because origin/main CONTRIBUTING.md:55 and AGENTS.md:39 require a contributor-authored opening sentence (framing.md:208-215))"
-   },
    {
     "at": "2026-12-23T12:50:58Z",
     "kind": "merged",
@@ -144384,7 +144370,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-30T09:01:57.484816Z",
+  "at": "2026-12-30T10:03:02.851465Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
