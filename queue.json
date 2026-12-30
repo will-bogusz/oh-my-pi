@@ -139836,7 +139836,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-30T12:04:57Z",
+  "checked": "2026-12-30T13:05:32Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139881,23 +139881,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-23T12:50:58Z",
-    "kind": "merged",
-    "number": 23427,
-    "title": "fix(agent): keep returned tool errors out of span status without full capture",
-    "merged_by": "H4vC",
-    "maintainer_commits": 0
-   },
-   {
-    "at": "2026-12-23T12:50:58Z",
-    "kind": "conflict",
-    "label": "#23419",
-    "title": "feat(coding-agent): recover shortened tool output after SnapCompact",
-    "files": [
-     "packages/coding-agent/test/internal-urls/history-protocol.test.ts"
-    ]
-   },
    {
     "at": "2026-12-23T15:23:22Z",
     "kind": "conflict",
@@ -144370,7 +144353,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-30T12:04:57.683447Z",
+  "at": "2026-12-30T13:05:33.130242Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
