@@ -4,7 +4,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-30
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-30 03:57Z on goliath; groups below are from it, states from the manifest)
-**Counts:** openable now 1, conflict-held 18, stacked 7, held 24, parked 0, open PRs 6; merged 566, closed 82
+**Counts:** openable now 1, conflict-held 19, stacked 7, held 24, parked 0, open PRs 5; merged 566, closed 82
 
 ## Openable now (1)
 
@@ -12,7 +12,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-30
 |---|---|---|---|---|---|---|
 | task-session-item | feat(coding-agent): record the parent task index in child sessions | other |  | 17d | open | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/task-session-item) |
 
-## Conflict-held (18)
+## Conflict-held (19)
 
 | id | title | area | priority | age | blocked by | branch |
 |---|---|---|---|---|---|---|
@@ -34,6 +34,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-30
 | cursor-x11-placement | fix(natives): keep the X11 agent cursor behind windows covering its target | computer | P1 | 14d | [#24962](https://github.com/can1357/oh-my-pi/pull/24962), [#24964](https://github.com/can1357/oh-my-pi/pull/24964), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/cursor-x11-placement) |
 | codex-overage-policy | feat(ai,coding-agent): let account policies withhold purchased Codex credits | broker |  | 11d | [#24672](https://github.com/can1357/oh-my-pi/pull/24672), main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/codex-overage-policy) |
 | read-url-error-flag | fix(coding-agent): mark failed web reads as errors | other | P1 | 4d | main | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/read-url-error-flag) |
+| win-notepad-type | fix(natives): type into Windows 11 Notepad without losing text | computer | P1 | 8h |  | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-notepad-type) |
 
 ## Stacked (7)
 
@@ -80,7 +81,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-30
 
 none
 
-## Open PRs (6)
+## Open PRs (5)
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
@@ -89,4 +90,3 @@ none
 | [#24724](https://github.com/can1357/oh-my-pi/pull/24724) | atspi-blank-role | fix(natives): name the role of elements in AccessKit apps on Linux | computer | P0 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-blank-role) |
 | [#24962](https://github.com/can1357/oh-my-pi/pull/24962) | win-setvalue-settle | fix(natives): wait for a Windows setValue to show before judging it | computer | P1 | 9h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-setvalue-settle) |
 | [#24961](https://github.com/can1357/oh-my-pi/pull/24961) | click-sent-error | fix(browser): say that a click was sent when the page it opened is slow to answer | browser | P1 | 9h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/click-sent-error) |
-| [#24964](https://github.com/can1357/oh-my-pi/pull/24964) | win-notepad-type | fix(natives): type into Windows 11 Notepad without losing text | computer | P1 | 8h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-notepad-type) |

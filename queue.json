@@ -139790,13 +139790,15 @@
    "needs": [],
    "base": "efb1e1729eda22ceb295032e3826de07b09545c2",
    "body": "bodies/win-notepad-type.md",
-   "state": "open",
-   "pr": 24964,
-   "closed_prs": [],
+   "state": "queued",
+   "pr": null,
+   "closed_prs": [
+    24964
+   ],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/win-notepad-type",
    "host": "MacBook-Pro",
    "added": "2026-12-29T20:28:49Z",
-   "updated": "2026-12-30T04:57:13Z",
+   "updated": "2026-12-30T04:57:21Z",
    "note": "",
    "built": [
     {
@@ -139829,8 +139831,7 @@
    ],
    "opened": "2026-12-29T20:35:40Z",
    "readied": "2026-12-29T20:36:02Z",
-   "advanced": "2026-12-29T21:04:54Z",
-   "requeue": 24964
+   "advanced": "2026-12-29T21:04:54Z"
   }
  ],
  "watch": {
