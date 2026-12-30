@@ -139833,7 +139833,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-30T01:54:57Z",
+  "checked": "2026-12-30T02:25:31Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139876,36 +139876,6 @@
       "addressed_by": 18658
      }
     ]
-   },
-   "19513": {
-    "title": "fix(ai,utils): say how long a request ran and how large it was when its connection drops",
-    "merge_commit": "25ff7c16d485ea10286aada5ce0afb3e213a8a64",
-    "merged_at": "2026-12-28T02:00:51Z",
-    "findings": []
-   },
-   "23419": {
-    "title": "feat(coding-agent): recover shortened tool output after SnapCompact",
-    "merge_commit": "f4d36f1104b87b290eb87a890970c5ed804a37fa",
-    "merged_at": "2026-12-28T02:00:50Z",
-    "findings": []
-   },
-   "24432": {
-    "title": "fix(spotlight): keep section labels above the lines they name in shortened bash output",
-    "merge_commit": "5b127a0c3a6baad0fb15e008cff46eeceda1eea3",
-    "merged_at": "2026-12-28T02:00:50Z",
-    "findings": []
-   },
-   "24502": {
-    "title": "fix(coding-agent): count side turns toward the prompt cache lifetime",
-    "merge_commit": "49488d061617742dd5c7704f20204c734e1a5f6d",
-    "merged_at": "2026-12-28T02:00:50Z",
-    "findings": []
-   },
-   "24581": {
-    "title": "fix(browser): cap the page caches of the browser profiles omp keeps",
-    "merge_commit": "214e4337500ece6d6df330b066e0d310304b4efd",
-    "merged_at": "2026-12-28T02:00:50Z",
-    "findings": []
    }
   },
   "events": [

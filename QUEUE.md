@@ -1,6 +1,6 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-30 01:55Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2026-12-30 02:26Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
 **Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2026-12-30 01:54Z on goliath; groups below are from it, states from the manifest)
@@ -88,5 +88,5 @@ none
 | [#24720](https://github.com/can1357/oh-my-pi/pull/24720) | atspi-null-parent | fix(natives): keep Linux accessibility working after parent() of the desktop | computer | P0 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-null-parent) |
 | [#24724](https://github.com/can1357/oh-my-pi/pull/24724) | atspi-blank-role | fix(natives): name the role of elements in AccessKit apps on Linux | computer | P0 | 1d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-blank-role) |
 | [#24962](https://github.com/can1357/oh-my-pi/pull/24962) | win-setvalue-settle | fix(natives): wait for a Windows setValue to show before judging it | computer | P1 | 6h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-setvalue-settle) |
-| [#24961](https://github.com/can1357/oh-my-pi/pull/24961) | click-sent-error | fix(browser): say that a click was sent when the page it opened is slow to answer | browser | P1 | 6h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/click-sent-error) |
+| [#24961](https://github.com/can1357/oh-my-pi/pull/24961) | click-sent-error | fix(browser): say that a click was sent when the page it opened is slow to answer | browser | P1 | 7h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/click-sent-error) |
 | [#24964](https://github.com/can1357/oh-my-pi/pull/24964) | win-notepad-type | fix(natives): type into Windows 11 Notepad without losing text | computer | P1 | 5h | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-notepad-type) |
