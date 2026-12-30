@@ -139836,7 +139836,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-30T11:03:40Z",
+  "checked": "2026-12-30T12:04:57Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -144370,7 +144370,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-30T11:03:40.711263Z",
+  "at": "2026-12-30T12:04:57.683447Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
@@ -144555,7 +144555,7 @@
     "title": "fix(natives): type into Windows 11 Notepad without losing text",
     "action": "held",
     "reasons": [
-     "held: Will, 2026-12-29: no app-specific fixes. This keys an input route to notepad.exe + RichEditD2DPT. Find a general fix for typed text that is lost while reported delivered; do not reopen this design."
+     "held: Will, 2026-12-29: no app-specific fixes; do not reopen this design. General search done 2026-12-30 (~/tmp/adhoc/2026-12-28-cua-round2/TypedTextLoss/raw/README): of the real apps tried only Notepad and Settings lose text silently. will/win-type-readback (dfc88bd6d07, local) reports the loss in any Win32 edit control but saves no text, and 16 of 16 Haiku runs on main already ended whole: Main recommends not opening, Will decides."
     ],
     "note": "",
     "over": [],
