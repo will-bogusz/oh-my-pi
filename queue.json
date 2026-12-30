@@ -139836,7 +139836,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-30T09:01:56Z",
+  "checked": "2026-12-30T09:32:08Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139881,18 +139881,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-23T09:16:49Z",
-    "kind": "openable",
-    "id": "client-usage-buckets",
-    "title": "fix(ai): keep a busy client's old requests out of recent usage windows"
-   },
-   {
-    "at": "2026-12-23T09:16:49Z",
-    "kind": "openable",
-    "id": "gateway-chat-retry-after",
-    "title": "fix(ai): forward the provider's retry wait on auth-gateway chat 429s"
-   },
    {
     "at": "2026-12-23T09:47:31Z",
     "kind": "unopenable",
