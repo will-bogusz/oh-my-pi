@@ -139836,7 +139836,7 @@
   }
  ],
  "watch": {
-  "checked": "2026-12-31T04:21:35Z",
+  "checked": "2026-12-31T04:52:18Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139889,20 +139889,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-24T04:35:16Z",
-    "kind": "released",
-    "number": 23432,
-    "title": "fix(spotlight): keep changes under their file headers in shortened Git diffs",
-    "tag": "v19.8.13"
-   },
-   {
-    "at": "2026-12-24T04:35:16Z",
-    "kind": "released",
-    "number": 23429,
-    "title": "fix(agent,coding-agent): track applied patch files in compaction and handoffs",
-    "tag": "v19.8.13"
-   },
    {
     "at": "2026-12-24T18:17:05Z",
     "kind": "merged",
@@ -144320,7 +144306,7 @@
   }
  },
  "plan": {
-  "at": "2026-12-31T03:50:43.667184Z",
+  "at": "2026-12-31T04:52:18.639238Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
