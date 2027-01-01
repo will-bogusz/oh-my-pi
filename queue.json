@@ -139836,7 +139836,7 @@
   }
  ],
  "watch": {
-  "checked": "2027-01-01T20:38:56Z",
+  "checked": "2027-01-01T21:09:56Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139889,36 +139889,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-25T20:43:30Z",
-    "kind": "openable",
-    "id": "browser-aria-ref-stable",
-    "title": "fix(browser): keep an ariaSnapshot ref on its element"
-   },
-   {
-    "at": "2026-12-25T20:43:30Z",
-    "kind": "openable",
-    "id": "browser-null-body",
-    "title": "fix(browser): stop whole-page reads answering null while a page is arriving"
-   },
-   {
-    "at": "2026-12-25T20:43:30Z",
-    "kind": "openable",
-    "id": "browser-tab-snapshot",
-    "title": "fix(browser): answer tab.snapshot() with the accessibility snapshot"
-   },
-   {
-    "at": "2026-12-25T20:43:30Z",
-    "kind": "openable",
-    "id": "webkit-open-keeps-tab",
-    "title": "fix(browser): keep a WebKit tab whose page never finishes loading"
-   },
-   {
-    "at": "2026-12-25T20:43:30Z",
-    "kind": "openable",
-    "id": "commit-draft-kernel-cwd",
-    "title": "fix(eval): refuse a commit draft when chdir left its repository unclear"
-   },
    {
     "at": "2026-12-25T21:13:51Z",
     "kind": "openable",
