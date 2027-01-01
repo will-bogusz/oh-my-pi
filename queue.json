@@ -139836,7 +139836,7 @@
   }
  ],
  "watch": {
-  "checked": "2027-01-01T12:28:32Z",
+  "checked": "2027-01-01T12:59:23Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139889,114 +139889,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-25T12:34:41Z",
-    "kind": "openable",
-    "id": "bash-service-failed-result",
-    "title": "fix(bash): report a service that fails before it is ready as an error"
-   },
-   {
-    "at": "2026-12-25T12:34:41Z",
-    "kind": "openable",
-    "id": "macos-ax-cancel-before-send",
-    "title": "fix(natives): send no macOS AX action or write once its run is cancelled"
-   },
-   {
-    "at": "2026-12-25T12:34:41Z",
-    "kind": "openable",
-    "id": "secure-field-readback-mask",
-    "title": "fix(natives): count a macOS secure text field's own mask character as a confirmed setValue"
-   },
-   {
-    "at": "2026-12-25T12:34:41Z",
-    "kind": "openable",
-    "id": "task-registration-error",
-    "title": "fix(task): report an error when no background agent could start"
-   },
-   {
-    "at": "2026-12-25T12:34:41Z",
-    "kind": "openable",
-    "id": "browser-wait-text-regexp",
-    "title": "fix(browser): wait for the text a page shows, in any case or by RegExp, on every backend"
-   },
-   {
-    "at": "2026-12-25T12:34:41Z",
-    "kind": "openable",
-    "id": "eval-incomplete-output",
-    "title": "fix(eval): say when sh() lost the end of a command's output"
-   },
-   {
-    "at": "2026-12-25T12:34:41Z",
-    "kind": "openable",
-    "id": "eval-url-whole",
-    "title": "fix(eval): return whole web pages to read() in eval cells"
-   },
-   {
-    "at": "2026-12-25T12:34:41Z",
-    "kind": "openable",
-    "id": "gateway-model-limits",
-    "title": "fix(catalog): read Kilo's model limits and both gateways' image input"
-   },
-   {
-    "at": "2026-12-25T12:34:41Z",
-    "kind": "openable",
-    "id": "observe-listbox-options",
-    "title": "fix(coding-agent): listed the options of custom dropdowns in tab.observe()"
-   },
-   {
-    "at": "2026-12-25T12:34:41Z",
-    "kind": "openable",
-    "id": "proc-kill-report",
-    "title": "fix(coding-agent): report a killed & job or subagent once, by how it ended"
-   },
-   {
-    "at": "2026-12-25T12:34:41Z",
-    "kind": "openable",
-    "id": "read-url-error-flag",
-    "title": "fix(coding-agent): mark failed web reads as errors"
-   },
-   {
-    "at": "2026-12-25T12:34:41Z",
-    "kind": "openable",
-    "id": "retry-hint-multipart",
-    "title": "fix(utils): add up every unit of a stated rate-limit wait"
-   },
-   {
-    "at": "2026-12-25T12:34:41Z",
-    "kind": "openable",
-    "id": "search-url-names",
-    "title": "fix(coding-agent): named web pages by URL in search results"
-   },
-   {
-    "at": "2026-12-25T12:34:41Z",
-    "kind": "openable",
-    "id": "seen-rows",
-    "title": "fix(edit): refused edits to lines a shortened result never showed"
-   },
-   {
-    "at": "2026-12-25T12:34:41Z",
-    "kind": "openable",
-    "id": "spotlight-test-outcomes",
-    "title": "fix(spotlight): keep tsc errors and Bun counts in shortened test logs"
-   },
-   {
-    "at": "2026-12-25T12:34:41Z",
-    "kind": "openable",
-    "id": "stats-live-appends",
-    "title": "fix(stats): poll recent transcripts for appends macOS does not report"
-   },
-   {
-    "at": "2026-12-25T12:34:41Z",
-    "kind": "openable",
-    "id": "transcript-budget-fits",
-    "title": "fix(session): keep messages that fit when one exceeds a transcript budget"
-   },
-   {
-    "at": "2026-12-25T12:34:41Z",
-    "kind": "openable",
-    "id": "browser-doc-return-shapes",
-    "title": "docs(coding-agent): say that browser screenshots take a path and return the saved one"
-   },
    {
     "at": "2026-12-25T16:08:36Z",
     "kind": "openable",
