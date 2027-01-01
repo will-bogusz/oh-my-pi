@@ -139836,7 +139836,7 @@
   }
  ],
  "watch": {
-  "checked": "2027-01-01T19:06:24Z",
+  "checked": "2027-01-01T19:37:24Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139889,55 +139889,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-25T19:11:58Z",
-    "kind": "unopenable",
-    "id": "gateway-missing-limits",
-    "title": "fix(catalog): fill in limits and image input for new Kilo and NanoGPT models",
-    "why": "opened as #24424"
-   },
-   {
-    "at": "2026-12-25T19:11:58Z",
-    "kind": "unopenable",
-    "id": "retry-hint-multipart",
-    "title": "fix(utils): add up every unit of a stated rate-limit wait",
-    "why": "opened as #24423"
-   },
-   {
-    "at": "2026-12-25T19:11:58Z",
-    "kind": "unopenable",
-    "id": "spotlight-section-labels",
-    "title": "fix(spotlight): keep section labels above the lines they name in shortened bash output",
-    "why": "opened as #24432"
-   },
-   {
-    "at": "2026-12-25T19:11:58Z",
-    "kind": "unopenable",
-    "id": "spotlight-test-outcomes",
-    "title": "fix(spotlight): keep tsc errors and Bun counts in shortened test logs",
-    "why": "opened as #24425"
-   },
-   {
-    "at": "2026-12-25T19:11:58Z",
-    "kind": "unopenable",
-    "id": "stats-live-appends",
-    "title": "fix(stats): poll recent transcripts for appends macOS does not report",
-    "why": "opened as #24433"
-   },
-   {
-    "at": "2026-12-25T19:11:58Z",
-    "kind": "unopenable",
-    "id": "wait-task-silence",
-    "title": "fix(wait): stop calling a working subagent silent",
-    "why": "opened as #24430"
-   },
-   {
-    "at": "2026-12-25T19:11:58Z",
-    "kind": "unopenable",
-    "id": "devin-flash-promo-card-drop",
-    "title": "chore(catalog): drop Devin SWE-2 Flash's ended promo card",
-    "why": "opened as #24434"
-   },
    {
     "at": "2026-12-25T20:43:30Z",
     "kind": "openable",
@@ -144026,7 +143977,7 @@
   }
  },
  "plan": {
-  "at": "2027-01-01T18:35:34.046519Z",
+  "at": "2027-01-01T19:37:24.633943Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
