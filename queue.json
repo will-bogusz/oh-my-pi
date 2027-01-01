@@ -139836,7 +139836,7 @@
   }
  ],
  "watch": {
-  "checked": "2027-01-01T16:03:28Z",
+  "checked": "2027-01-01T16:34:02Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139889,115 +139889,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-25T16:08:36Z",
-    "kind": "openable",
-    "id": "browser-fill-formatted",
-    "title": "fix(browser): accepted fill and type values a page only formatted"
-   },
-   {
-    "at": "2026-12-25T16:08:36Z",
-    "kind": "openable",
-    "id": "browser-wait-text-match",
-    "title": "fix(browser): take a RegExp and ignore case in waitForText on Chromium and cmux"
-   },
-   {
-    "at": "2026-12-25T16:08:36Z",
-    "kind": "openable",
-    "id": "gateway-missing-limits",
-    "title": "fix(catalog): fill in limits and image input for new Kilo and NanoGPT models"
-   },
-   {
-    "at": "2026-12-25T16:08:36Z",
-    "kind": "openable",
-    "id": "spotlight-section-labels",
-    "title": "fix(spotlight): keep section labels above the lines they name in shortened bash output"
-   },
-   {
-    "at": "2026-12-25T16:08:36Z",
-    "kind": "openable",
-    "id": "wait-task-silence",
-    "title": "fix(wait): stop calling a working subagent silent"
-   },
-   {
-    "at": "2026-12-25T16:08:36Z",
-    "kind": "unopenable",
-    "id": "bash-service-failed-result",
-    "title": "fix(bash): report a service that fails before it is ready as an error",
-    "why": "opened as #24384"
-   },
-   {
-    "at": "2026-12-25T16:08:36Z",
-    "kind": "unopenable",
-    "id": "macos-ax-cancel-before-send",
-    "title": "fix(natives): send no macOS AX action or write once its run is cancelled",
-    "why": "opened as #24382"
-   },
-   {
-    "at": "2026-12-25T16:08:36Z",
-    "kind": "unopenable",
-    "id": "secure-field-readback-mask",
-    "title": "fix(natives): count a macOS secure text field's own mask character as a confirmed setValue",
-    "why": "opened as #24381"
-   },
-   {
-    "at": "2026-12-25T16:08:36Z",
-    "kind": "unopenable",
-    "id": "task-registration-error",
-    "title": "fix(task): report an error when no background agent could start",
-    "why": "opened as #24383"
-   },
-   {
-    "at": "2026-12-25T16:08:36Z",
-    "kind": "unopenable",
-    "id": "browser-wait-text-regexp",
-    "title": "fix(browser): wait for the text a page shows, in any case or by RegExp, on every backend",
-    "why": "opened as #24392"
-   },
-   {
-    "at": "2026-12-25T16:08:36Z",
-    "kind": "unopenable",
-    "id": "eval-incomplete-output",
-    "title": "fix(eval): say when sh() lost the end of a command's output",
-    "why": "opened as #24397"
-   },
-   {
-    "at": "2026-12-25T16:08:36Z",
-    "kind": "unopenable",
-    "id": "eval-url-whole",
-    "title": "fix(eval): return whole web pages to read() in eval cells",
-    "why": "opened as #24385"
-   },
-   {
-    "at": "2026-12-25T16:08:36Z",
-    "kind": "unopenable",
-    "id": "gateway-model-limits",
-    "title": "fix(catalog): read Kilo's model limits and both gateways' image input",
-    "why": "opened as #24394"
-   },
-   {
-    "at": "2026-12-25T16:08:36Z",
-    "kind": "unopenable",
-    "id": "read-url-error-flag",
-    "title": "fix(coding-agent): mark failed web reads as errors",
-    "why": "plan: wait (conflicts with #24385 in packages/coding-agent/src/tools/fetch.ts)"
-   },
-   {
-    "at": "2026-12-25T16:08:36Z",
-    "kind": "unopenable",
-    "id": "browser-doc-return-shapes",
-    "title": "docs(coding-agent): say that browser screenshots take a path and return the saved one",
-    "why": "plan: held (held: Main, 2026-12-25: P2 by design (browser prompt text is the maintainers to change); slotted for later)"
-   },
-   {
-    "at": "2026-12-25T16:08:36Z",
-    "kind": "conflict",
-    "label": "#21223",
-    "title": "feat(ai,coding-agent): hold auth-gateway client tokens to a usage reserve",
-    "files": [
-     "packages/coding-agent/src/thread/services/auth.ts"
-    ]
-   },
    {
     "at": "2026-12-25T16:39:16Z",
     "kind": "unopenable",
@@ -144177,7 +144068,7 @@
   }
  },
  "plan": {
-  "at": "2027-01-01T15:33:23.711646Z",
+  "at": "2027-01-01T16:34:03.284373Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
