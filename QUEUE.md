@@ -1,9 +1,9 @@
 # Our oh-my-pi PR queue
 
-Rendered by `pr-queue` from `queue.json` with every write; last write 2027-01-01 19:37Z. Read-only: change the queue through `pr-queue` alone.
+Rendered by `pr-queue` from `queue.json` with every write; last write 2027-01-01 20:39Z. Read-only: change the queue through `pr-queue` alone.
 
 **Opening:** not paused
-**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2027-01-01 19:37Z on goliath; groups below are from it, states from the manifest)
+**Ready budget:** 0 of 8 ready events used in the hour before the last plan, 8 left (plan of 2027-01-01 20:38Z on goliath; groups below are from it, states from the manifest)
 **Counts:** openable now 1, conflict-held 18, stacked 7, held 25, parked 0, open PRs 5; merged 566, closed 82
 
 ## Openable now (1)
@@ -75,7 +75,7 @@ Rendered by `pr-queue` from `queue.json` with every write; last write 2027-01-01
 | macos-overhang-capture | fix(natives): checked macOS window capture size against the window | computer | P1 | 4d | Will, 2026-12-28: quality bar. Not reproduced in omp, only in trycua/cua on macOS 26.7.3. Open again only with omp's own helper shown wrong there (CuaMacNew/overhang/repro in 2026-12-28-cua-round2). | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/macos-overhang-capture) |
 | relay-closed-panel-working | fix(browser-relay): clear a closed panel's working tag once its chat settles | browser | P3 | 4d | Will, 2026-12-28: quality bar. Ranked P3 with three blocking ordering faults, for a cosmetic tag. Needs a simpler owner for tab activity, not patches to PanelActivity. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/relay-closed-panel-working) |
 | screenshot-saved-size | fix(browser): say how large a saved screenshot file really is | browser | P2 | 4d | Will, 2026-12-28: quality bar. Saves a retry; no gain in final crops, time or tokens (20 Haiku pairs). | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/screenshot-saved-size) |
-| win-notepad-type | fix(natives): type into Windows 11 Notepad without losing text | computer | P1 | 2d | Will, 2026-12-29: no app-specific fixes; do not reopen this design. General search done 2026-12-30 (~/tmp/adhoc/2026-12-28-cua-round2/TypedTextLoss/raw/README): of the real apps tried only Notepad and Settings lose text silently. will/win-type-readback (dfc88bd6d07, local) reports the loss in any Win32 edit control but saves no text, and 16 of 16 Haiku runs on main already ended whole: Main recommends not opening, Will decides. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-notepad-type) |
+| win-notepad-type | fix(natives): type into Windows 11 Notepad without losing text | computer | P1 | 3d | Will, 2026-12-29: no app-specific fixes; do not reopen this design. General search done 2026-12-30 (~/tmp/adhoc/2026-12-28-cua-round2/TypedTextLoss/raw/README): of the real apps tried only Notepad and Settings lose text silently. will/win-type-readback (dfc88bd6d07, local) reports the loss in any Win32 edit control but saves no text, and 16 of 16 Haiku runs on main already ended whole: Main recommends not opening, Will decides. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-notepad-type) |
 
 ## Parked (0)
 
@@ -85,7 +85,7 @@ none
 
 | PR | id | title | area | rank | open | plan | branch |
 |---|---|---|---|---|---|---|---|
-| [#24672](https://github.com/can1357/oh-my-pi/pull/24672) | client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker | P2 | 4d | rebase; tests-over: Main, 2026-12-27: six lines over for a distinct nested gateway case. All prior tests passed while both streaming and non-streaming requests credited the wrong local account. The new test alone fails before this fix; it checks the real broker total and client without a local account. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |
+| [#24672](https://github.com/can1357/oh-my-pi/pull/24672) | client-usage-attribution | feat(ai,coding-agent): record the account and gateway client behind observed usage | broker | P2 | 5d | rebase; tests-over: Main, 2026-12-27: six lines over for a distinct nested gateway case. All prior tests passed while both streaming and non-streaming requests credited the wrong local account. The new test alone fails before this fix; it checks the real broker total and client without a local account. | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/client-usage-attribution) |
 | [#24720](https://github.com/can1357/oh-my-pi/pull/24720) | atspi-null-parent | fix(natives): keep Linux accessibility working after parent() of the desktop | computer | P0 | 4d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-null-parent) |
 | [#24724](https://github.com/can1357/oh-my-pi/pull/24724) | atspi-blank-role | fix(natives): name the role of elements in AccessKit apps on Linux | computer | P0 | 4d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/atspi-blank-role) |
 | [#24962](https://github.com/can1357/oh-my-pi/pull/24962) | win-setvalue-settle | fix(natives): wait for a Windows setValue to show before judging it | computer | P1 | 3d | keep | [compare](https://github.com/can1357/oh-my-pi/compare/main...will-bogusz:oh-my-pi:will/win-setvalue-settle) |
