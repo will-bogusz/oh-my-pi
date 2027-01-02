@@ -139838,7 +139838,7 @@
   }
  ],
  "watch": {
-  "checked": "2027-01-02T08:52:00Z",
+  "checked": "2027-01-02T09:52:39Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139912,13 +139912,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-26T09:25:12Z",
-    "kind": "unopenable",
-    "id": "mac-find-action-reads",
-    "title": "perf(natives): read macOS action names only for the elements find() returns",
-    "why": "opened as #24512"
-   },
    {
     "at": "2026-12-26T22:08:51Z",
     "kind": "openable",
