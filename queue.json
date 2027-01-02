@@ -139838,7 +139838,7 @@
   }
  ],
  "watch": {
-  "checked": "2027-01-02T03:15:17Z",
+  "checked": "2027-01-02T04:16:51Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139912,41 +139912,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-26T03:48:09Z",
-    "kind": "unopenable",
-    "id": "browser-stream-settle",
-    "title": "fix(browser): stopped a look waiting for a reply that has arrived",
-    "why": "opened as #24474"
-   },
-   {
-    "at": "2026-12-26T03:48:09Z",
-    "kind": "unopenable",
-    "id": "gpt-cache-lifetime",
-    "title": "fix(catalog): stop treating GPT prompt caches as expired after five minutes",
-    "why": "opened as #24478"
-   },
-   {
-    "at": "2026-12-26T03:48:09Z",
-    "kind": "unopenable",
-    "id": "side-turn-cache-lifetime",
-    "title": "fix(coding-agent): keep Spotlight off a prompt cache a side turn just used",
-    "why": "opened as #24480"
-   },
-   {
-    "at": "2026-12-26T03:48:09Z",
-    "kind": "unopenable",
-    "id": "win-shortcut-layout",
-    "title": "fix(natives): press Windows shortcuts on the key each layout uses for them",
-    "why": "opened as #24475"
-   },
-   {
-    "at": "2026-12-26T03:48:09Z",
-    "kind": "unopenable",
-    "id": "stencil-claude-cache-warming",
-    "title": "fix(catalog): keep Claude's prompt cache warm on Stencil",
-    "why": "opened as #24479"
-   },
    {
     "at": "2026-12-26T04:18:40Z",
     "kind": "openable",
@@ -143889,7 +143854,7 @@
   }
  },
  "plan": {
-  "at": "2027-01-02T03:15:17.973253Z",
+  "at": "2027-01-02T04:16:51.667484Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
