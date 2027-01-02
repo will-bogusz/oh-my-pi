@@ -139583,16 +139583,17 @@
    "needs": [],
    "base": "022f05f52cfd3a3806e356b32be47909061ff249",
    "body": "bodies/atspi-null-parent.md",
-   "state": "open",
+   "state": "merged",
    "pr": 24720,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/atspi-null-parent",
    "host": "MacBook-Pro",
    "added": "2026-12-28T09:53:00Z",
-   "updated": "2026-12-28T10:16:47Z",
+   "updated": "2027-01-02T00:13:00Z",
    "note": "",
    "opened": "2026-12-28T09:53:43Z",
-   "readied": "2026-12-28T09:54:06Z"
+   "readied": "2026-12-28T09:54:06Z",
+   "merged_by": "pr"
   },
   {
    "id": "atspi-blank-role",
@@ -139603,13 +139604,13 @@
    "needs": [],
    "base": "022f05f52cfd3a3806e356b32be47909061ff249",
    "body": "bodies/atspi-blank-role.md",
-   "state": "open",
+   "state": "merged",
    "pr": 24724,
    "closed_prs": [],
    "worktree": "/Users/viathebrink/.omp/main-wt/oh-my-pi/atspi-blank-role",
    "host": "MacBook-Pro",
    "added": "2026-12-28T10:26:03Z",
-   "updated": "2026-12-28T10:37:45Z",
+   "updated": "2027-01-02T00:13:00Z",
    "note": "",
    "built": [
     {
@@ -139624,7 +139625,8 @@
    ],
    "opened": "2026-12-28T10:26:58Z",
    "readied": "2026-12-28T10:27:25Z",
-   "advanced": "2026-12-28T10:37:12Z"
+   "advanced": "2026-12-28T10:37:12Z",
+   "merged_by": "pr"
   },
   {
    "id": "win-setvalue-settle",
