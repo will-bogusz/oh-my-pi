@@ -139838,7 +139838,7 @@
   }
  ],
  "watch": {
-  "checked": "2027-01-02T00:13:04Z",
+  "checked": "2027-01-02T00:43:52Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139912,13 +139912,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-26T00:15:57Z",
-    "kind": "unopenable",
-    "id": "atspi-read-ahead",
-    "title": "fix(natives): ask about the next AT-SPI element of a walk sooner",
-    "why": "opened as #24458"
-   },
    {
     "at": "2026-12-26T01:16:24Z",
     "kind": "unopenable",
