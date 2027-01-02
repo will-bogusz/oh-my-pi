@@ -139838,7 +139838,7 @@
   }
  ],
  "watch": {
-  "checked": "2027-01-02T04:16:51Z",
+  "checked": "2027-01-02T04:46:53Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139912,12 +139912,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-26T04:18:40Z",
-    "kind": "openable",
-    "id": "wayland-shortcut-layout",
-    "title": "fix(natives): press Wayland shortcuts the active layout has no letters for"
-   },
    {
     "at": "2026-12-26T04:48:52Z",
     "kind": "openable",
