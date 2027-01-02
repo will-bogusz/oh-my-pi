@@ -139838,7 +139838,7 @@
   }
  ],
  "watch": {
-  "checked": "2027-01-02T06:49:35Z",
+  "checked": "2027-01-02T07:20:08Z",
   "host": "goliath",
   "started": "2026-10-14T19:15:53Z",
   "openable": {
@@ -139912,19 +139912,6 @@
    }
   },
   "events": [
-   {
-    "at": "2026-12-26T06:52:12Z",
-    "kind": "openable",
-    "id": "side-turn-cache-read",
-    "title": "fix(coding-agent): count side turns toward the prompt cache lifetime"
-   },
-   {
-    "at": "2026-12-26T06:52:12Z",
-    "kind": "unopenable",
-    "id": "browser-fill-formatted",
-    "title": "fix(browser): accepted fill and type values a page only formatted",
-    "why": "opened as #24495"
-   },
    {
     "at": "2026-12-26T08:23:33Z",
     "kind": "openable",
@@ -143821,7 +143808,7 @@
   }
  },
  "plan": {
-  "at": "2027-01-02T06:19:07.073377Z",
+  "at": "2027-01-02T07:20:09.209384Z",
   "host": "goliath",
   "budget": {
    "limit": 8,
